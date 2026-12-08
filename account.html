@@ -193,9 +193,12 @@ async function set(id,pin){const a=L(),p=a.find(x=>x.id==id);if(!p)return;
 const LK=id=>'qa-pinlock:'+id;
 function wait(id){try{const x=JSON.parse(localStorage.getItem(LK(id))||'null');return x&&x.until>Date.now()?Math.ceil((x.until-Date.now())/1000):0}catch(e){return 0}}
 /* يُرجع {ok:true} أو {ok:false,wait:ثوانٍ}. بعد 3 أخطاء: 30 ثانية، وتتضاعف حتى 5 دقائق */
-async function check(id,pin){const p=L().find(x=>x.id==id);if(!p||!p.pin)return{ok:true};
+const rec=id=>{if(id=='parent'){try{return JSON.parse(localStorage.getItem('qa-ppin')||'null')}catch(e){return null}}return(L().find(x=>x.id==id)||{}).pin};
+const hasParent=()=>!!rec('parent');
+async function setParent(pin){const s=hex(crypto.getRandomValues(new Uint8Array(8)));localStorage.setItem('qa-ppin',JSON.stringify({s,h:await hash(s,pin)}))}
+async function check(id,pin){const pr=rec(id);if(!pr)return{ok:id!='parent'};
   const w=wait(id);if(w)return{ok:false,wait:w};
-  if(await hash(p.pin.s,pin)===p.pin.h){localStorage.removeItem(LK(id));return{ok:true}}
+  if(await hash(pr.s,pin)===pr.h){localStorage.removeItem(LK(id));return{ok:true}}
   let x={n:0};try{x=JSON.parse(localStorage.getItem(LK(id))||'{"n":0}')}catch(e){}
   x.n=(x.n||0)+1;x.until=x.n>=3?Date.now()+Math.min(300,30*2**(x.n-3))*1000:0;localStorage.setItem(LK(id),JSON.stringify(x));
   return{ok:false,wait:wait(id),left:Math.max(0,3-x.n)}}
@@ -206,7 +209,7 @@ try{const ap=JSON.parse(localStorage.getItem('qa-profile')||'null'),t=+localStor
   localStorage.setItem('qa-act',String(Date.now()));
   let last=Date.now();addEventListener('pointerdown',()=>{if(Date.now()-last>6e4){last=Date.now();localStorage.setItem('qa-act',String(last))}},{passive:true});
 }catch(e){}
-return{has,set,check,wait}})();
+return{has,set,check,wait,hasParent,setParent}})();
 
 /* الصور الرمزية (2026-12-08): وجوه أولاد بكندورات عربية وبنات بحجاب، رسوم SVG بلا ملفات خارجية.
    الرمز يُحفظ في الملف (av) مثل "b3" أو "g7"، والرموز القديمة (إيموجي) تبقى تعمل. */

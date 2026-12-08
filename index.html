@@ -418,6 +418,7 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
 .pdots{display:flex;justify-content:center;gap:14px;margin:14px 0 4px}
 .pdots i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--p);background:transparent;transition:background .15s}
 .pdots i.on{background:var(--p)}
+.pdots.six{gap:10px}.pdots.six i{width:16px;height:16px}
 .ppad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center;margin:8px 0 14px}
 .ppad button{height:60px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 1.6rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .ppad button:hover{border-color:var(--p)}.ppad button:active{background:var(--tint,var(--green2))}
@@ -840,9 +841,12 @@ async function set(id,pin){const a=L(),p=a.find(x=>x.id==id);if(!p)return;
 const LK=id=>'qa-pinlock:'+id;
 function wait(id){try{const x=JSON.parse(localStorage.getItem(LK(id))||'null');return x&&x.until>Date.now()?Math.ceil((x.until-Date.now())/1000):0}catch(e){return 0}}
 /* يُرجع {ok:true} أو {ok:false,wait:ثوانٍ}. بعد 3 أخطاء: 30 ثانية، وتتضاعف حتى 5 دقائق */
-async function check(id,pin){const p=L().find(x=>x.id==id);if(!p||!p.pin)return{ok:true};
+const rec=id=>{if(id=='parent'){try{return JSON.parse(localStorage.getItem('qa-ppin')||'null')}catch(e){return null}}return(L().find(x=>x.id==id)||{}).pin};
+const hasParent=()=>!!rec('parent');
+async function setParent(pin){const s=hex(crypto.getRandomValues(new Uint8Array(8)));localStorage.setItem('qa-ppin',JSON.stringify({s,h:await hash(s,pin)}))}
+async function check(id,pin){const pr=rec(id);if(!pr)return{ok:id!='parent'};
   const w=wait(id);if(w)return{ok:false,wait:w};
-  if(await hash(p.pin.s,pin)===p.pin.h){localStorage.removeItem(LK(id));return{ok:true}}
+  if(await hash(pr.s,pin)===pr.h){localStorage.removeItem(LK(id));return{ok:true}}
   let x={n:0};try{x=JSON.parse(localStorage.getItem(LK(id))||'{"n":0}')}catch(e){}
   x.n=(x.n||0)+1;x.until=x.n>=3?Date.now()+Math.min(300,30*2**(x.n-3))*1000:0;localStorage.setItem(LK(id),JSON.stringify(x));
   return{ok:false,wait:wait(id),left:Math.max(0,3-x.n)}}
@@ -853,7 +857,7 @@ try{const ap=JSON.parse(localStorage.getItem('qa-profile')||'null'),t=+localStor
   localStorage.setItem('qa-act',String(Date.now()));
   let last=Date.now();addEventListener('pointerdown',()=>{if(Date.now()-last>6e4){last=Date.now();localStorage.setItem('qa-act',String(last))}},{passive:true});
 }catch(e){}
-return{has,set,check,wait}})();
+return{has,set,check,wait,hasParent,setParent}})();
 
 /* الصور الرمزية (2026-12-08): وجوه أولاد بكندورات عربية وبنات بحجاب، رسوم SVG بلا ملفات خارجية.
    الرمز يُحفظ في الملف (av) مثل "b3" أو "g7"، والرموز القديمة (إيموجي) تبقى تعمل. */
@@ -1255,30 +1259,41 @@ function wirePlan(box,first){
       if(first){const P=QA.prog(W.pid),nx=P.surahs.slice().reverse().find(s=>s.m<s.c);location.href=`hifz.html?s=${nx?nx.n:114}#${nx?"learn":"review"}`}
       else{homeRefresh();const m=$("#planCard .pMsg");if(m)m.textContent="حُفظت خطتك."}}
   }}
-/* ===== الرمز السري: لوحة أرقام كبيرة للأطفال ===== */
-function stPin(){const m=R.pm,w=R.pick?QA.locals().find(x=>x.id==R.pick):null;R.pv="";
-  const T={new:[R.setpin?"اختر رمزك الجديد":`اختر رمزك السري يا ${QA.esc(R.name)}`,"4 أرقام تحفظها ولا تخبر بها إخوتك. تكتبها كلما دخلت باسمك."],
+/* ===== الرمز السري (إلزامي، 2026-12-08): لوحة أرقام كبيرة للأطفال.
+   ورمز وليّ الأمر (6 أرقام) يُختار مرة واحدة للجهاز، ويفتح أي اسم نُسي رمزه دون أن يضيع تقدّمه ===== */
+function stPin(){const m=R.pm,w=R.pick?QA.locals().find(x=>x.id==R.pick):null;R.pv="";R.len=m=="pnew"||m=="pconfirm"||m=="parent"?6:4;
+  const T={new:[R.reset?`اختر رمزاً جديداً يا ${QA.esc(R.name)}`:R.setpin&&!R.force?"اختر رمزك الجديد":`اختر رمزك السري يا ${QA.esc(R.name)}`,R.force?"صار لكل اسم رمز سري، حتى لا يدخل أحد باسمك. اختر 4 أرقام تحفظها.":"4 أرقام تحفظها ولا تخبر بها إخوتك. تكتبها كلما دخلت باسمك."],
     confirm:["اكتب الرمز مرة أخرى","للتأكد أنك تذكره."],
     enter:[`أهلاً ${w?QA.esc(w.name):""}`,"اكتب رمزك السري."],
-    old:["اكتب رمزك الحالي","قبل أن تغيّره."]}[m];
-  return `${R.setpin||m=="enter"||m=="old"?"":dots(5)}${m=="enter"&&w?`<div class="pav">${QAV.html(w.av)}</div>`:""}<h2>${T[0]}</h2><p class="wsub">${T[1]}</p>
-  <div class="pdots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="werr" id="wErr" role="alert"></p>
+    old:["اكتب رمزك الحالي","قبل أن تغيّره."],
+    pnew:["رمز وليّ الأمر","يختاره الأب أو الأم مرة واحدة لهذا الجهاز، من 6 أرقام. به يُفتح أي اسم نسي صاحبه رمزه، دون أن يضيع تقدّمه. احفظوه ولا تخبروا به الأطفال."],
+    pconfirm:["اكتب رمز وليّ الأمر مرة أخرى","للتأكد منه."],
+    parent:["رمز وليّ الأمر",`نسيت رمزك يا ${w?QA.esc(w.name):""}؟ يكتب وليّ أمرك رمزه المكوّن من 6 أرقام، ثم تختار رمزاً جديداً، ويبقى تقدّمك كما هو.`]}[m];
+  const reg=!R.setpin&&!R.pick;
+  return `${reg?dots(5):""}${(m=="enter"||m=="parent")&&w?`<div class="pav">${QAV.html(w.av)}</div>`:""}<h2>${T[0]}</h2><p class="wsub">${T[1]}</p>
+  <div class="pdots${R.len==6?" six":""}" aria-hidden="true">${"<i></i>".repeat(R.len)}</div><p class="werr" id="wErr" role="alert"></p>
   <div class="ppad" dir="ltr">${[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-pd="${d}">${d}</button>`).join("")}<span></span><button type="button" data-pd="0">0</button><button type="button" data-pd="x" aria-label="امسح">⌫</button></div>
-  <div class="wacts">${m=="new"?`<button class="btn o" type="button" data-nopin>${R.setpin?(QAPIN.has(R.setpin)?"إزالة الرمز":"ليس الآن"):"بدون رمز"}</button>`:""}${m=="enter"?`<button class="btn o" type="button" data-forgot>نسيت الرمز؟</button>`:""}<button class="btn o" type="button" data-step="${m=="new"&&!R.setpin?"av":"list"}">رجوع</button></div>
-  ${m=="new"&&!R.setpin?`<p class="wfoot">الرمز يمنع إخوتك من الدخول باسمك على هذا الجهاز.</p>`:""}`}
+  <div class="wacts">${m=="enter"?`<button class="btn o" type="button" data-forgot>نسيت الرمز؟</button>`:""}${m=="parent"?`<button class="btn o" type="button" data-pforgot>نسي وليّ الأمر رمزه؟</button>`:""}${R.force||m=="confirm"||m=="pnew"||m=="pconfirm"?"":`<button class="btn o" type="button" data-step="${reg?"av":"list"}">رجوع</button>`}</div>
+  ${m=="new"&&reg?`<p class="wfoot">الرمز يمنع إخوتك من الدخول باسمك على هذا الجهاز.</p>`:""}`}
 function pinPaint(){$$(".pdots i").forEach((x,i)=>x.classList.toggle("on",i<(R.pv||"").length))}
-function pinLock(){const id=R.pm=="enter"?R.pick:R.setpin;const tick=()=>{if(!$(".ppad"))return;const w=QAPIN.wait(id);$$("[data-pd]").forEach(b=>b.disabled=!!w);
+const pinId=()=>R.pm=="enter"?R.pick:R.pm=="parent"?"parent":R.setpin;
+function pinLock(){const id=pinId();const tick=()=>{if(!$(".ppad"))return;const w=QAPIN.wait(id);$$("[data-pd]").forEach(b=>b.disabled=!!w);
   if(w){$("#wErr").textContent=`أخطأت عدة مرات. انتظر ${w} ثانية ثم حاول.`;setTimeout(tick,1000)}};tick()}
-async function regFinish(pin){const p=QA.addLocal(R.name,R.av,R.g,{age:R.age,country:R.country});if(pin)await QAPIN.set(p.id,pin);
+async function regFinish(pin){const p=QA.addLocal(R.name,R.av,R.g,{age:R.age,country:R.country});await QAPIN.set(p.id,pin);
   const n=QA.setPrior(p.id,R.prior||{k:"none"});QA.savePlan(p.id,proposePlan(R.age||8,n));homeRefresh();whoShow("plan")}
+function pinLogin(id){const l=QA.locals().find(x=>x.id==id);if(l)QA.use({id,name:l.name,av:l.av,g:l.g,age:l.age,local:1});R={};WD.close();homeRefresh()}
+async function pinFinish(){if(!R.setpin)return regFinish(R.p1);
+  await QAPIN.set(R.setpin,R.p1);const id=R.setpin,lg=R.login;R={};if(lg)return pinLogin(id);whoShow("list");homeRefresh()}
 async function pinDone(){const v=R.pv,m=R.pm,err=t=>{$("#wErr").textContent=t};
-  if(m=="new"){R.p1=v;R.pm="confirm";return whoShow("pin")}
-  if(m=="confirm"){if(v!==R.p1){R.pm="new";whoShow("pin");err("الرمزان مختلفان. اختر رمزك مرة أخرى.");return}
-    if(R.setpin){await QAPIN.set(R.setpin,v);R={};whoShow("list");homeRefresh();return}
-    return regFinish(v)}
-  const id=m=="enter"?R.pick:R.setpin,r=await QAPIN.check(id,v);
+  if(m=="new"||m=="pnew"){R[m=="new"?"p1":"pp1"]=v;R.pm=m=="new"?"confirm":"pconfirm";return whoShow("pin")}
+  if(m=="confirm"||m=="pconfirm"){const k=m=="confirm"?"p1":"pp1";if(v!==R[k]){R.pm=m=="confirm"?"new":"pnew";whoShow("pin");err("الرمزان مختلفان. اختر الرمز مرة أخرى.");return}
+    if(m=="confirm"&&!QAPIN.hasParent()){R.pm="pnew";return whoShow("pin")}
+    if(m=="pconfirm")await QAPIN.setParent(v);
+    return pinFinish()}
+  const id=pinId(),r=await QAPIN.check(id,v);
   if(r.ok){if(m=="old"){R.pm="new";return whoShow("pin")}
-    const l=QA.locals().find(x=>x.id==id);QA.use({id,name:l.name,av:l.av,g:l.g,age:l.age,local:1});R={};WD.close();homeRefresh();return}
+    if(m=="parent"){const l=QA.locals().find(x=>x.id==R.pick)||{};R={setpin:R.pick,reset:1,name:l.name,pm:"new",login:1};return whoShow("pin")}
+    return pinLogin(id)}
   R.pv="";pinPaint();if(r.wait)pinLock();else err("الرمز غير صحيح. حاول مرة أخرى.")}
 function whoShow(step){
   const b=$("#whoBody");step=step||"list";
@@ -1299,7 +1314,7 @@ function whoShow(step){
       const j=e.target.closest("[data-jz]");if(j){p.n=Math.max(1,Math.min(29,(p.n||1)+ +j.dataset.jz));$("#wJn").textContent=p.n;return}
       const d=e.target.closest("[data-jd]");if(d){p.d=d.dataset.jd;$$("[data-jd]").forEach(y=>y.setAttribute("aria-pressed",y==d));return}};
     $("#wF").onsubmit=e=>{e.preventDefault();if(R.prior.k=="surahs"&&!(R.prior.s||[]).length){err("اضغط السور التي تحفظها، أو اختر «لم أبدأ بعد».");return}whoShow("av")}}
-  if(step=="pin"&&(R.pm=="enter"||R.pm=="old"))pinLock();
+  if(step=="pin"&&(R.pm=="enter"||R.pm=="old"||R.pm=="parent"))pinLock();
   if(!WD.open)WD.showModal();
   b.scrollTop=0;
 }
@@ -1317,11 +1332,11 @@ WD.addEventListener("click",e=>{
     const pl=proposePlan(R.age||8,n);QA.savePlan(p.id,pl);
     homeRefresh();whoShow("plan");return}
   const pd=e.target.closest("[data-pd]");if(pd){if(pd.disabled||(R.pv||"").length>=4&&pd.dataset.pd!="x")return;const d=pd.dataset.pd;R.pv=d=="x"?(R.pv||"").slice(0,-1):(R.pv||"")+d;pinPaint();if(R.pv.length==4)setTimeout(pinDone,120);return}
-  if(e.target.closest("[data-nopin]")){if(R.setpin)QAPIN.set(R.setpin,null).then(()=>{R={};whoShow("list");homeRefresh()});else regFinish(null);return}
-  if(e.target.closest("[data-forgot]")){$("#wErr").textContent="اطلب المساعدة من وليّ أمرك. وإن أضفت بريداً لاسمك من صفحة «حسابي» أمكنك الدخول برابط يصل إليه.";return}
+  if(e.target.closest("[data-forgot]")){if(QAPIN.hasParent()){R.pm="parent";whoShow("pin")}else $("#wErr").textContent="لم يُختر رمز وليّ أمر على هذا الجهاز. إن أضفت بريداً لاسمك فادخل به من صفحة «حسابي»، وإلا فسجّل اسماً جديداً.";return}
+  if(e.target.closest("[data-pforgot]")){$("#wErr").textContent="إن كنت أضفت بريداً لاسمك فادخل به من صفحة «حسابي». وإلا فلا يمكن فتح هذا الاسم، وتستطيع التسجيل باسم جديد يبدأ من البداية.";return}
   if(e.target.closest("[data-pinset]")){const W=QA.who();R={setpin:W.pid,name:W.name,pm:QAPIN.has(W.pid)?"old":"new"};return whoShow("pin")}
   const p=e.target.closest("[data-pick]");if(p){const id=p.dataset.pick,W0=QA.who();
-    if(id&&QAPIN.has(id)&&!(W0&&W0.pid==id)){R={pick:id,pm:"enter"};return whoShow("pin")}
+    if(id&&!(W0&&W0.pid==id)){const l=QA.locals().find(x=>x.id==id);if(l){R=QAPIN.has(id)?{pick:id,pm:"enter"}:{setpin:id,name:l.name,pm:"new",force:1,login:1};return whoShow("pin")}}
     if(!id)QA.use(null);else{const l=QA.locals().find(x=>x.id==id),k=QA.kids().find(x=>x.id==id);QA.use(l?{id,name:l.name,av:l.av,g:l.g,age:l.age,local:1}:{id,name:k.name,age:k.age})}
     WD.close();homeRefresh()}
 });
@@ -1425,7 +1440,8 @@ $("#iform").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!$("#iText
   f.innerHTML=`<div class="thanks"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 33l8 8 16-17" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="margin:10px 0 6px">جزاك الله خيراً</h3><p style="color:var(--soft)">${sent?"وصلتنا فكرتك، وسنقرؤها بعناية.":"حفظنا فكرتك. (النموذج لم يُربط بعدُ بخدمة استقبال، فلم تُرسل إلى الفريق بعد.)"}</p></div>`};
 function homeInit(){
   homeRefresh();drawReport();
-  if(location.hash=="#who"||location.hash=="#new"){const nw=location.hash=="#new";history.replaceState(null,"",location.pathname+location.search);whoOpen(nw?"name":undefined)}
+  {const W=QA.who();if(W&&W.local&&!QAPIN.has(W.pid)&&!location.hash.match(/^#(who|new)$/)){R={setpin:W.pid,name:W.name,pm:"new",force:1,login:1};whoShow("pin")}}
+if(location.hash=="#who"||location.hash=="#new"){const nw=location.hash=="#new";history.replaceState(null,"",location.pathname+location.search);whoOpen(nw?"name":undefined)}
   else showView(location.hash,false);
   if(SES){$("#accBtn").textContent=SES.user.name.split(" ")[0];$("#accBtn").title="حسابي"}
   if(SES&&SES.user.role=="parent"){$("#parBtn").textContent="ملفات أبنائي";$("#parBtn").href="account.html#parent"}
