@@ -2,6 +2,52 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<script>/* الرمز السري للأسماء على الجهاز (2026-12-08): يمنع أخاً من الدخول باسم أخيه، بلا بريد.
+   الرمز وإجابات أسئلة الأمان ورمز الاسترداد تُحفظ مجزّأة (SHA-256 مع ملح) داخل قائمة الأسماء qa-locals، لا نصاً صريحاً.
+   ملاحظة: البيانات على الجهاز نفسه، فالرمز يمنع الفضول لا الاختراق الجاد. */
+window.QAPIN=(()=>{
+const L=()=>{try{return JSON.parse(localStorage.getItem('qa-locals')||'[]')||[]}catch(e){return[]}};
+const S=a=>localStorage.setItem('qa-locals',JSON.stringify(a));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const salt=()=>hex(crypto.getRandomValues(new Uint8Array(8)));
+async function hash(s,v){const t=s+':'+v;
+  try{if(crypto&&crypto.subtle)return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))}catch(e){}
+  let h=2166136261;for(let r=0;r<2000;r++)for(let i=0;i<t.length;i++){h^=t.charCodeAt(i)+r;h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}
+const rec=async v=>{const s=salt();return{s,h:await hash(s,v)}};
+/* أسئلة الأمان: يختار الطفل سؤالاً أو أكثر ويكتب إجابته */
+const QS=["ما اسم أول سورة حفظتها من القرآن الكريم؟","ما اسم المسجد الذي اعتدت الصلاة فيه وأنت صغير؟","ما اسم الشخص الذي شجّعك على حفظ القرآن الكريم؟",
+  "ما اسم أول معلّم علّمك القرآن؟","ما اسم مدرستك الأولى؟","ما اسم المدينة التي وُلدت فيها؟","ما اسم أعزّ صديق لك؟"];
+/* توحيد الإجابة: بلا تشكيل ولا مسافات زائدة، والألف والتاء المربوطة والياء موحّدة */
+const norm=a=>String(a||'').normalize('NFKC').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[^\p{L}\p{N} ]/gu,' ').toLowerCase().replace(/\s+/g,' ').trim().replace(/^(سوره|السوره|مسجد|المسجد|جامع|الجامع|المدرسه|المدينه|الشيخ|الاستاذ|الاستاذه|المعلم|المعلمه|مدرسه|مدينه) /,'');
+const get=id=>L().find(x=>x.id==id)||{};
+const has=id=>!!get(id).pin, hasSec=id=>!!(get(id).sec||[]).length, hasRc=id=>!!get(id).rc;
+const secQs=id=>(get(id).sec||[]).map(x=>x.q);
+async function upd(id,f){const a=L(),p=a.find(x=>x.id==id);if(!p)return;await f(p);S(a)}
+const set=(id,pin)=>upd(id,async p=>{if(pin)p.pin=await rec(pin);else delete p.pin});
+const setSec=(id,list)=>upd(id,async p=>{p.sec=[];for(const x of list)p.sec.push(Object.assign({q:x.q},await rec(norm(x.a))))});
+const setRc=(id,code)=>upd(id,async p=>{p.rc=await rec(String(code).replace(/\D/g,''))});
+const newRc=()=>{const n=crypto.getRandomValues(new Uint32Array(1));return String(n[0]%1e6).padStart(6,'0')};
+const LK=k=>'qa-pinlock:'+k;
+function wait(k){try{const x=JSON.parse(localStorage.getItem(LK(k))||'null');return x&&x.until>Date.now()?Math.ceil((x.until-Date.now())/1000):0}catch(e){return 0}}
+/* محاولة: {ok:true} أو {ok:false,wait}. بعد 3 أخطاء: 30 ثانية، وتتضاعف حتى 5 دقائق (للسؤال ورمز الاسترداد: حتى 15 دقيقة) */
+async function verify(k,r,v,cap){if(!r)return{ok:false};const w=wait(k);if(w)return{ok:false,wait:w};
+  if(await hash(r.s,v)===r.h){localStorage.removeItem(LK(k));return{ok:true}}
+  let x={n:0};try{x=JSON.parse(localStorage.getItem(LK(k))||'{"n":0}')}catch(e){}
+  x.n=(x.n||0)+1;x.until=x.n>=3?Date.now()+Math.min(cap||300,30*2**(x.n-3))*1000:0;localStorage.setItem(LK(k),JSON.stringify(x));
+  return{ok:false,wait:wait(k)}}
+const check=(id,pin)=>get(id).pin?verify(id,get(id).pin,pin):Promise.resolve({ok:true});
+const checkSec=(id,q,a)=>verify(id+':sec',(get(id).sec||[]).find(x=>x.q==q),norm(a),900);
+const checkRc=(id,c)=>verify(id+':rc',get(id).rc,String(c).replace(/\D/g,''),900);
+/* نهاية الجلسة: اسم له رمز يخرج تلقائياً بعد ساعتين بلا استعمال */
+const IDLE=2*3600e3;
+try{const ap=JSON.parse(localStorage.getItem('qa-profile')||'null'),t=+localStorage.getItem('qa-act')||0;
+  if(ap&&ap.id&&has(ap.id)&&t&&Date.now()-t>IDLE)localStorage.removeItem('qa-profile');
+  localStorage.setItem('qa-act',String(Date.now()));
+  let last=Date.now();addEventListener('pointerdown',()=>{if(Date.now()-last>6e4){last=Date.now();localStorage.setItem('qa-act',String(last))}},{passive:true});
+}catch(e){}
+return{QS,norm,has,hasSec,hasRc,secQs,set,setSec,setRc,newRc,check,checkSec,checkRc,wait}})();
+</script>
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const f=[.9,1,1.12,1.25,1.4][+(localStorage.getItem("fs")??1)];if(f)document.documentElement.style.setProperty("--fs",f)}catch(e){}</script>
 </head><body><style>
 /* VOICE everyday learning, warm and calm; louder in kids mode
@@ -182,12 +228,14 @@ body{zoom:var(--fs,1)}
 .tabbar a.ext{border:1.5px dashed var(--line)}
 .reg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#f2603f;color:#fff!important;font:800 1rem "IBM Plex Sans Arabic",sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(242,96,63,.35)}
 .reg .av{font-size:1.25rem}
+.reg.gh{background:transparent;color:#f2603f!important;border:2px solid #f2603f;box-shadow:none}
+.reg[hidden],.site .reg[hidden]{display:none!important}
 </style>
 <div class="homebar"><div class="wrap">
   <a class="hb-logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c3 5 3 9 0 12-3-3-3-7 0-12z" fill="#1f8f4e"/><circle cx="20" cy="26" r="11" fill="#ffc83d"/><circle cx="16" cy="23" r="3" fill="#fff" opacity=".5"/></svg>اقرأ وارتقِ</a>
   <span class="hb-prof" id="hbProf"></span>
   <span class="hb-tools"><button id="hbFsD" aria-label="تصغير الخط">أ−</button><button id="hbFsU" aria-label="تكبير الخط">أ+</button><button id="hbTheme" aria-label="الوضع الليلي">☾</button><span id="hbAcc" hidden></span></span>
-  <a class="reg" id="regX" href="./#who"><span class="av" aria-hidden="true">🔑</span><span class="tx">دخول / تسجيل</span></a>
+  <a class="reg gh" id="newX" href="./#new">تسجيل</a><a class="reg" id="regX" href="./#who"><span class="av" aria-hidden="true">🔑</span><span class="tx">دخول</span></a><a class="reg gh" id="outX" href="./#who" hidden>خروج</a>
 </div></div>
 <nav class="tabbar" aria-label="أقسام الموقع"><div class="tin"><a href="./#home"><i aria-hidden="true">🏠</i><span>الرئيسية</span></a><a href="./#hifz"><i aria-hidden="true">📖</i><span>احفظ</span></a><a href="./#test"><i aria-hidden="true">🎙️</i><span>سمّع</span></a><a href="./#fahm"><i aria-hidden="true">💡</i><span>افهم</span></a><a href="./#review"><i aria-hidden="true">🔁</i><span>راجع</span></a><a href="./#journal"><i aria-hidden="true">📔</i><span>رحلتي</span></a><a href="./#family"><i aria-hidden="true">🏡</i><span>العائلة</span></a><a href="./#share"><i aria-hidden="true">💌</i><span>شارك</span></a><a href="hifz.html" class="ext" aria-current="page"><i aria-hidden="true">📗</i><span>المصحف</span></a></div></nav>
 
@@ -908,4 +956,4 @@ return{list:g=>g=="b"?LIST.b:g=="g"?LIST.g:LIST.b.concat(LIST.g),svg,html,inner}
 </script><script>(()=>{try{const J=k=>JSON.parse(localStorage.getItem(k)||"null");const p=J("qa-profile"),L=J("qa-locals")||[];
 let w=p&&p.id?(L.find(x=>x.id==p.id)||p):null;
 if(!w&&window.QA&&QA.who)w=QA.who();
-const e=document.getElementById("regX");if(e&&w&&w.name){const g=w.g=="b"?"الحافظ ":w.g=="g"?"الحافظة ":"";e.querySelector(".av").innerHTML=window.QAV?QAV.html(w.av||(w.g=="g"?"g1":w.g=="b"?"b1":"⭐")):(w.av||"⭐");e.querySelector(".tx").textContent=g+w.name;e.title="تبديل الاسم أو الخروج"}}catch(_){}})()</script></body></html>
+const e=document.getElementById("regX");if(e&&w&&w.name){const g=w.g=="b"?"الحافظ ":w.g=="g"?"الحافظة ":"";e.querySelector(".av").innerHTML=window.QAV?QAV.html(w.av||(w.g=="g"?"g1":w.g=="b"?"b1":"⭐")):(w.av||"⭐");e.querySelector(".tx").textContent=g+w.name;e.title="تبديل الاسم";document.getElementById("newX").hidden=true;const o=document.getElementById("outX");o.hidden=false;o.onclick=ev=>{if(p&&p.id){localStorage.removeItem("qa-profile")}else{ev.preventDefault();location.href="account.html"}}}}catch(_){}})()</script></body></html>

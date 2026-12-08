@@ -414,6 +414,18 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
 .wfoot a{color:var(--soft)}
 .wtiles,.wavs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
 .wavs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pav{text-align:center;font-size:4rem;line-height:1}
+.pdots{display:flex;justify-content:center;gap:14px;margin:14px 0 4px}
+.pdots i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--p);background:transparent;transition:background .15s}
+.pdots i.on{background:var(--p)}
+.sq{display:grid;gap:6px;margin:0 0 12px}.sq select,.sq input,.fq input,#fA{width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 1rem "IBM Plex Sans Arabic",sans-serif}
+.fq{display:grid;gap:8px}.fq b{font-size:1.05rem}#fA[inputmode=numeric]{font-size:1.4rem;letter-spacing:4px;text-align:center}
+.wnote{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6dd;color:#6b4e00;font-size:.92rem}
+.rcode{margin:14px auto 10px;padding:14px 10px;max-width:280px;border:2.5px dashed var(--p);border-radius:16px;text-align:center;font:800 2.2rem "IBM Plex Sans Arabic",monospace;letter-spacing:6px;color:var(--p)}
+.ppad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center;margin:8px 0 14px}
+.ppad button{height:60px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 1.6rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.ppad button:hover{border-color:var(--p)}.ppad button:active{background:var(--tint,var(--green2))}
+.ppad button:disabled{opacity:.4;cursor:not-allowed}
 .wt,.wavs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .wt:hover,.wavs button:hover{border-color:var(--p)}
 .wt.on{border-color:var(--p);background:var(--tint)}
@@ -481,6 +493,8 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 .reg{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:800 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 40%,transparent);white-space:nowrap;max-width:14em}
 .reg .av{font-size:1.3rem}
 .reg #regTx{overflow:hidden;text-overflow:ellipsis}
+.reg.gh{background:var(--card);color:var(--acc);border:2px solid var(--acc);box-shadow:none}
+#newBtn[hidden],#outBtn[hidden]{display:none!important}
 .reg:hover{filter:brightness(1.06)}
 .acc-on[hidden]{display:none!important}
 .hero .in{align-items:center}
@@ -528,7 +542,8 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 .step-n output{min-width:2.2em;text-align:center;font-weight:800;font-size:1.2rem}
 .rev-n{font-size:2rem;font-weight:800;color:var(--p)}
 @media(max-width:900px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.qgrid{grid-template-columns:minmax(0,1fr)}.site .tgrp,.site a.tool.one{display:none}.reg #regTx{max-width:none}.reg{padding:0 12px}.logo .nm{font-size:1.15rem}.hero .sub{display:none}.hero h1{font-size:2.6rem}.pic.mini{max-width:260px}.site .reg{display:inline-flex!important;min-height:42px;padding:0 12px;font-size:.92rem}}
+@media(max-width:560px){.qgrid{grid-template-columns:minmax(0,1fr)}.site .tgrp,.site a.tool.one{display:none}.reg #regTx{max-width:none}.reg{padding:0 12px}.logo .nm{font-size:1.15rem}.hero .sub{display:none}.hero h1{font-size:2.6rem}.pic.mini{max-width:260px}.site .reg{display:inline-flex!important;min-height:42px;padding:0 12px;font-size:.92rem}.site .reg[hidden]{display:none!important}.reg.gh .av{display:none}}
+@media(max-width:440px){.site #theme{display:none}.site .reg{padding:0 10px;gap:6px}.site .reg .av{font-size:1.1rem}.logo .nm{font-size:1.05rem}}
 /* ===== المقاسات ===== */
 @media(max-width:980px){.links{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in{grid-template-columns:repeat(3,minmax(0,1fr))}footer .about{grid-column:1/-1}}
 @media(max-width:760px){
@@ -554,7 +569,7 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
     <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <a class="acc-on" href="account.html" id="accBtn" hidden></a>
-  <button class="reg" id="regBtn" type="button" data-who><span class="av" id="regAv" aria-hidden="true">🔑</span><span id="regTx">دخول / تسجيل</span></button>
+  <button class="reg gh" id="newBtn" type="button" data-who-new><span class="av" aria-hidden="true">📝</span><span>تسجيل</span></button><button class="reg" id="regBtn" type="button" data-who><span class="av" id="regAv" aria-hidden="true">🔑</span><span id="regTx">دخول</span></button><button class="reg gh" id="outBtn" type="button" data-out hidden><span>خروج</span></button>
 </div></nav>
 <nav class="tabbar" aria-label="أقسام الموقع"><div class="tin"><a href="#home" data-tab="home"><i aria-hidden="true">🏠</i><span>الرئيسية</span></a><a href="#hifz" data-tab="hifz"><i aria-hidden="true">📖</i><span>احفظ</span></a><a href="#test" data-tab="test"><i aria-hidden="true">🎙️</i><span>سمّع</span></a><a href="#fahm" data-tab="fahm"><i aria-hidden="true">💡</i><span>افهم</span></a><a href="#review" data-tab="review"><i aria-hidden="true">🔁</i><span>راجع</span></a><a href="#journal" data-tab="journal"><i aria-hidden="true">📔</i><span>رحلتي</span></a><a href="#family" data-tab="family"><i aria-hidden="true">🏡</i><span>العائلة</span></a><a href="#share" data-tab="share"><i aria-hidden="true">💌</i><span>شارك</span></a><a href="hifz.html" class="ext"><i aria-hidden="true">📗</i><span>المصحف</span></a></div></nav>
 
@@ -813,6 +828,52 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 </div>
 
 <script>
+/* الرمز السري للأسماء على الجهاز (2026-12-08): يمنع أخاً من الدخول باسم أخيه، بلا بريد.
+   الرمز وإجابات أسئلة الأمان ورمز الاسترداد تُحفظ مجزّأة (SHA-256 مع ملح) داخل قائمة الأسماء qa-locals، لا نصاً صريحاً.
+   ملاحظة: البيانات على الجهاز نفسه، فالرمز يمنع الفضول لا الاختراق الجاد. */
+window.QAPIN=(()=>{
+const L=()=>{try{return JSON.parse(localStorage.getItem('qa-locals')||'[]')||[]}catch(e){return[]}};
+const S=a=>localStorage.setItem('qa-locals',JSON.stringify(a));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const salt=()=>hex(crypto.getRandomValues(new Uint8Array(8)));
+async function hash(s,v){const t=s+':'+v;
+  try{if(crypto&&crypto.subtle)return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))}catch(e){}
+  let h=2166136261;for(let r=0;r<2000;r++)for(let i=0;i<t.length;i++){h^=t.charCodeAt(i)+r;h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}
+const rec=async v=>{const s=salt();return{s,h:await hash(s,v)}};
+/* أسئلة الأمان: يختار الطفل سؤالاً أو أكثر ويكتب إجابته */
+const QS=["ما اسم أول سورة حفظتها من القرآن الكريم؟","ما اسم المسجد الذي اعتدت الصلاة فيه وأنت صغير؟","ما اسم الشخص الذي شجّعك على حفظ القرآن الكريم؟",
+  "ما اسم أول معلّم علّمك القرآن؟","ما اسم مدرستك الأولى؟","ما اسم المدينة التي وُلدت فيها؟","ما اسم أعزّ صديق لك؟"];
+/* توحيد الإجابة: بلا تشكيل ولا مسافات زائدة، والألف والتاء المربوطة والياء موحّدة */
+const norm=a=>String(a||'').normalize('NFKC').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[^\p{L}\p{N} ]/gu,' ').toLowerCase().replace(/\s+/g,' ').trim().replace(/^(سوره|السوره|مسجد|المسجد|جامع|الجامع|المدرسه|المدينه|الشيخ|الاستاذ|الاستاذه|المعلم|المعلمه|مدرسه|مدينه) /,'');
+const get=id=>L().find(x=>x.id==id)||{};
+const has=id=>!!get(id).pin, hasSec=id=>!!(get(id).sec||[]).length, hasRc=id=>!!get(id).rc;
+const secQs=id=>(get(id).sec||[]).map(x=>x.q);
+async function upd(id,f){const a=L(),p=a.find(x=>x.id==id);if(!p)return;await f(p);S(a)}
+const set=(id,pin)=>upd(id,async p=>{if(pin)p.pin=await rec(pin);else delete p.pin});
+const setSec=(id,list)=>upd(id,async p=>{p.sec=[];for(const x of list)p.sec.push(Object.assign({q:x.q},await rec(norm(x.a))))});
+const setRc=(id,code)=>upd(id,async p=>{p.rc=await rec(String(code).replace(/\D/g,''))});
+const newRc=()=>{const n=crypto.getRandomValues(new Uint32Array(1));return String(n[0]%1e6).padStart(6,'0')};
+const LK=k=>'qa-pinlock:'+k;
+function wait(k){try{const x=JSON.parse(localStorage.getItem(LK(k))||'null');return x&&x.until>Date.now()?Math.ceil((x.until-Date.now())/1000):0}catch(e){return 0}}
+/* محاولة: {ok:true} أو {ok:false,wait}. بعد 3 أخطاء: 30 ثانية، وتتضاعف حتى 5 دقائق (للسؤال ورمز الاسترداد: حتى 15 دقيقة) */
+async function verify(k,r,v,cap){if(!r)return{ok:false};const w=wait(k);if(w)return{ok:false,wait:w};
+  if(await hash(r.s,v)===r.h){localStorage.removeItem(LK(k));return{ok:true}}
+  let x={n:0};try{x=JSON.parse(localStorage.getItem(LK(k))||'{"n":0}')}catch(e){}
+  x.n=(x.n||0)+1;x.until=x.n>=3?Date.now()+Math.min(cap||300,30*2**(x.n-3))*1000:0;localStorage.setItem(LK(k),JSON.stringify(x));
+  return{ok:false,wait:wait(k)}}
+const check=(id,pin)=>get(id).pin?verify(id,get(id).pin,pin):Promise.resolve({ok:true});
+const checkSec=(id,q,a)=>verify(id+':sec',(get(id).sec||[]).find(x=>x.q==q),norm(a),900);
+const checkRc=(id,c)=>verify(id+':rc',get(id).rc,String(c).replace(/\D/g,''),900);
+/* نهاية الجلسة: اسم له رمز يخرج تلقائياً بعد ساعتين بلا استعمال */
+const IDLE=2*3600e3;
+try{const ap=JSON.parse(localStorage.getItem('qa-profile')||'null'),t=+localStorage.getItem('qa-act')||0;
+  if(ap&&ap.id&&has(ap.id)&&t&&Date.now()-t>IDLE)localStorage.removeItem('qa-profile');
+  localStorage.setItem('qa-act',String(Date.now()));
+  let last=Date.now();addEventListener('pointerdown',()=>{if(Date.now()-last>6e4){last=Date.now();localStorage.setItem('qa-act',String(last))}},{passive:true});
+}catch(e){}
+return{QS,norm,has,hasSec,hasRc,secQs,set,setSec,setRc,newRc,check,checkSec,checkRc,wait}})();
+
 /* الصور الرمزية (2026-12-08): وجوه أولاد بكندورات عربية وبنات بحجاب، رسوم SVG بلا ملفات خارجية.
    الرمز يُحفظ في الملف (av) مثل "b3" أو "g7"، والرموز القديمة (إيموجي) تبقى تعمل. */
 window.QAV=(()=>{
@@ -1147,7 +1208,7 @@ function drawSeed(W){
 const WD=$("#whoDlg");
 const COUNTRIES=["الإمارات","السعودية","الكويت","قطر","البحرين","عُمان","اليمن","العراق","سوريا","الأردن","فلسطين","لبنان","مصر","السودان","ليبيا","تونس","الجزائر","المغرب","موريتانيا","الصومال","جيبوتي","جزر القمر","تركيا","ماليزيا","إندونيسيا","باكستان","المملكة المتحدة","ألمانيا","فرنسا","الولايات المتحدة","كندا","أستراليا","بلد آخر"];
 let R={};   // بيانات التسجيل الجارية
-const dots=n=>`<div class="wdots" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
+const dots=n=>`<div class="wdots" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
 function whoList(){
   const W=QA.who(),L=QA.locals(),tiles=[];
   if(SES)tiles.push({pid:"",name:SES.user.name.split(" ")[0],av:QA.ls.get("qa-acct-av")||"⭐",note:"حسابي"});
@@ -1158,10 +1219,10 @@ function whoList(){
   if(!tiles.length)return `<div class="whi"><span class="av">🔑</span><h2>أهلاً بك في اقرأ وارتقِ</h2><p>سجّل باسمك أول مرة، أو ادخل إن كان لك حساب بالبريد.</p></div>
   <div class="wbig"><button class="btn" type="button" data-step="name">تسجيل جديد</button><a class="btn o" href="account.html#login">لديّ حساب: الدخول بالبريد</a></div>
   <p class="wfoot">التسجيل بالاسم يُحفظ على هذا الجهاز. ولتكمل من جهاز آخر أضف بريدك لاحقاً من صفحة «حسابي».</p>`;
-  return `<h2>${W?"تبديل الاسم أو الخروج":"الدخول: من أنت؟"}</h2><p class="wsub">اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.</p>
-  <div class="wtiles">${tiles.map(x=>{const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
+  return `<h2>${W?"تبديل الاسم أو الخروج":"من سيحفظ اليوم؟"}</h2><p class="wsub">${W?"اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.":"اضغط اسمك، ثم اكتب رمزك السري."}</p>
+  <div class="wtiles">${tiles.map(x=>{const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${x.local&&QAPIN.has(x.pid)?"🔒 ":""}${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
   <button class="wt add" data-step="name"><span class="av">＋</span><b>تسجيل جديد</b><small>لك أو لأخ أو أخت</small></button></div>
-  ${W?`<div class="wacts">${W.local?`<button class="btn o" type="button" data-chav>غيّر صورتي</button>`:""}<button class="btn o" type="button" data-logout>خروج${W.acct?" من الحساب":` (${QA.esc(W.name)})`}</button></div>`:""}
+  ${W?`<div class="wacts">${W.local?`<button class="btn o" type="button" data-chav>غيّر صورتي</button><button class="btn o" type="button" data-pinset>${QAPIN.has(W.pid)?"غيّر رمزي":"اختر رمزاً سرياً"}</button>`:""}<button class="btn o" type="button" data-logout>خروج${W.acct?" من الحساب":` (${QA.esc(W.name)})`}</button></div>`:""}
   <p class="wfoot">${SES?"":`لديك حساب بالبريد؟ <a href="account.html#login">ادخل إليه</a> · `}<a href="account.html#names">إدارة الأسماء وإضافة البريد</a></p>`}
 function stName(){return `${dots(1)}<h2>ما اسمك؟</h2><p class="wsub">اكتب اسمك الأول أو لقباً تحبه.</p>
   <form id="wF"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: أحمد" aria-label="الاسم" value="${QA.esc(R.name||"")}">
@@ -1213,9 +1274,75 @@ function wirePlan(box,first){
       if(first){const P=QA.prog(W.pid),nx=P.surahs.slice().reverse().find(s=>s.m<s.c);location.href=`hifz.html?s=${nx?nx.n:114}#${nx?"learn":"review"}`}
       else{homeRefresh();const m=$("#planCard .pMsg");if(m)m.textContent="حُفظت خطتك."}}
   }}
+/* ===== الرمز السري (إلزامي، 2026-12-08): لوحة أرقام كبيرة للأطفال.
+   ولاستعادته دون بريد: سؤال أمان يختاره الطفل ويكتب إجابته، ورمز استرداد يُعطى مرة واحدة ويُحفظ مع وليّ الأمر ===== */
+function stPin(){const m=R.pm,w=R.pick?QA.locals().find(x=>x.id==R.pick):null;R.pv="";
+  const T={new:[R.reset?`اختر رمزاً جديداً يا ${QA.esc(R.name)}`:R.setpin&&!R.force?"اختر رمزك الجديد":`اختر رمزك السري يا ${QA.esc(R.name)}`,R.force?"صار لكل اسم رمز سري، حتى لا يدخل أحد باسمك. اختر 4 أرقام تحفظها.":"4 أرقام تحفظها ولا تخبر بها إخوتك. تكتبها كلما دخلت باسمك."],
+    confirm:["اكتب الرمز مرة أخرى","للتأكد أنك تذكره."],
+    enter:[`أهلاً ${w?QA.esc(w.name):""}`,"اكتب رمزك السري."],
+    old:["اكتب رمزك الحالي","قبل أن تغيّره."]}[m];
+  const reg=!R.setpin&&!R.pick;
+  return `${reg?dots(5):""}${m=="enter"&&w?`<div class="pav">${QAV.html(w.av)}</div>`:""}<h2>${T[0]}</h2><p class="wsub">${T[1]}</p>
+  <div class="pdots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="werr" id="wErr" role="alert"></p>
+  <div class="ppad" dir="ltr">${[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-pd="${d}">${d}</button>`).join("")}<span></span><button type="button" data-pd="0">0</button><button type="button" data-pd="x" aria-label="امسح">⌫</button></div>
+  <div class="wacts">${m=="enter"?`<button class="btn o" type="button" data-forgot>نسيت الرمز؟</button>`:""}${R.force||m=="confirm"?"":`<button class="btn o" type="button" data-step="${reg?"av":"list"}">رجوع</button>`}</div>
+  ${m=="new"&&reg?`<p class="wfoot">الرمز يمنع إخوتك من الدخول باسمك على هذا الجهاز.</p>`:""}`}
+/* سؤال الأمان: واحد على الأقل، وله أن يضيف حتى ثلاثة */
+function sqRow(i,q){return `<div class="sq"><select class="sqQ" aria-label="السؤال ${i+1}">${QAPIN.QS.map((t,k)=>`<option value="${k}"${k==q?" selected":""}>${t}</option>`).join("")}</select><input class="sqA" maxlength="40" autocomplete="off" placeholder="اكتب إجابتك" aria-label="إجابة السؤال ${i+1}"></div>`}
+function stSec(){return `${R.setpin?"":dots(5)}<h2>سؤال الأمان</h2><p class="wsub">إن نسيت رمزك يوماً سألناك سؤالك، فإن أجبت اخترت رمزاً جديداً. اختر سؤالاً تعرف جوابه، واكتب إجابتك.</p>
+  <form id="wF"><div id="wSq">${sqRow(0,0)}</div>
+  <button class="lnk" type="button" data-addq>+ أضف سؤالاً آخر (اختياري)</button>
+  <p class="wnote">⚠️ احفظ إجابتك جيداً، واكتبها كما ستتذكرها. لن نعرضها عليك مرة أخرى.</p>
+  <p class="werr" id="wErr" role="alert"></p><div class="wacts"><button class="btn" type="submit">التالي</button></div></form>`}
+function stRc(){return `${R.setpin?"":dots(5)}<h2>رمز الاسترداد</h2><p class="wsub">هذا رمز احتياطي لاسمك من 6 أرقام. إن نسيت رمزك وإجابتك معاً فتحت اسمك به.</p>
+  <div class="rcode" dir="ltr">${R.rc.slice(0,3)} ${R.rc.slice(3)}</div>
+  <div class="wacts" style="justify-content:center"><button class="btn o" type="button" data-rccopy>انسخه</button><button class="btn o" type="button" data-rcprint>اطبعه</button></div>
+  <p class="wnote">⚠️ اكتبه في ورقة واحتفظ به مع وليّ أمرك. لن يظهر مرة أخرى.</p>
+  <p class="werr" id="wErr" role="alert"></p><div class="wacts"><button class="btn" type="button" data-rcdone>كتبته وحفظته</button></div>`}
+/* نسيت الرمز: سؤال واحد عشوائي، أو رمز الاسترداد */
+function stForgot(){const id=R.pick,w=QA.locals().find(x=>x.id==id)||{},qs=QAPIN.secQs(id),rc=QAPIN.hasRc(id);
+  if(R.fm!="rc"&&qs.length){if(R.fq==null||!qs.includes(R.fq))R.fq=qs[Math.floor(Math.random()*qs.length)]}else R.fm=rc?"rc":"none";
+  const head=`<div class="pav">${QAV.html(w.av)}</div><h2>نسيت رمزك يا ${QA.esc(w.name||"")}؟</h2>`;
+  if(R.fm=="none")return head+`<p class="wsub">لم يُحفظ لهذا الاسم سؤال أمان ولا رمز استرداد. إن كنت أضفت بريداً لاسمك فادخل به من صفحة «حسابي». وإلا فلا يمكن فتح هذا الاسم، وتستطيع التسجيل باسم جديد يبدأ من البداية.</p><div class="wacts"><button class="btn o" type="button" data-step="list">رجوع</button></div>`;
+  return head+`<p class="wsub">${R.fm=="rc"?"اكتب رمز الاسترداد المكوّن من 6 أرقام، ثم اختر رمزاً جديداً.":"أجب عن سؤالك، ثم اختر رمزاً جديداً. يبقى تقدّمك كما هو."}</p>
+  <form id="wF">${R.fm=="rc"?`<input id="fA" inputmode="numeric" maxlength="12" autocomplete="off" dir="ltr" placeholder="000 000" aria-label="رمز الاسترداد">`:`<label class="fq"><b>${QAPIN.QS[R.fq]}</b><input id="fA" maxlength="40" autocomplete="off" placeholder="إجابتك"></label>`}
+  <p class="werr" id="wErr" role="alert"></p>
+  <div class="wacts"><button class="btn" type="submit">تحقّق</button>${R.fm=="rc"?(qs.length?`<button class="btn o" type="button" data-fm="q">أجيب عن سؤالي</button>`:""):(rc?`<button class="btn o" type="button" data-fm="rc">لديّ رمز الاسترداد</button>`:"")}<button class="btn o" type="button" data-step="list">رجوع</button></div></form>
+  ${rc||qs.length?`<p class="wfoot">إن لم تتذكر شيئاً من ذلك: ادخل بالبريد إن كنت أضفته، وإلا فسجّل باسم جديد يبدأ من البداية.</p>`:""}`}
+function pinPaint(){$$(".pdots i").forEach((x,i)=>x.classList.toggle("on",i<(R.pv||"").length))}
+const pinId=()=>R.pm=="enter"?R.pick:R.setpin;
+function lockTick(k,sel){const tick=()=>{const el=$(sel);if(!el)return;const w=QAPIN.wait(k);$$(sel).forEach(b=>b.disabled=!!w);
+  if(w){$("#wErr").textContent=`أخطأت عدة مرات. انتظر ${w>90?Math.ceil(w/60)+" دقيقة":w+" ثانية"} ثم حاول.`;setTimeout(tick,1000)}else if(/انتظر/.test($("#wErr").textContent))$("#wErr").textContent=""};tick()}
+function pinLock(){lockTick(pinId(),"[data-pd]")}
+async function regFinish(){const p=QA.addLocal(R.name,R.av,R.g,{age:R.age,country:R.country});await saveSecrets(p.id);
+  const n=QA.setPrior(p.id,R.prior||{k:"none"});QA.savePlan(p.id,proposePlan(R.age||8,n));homeRefresh();whoShow("plan")}
+async function saveSecrets(id){await QAPIN.set(id,R.p1);if(R.sec)await QAPIN.setSec(id,R.sec);if(R.rc)await QAPIN.setRc(id,R.rc)}
+function pinLogin(id){const l=QA.locals().find(x=>x.id==id);if(l)QA.use({id,name:l.name,av:l.av,g:l.g,age:l.age,local:1});R={};WD.close();homeRefresh()}
+async function pinFinish(){if(!R.setpin)return regFinish();
+  await saveSecrets(R.setpin);const id=R.setpin,lg=R.login;R={};if(lg)return pinLogin(id);whoShow("list");homeRefresh()}
+async function pinDone(){const v=R.pv,m=R.pm,err=t=>{$("#wErr").textContent=t};
+  if(m=="new"){R.p1=v;R.pm="confirm";return whoShow("pin")}
+  if(m=="confirm"){if(v!==R.p1){R.pm="new";whoShow("pin");err("الرمزان مختلفان. اختر الرمز مرة أخرى.");return}
+    if(!R.setpin||!QAPIN.hasSec(R.setpin))return whoShow("sec");
+    return pinFinish()}
+  const id=pinId(),r=await QAPIN.check(id,v);
+  if(r.ok){if(m=="old"){R.pm="new";return whoShow("pin")}return pinLogin(id)}
+  R.pv="";pinPaint();if(r.wait)pinLock();else err("الرمز غير صحيح. حاول مرة أخرى.")}
+function wireSecSteps(step){const err=m=>{$("#wErr").textContent=m};
+  if(step=="sec"){$("#wF").onsubmit=e=>{e.preventDefault();const rows=$$("#wSq .sq").map(r=>({q:+r.querySelector(".sqQ").value,a:r.querySelector(".sqA").value.trim()})).filter((x,i)=>i==0||x.a);
+      if(QAPIN.norm(rows[0].a).length<2){err("اكتب إجابة السؤال.");$("#wSq .sqA").focus();return}
+      if(rows.some(x=>QAPIN.norm(x.a).length<2)){err("اكتب إجابة كل سؤال أضفته، أو اتركه فارغاً.");return}
+      if(new Set(rows.map(x=>x.q)).size<rows.length){err("اختر أسئلة مختلفة.");return}
+      R.sec=rows;R.rc=QAPIN.newRc();whoShow("rc")};
+    setTimeout(()=>$("#wSq .sqA")&&$("#wSq .sqA").focus(),50)}
+  if(step=="forgot"&&$("#wF")){const id=R.pick,k=id+(R.fm=="rc"?":rc":":sec");lockTick(k,"#wF [type=submit]");setTimeout(()=>{const f=$("#fA");if(f)f.focus()},50);
+    $("#wF").onsubmit=async e=>{e.preventDefault();const v=$("#fA").value;if(!v.trim()){err(R.fm=="rc"?"اكتب رمز الاسترداد.":"اكتب إجابتك.");return}
+      const r=R.fm=="rc"?await QAPIN.checkRc(id,v):await QAPIN.checkSec(id,R.fq,v);
+      if(r.ok){const l=QA.locals().find(x=>x.id==id)||{};R={setpin:id,reset:1,name:l.name,pm:"new",login:1};return whoShow("pin")}
+      $("#fA").value="";if(r.wait)lockTick(k,"#wF [type=submit]");else err(R.fm=="rc"?"الرمز غير صحيح. حاول مرة أخرى.":"الإجابة غير صحيحة. حاول مرة أخرى.")}}}
 function whoShow(step){
   const b=$("#whoBody");step=step||"list";
-  b.innerHTML=step=="list"?whoList():step=="about"?stAbout():step=="prior"?stPrior():step=="av"?stAv():step=="plan"?"":stName();
+  b.innerHTML=step=="list"?whoList():step=="about"?stAbout():step=="prior"?stPrior():step=="av"?stAv():step=="pin"?stPin():step=="sec"?stSec():step=="rc"?stRc():step=="forgot"?stForgot():step=="plan"?"":stName();
   if(step=="plan"){const W=QA.who(),P=QA.prog(W.pid);b.innerHTML=planHtml(W,P,QA.planOf(W.pid),true);wirePlan(b,true)}
   const err=m=>{$("#wErr").textContent=m};
   if(step=="name"){const i=$("#wIn");setTimeout(()=>i.focus(),50);
@@ -1232,26 +1359,41 @@ function whoShow(step){
       const j=e.target.closest("[data-jz]");if(j){p.n=Math.max(1,Math.min(29,(p.n||1)+ +j.dataset.jz));$("#wJn").textContent=p.n;return}
       const d=e.target.closest("[data-jd]");if(d){p.d=d.dataset.jd;$$("[data-jd]").forEach(y=>y.setAttribute("aria-pressed",y==d));return}};
     $("#wF").onsubmit=e=>{e.preventDefault();if(R.prior.k=="surahs"&&!(R.prior.s||[]).length){err("اضغط السور التي تحفظها، أو اختر «لم أبدأ بعد».");return}whoShow("av")}}
+  if(step=="pin"&&(R.pm=="enter"||R.pm=="old"))pinLock();
+  wireSecSteps(step);
   if(!WD.open)WD.showModal();
   b.scrollTop=0;
 }
 function whoOpen(step){R={};whoShow(step)}
 WD.addEventListener("click",e=>{
   if(e.target==WD||e.target.closest("[data-close]")){WD.close();return}
-  if(e.target.closest("[data-logout]")){const W=QA.who();if(W&&W.acct){location.href="account.html";return}QA.use(null);WD.close();homeRefresh();return}
+  if(e.target.closest("[data-logout]")){logout();return}
   const s=e.target.closest("[data-step]");if(s)return whoShow(s.dataset.step);
   if(e.target.closest("[data-chav]")){const W=QA.who();R={edit:W.pid,name:W.name,g:W.g,av:W.av};return whoShow("av")}
   const a=e.target.closest("[data-av]");if(a&&R.edit){QA.editLocal(R.edit,{av:a.dataset.av});R={};homeRefresh();whoShow("list");return}
-  if(a){
+  if(a){R.av=a.dataset.av;R.pm="new";whoShow("pin");return}
+  if(0){
     const p=QA.addLocal(R.name,a.dataset.av,R.g,{age:R.age,country:R.country});
     const n=QA.setPrior(p.id,R.prior||{k:"none"});
     const pl=proposePlan(R.age||8,n);QA.savePlan(p.id,pl);
     homeRefresh();whoShow("plan");return}
-  const p=e.target.closest("[data-pick]");if(p){const id=p.dataset.pick;
+  const pd=e.target.closest("[data-pd]");if(pd){if(pd.disabled||(R.pv||"").length>=4&&pd.dataset.pd!="x")return;const d=pd.dataset.pd;R.pv=d=="x"?(R.pv||"").slice(0,-1):(R.pv||"")+d;pinPaint();if(R.pv.length==4)setTimeout(pinDone,120);return}
+  if(e.target.closest("[data-forgot]")){R.fm=null;R.fq=null;return whoShow("forgot")}
+  const fm=e.target.closest("[data-fm]");if(fm){R.fm=fm.dataset.fm;return whoShow("forgot")}
+  if(e.target.closest("[data-addq]")){const n=$$("#wSq .sq").length;if(n<3){const used=$$("#wSq .sqQ").map(x=>+x.value);const q=QAPIN.QS.findIndex((_,k)=>!used.includes(k));$("#wSq").insertAdjacentHTML("beforeend",sqRow(n,q));$$("#wSq .sqA")[n].focus()}if(n>=2)e.target.closest("[data-addq]").hidden=true;return}
+  if(e.target.closest("[data-rccopy]")){const t=R.rc.slice(0,3)+" "+R.rc.slice(3);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("#wErr").textContent="نُسخ الرمز."},()=>{$("#wErr").textContent="لم يتيسّر النسخ، اكتبه في ورقة."});return}
+  if(e.target.closest("[data-rcprint]")){const w=open("","_blank");if(w){w.document.write(`<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>رمز الاسترداد</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h2>اقرأ وارتقِ: رمز الاسترداد</h2><p>الاسم: ${QA.esc(R.name||"")}</p><p style="font-size:42px;letter-spacing:6px;direction:ltr">${R.rc.slice(0,3)} ${R.rc.slice(3)}</p><p>احتفظ بهذه الورقة مع وليّ الأمر. به يُفتح الاسم إن نُسي الرمز.</p><script>print()<\/script></body></html>`);w.document.close()}return}
+  if(e.target.closest("[data-rcdone]")){pinFinish();return}
+  if(e.target.closest("[data-pinset]")){const W=QA.who();R={setpin:W.pid,name:W.name,pm:QAPIN.has(W.pid)?"old":"new"};return whoShow("pin")}
+  const p=e.target.closest("[data-pick]");if(p){const id=p.dataset.pick,W0=QA.who();
+    if(id&&!(W0&&W0.pid==id)){const l=QA.locals().find(x=>x.id==id);if(l){R=QAPIN.has(id)?{pick:id,pm:"enter"}:{setpin:id,name:l.name,pm:"new",force:1,login:1};return whoShow("pin")}}
     if(!id)QA.use(null);else{const l=QA.locals().find(x=>x.id==id),k=QA.kids().find(x=>x.id==id);QA.use(l?{id,name:l.name,av:l.av,g:l.g,age:l.age,local:1}:{id,name:k.name,age:k.age})}
     WD.close();homeRefresh()}
 });
+function logout(){const W=QA.who();if(W&&W.acct){location.href="account.html";return}QA.use(null);R={};homeRefresh();whoShow("list")}
 document.addEventListener("click",e=>{if(e.target.closest("[data-who]")){e.preventDefault();whoOpen()}
+  if(e.target.closest("[data-who-new]")){e.preventDefault();whoOpen("name")}
+  if(e.target.closest("[data-out]")){e.preventDefault();logout()}
   const s=e.target.closest("[data-setg]");if(s){QA.setG(QA.who(),s.dataset.setg);homeRefresh()}});
 /* ===== التبويب: لكل أيقونة صفحتها ===== */
 function showView(h,scroll){
@@ -1273,8 +1415,8 @@ function homeRefresh(){
   $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
   const h=$("#hello");h.className="hello";h.hidden=!W;
   if(W)h.innerHTML=`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}`;
-  $("#regAv").innerHTML=W?QAV.html(W.av):"🔑";$("#regTx").textContent=W?(QA.hafiz(W)?QA.hafiz(W)+" ":"")+W.name:"دخول / تسجيل";
-  $("#regBtn").title=W?"تبديل الاسم أو تسجيل جديد":"سجّل باسمك أو ادخل";
+  $("#regAv").innerHTML=W?QAV.html(W.av):"🔑";$("#regTx").textContent=W?(QA.hafiz(W)?QA.hafiz(W)+" ":"")+W.name:"دخول";
+  $("#regBtn").title=W?"تبديل الاسم":"ادخل باسمك";$("#newBtn").hidden=!!W;$("#outBtn").hidden=!W;
   /* خطتي في صفحة «احفظ» */
   const pc=$("#planCard");
   if(W){pc.innerHTML=planHtml(W,P0,QA.planOf(W.pid),false);wirePlan(pc,false)}
@@ -1348,7 +1490,8 @@ $("#iform").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!$("#iText
   f.innerHTML=`<div class="thanks"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 33l8 8 16-17" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="margin:10px 0 6px">جزاك الله خيراً</h3><p style="color:var(--soft)">${sent?"وصلتنا فكرتك، وسنقرؤها بعناية.":"حفظنا فكرتك. (النموذج لم يُربط بعدُ بخدمة استقبال، فلم تُرسل إلى الفريق بعد.)"}</p></div>`};
 function homeInit(){
   homeRefresh();drawReport();
-  if(location.hash=="#who"){history.replaceState(null,"",location.pathname+location.search);whoOpen()}
+  {const W=QA.who();if(W&&W.local&&!QAPIN.has(W.pid)&&!location.hash.match(/^#(who|new)$/)){R={setpin:W.pid,name:W.name,pm:"new",force:1,login:1};whoShow("pin")}}
+if(location.hash=="#who"||location.hash=="#new"){const nw=location.hash=="#new";history.replaceState(null,"",location.pathname+location.search);whoOpen(nw?"name":undefined)}
   else showView(location.hash,false);
   if(SES){$("#accBtn").textContent=SES.user.name.split(" ")[0];$("#accBtn").title="حسابي"}
   if(SES&&SES.user.role=="parent"){$("#parBtn").textContent="ملفات أبنائي";$("#parBtn").href="account.html#parent"}
