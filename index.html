@@ -388,6 +388,41 @@ footer .about p{color:var(--soft)}
 .pmsg{color:var(--acc);font-size:.92rem;margin:0 0 10px}
 body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
 @media(max-width:760px){.ptimes{grid-template-columns:repeat(3,minmax(0,1fr))}.ptimes b{font-size:1.2rem}}
+/* ===== ابدأ باسمك ===== */
+#whoStart[hidden],#startBtn[hidden],#whoBtn[hidden],#treeH[hidden]{display:none}
+.lnk{background:none;border:0;padding:0 2px;color:var(--p);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hello{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-8px 0 18px;font-size:1.08rem}
+.hello .av,.tree-h .av{font-size:1.7rem;line-height:1}
+.noname{margin:-10px 0 18px;font-size:.95rem;color:var(--soft)}
+.noname a{color:var(--soft)}
+.who{font-size:1.35rem;padding:0}
+.tree-h{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:6px;text-align:center}
+.tree-h b{display:flex;align-items:center;gap:8px;font-size:1.25rem;color:var(--p)}
+.tree-h small{color:var(--soft);font-size:.92rem}
+.tree-key .btn{margin-top:8px}
+#whoDlg{border:0;border-radius:var(--r);padding:0;width:min(560px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#whoDlg::backdrop{background:rgba(10,20,14,.5)}
+#whoDlg .wb{padding:clamp(20px,4vw,32px);position:relative}
+#whoDlg h2{margin:0 0 4px;font-size:1.6rem;color:var(--p);padding-inline-end:40px}
+#whoDlg .wsub{margin:0 0 18px;color:var(--soft)}
+#whoDlg .x{position:absolute;inset-inline-end:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.4rem;cursor:pointer}
+#wIn{width:100%;font:700 1.5rem "IBM Plex Sans Arabic",sans-serif;padding:14px 18px;border:2px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);box-sizing:border-box}
+#wIn:focus{outline:none;border-color:var(--p)}
+.werr{color:#c0392b;min-height:1.2em;margin:6px 0 0;font-size:.95rem}
+.wacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.wfoot{margin:16px 0 0;font-size:.88rem;color:var(--soft)}
+.wfoot a{color:var(--soft)}
+.wtiles,.wavs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.wavs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wt,.wavs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.wt:hover,.wavs button:hover{border-color:var(--p)}
+.wt.on{border-color:var(--p);background:var(--tint)}
+.wt .av,.wavs span{font-size:2.6rem;line-height:1.1}
+.wt b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt small,.wavs small{color:var(--soft);font-size:.82rem}
+.wt.add{border-style:dashed}
+.wt.add .av{color:var(--p)}
+@media(max-width:420px){.wavs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ===== المقاسات ===== */
 @media(max-width:980px){.links{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in{grid-template-columns:repeat(3,minmax(0,1fr))}footer .about{grid-column:1/-1}}
 @media(max-width:760px){
@@ -414,6 +449,7 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
     <a class="tool one" href="#share" aria-label="شارك الموقع" title="شارك الموقع"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.8" fill="currentColor"/><circle cx="6" cy="12" r="2.8" fill="currentColor"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9" stroke="currentColor" stroke-width="2"/></svg></a>
     <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
+  <button class="tool one who" id="whoBtn" type="button" data-who hidden></button>
   <a class="btn o acc-on" href="account.html" id="accBtn">دخول</a>
 </div></nav>
 
@@ -422,7 +458,8 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
     <h1 class="nm"></h1>
     <p class="tag">احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ.</p>
     <p class="sub">مصحف يستمع إليك ويدلّك على موضع الخطأ، وشرح يناسب عمرك، وتحدٍّ صغير كل يوم.</p>
-    <div class="acts"><a class="btn" href="hifz.html#learn" id="startBtn">ابدأ الحفظ الآن</a><a class="btn o" href="account.html#parent">أنا وليّ أمر</a></div>
+    <div class="acts"><button class="btn" type="button" id="whoStart" data-who>ابدأ باسمك</button><a class="btn" href="hifz.html#learn" id="startBtn" hidden>ابدأ الحفظ الآن</a><a class="btn o" href="account.html#parent">أنا وليّ أمر</a></div>
+    <p class="hello" id="hello"></p>
     <div class="ages"><span>عمري:</span><button class="chip" data-age="k">من 5 إلى 9</button><button class="chip" data-age="t">من 10 إلى 15</button><button class="chip" data-age="a">16 فأكثر</button></div>
   </div>
   <div class="pic" id="heroPic"></div>
@@ -671,8 +708,9 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
   <div class="legal">النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد. <span id="dom"></span></div>
 </div></footer>
 
+<dialog id="whoDlg" aria-label="ابدأ باسمك"><div class="wb"><button class="x" type="button" data-close aria-label="إغلاق">×</button><div id="whoBody"></div></div></dialog>
 <div hidden>
-  <div id="tree"><svg viewBox="0 0 520 440" role="img" id="treeSvg"></svg><div class="tree-key" id="treeKey"></div></div>
+  <div id="tree"><div class="tree-h" id="treeH" hidden></div><svg viewBox="0 0 520 440" role="img" id="treeSvg"></svg><div class="tree-key" id="treeKey"></div></div>
   <div id="mus" class="mus">
     <div class="frame">
       <div class="cart">سورة الكوثر</div>
@@ -749,7 +787,17 @@ function flush(){for(const pid in pushT){clearTimeout(pushT[pid]);delete pushT[p
 /* يجلب تقدّم الحساب ويدمجه مع الجهاز ويرفع الناتج. يُرجع true إن تغيّر شيء على هذا الجهاز. */
 async function sync(){
   if(!hasSession())return false;const sb=await client();const c=await refresh();if(!c)return false;
-  const mine=['',...c.kids.map(k=>k.id)];let changed=false;
+  let changed=false;
+  /* اسم على الجهاز أضاف صاحبه بريده: يُدمج تقدّمه في تقدّم الحساب (دمج لا استبدال)، ثم يصير الحساب هو صاحبه */
+  const cl=J('qa-claim',null);
+  if(cl&&cl.id&&Date.now()-(+cl.at||0)<3*864e5){
+    const lp=J(progKey(cl.id),null);if(lp){ls.set(progKey(''),JSON.stringify(merge(lp,J(progKey(''),{}))));changed=true}
+    const a=J('qa-locals',[]),x=a.find(p=>p&&p.id==cl.id);
+    if(x){if(x.av)ls.set('qa-acct-av',x.av);ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.del(progKey(cl.id))}
+    const ap=J('qa-profile',null);if(ap&&ap.id==cl.id){ls.del('qa-profile');changed=true}
+  }
+  if(cl)ls.del('qa-claim');
+  const mine=['',...c.kids.map(k=>k.id)];
   const {data,error}=await sb.from('progress').select('owner_id,profile,state,updated_at');if(error)throw error;
   const rows=data||[];
   for(const pid of mine){
@@ -817,8 +865,30 @@ function kids(){
   const linked=Object.values(db.links||{}).filter(l=>l.parent===s.user.id&&l.status==='approved').map(l=>{const u=db.users[l.child];return u&&{id:u.id,name:u.name,age:u.age,kind:'linked'}}).filter(Boolean);
   return[...local,...linked];
 }
+/* ===== «ابدأ باسمك»: أسماء على هذا الجهاز بلا بريد ولا بيانات شخصية =====
+   كل اسم ملف مستقل: تقدّمه في hifz-proto-v1:<id>، والنشط في qa-profile كبقية الملفات. */
+const AV=[["🌴","نخلة"],["🌙","هلال"],["📖","كتاب"],["🐦","طائر"],["⭐","نجمة"],["☀️","شمس"],["🌸","زهرة"],["🐟","سمكة"],["🐪","جمل"],["🌳","شجرة"],["🦋","فراشة"],["🐢","سلحفاة"]];
+const locals=()=>J('qa-locals',[]).filter(p=>p&&p.id&&p.name);
+const saveLocals=a=>ls.set('qa-locals',JSON.stringify(a));
+const active=()=>J('qa-profile',null);
+function use(p){if(p&&p.id)ls.set('qa-profile',JSON.stringify(p));else ls.del('qa-profile')}
+function addLocal(name,av){
+  name=String(name||'').trim().replace(/\s+/g,' ').slice(0,30);if(!name)return null;
+  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',at:Date.now()};
+  /* أول اسم على جهاز حفظ عليه صاحبه قبل الأسماء (ولا حساب فيه): يأخذ ذلك التقدّم، وتبقى نسخة احتياطية */
+  if(!a.length&&!session()&&!(active()&&active().id)){const old=ls.get(progKey(''));if(old){ls.set(progKey(id),old);ls.set('hifz-proto-v1-before-names',old);ls.del(progKey(''))}}
+  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,local:1});return p}
+function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,local:1})}
+function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
+/* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
+function who(){const ap=active(),s=session();
+  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',local:!!l}}
+  if(s)return{pid:'',name:String(s.user.name||'').split(' ')[0],av:ls.get('qa-acct-av')||'⭐',acct:true};
+  return null}
+/* إضافة البريد لاحقاً: نتذكّر أي اسم يُنقل تقدّمه إلى الحساب، ويتمّ الدمج بعد الدخول (QA_CLOUD.sync) */
+function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));else ls.del('qa-claim')}
 const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
-return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,
   name(){return NAMES[+(ls.get('nm2')||0)]||NAMES[0]||['الموقع','','']}};
 })();
 
@@ -850,16 +920,27 @@ function setAge(a){age=a;store.set("age",a);$$("[data-age]").forEach(b=>b.setAtt
 $$("[data-age]").forEach(b=>b.onclick=()=>setAge(b.dataset.age));
 
 /* ===== ربط الرئيسية بالمصحف وبالتقدّم المحفوظ على الجهاز ===== */
-const P0=QA.prog(QA.J('qa-profile',null)?.id||'');   // تقدّم من يحفظ الآن على هذا الجهاز
+let P0=QA.prog(QA.J('qa-profile',null)?.id||'');   // تقدّم من يحفظ الآن على هذا الجهاز
 const SES=QA.session();
+/* مراحل نموّ الشجرة بعدد الآيات المحفوظة */
+const STAGES=[[0,"بذرة"],[1,"نبتة صغيرة"],[20,"شجيرة"],[100,"شجرة"],[300,"شجرة مثمرة"]];
+const stageOf=m=>STAGES.filter(s=>m>=s[0]).pop();
 /* الشجرة: 37 ثمرة بعدد سور جزء عمّ، تنضج الثمرة حين تُتقن سورتها */
 function drawTree(P){
-  const juz=P.surahs.filter(s=>s.n>=78);let st,ex=false;
+  const juz=P.surahs.filter(s=>s.n>=78),W=QA.who();let st,ex=false;
+  /* عنوان الشجرة: باسم صاحبها ومرحلة نموّها */
+  const H=$("#treeH");
+  if(W||P.any){const sg=stageOf(P.mem),nx=STAGES[STAGES.indexOf(sg)+1];
+    H.innerHTML=`<b>${W?`<span class="av" aria-hidden="true">${W.av}</span>شجرة ${QA.esc(W.name)}`:"شجرتك"}</b><small>${sg[1]}${!P.mem?" · تنبت حين تحفظ أول آية":nx?` · تكبر حين تحفظ ${QA.count(nx[0]-P.mem,["آية واحدة","آيتين","آيات","آية"])} أخرى`:" · ما شاء الله"}</small>`;H.hidden=false}
+  else H.hidden=true;
+  /* صاحب اسم لم يحفظ بعد: بذرة تنتظر أول آية */
+  if(W&&!P.mem&&!P.any){drawSeed(W);return}
   if(P.any)st=juz.map(s=>s.m===s.c?"r":s.m>0?"g":"u");
   else{ex=true;st=juz.map((_,i)=>i<9?"r":i<12?"g":"u")}   // زائر جديد: مثال توضيحي
   const nR=st.filter(x=>x=="r").length,nG=st.filter(x=>x=="g").length,nU=st.length-nR-nG;
   let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;const sv=$("#treeSvg");
-  let g=`<ellipse cx="260" cy="420" rx="230" ry="26" fill="color-mix(in srgb,var(--p) 25%,var(--bg))"/><path d="M246 420c4-60 2-110-18-150l22-6c10 30 14 60 14 80 6-30 20-60 44-84l16 12c-30 30-42 80-40 148z" fill="#8a5a33"/><path d="M256 420c2-50 4-90 8-110" stroke="#6d4425" stroke-width="5" fill="none"/>`;
+  const k=ex?1:Math.min(1,.5+.5*Math.sqrt(P.mem/600));
+  let g=`<ellipse cx="260" cy="420" rx="230" ry="26" fill="color-mix(in srgb,var(--p) 25%,var(--bg))"/><g transform="translate(260 420) scale(${k.toFixed(3)}) translate(-260 -420)"><path d="M246 420c4-60 2-110-18-150l22-6c10 30 14 60 14 80 6-30 20-60 44-84l16 12c-30 30-42 80-40 148z" fill="#8a5a33"/><path d="M256 420c2-50 4-90 8-110" stroke="#6d4425" stroke-width="5" fill="none"/>`;
   const blobs=[[260,190,170,130],[150,230,95,80],[370,230,95,80],[260,110,115,85]];
   g+=blobs.map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="var(--p)"/>`).join("")+blobs.map(([x,y,rx,ry])=>`<ellipse cx="${x-rx*.25}" cy="${y-ry*.3}" rx="${rx*.55}" ry="${ry*.45}" fill="#fff" opacity=".10"/>`).join("");
   const pts=[];let tries=0;while(pts.length<37&&tries<5000){tries++;const x=95+R()*330,y=50+R()*270;const inB=blobs.some(([bx,by,rx,ry])=>((x-bx)/(rx-14))**2+((y-by)/(ry-14))**2<1);if(inB&&pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>36))pts.push([x,y])}
@@ -868,9 +949,63 @@ function drawTree(P){
   const order=[...st.keys()].sort((a,b)=>"rgu".indexOf(st[a])-"rgu".indexOf(st[b]));
   g+=pts.map(([x,y],i)=>{const k=order[i];if(k==null)return"";const S=st[k],sr=juz[k];const f=S=="r"?"var(--p2)":S=="g"?"var(--acc)":"color-mix(in srgb,var(--p) 30%,var(--bg))";const r=S=="u"?11:15;
     return `<a href="hifz.html?s=${sr.n}#learn"><title>${QA.esc(sr.name)}${ex?"":`: ${QA.num(sr.m)} من ${QA.num(sr.c)} آية`}</title><path d="M${x} ${y-r}q4-8 10-8" stroke="#3d6b2c" stroke-width="2.5" fill="none"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${S=="u"?'stroke="color-mix(in srgb,var(--p) 60%,var(--bg))" stroke-width="1.5"':''}/>${S!="u"?`<circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.28}" fill="#fff" opacity=".55"/>`:""}</a>`}).join("");
-  sv.innerHTML=g;
+  sv.innerHTML=g+"</g>";
+  const top=Math.max(0,Math.round(420-405*k-10));sv.setAttribute("viewBox",`0 ${top} 520 ${450-top}`);
   sv.setAttribute("aria-label",(ex?"مثال لشجرة الحفظ: ":"شجرة حفظك: ")+QA.num(nR)+" ثمرة ناضجة من 37");
-  $("#treeKey").innerHTML=`<span><i style="background:var(--p2)"></i>${ex?"حُفظت":"حفظتها"}: ${QA.num(nR)}</span><span><i style="background:var(--acc)"></i>${ex?"تُحفظ الآن":"أحفظها الآن"}: ${QA.num(nG)}</span><span><i style="background:color-mix(in srgb,var(--p) 30%,var(--bg))"></i>لم تبدأ: ${QA.num(nU)}</span>`+(ex?`<span style="flex-basis:100%;text-align:center">مثال توضيحي، وتصير شجرتك حين تبدأ الحفظ</span>`:"");
+  $("#treeKey").innerHTML=`<span><i style="background:var(--p2)"></i>${ex?"حُفظت":"حفظتها"}: ${QA.num(nR)}</span><span><i style="background:var(--acc)"></i>${ex?"تُحفظ الآن":"أحفظها الآن"}: ${QA.num(nG)}</span><span><i style="background:color-mix(in srgb,var(--p) 30%,var(--bg))"></i>لم تبدأ: ${QA.num(nU)}</span>`+(ex?`<span style="flex-basis:100%;text-align:center">مثال توضيحي. <button class="lnk" data-who>ابدأ باسمك</button> فتصير لك شجرة تنمو مع كل آية تحفظها</span>`:"");
+}
+function drawSeed(W){
+  $("#treeSvg").setAttribute("viewBox","0 180 520 270");
+  $("#treeSvg").innerHTML=`<ellipse cx="260" cy="420" rx="230" ry="26" fill="color-mix(in srgb,var(--p) 25%,var(--bg))"/><ellipse cx="260" cy="408" rx="60" ry="16" fill="#8a5a33" opacity=".8"/><path d="M260 404c0-30 2-50 6-66" stroke="#3d6b2c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M264 352c-30-4-48-20-50-44 26 0 46 16 50 44z" fill="var(--p)"/><path d="M266 340c10-26 34-38 58-34-4 26-28 38-58 34z" fill="var(--p2)"/><text x="260" y="262" text-anchor="middle" font-size="52">${W.av}</text>`;
+  $("#treeSvg").setAttribute("aria-label",`بذرة ${W.name}: تنبت حين تحفظ أول آية`);
+  $("#treeKey").innerHTML=`<span style="flex-basis:100%;text-align:center">احفظ أول آية فتنبت شجرتك، وتنضج فيها ثمرة لكل سورة تتقنها من جزء عمّ.</span><a class="btn" href="hifz.html?s=${(P0.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||{n:114}).n}#learn">احفظ أول آية</a>`;
+}
+/* ===== «ابدأ باسمك»: خطوتان، الاسم ثم صورة من القائمة. يُحفظ على هذا الجهاز فوراً ===== */
+const WD=$("#whoDlg");
+function whoList(){
+  const W=QA.who(),L=QA.locals(),tiles=[];
+  if(SES)tiles.push({pid:"",name:SES.user.name.split(" ")[0],av:QA.ls.get("qa-acct-av")||"⭐",note:"حسابي"});
+  if(SES)QA.kids().filter(k=>k.kind=="local").forEach(k=>tiles.push({pid:k.id,name:k.name,av:"🌱",note:"ملف في حسابي",age:k.age}));
+  L.forEach(p=>tiles.push({pid:p.id,name:p.name,av:p.av,local:1}));
+  const cur=W?W.pid:null;
+  return `<h2>من يحفظ الآن؟</h2><p class="wsub">اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.</p>
+  <div class="wtiles">${tiles.map(x=>{const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${x.av}</span><b>${QA.esc(x.name)}</b><small>${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
+  <button class="wt add" data-step="name"><span class="av">＋</span><b>اسم جديد</b><small>لأخ أو أخت أو صديق</small></button></div>
+  <p class="wfoot">الأسماء والتقدّم محفوظة على هذا الجهاز فقط. <a href="account.html#names">تعديل الأسماء أو حفظها في حساب</a></p>`}
+function whoName(){return `<h2>ما اسمك؟</h2><p class="wsub">اكتب اسمك الأول أو لقباً تحبه.</p>
+  <form id="wName"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: سارة" aria-label="الاسم"><p class="werr" id="wErr" role="alert"></p>
+  <div class="wacts"><button class="btn" type="submit">التالي</button>${QA.locals().length||SES?`<button class="btn o" type="button" data-step="list">رجوع</button>`:""}</div></form>
+  <p class="wfoot">لا نطلب بريداً ولا صورة حقيقية. يُحفظ اسمك على هذا الجهاز فقط.</p>`}
+function whoAv(name){return `<h2>اختر صورتك يا ${QA.esc(name)}</h2><p class="wsub">اضغط الصورة التي تحبها.</p>
+  <div class="wavs">${QA.AV.map(([e,n])=>`<button data-av="${e}" aria-label="${n}" title="${n}"><span>${e}</span><small>${n}</small></button>`).join("")}</div>
+  <div class="wacts"><button class="btn o" type="button" data-step="name">رجوع</button></div>`}
+let wNm="";
+function whoShow(step){
+  const b=$("#whoBody");step=step||(QA.locals().length||SES?"list":"name");
+  b.innerHTML=step=="list"?whoList():step=="av"?whoAv(wNm):whoName();
+  if(step=="name"){const i=$("#wIn");i.value=wNm;setTimeout(()=>i.focus(),50);
+    $("#wName").onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){$("#wErr").textContent="اكتب اسمك أولاً.";i.focus();return}wNm=v;whoShow("av")}}
+  if(!WD.open)WD.showModal();
+}
+function whoOpen(step){wNm="";whoShow(step)}
+WD.addEventListener("click",e=>{
+  if(e.target==WD||e.target.closest("[data-close]"))return WD.close();
+  const s=e.target.closest("[data-step]");if(s)return whoShow(s.dataset.step);
+  const a=e.target.closest("[data-av]");if(a){QA.addLocal(wNm,a.dataset.av);WD.close();homeRefresh(true);return}
+  const p=e.target.closest("[data-pick]");if(p){const id=p.dataset.pick;
+    if(!id)QA.use(null);else{const l=QA.locals().find(x=>x.id==id),k=QA.kids().find(x=>x.id==id);QA.use(l?{id,name:l.name,av:l.av,local:1}:{id,name:k.name,age:k.age})}
+    WD.close();homeRefresh(true)}
+});
+document.addEventListener("click",e=>{if(e.target.closest("[data-who]")){e.preventDefault();whoOpen()}});
+/* يعيد رسم ما يتعلّق بصاحب الجهاز بعد اختيار اسم */
+function homeRefresh(hello){
+  P0=QA.prog(QA.J('qa-profile',null)?.id||'');const W=QA.who();
+  drawTree(P0);drawToday(P0);
+  $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
+  const h=$("#hello");h.className=W?"hello":"noname";
+  if(!W)h.innerHTML=`<a href="hifz.html#learn">أو ابدأ دون اسم</a>`;
+  else h.innerHTML=`<span class="av" aria-hidden="true">${W.av}</span><span>${hello&&!P0.any?"أهلاً بك":"أهلاً"} يا <b>${QA.esc(W.name)}</b></span><button class="lnk" data-who>${QA.locals().length+(SES?1:0)>1?"تبديل":"لست "+QA.esc(W.name)+"؟"}</button>`;
+  const wb=$("#whoBtn");wb.hidden=!W;if(W){wb.textContent=W.av;wb.title=wb.ariaLabel="يحفظ الآن: "+W.name}
 }
 /* تحدّي اليوم: من تقدّم المتعلّم الفعلي */
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],DS=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
@@ -934,12 +1069,12 @@ $("#iform").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!$("#iText
   if(!sent){const o=QA.J("qa-ideas-outbox",[]);o.push(d);QA.ls.set("qa-ideas-outbox",JSON.stringify(o))}
   f.innerHTML=`<div class="thanks"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 33l8 8 16-17" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="margin:10px 0 6px">جزاك الله خيراً</h3><p style="color:var(--soft)">${sent?"وصلتنا فكرتك، وسنقرؤها بعناية.":"حفظنا فكرتك. (النموذج لم يُربط بعدُ بخدمة استقبال، فلم تُرسل إلى الفريق بعد.)"}</p></div>`};
 function homeInit(){
-  drawTree(P0);drawToday(P0);drawReport();
+  homeRefresh();drawReport();
+  if(location.hash=="#who"){history.replaceState(null,"",location.pathname+location.search);whoOpen()}
   if(SES){$("#accBtn").textContent=SES.user.name.split(" ")[0];$("#accBtn").title="حسابي"}
   if(SES&&SES.user.role=="parent"){$("#parBtn").textContent="ملفات أبنائي";$("#parBtn").href="account.html#parent"}
-  if(P0.any)$("#startBtn").textContent="واصل الحفظ";
   /* بعد الدخول: نجلب التقدّم من الحساب ونعيد الرسم إن تغيّر */
-  if(window.QA_CLOUD&&QA_CLOUD.hasSession())QA_CLOUD.sync().then(ch=>{if(!ch)return;const P=QA.prog(QA.J('qa-profile',null)?.id||'');drawTree(P);drawToday(P);drawReport();if(P.any)$("#startBtn").textContent="واصل الحفظ"}).catch(()=>{});
+  if(window.QA_CLOUD&&QA_CLOUD.hasSession())QA_CLOUD.sync().then(ch=>{if(!ch)return;homeRefresh();drawReport()}).catch(()=>{});
   /* أفكار حُفظت على الجهاز قبل ربط الخادم: نرسلها مرة واحدة */
   if(window.QA_CLOUD&&QA_CLOUD.on){const o=QA.J("qa-ideas-outbox",[]);if(o.length)Promise.all(o.map(d=>QA_CLOUD.sendIdea(d).catch(()=>false))).then(r=>{const left=o.filter((_,i)=>!r[i]);if(left.length)QA.ls.set("qa-ideas-outbox",JSON.stringify(left));else QA.ls.del("qa-ideas-outbox")})}
 }
