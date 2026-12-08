@@ -10,23 +10,24 @@
    COLOUR white ground, mushaf green dominant, gold support, red only for mistakes
    TYPE Amiri Quran for the text of the Quran + IBM Plex Sans Arabic for the interface
    LAYOUT laptop: top bar, tabs, card wide with control column; phone: stacked, card first */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14231d,#e8efe9);--mute:light-dark(#5b6b64,#9fb0a8);--green:light-dark(#0b6b52,#3fbf95);--green2:light-dark(#e3f3ec,#173a2f);--gold:light-dark(#b8860b,#e7b84a);--gold2:light-dark(#fbf1d6,#3a3016);--red:light-dark(#c62828,#ff7a70);--red2:light-dark(#fde8e6,#3d1d1b);--line:light-dark(#d9e4de,#2a3a33);--panel:light-dark(#f6faf8,#15201b);--page:light-dark(#fffdf6,#121c18)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14231d,#e8efe9);--mute:light-dark(#5b6b64,#9fb0a8);--green:light-dark(#1f8f4e,#4cc47c);--green2:light-dark(#e2f4e8,#1c3024);--gold:light-dark(#b8860b,#e7b84a);--gold2:light-dark(#fbf1d6,#3a3016);--red:light-dark(#c62828,#ff7a70);--red2:light-dark(#fde8e6,#3d1d1b);--line:light-dark(#d9e4de,#2a3a33);--panel:light-dark(#f6faf8,#15201b);--page:light-dark(#fffdf6,#121c18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{direction:rtl}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-header.top{background:var(--green);color:#fff;padding-block:18px 0}
+header.top{background:var(--green2);color:var(--ink);padding-block:18px 0}
+header.top h1{color:var(--green)}
 header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0;font-weight:700}
 .sub{opacity:.85;font-size:14px;margin:2px 0 0}
 .stats{display:flex;gap:10px;flex-wrap:wrap}
-.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 12px;text-align:center;min-width:76px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 12px;text-align:center;min-width:76px}
 .stat b{display:block;font-size:20px;line-height:1.2}
 .stat span{font-size:13px;opacity:.9}
 nav.tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
-nav.tabs button{background:none;border:0;color:#fff;opacity:.8;font:500 16px inherit;font-family:inherit;padding:10px 18px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}
+nav.tabs button{background:none;border:0;color:var(--ink);opacity:.8;font:500 16px inherit;font-family:inherit;padding:10px 18px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}
 nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--green);opacity:1;font-weight:700}
 main{padding-block:22px 40px}
 .bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:16px}
@@ -152,28 +153,43 @@ body.kids .idea{font-size:22px}
 .reward svg{width:120px;height:120px}
 body.kids .qt{font-size:clamp(30px,4.4vw,42px)}
 body.kids .w.ok{color:#0a7a3a}
-body.kids header.top{background:linear-gradient(90deg,#0b6b52,#1d8f6e)}
+body.kids header.top{background:var(--green2)}
 body.kids .mushaf{border-color:#f2a900;box-shadow:0 0 0 6px #ffe9a8}
 @media(max-width:600px){.mrow{grid-template-columns:5.5em 2.6em minmax(0,1fr)}.cell{width:15px;height:15px}.stat{min-width:64px;padding:5px 8px}.stat b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body{zoom:var(--fs,1)}
-.homebar{background:color-mix(in srgb,var(--green) 78%,#000);color:#fff;font-size:14px}
+.homebar{background:var(--bg);color:var(--ink);font-size:14px;border-bottom:1px solid var(--line)}
 .homebar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:46px;padding-block:4px}
-.homebar a{color:#fff;text-decoration:none}
+.homebar a{color:var(--ink);text-decoration:none}
+.hb-logo{display:inline-flex;align-items:center;gap:8px;font:800 1.35rem "IBM Plex Sans Arabic",sans-serif;color:var(--green)!important}.hb-logo svg{width:30px;height:30px}
+.homebar .wrap{min-height:62px!important}
 .hb-home{display:inline-flex;align-items:center;gap:6px;font-weight:700}
 .hb-home svg{width:18px;height:18px}
-.hb-prof{opacity:.92}
+.hb-prof{display:none}
 .hb-prof a{text-decoration:underline;text-underline-offset:3px}
 .hb-tools{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
-.hb-tools button,.hb-tools a{background:rgba(255,255,255,.14);border:0;color:#fff;font:700 14px "IBM Plex Sans Arabic",sans-serif;min-width:38px;min-height:36px;padding:0 10px;border-radius:999px;cursor:pointer;display:inline-grid;place-items:center}
+.hb-tools button{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font:700 14px "IBM Plex Sans Arabic",sans-serif;min-width:38px;min-height:36px;padding:0 10px;border-radius:999px;cursor:pointer;display:inline-grid;place-items:center}
 .hb-tools button:disabled{opacity:.4;cursor:default}
-.hb-tools :is(button,a):focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hb-tools :is(button,a):focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+.tabbar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabbar .tin{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(2vw,10px)}
+.tabbar .tin::-webkit-scrollbar{display:none}
+.tabbar a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--soft,var(--mute));font:700 .92rem "IBM Plex Sans Arabic",sans-serif}
+.tabbar a i{font-style:normal;font-size:1.5rem;line-height:1.2}
+.tabbar a:hover{background:var(--field,var(--green2))}
+.tabbar a[aria-current=page]{background:var(--tint,var(--green2));color:var(--p,var(--green))}
+.tabbar a.ext{border:1.5px dashed var(--line)}
+.reg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#f2603f;color:#fff!important;font:800 1rem "IBM Plex Sans Arabic",sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(242,96,63,.35)}
+.reg .av{font-size:1.25rem}
 </style>
 <div class="homebar"><div class="wrap">
-  <a class="hb-home" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>الصفحة الرئيسية</a>
+  <a class="hb-logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c3 5 3 9 0 12-3-3-3-7 0-12z" fill="#1f8f4e"/><circle cx="20" cy="26" r="11" fill="#ffc83d"/><circle cx="16" cy="23" r="3" fill="#fff" opacity=".5"/></svg>اقرأ وارتقِ</a>
   <span class="hb-prof" id="hbProf"></span>
-  <span class="hb-tools"><button id="hbFsD" aria-label="تصغير الخط">أ−</button><button id="hbFsU" aria-label="تكبير الخط">أ+</button><button id="hbTheme" aria-label="الوضع الليلي">☾</button><a href="account.html" id="hbAcc">حسابي</a></span>
+  <span class="hb-tools"><button id="hbFsD" aria-label="تصغير الخط">أ−</button><button id="hbFsU" aria-label="تكبير الخط">أ+</button><button id="hbTheme" aria-label="الوضع الليلي">☾</button><span id="hbAcc" hidden></span></span>
+  <a class="reg" id="regX" href="./#who"><span class="av" aria-hidden="true">🔑</span><span class="tx">دخول / تسجيل</span></a>
 </div></div>
+<nav class="tabbar" aria-label="أقسام الموقع"><div class="tin"><a href="./#home"><i aria-hidden="true">🏠</i><span>الرئيسية</span></a><a href="./#hifz"><i aria-hidden="true">📖</i><span>احفظ</span></a><a href="./#test"><i aria-hidden="true">🎙️</i><span>سمّع</span></a><a href="./#fahm"><i aria-hidden="true">💡</i><span>افهم</span></a><a href="./#review"><i aria-hidden="true">🔁</i><span>راجع</span></a><a href="./#journal"><i aria-hidden="true">📔</i><span>رحلتي</span></a><a href="./#family"><i aria-hidden="true">🏡</i><span>العائلة</span></a><a href="./#share"><i aria-hidden="true">💌</i><span>شارك</span></a><a href="hifz.html" class="ext" aria-current="page"><i aria-hidden="true">📗</i><span>المصحف</span></a></div></nav>
 
 <header class="top"><div class="wrap">
   <div><h1>احفظ وسمّع</h1><p class="sub">القرآن الكريم كاملاً برواية حفص عن عاصم</p></div>
@@ -821,4 +837,7 @@ if(who)$('#hbAcc').textContent=who.name.split(' ')[0];
 $('#hbProf').innerHTML=PROF&&PROF.id?`يحفظ الآن: ${PROF.av?esc(PROF.av)+' ':''}${PROF.g=='b'?'الحافظ ':PROF.g=='g'?'الحافظة ':''}<b>${esc(PROF.name)}</b> · <a href="${PROF.local?'./#who':'account.html#profiles'}">تغيير</a>`:(who&&who.role==='parent'?`يحفظ الآن: <b>${esc(who.name.split(' ')[0])}</b> · <a href="account.html#profiles">تغيير</a>`:(window.QA_CLOUD&&QA_CLOUD.hasSession()?'تقدّمك يُحفظ في حسابك':'تقدّمك محفوظ على هذا الجهاز · <a href="./#who">ابدأ باسمك</a>'));}
 }
 </script>
-</body></html>
+<script>(()=>{try{const J=k=>JSON.parse(localStorage.getItem(k)||"null");const p=J("qa-profile"),L=J("qa-locals")||[];
+let w=p&&p.id?(L.find(x=>x.id==p.id)||p):null;
+if(!w&&window.QA&&QA.who)w=QA.who();
+const e=document.getElementById("regX");if(e&&w&&w.name){const g=w.g=="b"?"الحافظ ":w.g=="g"?"الحافظة ":"";e.querySelector(".av").textContent=w.av||"⭐";e.querySelector(".tx").textContent=g+w.name;e.title="تبديل الاسم أو الخروج"}}catch(_){}})()</script></body></html>

@@ -503,6 +503,7 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 .testw{display:flex;justify-content:center}
 .fahmw{max-width:760px}
 .view[hidden]{display:none!important}
+.wbig{display:grid;gap:10px;margin-top:8px}.wbig .btn{min-height:54px;font-size:1.1rem}
 .wdots{display:flex;gap:6px;margin-bottom:10px}.wdots i{width:28px;height:6px;border-radius:3px;background:var(--line)}.wdots i.on{background:var(--p)}
 .wages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .wages button,.wopts button,.wsur button{min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 1.05rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
@@ -553,7 +554,7 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
     <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <a class="acc-on" href="account.html" id="accBtn" hidden></a>
-  <button class="reg" id="regBtn" type="button" data-who><span class="av" id="regAv" aria-hidden="true">🔑</span><span id="regTx">التسجيل والدخول</span></button>
+  <button class="reg" id="regBtn" type="button" data-who><span class="av" id="regAv" aria-hidden="true">🔑</span><span id="regTx">دخول / تسجيل</span></button>
 </div></nav>
 <nav class="tabbar" aria-label="أقسام الموقع"><div class="tin"><a href="#home" data-tab="home"><i aria-hidden="true">🏠</i><span>الرئيسية</span></a><a href="#hifz" data-tab="hifz"><i aria-hidden="true">📖</i><span>احفظ</span></a><a href="#test" data-tab="test"><i aria-hidden="true">🎙️</i><span>سمّع</span></a><a href="#fahm" data-tab="fahm"><i aria-hidden="true">💡</i><span>افهم</span></a><a href="#review" data-tab="review"><i aria-hidden="true">🔁</i><span>راجع</span></a><a href="#journal" data-tab="journal"><i aria-hidden="true">📔</i><span>رحلتي</span></a><a href="#family" data-tab="family"><i aria-hidden="true">🏡</i><span>العائلة</span></a><a href="#share" data-tab="share"><i aria-hidden="true">💌</i><span>شارك</span></a><a href="hifz.html" class="ext"><i aria-hidden="true">📗</i><span>المصحف</span></a></div></nav>
 
@@ -644,7 +645,6 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
   <p class="pnext" id="pNext" aria-live="polite"></p>
   <p class="pnote"><span id="pHow"></span> تُحسب المواقيت على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم بلدك الرسمي، والعبرة بأذان مسجدك.</p>
 </div></div></section>
-<section class="band qlinks"><div class="in"><h2>أقسام الموقع</h2><div class="qgrid"><a href="#hifz"><i aria-hidden="true">📖</i><b>احفظ</b><small>شجرتك وخطتك وطريقة الحفظ</small></a><a href="#test"><i aria-hidden="true">🎙️</i><b>سمّع</b><small>اقرأ من حفظك والمصحف يستمع</small></a><a href="#fahm"><i aria-hidden="true">💡</i><b>افهم</b><small>شرح على قدر عمرك</small></a><a href="#review"><i aria-hidden="true">🔁</i><b>راجع</b><small>ما حان موعده وخريطة المواظبة</small></a><a href="#journal"><i aria-hidden="true">📔</i><b>رحلتي</b><small>دفتر الحمد والإنجاز</small></a><a href="#family"><i aria-hidden="true">🏡</i><b>العائلة</b><small>متابعة الأبناء والمسابقات</small></a></div></div></section>
 </div>
 
 <div class="view" data-v="hifz" hidden>
@@ -672,7 +672,7 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 
 <div class="view" data-v="fahm" hidden>
 <section class="band vhead" id="fahm"><div class="in">
-  <div class="shead"><span class="eyebrow"><b>💡</b>افهم</span><h2>شرح على قدر عمرك</h2><p class="lead">الآية نفسها بثلاثة مستويات: للصغار والناشئة والكبار، وبعد الشرح سؤال قصير يثبّت الفهم.</p></div>
+  <div class="shead"><span class="eyebrow"><b>💡</b>افهم</span><h2>افهم الآيات بكلمات تناسبك</h2><p class="lead">اختر ما يناسبك: شرح للصغار، أو للناشئة، أو للكبار. وبعد الشرح سؤال قصير يثبّت الفهم.</p></div>
   <div class="fahmw"><div class="lvl">
     <div class="tabs"><button class="chip" data-age="k">الصغار</button><button class="chip" data-age="t">اليافعون</button><button class="chip" data-age="a">الكبار</button></div>
     <h3>سورة الكوثر</h3>
@@ -1085,10 +1085,15 @@ function whoList(){
   if(SES)QA.kids().filter(k=>k.kind=="local").forEach(k=>tiles.push({pid:k.id,name:k.name,av:"🌱",note:"ملف في حسابي",age:k.age}));
   L.forEach(p=>tiles.push({pid:p.id,name:p.name,av:p.av,g:p.g,local:1}));
   const cur=W?W.pid:null;
-  return `<h2>من يحفظ الآن؟</h2><p class="wsub">اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.</p>
+  /* لا أسماء على هذا الجهاز ولا حساب: تسجيل جديد أو دخول بالبريد */
+  if(!tiles.length)return `<div class="whi"><span class="av">🔑</span><h2>أهلاً بك في اقرأ وارتقِ</h2><p>سجّل باسمك أول مرة، أو ادخل إن كان لك حساب بالبريد.</p></div>
+  <div class="wbig"><button class="btn" type="button" data-step="name">تسجيل جديد</button><a class="btn o" href="account.html#login">لديّ حساب: الدخول بالبريد</a></div>
+  <p class="wfoot">التسجيل بالاسم يُحفظ على هذا الجهاز. ولتكمل من جهاز آخر أضف بريدك لاحقاً من صفحة «حسابي».</p>`;
+  return `<h2>${W?"تبديل الاسم أو الخروج":"الدخول: من أنت؟"}</h2><p class="wsub">اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.</p>
   <div class="wtiles">${tiles.map(x=>{const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${x.av}</span><b>${QA.esc(x.name)}</b><small>${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
   <button class="wt add" data-step="name"><span class="av">＋</span><b>تسجيل جديد</b><small>لك أو لأخ أو أخت</small></button></div>
-  <p class="wfoot">${SES?"":`لديك حساب بالبريد؟ <a href="account.html#login">ادخل إليه</a> · `}<a href="account.html#names">إدارة الأسماء</a></p>`}
+  ${W?`<div class="wacts"><button class="btn o" type="button" data-logout>خروج${W.acct?" من الحساب":` (${QA.esc(W.name)})`}</button></div>`:""}
+  <p class="wfoot">${SES?"":`لديك حساب بالبريد؟ <a href="account.html#login">ادخل إليه</a> · `}<a href="account.html#names">إدارة الأسماء وإضافة البريد</a></p>`}
 function stName(){return `${dots(1)}<h2>ما اسمك؟</h2><p class="wsub">اكتب اسمك الأول أو لقباً تحبه.</p>
   <form id="wF"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: أحمد" aria-label="الاسم" value="${QA.esc(R.name||"")}">
   <div class="wg" role="radiogroup" aria-label="ولد أم بنت"><button type="button" data-g="b" aria-pressed="${R.g=="b"}">ولد</button><button type="button" data-g="g" aria-pressed="${R.g=="g"}">بنت</button></div>
@@ -1140,7 +1145,7 @@ function wirePlan(box,first){
       else{homeRefresh();const m=$("#planCard .pMsg");if(m)m.textContent="حُفظت خطتك."}}
   }}
 function whoShow(step){
-  const b=$("#whoBody");step=step||(QA.locals().length||SES?"list":"name");
+  const b=$("#whoBody");step=step||"list";
   b.innerHTML=step=="list"?whoList():step=="about"?stAbout():step=="prior"?stPrior():step=="av"?stAv():step=="plan"?"":stName();
   if(step=="plan"){const W=QA.who(),P=QA.prog(W.pid);b.innerHTML=planHtml(W,P,QA.planOf(W.pid),true);wirePlan(b,true)}
   const err=m=>{$("#wErr").textContent=m};
@@ -1164,6 +1169,7 @@ function whoShow(step){
 function whoOpen(step){R={};whoShow(step)}
 WD.addEventListener("click",e=>{
   if(e.target==WD||e.target.closest("[data-close]")){WD.close();return}
+  if(e.target.closest("[data-logout]")){const W=QA.who();if(W&&W.acct){location.href="account.html";return}QA.use(null);WD.close();homeRefresh();return}
   const s=e.target.closest("[data-step]");if(s)return whoShow(s.dataset.step);
   const a=e.target.closest("[data-av]");if(a){
     const p=QA.addLocal(R.name,a.dataset.av,R.g,{age:R.age,country:R.country});
@@ -1196,7 +1202,7 @@ function homeRefresh(){
   $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
   const h=$("#hello");h.className="hello";h.hidden=!W;
   if(W)h.innerHTML=`<span class="av" aria-hidden="true">${W.av}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}`;
-  $("#regAv").textContent=W?W.av:"🔑";$("#regTx").textContent=W?(QA.hafiz(W)?QA.hafiz(W)+" ":"")+W.name:"التسجيل والدخول";
+  $("#regAv").textContent=W?W.av:"🔑";$("#regTx").textContent=W?(QA.hafiz(W)?QA.hafiz(W)+" ":"")+W.name:"دخول / تسجيل";
   $("#regBtn").title=W?"تبديل الاسم أو تسجيل جديد":"سجّل باسمك أو ادخل";
   /* خطتي في صفحة «احفظ» */
   const pc=$("#planCard");

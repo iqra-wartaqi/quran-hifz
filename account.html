@@ -144,17 +144,29 @@ body[data-dir=b] .tabs2 button{border-radius:6px}
 .mail .btn{min-height:2.5rem;font-size:.92rem;padding:0 1rem}
 @media(max-width:760px){.site .links{display:none}.site .tools{margin-inline-start:auto}}
 @media(max-width:640px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.site .btn{display:none}.logo{font-size:1.3rem}}
+
+.tabbar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabbar .tin{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(2vw,10px)}
+.tabbar .tin::-webkit-scrollbar{display:none}
+.tabbar a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--soft,var(--mute));font:700 .92rem "IBM Plex Sans Arabic",sans-serif}
+.tabbar a i{font-style:normal;font-size:1.5rem;line-height:1.2}
+.tabbar a:hover{background:var(--field,var(--green2))}
+.tabbar a[aria-current=page]{background:var(--tint,var(--green2));color:var(--p,var(--green))}
+.tabbar a.ext{border:1.5px dashed var(--line)}
+.reg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#f2603f;color:#fff!important;font:800 1rem "IBM Plex Sans Arabic",sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(242,96,63,.35)}
+.reg .av{font-size:1.25rem}
+.site .reg{display:inline-flex!important}
 </style>
 
 <nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
   <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c3 5 3 9 0 12-3-3-3-7 0-12z" fill="var(--p)"/><circle cx="20" cy="26" r="11" fill="var(--p2)"/><circle cx="16" cy="23" r="3" fill="#fff" opacity=".5"/></svg><span class="nm"></span></a>
-  <div class="links"><a href="./">الرئيسية</a><a href="hifz.html">المصحف</a><a href="search.html">البحث</a></div>
   <div class="tools">
     <span class="tgrp" role="group" aria-label="حجم الخط"><button class="tool" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="tool" id="fsUp" aria-label="تكبير الخط">أ+</button></span>
     <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
-  <a class="btn" href="hifz.html">افتح المصحف</a>
+  <a class="reg" id="regX" href="./#who"><span class="av" aria-hidden="true">🔑</span><span class="tx">دخول / تسجيل</span></a>
 </div></nav>
+<nav class="tabbar" aria-label="أقسام الموقع"><div class="tin"><a href="./#home"><i aria-hidden="true">🏠</i><span>الرئيسية</span></a><a href="./#hifz"><i aria-hidden="true">📖</i><span>احفظ</span></a><a href="./#test"><i aria-hidden="true">🎙️</i><span>سمّع</span></a><a href="./#fahm"><i aria-hidden="true">💡</i><span>افهم</span></a><a href="./#review"><i aria-hidden="true">🔁</i><span>راجع</span></a><a href="./#journal"><i aria-hidden="true">📔</i><span>رحلتي</span></a><a href="./#family"><i aria-hidden="true">🏡</i><span>العائلة</span></a><a href="./#share"><i aria-hidden="true">💌</i><span>شارك</span></a><a href="hifz.html" class="ext"><i aria-hidden="true">📗</i><span>المصحف</span></a></div></nav>
 <div class="demo-note band"><div class="in"><b>نسخة تجريبية:</b> الحسابات هنا تُحفظ في هذا المتصفح فقط، ورسائل البريد لا تُرسل فعلاً بل تظهر في «البريد التجريبي» أسفل الصفحة. تعمل الحسابات الحقيقية بعد ربط الموقع بخادم مجاني.</div></div>
 
 <main class="band"><div class="in" id="view" aria-live="polite"></div></main>
@@ -711,4 +723,7 @@ else{
 }
 }
 </script>
-</body></html>
+<script>(()=>{try{const J=k=>JSON.parse(localStorage.getItem(k)||"null");const p=J("qa-profile"),L=J("qa-locals")||[];
+let w=p&&p.id?(L.find(x=>x.id==p.id)||p):null;
+if(!w&&window.QA&&QA.who)w=QA.who();
+const e=document.getElementById("regX");if(e&&w&&w.name){const g=w.g=="b"?"الحافظ ":w.g=="g"?"الحافظة ":"";e.querySelector(".av").textContent=w.av||"⭐";e.querySelector(".tx").textContent=g+w.name;e.title="تبديل الاسم أو الخروج"}}catch(_){}})()</script></body></html>
