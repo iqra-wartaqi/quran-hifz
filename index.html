@@ -469,6 +469,65 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 .more2 .vol h3{margin:0 0 6px;font-size:1.15rem}
 .more2 .vol p{color:var(--soft);margin:0 0 10px;font-size:.95rem}
 @media(max-width:900px){.demos,.fgrid,.more2,details.big>.in{grid-template-columns:minmax(0,1fr)}}
+/* ===== التبويب العلوي ===== */
+.tabbar{position:sticky;top:var(--navh,66px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabbar .tin{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(2vw,10px)}
+.tabbar .tin::-webkit-scrollbar{display:none}
+.tabbar a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--soft);font-weight:700;font-size:.92rem}
+.tabbar a i{font-style:normal;font-size:1.5rem;line-height:1.2}
+.tabbar a:hover{background:var(--field);color:var(--ink)}
+.tabbar a[aria-current=page]{background:var(--tint);color:var(--p)}
+.tabbar a.ext{border:1.5px dashed var(--line)}
+.reg{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:800 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 40%,transparent);white-space:nowrap;max-width:14em}
+.reg .av{font-size:1.3rem}
+.reg #regTx{overflow:hidden;text-overflow:ellipsis}
+.reg:hover{filter:brightness(1.06)}
+.acc-on[hidden]{display:none!important}
+.hero .in{align-items:center}
+.pic.mini{min-height:0;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;max-width:340px;justify-self:center;width:100%}
+.pic.mini #miniTree svg{width:100%;height:auto;max-height:220px;display:block}
+.pic.mini .mlink{display:block;text-align:center;color:var(--p);font-weight:700;font-size:.9rem;margin-top:4px}
+.pic.mini .tree-h b{font-size:1.05rem}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.qgrid a{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;color:inherit}
+.qgrid a:hover{border-color:var(--p)}
+.qgrid i{font-style:normal;font-size:2rem;grid-row:span 2}
+.qgrid b{font-size:1.1rem;color:var(--p)}
+.qgrid small{color:var(--soft)}
+.qlinks h2{font-size:1.5rem}
+.vhead .shead{margin-bottom:18px}
+.hgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px)}
+.card h3{margin:0 0 8px;color:var(--p);font-size:1.25rem}
+.sub3{font-size:1.2rem;margin:8px 0 12px}
+.testw{display:flex;justify-content:center}
+.fahmw{max-width:760px}
+.view[hidden]{display:none!important}
+.wdots{display:flex;gap:6px;margin-bottom:10px}.wdots i{width:28px;height:6px;border-radius:3px;background:var(--line)}.wdots i.on{background:var(--p)}
+.wages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wages button,.wopts button,.wsur button{min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 1.05rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.wages button[aria-pressed=true],.wopts button[aria-pressed=true],.wsur button[aria-pressed=true]{border-color:var(--p);background:var(--p);color:var(--onp)}
+.wlab{display:block;margin-top:16px;font-weight:700}
+.wlab select{display:block;width:100%;margin-top:6px;min-height:48px;font:1.05rem "IBM Plex Sans Arabic",sans-serif;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:0 12px}
+.wopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wopts.sm{margin-top:10px}.wopts.sm button{font-size:.92rem;min-height:44px}
+.wsur{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:240px;overflow:auto;padding:2px}
+.wsur button{min-height:40px;font-size:.92rem;font-weight:600}
+.wjuz{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:700}
+.plan{margin:6px 0 4px}
+@media(max-width:480px){.wages{grid-template-columns:repeat(5,minmax(0,1fr))}.wopts{grid-template-columns:minmax(0,1fr)}}
+.jour.vhead .in{display:block}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,40px)}
+@media(max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+.plan-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan-row:last-of-type{border-bottom:0}
+.plan-row b{font-size:1.05rem}.plan-row small{display:block;color:var(--soft);font-weight:400}
+.step-n{display:inline-flex;align-items:center;gap:6px}
+.step-n button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 1.2rem sans-serif;cursor:pointer}
+.step-n output{min-width:2.2em;text-align:center;font-weight:800;font-size:1.2rem}
+.rev-n{font-size:2rem;font-weight:800;color:var(--p)}
+@media(max-width:900px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.qgrid{grid-template-columns:minmax(0,1fr)}.site .tgrp,.site a.tool.one{display:none}.reg #regTx{max-width:none}.reg{padding:0 12px}.logo .nm{font-size:1.15rem}.hero .sub{display:none}.hero h1{font-size:2.6rem}.pic.mini{max-width:260px}.site .reg{display:inline-flex!important;min-height:42px;padding:0 12px;font-size:.92rem}}
 /* ===== المقاسات ===== */
 @media(max-width:980px){.links{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in{grid-template-columns:repeat(3,minmax(0,1fr))}footer .about{grid-column:1/-1}}
 @media(max-width:760px){
@@ -481,34 +540,42 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 </style>
 
 <div class="pv band"><div class="in">
-  <b>قبل الإطلاق</b><small>الاسم والاتجاه البصري لم يُعتمدا بعد</small>
+  <b>قبل الإطلاق</b><small>الاتجاه البصري لم يُعتمد بعد</small>
   <span class="seg" role="group" aria-label="الاتجاه البصري"><button id="dA" aria-pressed="true">أ: بستان مرح</button><button id="dB" aria-pressed="false">ب: مصحف هادئ</button></span>
-  <label>الاسم: <select id="nm"></select></label>
   <button class="x" id="pvHide">إخفاء الشريط</button>
 </div></div>
 
 <nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
   <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c3 5 3 9 0 12-3-3-3-7 0-12z" fill="var(--p)"/><circle cx="20" cy="26" r="11" fill="var(--p2)"/><circle cx="16" cy="23" r="3" fill="#fff" opacity=".5"/></svg><span class="nm"></span></a>
-  <div class="links"><a href="hifz.html">المصحف</a><a href="#today">يومك</a><a href="#hifz">احفظ وافهم</a><a href="#journal">رحلتي</a><a href="#par">للعائلة</a></div>
   <div class="tools">
     <span class="tgrp" role="group" aria-label="حجم الخط"><button class="tool" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="tool" id="fsUp" aria-label="تكبير الخط">أ+</button></span>
     <a class="tool one" href="#share" aria-label="شارك الموقع" title="شارك الموقع"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.8" fill="currentColor"/><circle cx="6" cy="12" r="2.8" fill="currentColor"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9" stroke="currentColor" stroke-width="2"/></svg></a>
     <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
-  <button class="tool one who" id="whoBtn" type="button" data-who hidden></button>
-  <a class="btn o acc-on" href="account.html" id="accBtn">دخول</a>
+  <a class="acc-on" href="account.html" id="accBtn" hidden></a>
+  <button class="reg" id="regBtn" type="button" data-who><span class="av" id="regAv" aria-hidden="true">🔑</span><span id="regTx">التسجيل والدخول</span></button>
 </div></nav>
+<nav class="tabbar" aria-label="أقسام الموقع"><div class="tin"><a href="#home" data-tab="home"><i aria-hidden="true">🏠</i><span>الرئيسية</span></a><a href="#hifz" data-tab="hifz"><i aria-hidden="true">📖</i><span>احفظ</span></a><a href="#test" data-tab="test"><i aria-hidden="true">🎙️</i><span>سمّع</span></a><a href="#fahm" data-tab="fahm"><i aria-hidden="true">💡</i><span>افهم</span></a><a href="#review" data-tab="review"><i aria-hidden="true">🔁</i><span>راجع</span></a><a href="#journal" data-tab="journal"><i aria-hidden="true">📔</i><span>رحلتي</span></a><a href="#family" data-tab="family"><i aria-hidden="true">🏡</i><span>العائلة</span></a><a href="#share" data-tab="share"><i aria-hidden="true">💌</i><span>شارك</span></a><a href="hifz.html" class="ext"><i aria-hidden="true">📗</i><span>المصحف</span></a></div></nav>
 
+
+
+
+
+
+
+
+
+<main id="views">
+<div class="view" data-v="home">
 <header class="hero band"><div class="in">
   <div>
     <h1 class="nm"></h1>
     <p class="tag">احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ.</p>
     <p class="sub">مصحف يستمع إليك ويدلّك على موضع الخطأ، وشرح يناسب عمرك، وتحدٍّ صغير كل يوم.</p>
-    <div class="acts"><button class="btn" type="button" id="whoStart" data-who>ابدأ باسمك</button><a class="btn" href="hifz.html#learn" id="startBtn" hidden>ابدأ الحفظ الآن</a><a class="btn o" href="account.html#parent">أنا وليّ أمر</a></div>
+    <div class="acts"><button class="btn" type="button" id="whoStart" data-who>سجّل وابدأ الحفظ</button><a class="btn" href="hifz.html#learn" id="startBtn" hidden>ابدأ الحفظ الآن</a><a class="btn o" href="account.html#parent">أنا وليّ أمر</a></div>
     <p class="hello" id="hello"></p>
-    <div class="ages"><span>عمري:</span><button class="chip" data-age="k">من 5 إلى 9</button><button class="chip" data-age="t">من 10 إلى 15</button><button class="chip" data-age="a">16 فأكثر</button></div>
   </div>
-  <div class="pic" id="heroPic"></div>
+  <a class="pic mini" id="heroPic" href="#hifz" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
   <div class="facts">
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن بالرسم العثماني<small>بدأنا بجزء عمّ، وتتوالى الأجزاء</small></span></div>
@@ -520,22 +587,17 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 <section class="today band alt2" id="today"><div class="in">
   <div class="tmain">
     <div class="shead">
-      <span class="eyebrow"><b>1</b>يومك</span>
+      <span class="eyebrow"><b>☀</b>يومك</span>
       <h2>حفظ جديد، ومراجعة قريبة وبعيدة</h2>
       <p class="lead">خمس دقائق تكفي: آيات جديدة تُنضج ثمار شجرتك، ومراجعة تحفظ ما حفظت من النسيان.</p>
     </div>
     <div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div>
     <p id="streakTxt"></p>
-    <details class="more"><summary>خريطة المواظبة في 12 أسبوعاً</summary><div class="heat" id="heat">
-      <h3>خريطة المواظبة<small id="heatNote">مثال توضيحي</small></h3>
-      <div class="hgrid" id="hgrid" role="img" aria-label="الأيام التي قرأت فيها خلال 12 أسبوعاً"></div>
-      <div class="hkey"><span>أقل</span><i style="background:var(--field)"></i><i style="background:color-mix(in srgb,var(--p) 40%,var(--field))"></i><i style="background:color-mix(in srgb,var(--p) 70%,var(--field))"></i><i style="background:var(--p)"></i><span>أكثر</span></div>
-      <div class="hsum" id="hsum"></div>
-    </div></details>
+    
     
   </div>
   <ul class="tasks" id="tasks"></ul>
-  <div id="slotToday"></div>
+  
 </div></section>
 
 <section class="daily band" id="daily" style="padding-bottom:0"><div class="in">
@@ -582,22 +644,36 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
   <p class="pnext" id="pNext" aria-live="polite"></p>
   <p class="pnote"><span id="pHow"></span> تُحسب المواقيت على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم بلدك الرسمي، والعبرة بأذان مسجدك.</p>
 </div></div></section>
+<section class="band qlinks"><div class="in"><h2>أقسام الموقع</h2><div class="qgrid"><a href="#hifz"><i aria-hidden="true">📖</i><b>احفظ</b><small>شجرتك وخطتك وطريقة الحفظ</small></a><a href="#test"><i aria-hidden="true">🎙️</i><b>سمّع</b><small>اقرأ من حفظك والمصحف يستمع</small></a><a href="#fahm"><i aria-hidden="true">💡</i><b>افهم</b><small>شرح على قدر عمرك</small></a><a href="#review"><i aria-hidden="true">🔁</i><b>راجع</b><small>ما حان موعده وخريطة المواظبة</small></a><a href="#journal"><i aria-hidden="true">📔</i><b>رحلتي</b><small>دفتر الحمد والإنجاز</small></a><a href="#family"><i aria-hidden="true">🏡</i><b>العائلة</b><small>متابعة الأبناء والمسابقات</small></a></div></div></section>
+</div>
 
-<section class="band" id="hifz"><div class="in">
-  <div class="shead">
-    <span class="eyebrow"><b>2</b>احفظ وافهم</span>
-    <h2>أربع خطوات لكل سورة</h2>
-    <p class="lead">من أول سماع إلى الحفظ المتقن، والمراجعة تأتي في وقتها حتى لا تنسى.</p>
-  </div>
+<div class="view" data-v="hifz" hidden>
+<section class="band vhead" id="hifz"><div class="in">
+  <div class="shead"><span class="eyebrow"><b>📖</b>احفظ</span><h2>شجرتك وخطتك</h2><p class="lead">كل آية تحفظها تُنبت شجرتك، وكل سورة تتقنها من جزء عمّ تُنضج فيها ثمرة.</p></div>
+  <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
+  <h3 class="sub3">طريقة الحفظ في أربع خطوات</h3>
   <div class="steps">
     <a class="step" href="hifz.html#learn"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>بصوت القارئ آيةً آية، ثم تختفي الكلمات تدريجياً لتختبر نفسك.</p></a>
     <a class="step" href="hifz.html#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من ذاكرتك، فيلوّن الموقع ما أتقنته ويشير إلى الكلمة التي أخطأت فيها.</p></a>
     <a class="step" href="hifz.html#understand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>معاني الكلمات والهدايات بثلاثة مستويات، بصوت معلّم حقيقي.</p></a>
     <a class="step" href="hifz.html#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في وقتها</h3><p>جدول مراجعة متباعد يذكّرك بالسورة قبل أن تنساها.</p></a>
   </div>
-  <div class="demos">
-    <div class="dm"><h3>هكذا يستمع إليك المصحف</h3><p class="dsub">اقرأ من حفظك فتتلوّن الكلمات: الأخضر أتقنتها، والأحمر تحتاج مراجعة.</p><div id="slotHifz"></div></div>
-    <div class="dm" id="fahm"><h3>شرح على قدر عمرك</h3><p class="dsub">الآية نفسها بثلاثة مستويات، وبعدها سؤال قصير.</p><div class="lvl">
+  <div class="go"><a class="btn" href="hifz.html#learn">افتح المصحف واحفظ</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
+</div></section>
+</div>
+
+<div class="view" data-v="test" hidden>
+<section class="band vhead" id="test"><div class="in">
+  <div class="shead"><span class="eyebrow"><b>🎙️</b>سمّع</span><h2>اقرأ من حفظك، والمصحف يستمع إليك</h2><p class="lead">تتلوّن الكلمات وأنت تقرأ: الأخضر أتقنته، والأحمر يحتاج مراجعة مع تصحيحه بالصوت، والرمادي ما لم تصل إليه.</p></div>
+  <div class="testw"><div id="slotHifz"></div></div>
+  <div class="go"><a class="btn" href="hifz.html#test">سمّع الآن</a></div>
+</div></section>
+</div>
+
+<div class="view" data-v="fahm" hidden>
+<section class="band vhead" id="fahm"><div class="in">
+  <div class="shead"><span class="eyebrow"><b>💡</b>افهم</span><h2>شرح على قدر عمرك</h2><p class="lead">الآية نفسها بثلاثة مستويات: للصغار والناشئة والكبار، وبعد الشرح سؤال قصير يثبّت الفهم.</p></div>
+  <div class="fahmw"><div class="lvl">
     <div class="tabs"><button class="chip" data-age="k">الصغار</button><button class="chip" data-age="t">اليافعون</button><button class="chip" data-age="a">الكبار</button></div>
     <h3>سورة الكوثر</h3>
     <div class="ay">إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ</div>
@@ -606,13 +682,26 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
     <div class="src" id="lvlSrc"></div>
     <div class="go" style="margin-top:14px"><a class="btn o" href="hifz.html?s=108#understand">بطاقة الكوثر كاملة</a><a class="btn o" href="hifz.html#understand">بطاقات كل السور</a></div>
   </div></div>
-  </div>
-  <div class="go"><a class="btn" href="hifz.html#learn">افتح المصحف</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
 </div></section>
+</div>
 
-<section class="jour band" id="journal"><div class="jw">
-  <details class="more big" id="jdet"><summary><span class="eyebrow"><b>3</b>رحلتي</span><b class="st">دفتر رحلتك مع القرآن</b><small>احمد الله على ما يسّر، وسجّل إنجازك، واكتب فائدة وقفت عندها. يُحفظ على جهازك ولا يراه غيرك.</small></summary>
-  <div class="in">
+<div class="view" data-v="review" hidden>
+<section class="band vhead" id="review"><div class="in">
+  <div class="shead"><span class="eyebrow"><b>🔁</b>راجع</span><h2>المراجعة تحفظ ما حفظت</h2><p class="lead">تأتيك الآية للمراجعة في وقتها: القريبة كل أيام، والبعيدة كل أسابيع، حتى لا يُنسى شيء.</p></div>
+  <div class="hgrid2"><div class="card" id="revCard"></div><div><div class="heat" id="heat">
+      <h3>خريطة المواظبة<small id="heatNote">مثال توضيحي</small></h3>
+      <div class="hgrid" id="hgrid" role="img" aria-label="الأيام التي قرأت فيها خلال 12 أسبوعاً"></div>
+      <div class="hkey"><span>أقل</span><i style="background:var(--field)"></i><i style="background:color-mix(in srgb,var(--p) 40%,var(--field))"></i><i style="background:color-mix(in srgb,var(--p) 70%,var(--field))"></i><i style="background:var(--p)"></i><span>أكثر</span></div>
+      <div class="hsum" id="hsum"></div>
+    </div></div></div>
+  <div class="go"><a class="btn" href="hifz.html#review">ابدأ المراجعة</a></div>
+</div></section>
+</div>
+
+<div class="view" data-v="journal" hidden>
+<section class="jour band vhead" id="journal"><div class="in">
+  <div class="shead"><span class="eyebrow"><b>📔</b>رحلتي</span><h2>دفتر رحلتك مع القرآن</h2><p class="lead">احمد الله على ما يسّر، وسجّل إنجازك، واكتب فائدة وقفت عندها. يُحفظ على جهازك ولا يراه غيرك.</p></div>
+  <div class="jgrid">
   <div>
     
     <form class="jform" id="jform">
@@ -626,11 +715,14 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
     <p class="jex" id="jex">أمثلة توضيحية، وتظهر تدويناتك هنا حين تكتبها.</p>
     <ol class="tl" id="tl"></ol>
   </div>
-</div></details>
+</div>
 </div></section>
+</div>
 
-<section class="fam band alt" id="par"><div class="in">
-  <div class="shead"><span class="eyebrow"><b>4</b>للعائلة والحلقات</span><h2>تابعوا وتنافسوا في الخير</h2></div>
+<div class="view" data-v="family" hidden>
+
+<section class="fam band alt" id="family"><div class="in">
+  <div class="shead"><span class="eyebrow"><b>🏡</b>للعائلة والحلقات</span><h2>تابعوا وتنافسوا في الخير</h2></div>
   <div class="fgrid">
     <div class="fc"><h3>لوليّ الأمر: تابع دون أن تراقب</h3><p class="dsub">تقرير بسيط عن حفظ ابنك أو ابنتك: ما حُفظ، وما يحتاج مراجعة، وكم يوماً واظب. حساب واحد للعائلة وملف لكل طفل، ولا يُربط حساب ابنك إلا بموافقته.</p><div class="rep" id="rep">
     <div class="kidsel" id="kidsel" hidden></div>
@@ -656,10 +748,13 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
   </div></details></div>
   </div>
 </div></section>
+</div>
+
+<div class="view" data-v="share" hidden>
 
 <section class="share band" id="share"><div class="in">
   <div>
-    <span class="eyebrow"><b>5</b>شارك الأجر</span>
+    <span class="eyebrow"><b>💌</b>شارك الأجر</span>
     <h2>ادعُ من تحب إلى الموقع</h2>
     <p class="lead">«مَن دَلَّ على خيرٍ فله مثلُ أجرِ فاعله». أرسل الموقع إلى أهلك وأصدقائك وزملائك، وإلى مجموعات المدرسة والحيّ والعائلة.</p>
   </div>
@@ -693,11 +788,13 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
   </form></div></details>
   <div class="vol"><h3>هل أنت قارئ متقن؟</h3><p>نرحّب بالقرّاء المتطوعين لتسجيل السور بأصواتهم. أرسل تلاوة قصيرة للتقييم، ونتواصل معك بعد اعتمادها.</p><span class="btn o" aria-disabled="true">قريباً إن شاء الله</span></div>
 </div></section>
+</div>
+</main>
 
 <footer class="band"><div class="in">
   <div class="about"><a class="logo" href="./"><span class="nm"></span></a><p id="nmTag" style="margin-top:6px"></p></div>
   <div><h4>تعلّم</h4><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#understand">افهم</a><a href="hifz.html#review">راجع</a></div>
-  <div><h4>للعائلة</h4><a href="account.html#parent">لوليّ الأمر</a><a href="account.html">حسابي</a><a href="#today">تحدّي اليوم</a></div>
+  <div><h4>للعائلة</h4><a href="account.html#parent">لوليّ الأمر</a><a href="account.html">حسابي</a><a href="#home">تحدّي اليوم</a></div>
   <div><h4>عن الموقع</h4><a href="#ideas">تواصل معنا</a><a href="#share">شارك الموقع</a><a href="#ideas">اقترح فكرة</a></div>
   <div class="legal">النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد. <span id="dom"></span></div>
 </div></footer>
@@ -861,22 +958,41 @@ function kids(){
 }
 /* ===== «ابدأ باسمك»: أسماء على هذا الجهاز بلا بريد ولا بيانات شخصية =====
    كل اسم ملف مستقل: تقدّمه في hifz-proto-v1:<id>، والنشط في qa-profile كبقية الملفات. */
-const AV=[["🌴","نخلة"],["🌙","هلال"],["📖","كتاب"],["🐦","طائر"],["⭐","نجمة"],["☀️","شمس"],["🌸","زهرة"],["🐟","سمكة"],["🐪","جمل"],["🌳","شجرة"],["🦋","فراشة"],["🐢","سلحفاة"]];
+const AV=[["📖","مصحف"],["🕌","مسجد"],["🌙","هلال"],["⭐","نجمة"],["💡","نور"],["✏️","قلم"],["🎧","أستمع"],["🌴","نخلة"],["🌱","نبتة"],["🌳","شجرة"],["🧭","هداية"],["🏆","فوز"]];
 const locals=()=>J('qa-locals',[]).filter(p=>p&&p.id&&p.name);
 const saveLocals=a=>ls.set('qa-locals',JSON.stringify(a));
 const active=()=>J('qa-profile',null);
 function use(p){if(p&&p.id)ls.set('qa-profile',JSON.stringify(p));else ls.del('qa-profile')}
-function addLocal(name,av,g){
+function addLocal(name,av,g,x){x=x||{};
   name=String(name||'').trim().replace(/\s+/g,' ').slice(0,30);if(!name)return null;
-  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',g:g=='b'||g=='g'?g:'',at:Date.now()};
+  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',g:g=='b'||g=='g'?g:'',age:+x.age||null,country:x.country||'',at:Date.now()};
   /* أول اسم على جهاز حفظ عليه صاحبه قبل الأسماء (ولا حساب فيه): يأخذ ذلك التقدّم، وتبقى نسخة احتياطية */
   if(!a.length&&!session()&&!(active()&&active().id)){const old=ls.get(progKey(''));if(old){ls.set(progKey(id),old);ls.set('hifz-proto-v1-before-names',old);ls.del(progKey(''))}}
-  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,g:p.g,local:1});return p}
+  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,g:p.g,age:p.age,local:1});
+  /* بيانات الملف تُحفظ مع التقدّم أيضاً، فتنتقل إلى الحساب بالدمج */
+  const S=J(progKey(id),{});S.g=p.g;S.prof={age:p.age,country:p.country};ls.set(progKey(id),JSON.stringify(S));return p}
+const SUR_JUZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+/* ما يحفظه من قبل: يُعلَّم محفوظاً وتوزَّع مراجعته على الأيام القادمة. يُرجع عدد الآيات */
+function setPrior(pid,pr){
+  const S=J(progKey(pid),{}),ay=S.ay=S.ay||{},t=today(),keys=[];
+  const all=[];SUR.forEach(([n,,c])=>{for(let i=1;i<=c;i++)all.push([n,i])});
+  const jz=all.map(([n,i])=>{let j=0;SUR_JUZ.forEach(([s,a],k)=>{if(n>s||(n==s&&i>=a))j=k+1});return j});
+  if(pr.k=='all')all.forEach(x=>keys.push(x));
+  else if(pr.k=='surahs'){const set=new Set(pr.s||[]);all.forEach(x=>{if(set.has(x[0]))keys.push(x)})}
+  else if(pr.k=='juz'){const n=Math.max(1,Math.min(30,+pr.n||1)),ok=j=>pr.d=='start'?j<=n:j>30-n;all.forEach((x,k)=>{if(ok(jz[k]))keys.push(x)})}
+  keys.forEach(([n,i],k)=>{const key=n+':'+i;if(!ay[key]||!ay[key].mem)ay[key]={mem:1,b:4,due:t+1+(n%14),prior:1}});
+  S.prof=Object.assign(S.prof||{},{prior:{k:pr.k,n:pr.n,d:pr.d,s:pr.s}});
+  ls.set(progKey(pid),JSON.stringify(S));return Object.values(ay).filter(x=>x.mem).length}
+/* خطة الحفظ والمراجعة: حفظ جديد (يستعمله المصحف goal) ومراجعة يومية */
+function planOf(pid){const S=J(progKey(pid),{});return{new:S.plan?S.plan.new:(S.goal||5),rev:(S.plan&&S.plan.rev)||0}}
+function savePlan(pid,pl){const S=J(progKey(pid),{}),ay=S.ay||{};if(+pl.new>0)S.goal=+pl.new;S.plan={new:+pl.new||0,rev:+pl.rev||0,at:Date.now()};
+  const nx=SUR.slice().reverse().find(([n,,c])=>{for(let i=1;i<=c;i++)if(!(ay[n+':'+i]&&ay[n+':'+i].mem))return true;return false});if(nx)S.surah=nx[0];
+  ls.set(progKey(pid),JSON.stringify(S))}
 function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
 function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
 /* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
 function who(){const ap=active(),s=session();
-  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',g:(l||ap).g||'',local:!!l}}
+  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',g:(l||ap).g||'',age:(l||ap).age||null,local:!!l}}
   if(s)return{pid:'',name:String(s.user.name||'').split(' ')[0],av:ls.get('qa-acct-av')||'⭐',g:ls.get('qa-acct-g')||(J(progKey(''),{}).g)||'',acct:true};
   return null}
 /* إضافة البريد لاحقاً: نتذكّر أي اسم يُنقل تقدّمه إلى الحساب، ويتمّ الدمج بعد الدخول (QA_CLOUD.sync) */
@@ -885,8 +1001,8 @@ function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));e
 const hafiz=W=>W&&W.g=='b'?'الحافظ':W&&W.g=='g'?'الحافظة':'';
 function setG(W,g){if(!W)return;if(W.local)editLocal(W.pid,{g});else if(W.acct){ls.set('qa-acct-g',g);const S=J(progKey(''),{});S.g=g;ls.set(progKey(''),JSON.stringify(S))}}
 const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
-return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,
-  name(){return NAMES[+(ls.get('nm2')||0)]||NAMES[0]||['الموقع','','']}};
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,setPrior,planOf,savePlan,
+  name(){return NAMES[0]||['اقرأ وارتقِ','','']}};
 })();
 
 </script>
@@ -957,8 +1073,12 @@ function drawSeed(W){
   $("#treeSvg").setAttribute("aria-label",`بذرة ${W.name}: تنبت حين تحفظ أول آية`);
   $("#treeKey").innerHTML=`<span style="flex-basis:100%;text-align:center">احفظ أول آية فتنبت شجرتك، وتنضج فيها ثمرة لكل سورة تتقنها من جزء عمّ.</span><a class="btn" href="hifz.html?s=${(P0.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||{n:114}).n}#learn">احفظ أول آية</a>`;
 }
-/* ===== «ابدأ باسمك»: خطوتان، الاسم ثم صورة من القائمة. يُحفظ على هذا الجهاز فوراً ===== */
+/* ===== التسجيل باسمك (بلا بريد): الاسم والجنس، ثم العمر والبلد، ثم ما تحفظه، ثم صورتك، ثم خطة مقترحة =====
+   يُحفظ على هذا الجهاز فوراً، ويُنقل إلى حساب بالبريد لاحقاً بالدمج. */
 const WD=$("#whoDlg");
+const COUNTRIES=["الإمارات","السعودية","الكويت","قطر","البحرين","عُمان","اليمن","العراق","سوريا","الأردن","فلسطين","لبنان","مصر","السودان","ليبيا","تونس","الجزائر","المغرب","موريتانيا","الصومال","جيبوتي","جزر القمر","تركيا","ماليزيا","إندونيسيا","باكستان","المملكة المتحدة","ألمانيا","فرنسا","الولايات المتحدة","كندا","أستراليا","بلد آخر"];
+let R={};   // بيانات التسجيل الجارية
+const dots=n=>`<div class="wdots" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
 function whoList(){
   const W=QA.who(),L=QA.locals(),tiles=[];
   if(SES)tiles.push({pid:"",name:SES.user.name.split(" ")[0],av:QA.ls.get("qa-acct-av")||"⭐",note:"حسابي"});
@@ -967,49 +1087,126 @@ function whoList(){
   const cur=W?W.pid:null;
   return `<h2>من يحفظ الآن؟</h2><p class="wsub">اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.</p>
   <div class="wtiles">${tiles.map(x=>{const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${x.av}</span><b>${QA.esc(x.name)}</b><small>${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
-  <button class="wt add" data-step="name"><span class="av">＋</span><b>اسم جديد</b><small>لأخ أو أخت أو صديق</small></button></div>
-  <p class="wfoot">الأسماء والتقدّم محفوظة على هذا الجهاز فقط. <a href="account.html#names">تعديل الأسماء أو حفظها في حساب</a></p>`}
-function whoName(){return `<h2>ما اسمك؟</h2><p class="wsub">اكتب اسمك الأول أو لقباً تحبه.</p>
-  <form id="wName"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: سارة" aria-label="الاسم">
-  <div class="wg" role="radiogroup" aria-label="ولد أم بنت"><button type="button" data-g="b" aria-pressed="${wG=="b"}">ولد</button><button type="button" data-g="g" aria-pressed="${wG=="g"}">بنت</button></div>
+  <button class="wt add" data-step="name"><span class="av">＋</span><b>تسجيل جديد</b><small>لك أو لأخ أو أخت</small></button></div>
+  <p class="wfoot">${SES?"":`لديك حساب بالبريد؟ <a href="account.html#login">ادخل إليه</a> · `}<a href="account.html#names">إدارة الأسماء</a></p>`}
+function stName(){return `${dots(1)}<h2>ما اسمك؟</h2><p class="wsub">اكتب اسمك الأول أو لقباً تحبه.</p>
+  <form id="wF"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: أحمد" aria-label="الاسم" value="${QA.esc(R.name||"")}">
+  <div class="wg" role="radiogroup" aria-label="ولد أم بنت"><button type="button" data-g="b" aria-pressed="${R.g=="b"}">ولد</button><button type="button" data-g="g" aria-pressed="${R.g=="g"}">بنت</button></div>
   <p class="werr" id="wErr" role="alert"></p>
   <div class="wacts"><button class="btn" type="submit">التالي</button>${QA.locals().length||SES?`<button class="btn o" type="button" data-step="list">رجوع</button>`:""}</div></form>
-  <p class="wfoot">لا نطلب بريداً ولا صورة حقيقية. يُحفظ اسمك على هذا الجهاز فقط.</p>`}
-function whoAv(name){return `<h2>اختر صورتك يا ${QA.esc(name)}</h2><p class="wsub">اضغط الصورة التي تحبها.</p>
+  <p class="wfoot">لا نطلب بريداً ولا صورة حقيقية. يُحفظ كل شيء على هذا الجهاز.</p>`}
+function stAbout(){const ages=[5,6,7,8,9,10,11,12,13,14,15,16,17,18];return `${dots(2)}<h2>كم عمرك يا ${QA.esc(R.name)}؟</h2><p class="wsub">نختار به الشرح المناسب وخطة الحفظ.</p>
+  <form id="wF"><div class="wages" role="radiogroup" aria-label="العمر">${ages.map(a=>`<button type="button" data-age2="${a}" aria-pressed="${R.age==a}">${a==18?"18+":a}</button>`).join("")}</div>
+  <label class="wlab">من أي بلد؟<select id="wCountry"><option value="">اختر البلد</option>${COUNTRIES.map(c=>`<option ${R.country==c?"selected":""}>${c}</option>`).join("")}</select></label>
+  <p class="werr" id="wErr" role="alert"></p>
+  <div class="wacts"><button class="btn" type="submit">التالي</button><button class="btn o" type="button" data-step="name">رجوع</button></div></form>`}
+function stPrior(){const p=R.prior||{k:"none"};return `${dots(3)}<h2>ماذا تحفظ من القرآن؟</h2><p class="wsub">نضعه في شجرتك ومراجعتك، ونبدأ الحفظ الجديد بعده.</p>
+  <form id="wF"><div class="wopts">${[["none","لم أبدأ بعد"],["surahs","سوراً متفرقة"],["juz","عدداً من الأجزاء"],["all","القرآن كاملاً، ما شاء الله"]].map(([k,n])=>`<button type="button" data-pk="${k}" aria-pressed="${p.k==k}">${n}</button>`).join("")}</div>
+  <div id="wPx"></div><p class="werr" id="wErr" role="alert"></p>
+  <div class="wacts"><button class="btn" type="submit">التالي</button><button class="btn o" type="button" data-step="about">رجوع</button></div></form>`}
+function priorExtra(){const p=R.prior||{k:"none"},x=$("#wPx");if(!x)return;
+  if(p.k=="surahs"){const set=new Set(p.s||[]);x.innerHTML=`<p class="wsub" style="margin:12px 0 6px">اضغط السور التي تحفظها:</p><div class="wsur">${QA.SUR.slice().reverse().map(([n,name])=>`<button type="button" data-sr="${n}" aria-pressed="${set.has(n)}">${name}</button>`).join("")}</div>`}
+  else if(p.k=="juz")x.innerHTML=`<div class="wjuz"><span>عدد الأجزاء:</span><span class="step-n"><button type="button" data-jz="-1">−</button><output id="wJn">${p.n||1}</output><button type="button" data-jz="1">+</button></span></div>
+    <div class="wopts sm"><button type="button" data-jd="end" aria-pressed="${p.d!="start"}">من آخر المصحف (عمّ، تبارك…)</button><button type="button" data-jd="start" aria-pressed="${p.d=="start"}">من أول المصحف (البقرة…)</button></div>`;
+  else x.innerHTML=""}
+function stAv(){return `${dots(4)}<h2>اختر صورتك يا ${QA.esc(R.name)}</h2><p class="wsub">اضغط الصورة التي تحبها.</p>
   <div class="wavs">${QA.AV.map(([e,n])=>`<button data-av="${e}" aria-label="${n}" title="${n}"><span>${e}</span><small>${n}</small></button>`).join("")}</div>
-  <div class="wacts"><button class="btn o" type="button" data-step="name">رجوع</button></div>`}
-let wNm="",wG="";
-function whoHi(W){const h=QA.hafiz(W);return `<div class="whi"><span class="av">${W.av}</span><h2>${h?`مرحباً ب${h} ${QA.esc(W.name)}`:`مرحباً يا ${QA.esc(W.name)}`}</h2>
-  <p>${W.g=="g"?"أنتِ الآن من حافظات القرآن بإذن الله. احفظي أول آية فتنبت شجرتك، وتكبر مع كل آية.":"أنت الآن من حفّاظ القرآن بإذن الله. احفظ أول آية فتنبت شجرتك، وتكبر مع كل آية."}</p>
-  <div class="wacts"><a class="btn" href="hifz.html?s=${(P0.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||{n:114}).n}#learn">${W.g=="g"?"هيّا نبدأ":"هيّا نبدأ"}</a><button class="btn o" type="button" data-close>لاحقاً</button></div></div>`}
+  <div class="wacts"><button class="btn o" type="button" data-step="prior">رجوع</button></div>`}
+/* الخطة المقترحة بحسب العمر وما يحفظه */
+function proposePlan(age,priorN){
+  const nw=age<=7?2:age<=10?3:age<=13?5:age<=17?7:10;
+  const rev=priorN?Math.max(5,Math.min(300,Math.round(priorN/(age<=10?60:30)))):0;
+  return{new:priorN>=6236?0:nw,rev}}
+function planHtml(W,P,pl,first){const h=QA.hafiz(W),full=P.mem>=6236;
+  const next=P.surahs.slice().reverse().find(s=>s.m<s.c);
+  const days=pl.rev&&P.mem?Math.ceil(P.mem/pl.rev):0;
+  return `${first?`<div class="whi"><span class="av">${W.av}</span><h2>${h?`مرحباً ب${h} ${QA.esc(W.name)}`:`مرحباً يا ${QA.esc(W.name)}`}</h2><p>${W.g=="g"?"أنتِ الآن من حافظات القرآن بإذن الله. هذه خطة اقترحناها لكِ، ويمكنكِ تعديلها.":"أنت الآن من حفّاظ القرآن بإذن الله. هذه خطة اقترحناها لك، ويمكنك تعديلها."}</p></div>`:`<h3>خطتي</h3>`}
+  <div class="plan">
+    ${full?`<div class="plan-row"><div><b>الحفظ الجديد</b><small>${W.g=="g"?"أتممتِ حفظ القرآن، فخطتكِ":"أتممتَ حفظ القرآن، فخطتك"} مراجعة وتثبيت.</small></div></div>`:
+    `<div class="plan-row"><div><b>حفظ جديد كل يوم</b><small>${next?`تبدأ من سورة ${next.name}`:""}</small></div><span class="step-n"><button type="button" data-pn="-1" aria-label="أقل">−</button><output class="pNew">${pl.new}</output><button type="button" data-pn="1" aria-label="أكثر">+</button></span></div>`}
+    <div class="plan-row"><div><b>مراجعة كل يوم</b><small>${P.mem?(pl.rev?`آيات من محفوظك، فتراجعه كله كل ${QA.count(days,["يوم","يومين","أيام","يوماً"])} تقريباً، مع ما يحين موعده`:"ما يحين موعده من محفوظك"):"تبدأ بعد أول حفظ، وتأتيك الآيات في وقتها"}</small></div>${P.mem?`<span class="step-n"><button type="button" data-pr="-1" aria-label="أقل">−</button><output class="pRev">${pl.rev}</output><button type="button" data-pr="1" aria-label="أكثر">+</button></span>`:""}</div>
+  </div>
+  <div class="wacts"${first?' style="justify-content:center"':""}><button class="btn" type="button" data-plan-ok>${first?"اعتمد خطتي وابدأ":"احفظ الخطة"}</button>${first?`<button class="btn o" type="button" data-close>لاحقاً</button>`:""}</div><p class="werr pMsg" role="status"></p>`}
+const NEWS=[1,2,3,5,7,10,15],REVS=[0,5,10,20,30,50,100,150,200,300];
+function stepIn(arr,v,d){let i=arr.indexOf(v);if(i<0)i=arr.findIndex(x=>x>=v);if(i<0)i=arr.length-1;return arr[Math.max(0,Math.min(arr.length-1,i+d))]}
+function wirePlan(box,first){
+  box.onclick=e=>{
+    const a=e.target.closest("[data-pn]");if(a){const o=box.querySelector(".pNew");o.textContent=stepIn(NEWS,+o.textContent,+a.dataset.pn);return}
+    const b=e.target.closest("[data-pr]");if(b){const o=box.querySelector(".pRev");o.textContent=stepIn(REVS,+o.textContent,+b.dataset.pr);return}
+    if(e.target.closest("[data-plan-ok]")){const W=QA.who();if(!W)return;
+      const nw=+(box.querySelector(".pNew")?.textContent||0),rv=+(box.querySelector(".pRev")?.textContent||0);
+      QA.savePlan(W.pid,{new:nw,rev:rv});
+      if(first){const P=QA.prog(W.pid),nx=P.surahs.slice().reverse().find(s=>s.m<s.c);location.href=`hifz.html?s=${nx?nx.n:114}#${nx?"learn":"review"}`}
+      else{homeRefresh();const m=$("#planCard .pMsg");if(m)m.textContent="حُفظت خطتك."}}
+  }}
 function whoShow(step){
   const b=$("#whoBody");step=step||(QA.locals().length||SES?"list":"name");
-  b.innerHTML=step=="list"?whoList():step=="av"?whoAv(wNm):step=="hi"?whoHi(QA.who()):whoName();
-  if(step=="name"){const i=$("#wIn");i.value=wNm;setTimeout(()=>i.focus(),50);
-    $$(".wg [data-g]").forEach(x=>x.onclick=()=>{wG=x.dataset.g;$$(".wg [data-g]").forEach(y=>y.setAttribute("aria-pressed",y==x));$("#wErr").textContent=""});
-    $("#wName").onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){$("#wErr").textContent="اكتب اسمك أولاً.";i.focus();return}if(!wG){$("#wErr").textContent="اختر: ولد أم بنت.";return}wNm=v;whoShow("av")}}
+  b.innerHTML=step=="list"?whoList():step=="about"?stAbout():step=="prior"?stPrior():step=="av"?stAv():step=="plan"?"":stName();
+  if(step=="plan"){const W=QA.who(),P=QA.prog(W.pid);b.innerHTML=planHtml(W,P,QA.planOf(W.pid),true);wirePlan(b,true)}
+  const err=m=>{$("#wErr").textContent=m};
+  if(step=="name"){const i=$("#wIn");setTimeout(()=>i.focus(),50);
+    $$(".wg [data-g]").forEach(x=>x.onclick=()=>{R.g=x.dataset.g;$$(".wg [data-g]").forEach(y=>y.setAttribute("aria-pressed",y==x));err("")});
+    $("#wF").onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){err("اكتب اسمك أولاً.");i.focus();return}if(!R.g){err("اختر: ولد أم بنت.");return}R.name=v;whoShow("about")}}
+  if(step=="about"){
+    $$("[data-age2]").forEach(x=>x.onclick=()=>{R.age=+x.dataset.age2;$$("[data-age2]").forEach(y=>y.setAttribute("aria-pressed",y==x));err("")});
+    $("#wCountry").onchange=e=>{R.country=e.target.value;err("")};
+    $("#wF").onsubmit=e=>{e.preventDefault();R.country=$("#wCountry").value;if(!R.age){err("اختر عمرك.");return}if(!R.country){err("اختر بلدك.");return}whoShow("prior")}}
+  if(step=="prior"){R.prior=R.prior||{k:"none"};priorExtra();
+    $("#wF").onclick=e=>{const p=R.prior;
+      const k=e.target.closest("[data-pk]");if(k){R.prior={k:k.dataset.pk,n:p.n||1,d:p.d||"end",s:p.s||[]};$$("[data-pk]").forEach(y=>y.setAttribute("aria-pressed",y==k));priorExtra();err("");return}
+      const s=e.target.closest("[data-sr]");if(s){const n=+s.dataset.sr,set=new Set(p.s||[]);set.has(n)?set.delete(n):set.add(n);p.s=[...set];s.setAttribute("aria-pressed",set.has(n));return}
+      const j=e.target.closest("[data-jz]");if(j){p.n=Math.max(1,Math.min(29,(p.n||1)+ +j.dataset.jz));$("#wJn").textContent=p.n;return}
+      const d=e.target.closest("[data-jd]");if(d){p.d=d.dataset.jd;$$("[data-jd]").forEach(y=>y.setAttribute("aria-pressed",y==d));return}};
+    $("#wF").onsubmit=e=>{e.preventDefault();if(R.prior.k=="surahs"&&!(R.prior.s||[]).length){err("اضغط السور التي تحفظها، أو اختر «لم أبدأ بعد».");return}whoShow("av")}}
   if(!WD.open)WD.showModal();
+  b.scrollTop=0;
 }
-function whoOpen(step){wNm="";wG="";whoShow(step)}
+function whoOpen(step){R={};whoShow(step)}
 WD.addEventListener("click",e=>{
-  if(e.target==WD||e.target.closest("[data-close]"))return WD.close();
+  if(e.target==WD||e.target.closest("[data-close]")){WD.close();return}
   const s=e.target.closest("[data-step]");if(s)return whoShow(s.dataset.step);
-  const a=e.target.closest("[data-av]");if(a){QA.addLocal(wNm,a.dataset.av,wG);homeRefresh(true);whoShow("hi");return}
+  const a=e.target.closest("[data-av]");if(a){
+    const p=QA.addLocal(R.name,a.dataset.av,R.g,{age:R.age,country:R.country});
+    const n=QA.setPrior(p.id,R.prior||{k:"none"});
+    const pl=proposePlan(R.age||8,n);QA.savePlan(p.id,pl);
+    homeRefresh();whoShow("plan");return}
   const p=e.target.closest("[data-pick]");if(p){const id=p.dataset.pick;
-    if(!id)QA.use(null);else{const l=QA.locals().find(x=>x.id==id),k=QA.kids().find(x=>x.id==id);QA.use(l?{id,name:l.name,av:l.av,g:l.g,local:1}:{id,name:k.name,age:k.age})}
-    WD.close();homeRefresh(true)}
+    if(!id)QA.use(null);else{const l=QA.locals().find(x=>x.id==id),k=QA.kids().find(x=>x.id==id);QA.use(l?{id,name:l.name,av:l.av,g:l.g,age:l.age,local:1}:{id,name:k.name,age:k.age})}
+    WD.close();homeRefresh()}
 });
 document.addEventListener("click",e=>{if(e.target.closest("[data-who]")){e.preventDefault();whoOpen()}
   const s=e.target.closest("[data-setg]");if(s){QA.setG(QA.who(),s.dataset.setg);homeRefresh()}});
-/* يعيد رسم ما يتعلّق بصاحب الجهاز بعد اختيار اسم */
-function homeRefresh(hello){
+/* ===== التبويب: لكل أيقونة صفحتها ===== */
+function showView(h,scroll){
+  h=(h||"").replace(/^#/,"")||"home";let v=document.querySelector(`.view[data-v="${CSS.escape(h)}"]`);
+  if(!v){const el=document.getElementById(h);v=el&&el.closest(".view");if(!v)return false;
+    $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);el.scrollIntoView({block:"start"});return true}
+  $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);
+  if(scroll!==false)scrollTo({top:0,behavior:"instant"in document.documentElement.style?"instant":"auto"});
+  return true}
+function markTab(k){$$(".tabbar [data-tab]").forEach(a=>{if(a.dataset.tab==k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const c=document.querySelector(`.tabbar [data-tab="${k}"]`);if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest",inline:"nearest"})}
+addEventListener("hashchange",()=>showView(location.hash));
+/* يعيد رسم ما يتعلّق بصاحب الجهاز */
+function homeRefresh(){
   P0=QA.prog(QA.J('qa-profile',null)?.id||'');const W=QA.who();
   drawTree(P0);drawToday(P0);
+  /* الشجرة المصغّرة في الرئيسية */
+  $("#miniTree").innerHTML=$("#treeSvg").outerHTML.replace('id="treeSvg"','');$("#miniH").innerHTML=$("#treeH").hidden?"":$("#treeH").innerHTML;
   $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
-  const h=$("#hello");h.className=W?"hello":"noname";
-  if(!W)h.innerHTML=`<a href="hifz.html#learn">أو ابدأ دون اسم</a>`;
-  else h.innerHTML=`<span class="av" aria-hidden="true">${W.av}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}<button class="lnk" data-who>${QA.locals().length+(SES?1:0)>1?"تبديل":"لست "+QA.esc(W.name)+"؟"}</button>`;
-  const wb=$("#whoBtn");wb.hidden=!W;if(W){wb.textContent=W.av;wb.title=wb.ariaLabel="يحفظ الآن: "+W.name}
+  const h=$("#hello");h.className="hello";h.hidden=!W;
+  if(W)h.innerHTML=`<span class="av" aria-hidden="true">${W.av}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}`;
+  $("#regAv").textContent=W?W.av:"🔑";$("#regTx").textContent=W?(QA.hafiz(W)?QA.hafiz(W)+" ":"")+W.name:"التسجيل والدخول";
+  $("#regBtn").title=W?"تبديل الاسم أو تسجيل جديد":"سجّل باسمك أو ادخل";
+  /* خطتي في صفحة «احفظ» */
+  const pc=$("#planCard");
+  if(W){pc.innerHTML=planHtml(W,P0,QA.planOf(W.pid),false);wirePlan(pc,false)}
+  else pc.innerHTML=`<h3>خطتي</h3><p class="dsub">سجّل باسمك، فنقترح لك خطة حفظ ومراجعة تناسب عمرك وما تحفظه.</p><button class="btn" type="button" data-who>سجّل وابدأ</button>`;
+  /* المراجعة اليوم */
+  const t=QA.today(),ay=P0.S.ay||{};let near=0,far=0;for(const k in ay){const x=ay[k];if(x.b&&x.due<=t){if(x.b<=3)near++;else far++}}
+  const pl=W?QA.planOf(W.pid):{rev:0};
+  $("#revCard").innerHTML=`<h3>مراجعة اليوم</h3>${P0.mem?`<p class="rev-n">${near+far}</p><p class="dsub">آية حان موعد مراجعتها: ${QA.num(near)} قريبة و${QA.num(far)} بعيدة.${pl.rev?` وخطتك ${QA.num(pl.rev)} آية كل يوم.`:""}</p>`:`<p class="dsub">تبدأ المراجعة بعد أول آية تحفظها، وتأتيك كل آية في وقتها.</p>`}<p class="dsub" style="margin:0">من محفوظك ${QA.count(P0.mem,["آية واحدة","آيتان","آيات","آية"])}.</p>`;
+  if(W&&W.age&&typeof setAge=="function")try{setAge(W.age<10?"k":W.age<16?"t":"a")}catch(_){}
 }
 /* تحدّي اليوم: من تقدّم المتعلّم الفعلي */
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],DS=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
@@ -1075,6 +1272,7 @@ $("#iform").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!$("#iText
 function homeInit(){
   homeRefresh();drawReport();
   if(location.hash=="#who"){history.replaceState(null,"",location.pathname+location.search);whoOpen()}
+  else showView(location.hash,false);
   if(SES){$("#accBtn").textContent=SES.user.name.split(" ")[0];$("#accBtn").title="حسابي"}
   if(SES&&SES.user.role=="parent"){$("#parBtn").textContent="ملفات أبنائي";$("#parBtn").href="account.html#parent"}
   /* بعد الدخول: نجلب التقدّم من الحساب ونعيد الرسم إن تغيّر */
@@ -1247,9 +1445,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 function openFold(){const h=location.hash.slice(1);const d=h&&document.getElementById(h==="journal"?"jdet":h);if(d&&d.tagName==="DETAILS")d.open=true}
 addEventListener("hashchange",openFold);openFold();
 /* الأسماء */
-$("#nm").innerHTML=NAMES.map((n,i)=>`<option value="${i}">${n[0]}</option>`).join("");
-function setName(i){const n=NAMES[i]||NAMES[0];$("#nm").value=i;store.set("nm2",i);$$(".nm").forEach(e=>e.textContent=n[0]);$("#nmTag").textContent=n[2];$("#dom").textContent=`النطاق المقترح: ${n[1]}.com (لم يُتحقق من توفره بعد).`;document.title=n[0]+": احفظ القرآن وافهمه";setShare(n)}
-$("#nm").onchange=e=>setName(+e.target.value);
+function setName(i){const n=NAMES[i]||NAMES[0];store.set("nm2",0);$$(".nm").forEach(e=>e.textContent=n[0]);$("#nmTag").textContent=n[2];$("#dom").textContent=`النطاق المقترح: ${n[1]}.com (لم يُتحقق من توفره بعد).`;document.title=n[0]+": احفظ القرآن وافهمه";setShare(n)}
+
 /* ===== زاد اليوم، خريطة المواظبة، رحلتي (تعمل في المعاينة وفي الموقع) ===== */
 const HD={"ayd":[[2,255,"البقرة","ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةٞ وَلَا نَوۡمٞۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءٖ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ","الله الذي لا يستحق الألوهية والعبودية إلا هو، الحيُّ الذي له جميع معاني الحياة الكاملة كما يليق بجلاله، القائم على كل شيء، لا تأخذه سِنَة أي: نعاس، ولا نوم، كل ما في السماوات وما في الأرض ملك له، ولا يتجاسر أحد أن يشفع عنده إلا بإذنه، محيط علمه بجميع الكائنات ماضيها وحاضرها ومستقبلها، يعلم ما بين أيدي الخلائق من الأمور المستقبلة، وما خلفهم من الأمور الماضية، ولا يَطَّلعُ أحد من الخلق على شيء من علمه إلا بما أعلمه الله وأطلعه عليه. وسع كرسيه السماوات والأرض، والكرسي: هو موضع قدمي الرب -جل جلاله- ولا يعلم كيفيته إلا الله سبحانه، ولا يثقله سبحانه حفظهما، وهو العلي بذاته وصفاته على جميع مخلوقاته، الجامع لجميع صفات العظمة والكبرياء. وهذه الآية أعظم آية في القرآن، وتسمى: (آية الكرسي)."],[2,186,"البقرة","وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌۖ أُجِيبُ دَعۡوَةَ ٱلدَّاعِ إِذَا دَعَانِۖ فَلۡيَسۡتَجِيبُواْ لِي وَلۡيُؤۡمِنُواْ بِي لَعَلَّهُمۡ يَرۡشُدُونَ","وإذا سألك -أيها النبي- عبادي عني فقل لهم: إني قريب منهم، أُجيب دعوة الداعي إذا دعاني، فليطيعوني فيما أمرتهم به ونهيتهم عنه، وليؤمنوا بي، لعلهم يهتدون إلى مصالح دينهم ودنياهم. وفي هذه الآية إخبار منه سبحانه عن قربه من عباده، القرب اللائق بجلاله."],[2,152,"البقرة","فَٱذۡكُرُونِيٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِي وَلَا تَكۡفُرُونِ","أمر تعالى المؤمنين بذكره، ووعد عليه أفضل الجزاء، وهو الثناء في الملأ الأعلى على مَنْ ذكره، وخصوني -أيها المؤمنون- بالشكر قولا وعملا ولا تجحدوا نعمي عليكم."],[2,201,"البقرة","وَمِنۡهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ","ومن الناس فريق مؤمن يقول في دعائه: ربنا آتنا في الدنيا عافية ورزقًا وعلمًا نافعًا، وعملا صالحًا، وغير ذلك من أمور الدين والدنيا، وفي الآخرة الجنة، واصرف عنَّا عذاب النار. وهذا الدعاء من أجمع الأدعية، ولهذا كان أكثر دعاء النبي صلى الله عليه وسلم، كما ثبت في الصحيحين."],[2,286,"البقرة","لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ","دين الله يسر لا مشقة فيه، فلا يطلب الله مِن عباده ما لا يطيقونه، فمن فعل خيرًا نال خيرًا، ومن فعل شرّاً نال شرّاً. ربنا لا تعاقبنا إن نسينا شيئًا مما افترضته علينا، أو أخطأنا في فِعْل شيء نهيتنا عن فعله، ربَّنا ولا تكلفنا من الأعمال الشاقة ما كلفته مَن قبلنا من العصاة عقوبة لهم، ربنا ولا تُحَمِّلْنَا ما لا نستطيعه من التكاليف والمصائب، وامح ذنوبنا، واستر عيوبنا، وأحسن إلينا، أنت مالك أمرنا ومدبره، فانصرنا على مَن جحدوا دينك وأنكروا وحدانيتك، وكذَّبوا نبيك محمدًا صلى الله عليه وسلم، واجعل العاقبة لنا عليهم في الدنيا والآخرة."],[3,8,"آل عمران","رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ","ويقولون: يا ربنا لا تَصْرِف قلوبنا عن الإيمان بك بعد أن مننت علينا بالهداية لدينك، وامنحنا من فضلك رحمة واسعة، إنك أنت الوهاب: كثير الفضل والعطاء، تعطي مَن تشاء بغير حساب."],[3,103,"آل عمران","وَٱعۡتَصِمُواْ بِحَبۡلِ ٱللَّهِ جَمِيعٗا وَلَا تَفَرَّقُواْۚ وَٱذۡكُرُواْ نِعۡمَتَ ٱللَّهِ عَلَيۡكُمۡ إِذۡ كُنتُمۡ أَعۡدَآءٗ فَأَلَّفَ بَيۡنَ قُلُوبِكُمۡ فَأَصۡبَحۡتُم بِنِعۡمَتِهِۦٓ إِخۡوَٰنٗا وَكُنتُمۡ عَلَىٰ شَفَا حُفۡرَةٖ مِّنَ ٱلنَّارِ فَأَنقَذَكُم مِّنۡهَاۗ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمۡ ءَايَٰتِهِۦ لَعَلَّكُمۡ تَهۡتَدُونَ","وتمسَّكوا جميعًا بكتاب ربكم وهدي نبيكم، ولا تفعلوا ما يؤدي إلى فرقتكم. واذكروا نعمة جليلة أنعم الله بها عليكم: إذ كنتم -أيها المؤمنون- قبل الإسلام أعداء، فجمع الله قلوبكم على محبته ومحبة رسوله، وألقى في قلوبكم محبة بعضكم لبعض، فأصبحتم -بفضله- إخوانا متحابين، وكنتم على حافة نار جهنم، فهداكم الله بالإسلام ونجَّاكم من النار. وكما بيَّن الله لكم معالم الإيمان الصحيح فكذلك يبيِّن لكم كل ما فيه صلاحكم؛ لتهتدوا إلى سبيل الرشاد، وتسلكوها، فلا تضلوا عنها."],[3,139,"آل عمران","وَلَا تَهِنُواْ وَلَا تَحۡزَنُواْ وَأَنتُمُ ٱلۡأَعۡلَوۡنَ إِن كُنتُم مُّؤۡمِنِينَ","ولا تضْعُفوا -أيها المؤمنون- عن قتال عدوكم، ولا تحزنوا لما أصابكم في \"أُحد\"، وأنتم الغالبون والعاقبة لكم، إن كنتم مصدقين بالله ورسوله متَّبعين شرعه."],[7,23,"الأعراف","قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ","قال آدم وحواء: ربنا ظلمنا أنفسنا بالأكل من الشجرة، وإن لم تغفر لنا وترحمنا لنكونن ممن أضاعوا حظَّهم في دنياهم وأخراهم. (وهذه الكلمات هي التي تلقاها آدم من ربه، فدعا بها فتاب الله عليه)."],[11,88,"هود","قَالَ يَٰقَوۡمِ أَرَءَيۡتُمۡ إِن كُنتُ عَلَىٰ بَيِّنَةٖ مِّن رَّبِّي وَرَزَقَنِي مِنۡهُ رِزۡقًا حَسَنٗاۚ وَمَآ أُرِيدُ أَنۡ أُخَالِفَكُمۡ إِلَىٰ مَآ أَنۡهَىٰكُمۡ عَنۡهُۚ إِنۡ أُرِيدُ إِلَّا ٱلۡإِصۡلَٰحَ مَا ٱسۡتَطَعۡتُۚ وَمَا تَوۡفِيقِيٓ إِلَّا بِٱللَّهِۚ عَلَيۡهِ تَوَكَّلۡتُ وَإِلَيۡهِ أُنِيبُ","قال شعيب: يا قوم أرأيتم إن كنت على طريق واضح من ربي فيما أدعوكم إليه من إخلاص العبادة له، وفيما أنهاكم عنه من إفساد المال، ورزقني منه رزقًا واسعًا حلالا طيبًا؟ وما أريد أن أخالفكم فأرتكب أمرًا نهيتكم عنه، وما أريد فيما آمركم به وأنهاكم عنه إلا إصلاحكم قَدْر طاقتي واستطاعتي، وما توفيقي -في إصابة الحق ومحاولة إصلاحكم- إلا بالله، على الله وحده توكلت وإليه أرجع بالتوبة والإنابة."],[12,87,"يوسف","يَٰبَنِيَّ ٱذۡهَبُواْ فَتَحَسَّسُواْ مِن يُوسُفَ وَأَخِيهِ وَلَا تَاْيۡـَٔسُواْ مِن رَّوۡحِ ٱللَّهِۖ إِنَّهُۥ لَا يَاْيۡـَٔسُ مِن رَّوۡحِ ٱللَّهِ إِلَّا ٱلۡقَوۡمُ ٱلۡكَٰفِرُونَ","قال يعقوب: يا أبنائي عودوا إلى \"مصر\" فاستقصوا أخبار يوسف وأخيه، ولا تقطعوا رجاءكم من رحمة الله، إنه لا يقطع الرجاء من رحمة الله إلا الجاحدون لقدرته، الكافرون به."],[13,28,"الرعد","ٱلَّذِينَ ءَامَنُواْ وَتَطۡمَئِنُّ قُلُوبُهُم بِذِكۡرِ ٱللَّهِۗ أَلَا بِذِكۡرِ ٱللَّهِ تَطۡمَئِنُّ ٱلۡقُلُوبُ","ويهدي الذين تسكن قلوبهم بتوحيد الله وذكره فتطمئن، ألا بطاعة الله وذكره وثوابه تسكن القلوب وتستأنس."],[14,7,"ابراهيم","وَإِذۡ تَأَذَّنَ رَبُّكُمۡ لَئِن شَكَرۡتُمۡ لَأَزِيدَنَّكُمۡۖ وَلَئِن كَفَرۡتُمۡ إِنَّ عَذَابِي لَشَدِيدٞ","وقال لهم موسى: واذكروا حين أعلم ربكم إعلامًا مؤكَّدًا: لئن شكرتموه على نعمه ليزيدنكم من فضله، ولئن جحدتم نعمة الله ليعذبنَّكم عذابًا شديدًا."],[14,24,"ابراهيم","أَلَمۡ تَرَ كَيۡفَ ضَرَبَ ٱللَّهُ مَثَلٗا كَلِمَةٗ طَيِّبَةٗ كَشَجَرَةٖ طَيِّبَةٍ أَصۡلُهَا ثَابِتٞ وَفَرۡعُهَا فِي ٱلسَّمَآءِ","ألم تعلم -أيها الرسول- كيف ضرب الله مثلا لكلمة التوحيد (لا إله إلا الله) بشجرة عظيمة، وهي النخلة، أصلها متمكن في الأرض، وأعلاها مرتفع علوًّا نحو السماء؟"],[16,18,"النحل","وَإِن تَعُدُّواْ نِعۡمَةَ ٱللَّهِ لَا تُحۡصُوهَآۗ إِنَّ ٱللَّهَ لَغَفُورٞ رَّحِيمٞ","وإن تحاولوا حَصْرَ نِعَم الله عليكم لا تَفُوا بحَصْرها؛ لكثرتها وتنوعها. إن الله لَغفور لكم رحيم بكم؛ إذ يتجاوز عن تقصيركم في أداء شكر النعم، ولا يقطعها عنكم لتفريطكم، ولا يعاجلكم بالعقوبة."],[16,97,"النحل","مَنۡ عَمِلَ صَٰلِحٗا مِّن ذَكَرٍ أَوۡ أُنثَىٰ وَهُوَ مُؤۡمِنٞ فَلَنُحۡيِيَنَّهُۥ حَيَوٰةٗ طَيِّبَةٗۖ وَلَنَجۡزِيَنَّهُمۡ أَجۡرَهُم بِأَحۡسَنِ مَا كَانُواْ يَعۡمَلُونَ","مَن عمل عملا صالحًا ذكرًا كان أم أنثى، وهو مؤمن بالله ورسوله، فلنحيينه في الدنيا حياة سعيدة مطمئنة، ولو كان قليل المال، ولنجزينَّهم في الآخرة ثوابهم بأحسن ما عملوا في الدنيا."],[17,9,"الإسراء","إِنَّ هَٰذَا ٱلۡقُرۡءَانَ يَهۡدِي لِلَّتِي هِيَ أَقۡوَمُ وَيُبَشِّرُ ٱلۡمُؤۡمِنِينَ ٱلَّذِينَ يَعۡمَلُونَ ٱلصَّـٰلِحَٰتِ أَنَّ لَهُمۡ أَجۡرٗا كَبِيرٗا","إن هذا القرآن الذي أنزلناه على عبدنا محمد يرشد الناس إلى أحسن الطرق، وهي ملة الإسلام، ويبشر المؤمنين الذين يعملون بما أمرهم الله به، وينتهون عمَّا نهاهم عنه، بأن لهم ثوابًا عظيمًا، وأن الذين لا يصدقون بالدار الآخرة وما فيها من الجزاء أعددنا لهم عذابًا موجعًا في النار."],[17,23,"الإسراء","۞وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ إِمَّا يَبۡلُغَنَّ عِندَكَ ٱلۡكِبَرَ أَحَدُهُمَآ أَوۡ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا","وأَمَر ربك -أيها الإنسان- وألزم وأوجب أن يفرد سبحانه وتعالى وحده بالعبادة، وأمر بالإحسان إلى الأب والأم، وبخاصة حالةُ الشيخوخة، فلا تضجر ولا تستثقل شيئًا تراه من أحدهما أو منهما، ولا تسمعهما قولا سيئًا، حتى ولا التأفيف الذي هو أدنى مراتب القول السيئ، ولا يصدر منك إليهما فعل قبيح، ولكن ارفق بهما، وقل لهما -دائما- قولا لينًا لطيفًا."],[18,10,"الكهف","إِذۡ أَوَى ٱلۡفِتۡيَةُ إِلَى ٱلۡكَهۡفِ فَقَالُواْ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةٗ وَهَيِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدٗا","اذكر -أيها الرسول- حين لجأ الشبَّان المؤمنون إلى الكهف؛ خشية من فتنة قومهم لهم، وإرغامهم على عبادة الأصنام، فقالوا: ربنا أعطنا مِن عندك رحمة، تثبتنا بها، وتحفظنا من الشر، ويسِّر لنا الطريق الصواب الذي يوصلنا إلى العمل الذي تحب، فنكون راشدين غير ضالين."],[20,114,"طه","فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا","فتنزَّه الله - سبحانه - وارتفع، وتقدَّس عن كل نقص، الملك الذي قهر سلطانه كل ملك وجبار، المتصرف بكل شيء، الذي هو حق، ووعده حق، ووعيده حق، وكل شيء منه حق. ولا تعجل - أيها الرسول - بمسابقة جبريل في تَلَقِّي القرآن قبل أن يَفْرَغ منه، وقل: ربِّ زدني علمًا إلى ما علمتني."],[21,87,"الأنبياء","وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبٗا فَظَنَّ أَن لَّن نَّقۡدِرَ عَلَيۡهِ فَنَادَىٰ فِي ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبۡحَٰنَكَ إِنِّي كُنتُ مِنَ ٱلظَّـٰلِمِينَ","واذكر قصة صاحب الحوت، وهو يونس بن مَتَّى عليه السلام، أرسله الله إلى قومه فدعاهم فلم يؤمنوا، فتوعَّدهم بالعذاب فلم ينيبوا، ولم يصبر عليهم كما أمره الله، وخرج مِن بينهم غاضبًا عليهم، ضائقًا صدره بعصيانهم، وظن أن الله لن يضيِّق عليه ويؤاخذه بهذه المخالفة، فابتلاه الله بشدة الضيق والحبس، والتقمه الحوت في البحر، فنادى ربه في ظلمات الليل والبحر وبطن الحوت تائبًا معترفًا بظلمه؛ لتركه الصبر على قومه، قائلا: لا إله إلا أنت سبحانك، إني كنت من الظالمين."],[23,1,"المؤمنون","قَدۡ أَفۡلَحَ ٱلۡمُؤۡمِنُونَ","قد فاز المصدِّقون بالله وبرسوله العاملون بشرعه."],[25,63,"الفرقان","وَعِبَادُ ٱلرَّحۡمَٰنِ ٱلَّذِينَ يَمۡشُونَ عَلَى ٱلۡأَرۡضِ هَوۡنٗا وَإِذَا خَاطَبَهُمُ ٱلۡجَٰهِلُونَ قَالُواْ سَلَٰمٗا","وعباد الرحمن الصالحون يمشون على الأرض بسكينة متواضعين، وإذا خاطبهم الجهلة السفهاء بالأذى أجابوهم بالمعروف من القول، وخاطبوهم خطابًا يَسْلَمون فيه من الإثم، ومن مقابلة الجاهل بجهله."],[28,24,"القصص","فَسَقَىٰ لَهُمَا ثُمَّ تَوَلَّىٰٓ إِلَى ٱلظِّلِّ فَقَالَ رَبِّ إِنِّي لِمَآ أَنزَلۡتَ إِلَيَّ مِنۡ خَيۡرٖ فَقِيرٞ","فسقى موسى للمرأتين ماشيتهما، ثم تولى إلى ظل شجرة فاستظلَّ بها وقال: رب إني مفتقر إلى ما تسوقه إليَّ مِن أي خير كان، كالطعام. وكان قد اشتد به الجوع."],[29,69,"العنكبوت","وَٱلَّذِينَ جَٰهَدُواْ فِينَا لَنَهۡدِيَنَّهُمۡ سُبُلَنَاۚ وَإِنَّ ٱللَّهَ لَمَعَ ٱلۡمُحۡسِنِينَ","والمؤمنون الذين جاهدوا أعداء الله، والنفس، والشيطان، وصبروا على الفتن والأذى في سبيل الله، سيهديهم الله سبل الخير، ويثبتهم على الصراط المستقيم، ومَن هذه صفته فهو محسن إلى نفسه وإلى غيره. وإن الله سبحانه وتعالى لمع مَن أحسن مِن خَلْقِه بالنصرة والتأييد والحفظ والهداية."],[31,17,"لقمان","يَٰبُنَيَّ أَقِمِ ٱلصَّلَوٰةَ وَأۡمُرۡ بِٱلۡمَعۡرُوفِ وَٱنۡهَ عَنِ ٱلۡمُنكَرِ وَٱصۡبِرۡ عَلَىٰ مَآ أَصَابَكَۖ إِنَّ ذَٰلِكَ مِنۡ عَزۡمِ ٱلۡأُمُورِ","يا بنيَّ أقم الصلاة تامة بأركانها وشروطها وواجباتها، وأْمر بالمعروف، وانْه عن المنكر بلطفٍ ولينٍ وحكمة بحسب جهدك، وتحمَّل ما يصيبك من الأذى مقابل أمرك بالمعروف ونهيك عن المنكر، واعلم أن هذه الوصايا مما أمر الله به من الأمور التي ينبغي الحرص عليها."],[33,41,"الأحزاب","يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا","يا أيها الذين صَدَّقوا الله ورسوله وعملوا بشرعه، اذكروا الله بقلوبكم وألسنتكم وجوارحكم ذِكْرًا كثيرًا، واشغلوا أوقاتكم بذكر الله تعالى عند الصباح والمساء، وأدبار الصلوات المفروضات، وعند العوارض والأسباب، فإن ذلك عبادة مشروعة، تدعو إلى محبة الله، وكف اللسان عن الآثام، وتعين على كل خير."],[39,53,"الزمر","۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ","قل -أيها الرسول- لعبادي الذين تمادَوا في المعاصي، وأسرفوا على أنفسهم بإتيان ما تدعوهم إليه نفوسهم من الذنوب: لا تَيْئسوا من رحمة الله؛ لكثرة ذنوبكم، إن الله يغفر الذنوب جميعًا لمن تاب منها ورجع عنها مهما كانت، إنه هو الغفور لذنوب التائبين من عباده، الرحيم بهم."],[40,60,"غافر","وَقَالَ رَبُّكُمُ ٱدۡعُونِيٓ أَسۡتَجِبۡ لَكُمۡۚ إِنَّ ٱلَّذِينَ يَسۡتَكۡبِرُونَ عَنۡ عِبَادَتِي سَيَدۡخُلُونَ جَهَنَّمَ دَاخِرِينَ","وقال ربكم- أيها العباد-: ادعوني وحدي وخصُّوني بالعبادة أستجب لكم، إن الذين يتكبرون عن إفرادي بالعبودية والألوهية، سيدخلون جهنم صاغرين حقيرين."],[41,34,"فصلت","وَلَا تَسۡتَوِي ٱلۡحَسَنَةُ وَلَا ٱلسَّيِّئَةُۚ ٱدۡفَعۡ بِٱلَّتِي هِيَ أَحۡسَنُ فَإِذَا ٱلَّذِي بَيۡنَكَ وَبَيۡنَهُۥ عَدَٰوَةٞ كَأَنَّهُۥ وَلِيٌّ حَمِيمٞ","ولا تستوي حسنة الذين آمنوا بالله، واستقاموا على شرعه، وأحسنوا إلى خلقه، وسيئة الذين كفروا به وخالفوا أمره، وأساؤوا إلى خلقه. ادفع بعفوك وحلمك وإحسانك مَن أساء إليك، وقابل إساءته لك بالإحسان إليه، فبذلك يصير المسيء إليك الذي بينك وبينه عداوة كأنه قريب لك شفيق عليك. وما يُوفَّق لهذه الخصلة الحميدة إلا الذين صبروا أنفسهم على ما تكره، وأجبروها على ما يحبه الله، وما يُوفَّق لها إلا ذو نصيب وافر من السعادة في الدنيا والآخرة."],[47,7,"محمد","يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِن تَنصُرُواْ ٱللَّهَ يَنصُرۡكُمۡ وَيُثَبِّتۡ أَقۡدَامَكُمۡ","يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، إن تنصروا دين الله بالجهاد في سبيله، والحكم بكتابه، وامتثال أوامره، واجتناب نواهيه، ينصركم الله على أعدائكم، ويثبت أقدامكم عند القتال."],[49,13,"الحجرات","يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ","يا أيها الناس إنَّا خلقناكم من أب واحد هو آدم، وأُم واحدة هي حواء، فلا تفاضل بينكم في النسب، وجعلناكم بالتناسل شعوبًا وقبائل متعددة؛ ليعرف بعضكم بعضًا، إن أكرمكم عند الله أشدكم اتقاءً له. إن الله عليم بالمتقين، خبير بهم."],[50,16,"ق","وَلَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ وَنَعۡلَمُ مَا تُوَسۡوِسُ بِهِۦ نَفۡسُهُۥۖ وَنَحۡنُ أَقۡرَبُ إِلَيۡهِ مِنۡ حَبۡلِ ٱلۡوَرِيدِ","ولقد خلقنا الإنسان، ونعلم ما تُحَدِّث به نفسه، ونحن أقرب إليه من حبل الوريد (وهو عِرْق في العنق متصل بالقلب)."],[55,13,"الرحمن","فَبِأَيِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","فبأي نِعَم ربكما الدينية والدنيوية- يا معشر الجن والإنس- تكذِّبان؟ وما أحسن جواب الجن حين تلا عليهم النبي صلى الله عليه وسلم هذه السورة، فكلما مر بهذه الآية، قالوا: \"ولا بشيء من آلائك ربَّنا نكذب، فلك الحمد\"، وهكذا ينبغي للعبد إذا تليت عليه نعم الله وآلاؤه، أن يُقرَّ بها، ويشكر الله ويحمده عليها."],[57,4,"الحديد","هُوَ ٱلَّذِي خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ فِي سِتَّةِ أَيَّامٖ ثُمَّ ٱسۡتَوَىٰ عَلَى ٱلۡعَرۡشِۖ يَعۡلَمُ مَا يَلِجُ فِي ٱلۡأَرۡضِ وَمَا يَخۡرُجُ مِنۡهَا وَمَا يَنزِلُ مِنَ ٱلسَّمَآءِ وَمَا يَعۡرُجُ فِيهَاۖ وَهُوَ مَعَكُمۡ أَيۡنَ مَا كُنتُمۡۚ وَٱللَّهُ بِمَا تَعۡمَلُونَ بَصِيرٞ","هو الذي خلق السموات والأرض وما بينهما في ستة أيام، ثم استوى -أي علا وارتفع- على عرشه فوق جميع خلقه استواء يليق بجلاله، يعلم ما يدخل في الأرض من حب ومطر وغير ذلك، وما يخرج منها من نبات وزرع وثمار، وما ينزل من السماء من مطر وغيره، وما يعرج فيها من الملائكة والأعمال، وهو سبحانه معكم بعلمه أينما كنتم، والله بصير بأعمالكم التي تعملونها، وسيجازيكم عليها."],[59,18,"الحشر","يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَلۡتَنظُرۡ نَفۡسٞ مَّا قَدَّمَتۡ لِغَدٖۖ وَٱتَّقُواْ ٱللَّهَۚ إِنَّ ٱللَّهَ خَبِيرُۢ بِمَا تَعۡمَلُونَ","يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، خافوا الله، واحذروا عقابه بفعل ما أمركم به وترك ما نهاكم عنه، ولتتدبر كل نفس ما قدمت من الأعمال ليوم القيامة، وخافوا الله في كل ما تأتون وما تَذَرون، إن الله سبحانه خبير بما تعملون، لا يخفى عليه شيء من أعمالكم، وهو مجازيكم عليها."],[64,16,"التغابن","فَٱتَّقُواْ ٱللَّهَ مَا ٱسۡتَطَعۡتُمۡ وَٱسۡمَعُواْ وَأَطِيعُواْ وَأَنفِقُواْ خَيۡرٗا لِّأَنفُسِكُمۡۗ وَمَن يُوقَ شُحَّ نَفۡسِهِۦ فَأُوْلَـٰٓئِكَ هُمُ ٱلۡمُفۡلِحُونَ","فابذلوا- أيها المؤمنون- في تقوى الله جهدكم وطاقتكم، واسمعوا لرسول الله صلى الله عليه وسلم سماع تدبُّر وتفكر، وأطيعوا أوامره واجتنبوا نواهيه، وأنفقوا مما رزقكم الله يكن خيرًا لكم. ومن سَلِم من البخل ومَنْعِ الفضل من المال، فأولئك هم الظافرون بكل خير، الفائزون بكل مطلب."],[65,3,"الطلاق","وَيَرۡزُقۡهُ مِنۡ حَيۡثُ لَا يَحۡتَسِبُۚ وَمَن يَتَوَكَّلۡ عَلَى ٱللَّهِ فَهُوَ حَسۡبُهُۥٓۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمۡرِهِۦۚ قَدۡ جَعَلَ ٱللَّهُ لِكُلِّ شَيۡءٖ قَدۡرٗا","فإذا قاربت المطلقات نهاية عدتهن فراجعوهن مع حسن المعاشرة، والإنفاق عليهن، أو فارقوهن مع إيفاء حقهن، دون المضارَّة لهن، وأشهدوا على الرجعة أو المفارقة رجلين عدلين منكم، وأدُّوا- أيها الشهود- الشهادة خالصة لله لا لشيء آخر، ذلك الذي أمركم الله به يوعظ به مَن كان يؤمن بالله واليوم الآخر. ومن يخف الله فيعمل بما أمره به، ويجتنب ما نهاه عنه، يجعل له مخرجًا من كل ضيق، وييسِّر له أسباب الرزق من حيث لا يخطر على باله، ولا يكون في حسبانه. ومن يتوكل على الله فهو كافيه ما أهمَّه في جميع أموره. إن الله بالغ أمره، لا يفوته شيء، ولا يعجزه مطلوب، قد جعل الله لكل شيء أجلا ينتهي إليه، وتقديرًا لا يجاوزه."],[73,4,"المزمل","أَوۡ زِدۡ عَلَيۡهِ وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا","يا أيها المتغطي بثيابه، قم للصلاة في الليل إلا يسيرًا منه. قم نصف الليل أو انقص من النصف قليلا حتى تَصِلَ إلى الثلث، أو زد على النصف حتى تصل إلى الثلثين، واقرأ القرآن بتُؤَدَة وتمهُّلٍ مبيِّنًا الحروف والوقوف."],[93,5,"الضحى","وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ فَتَرۡضَىٰٓ","ولَلدَّار الآخرة خير لك من دار الدنيا، ولسوف يعطيك ربك -أيها النبي- مِن أنواع الإنعام في الآخرة، فترضى بذلك."],[94,6,"الشرح","إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرٗا","فلا يثنك أذى أعدائك عن نشر الرسالة؛ فإن مع الضيق فرجًا، إن مع الضيق فرجًا."],[96,1,"العلق","ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ ٱلَّذِي خَلَقَ","اقرأ -أيها النبي- ما أُنزل إليك من القرآن مُفْتَتِحًا باسم ربك المتفرد بالخلق، الذي خلق كل إنسان من قطعة دم غليظ أحمر. اقرأ -أيها النبي- ما أُنزل إليك، وإن ربك لكثير الإحسان واسع الجود، الذي علَّم خلقه الكتابة بالقلم، علَّم الإنسان ما لم يكن يعلم، ونقله من ظلمة الجهل إلى نور العلم."],[99,7,"الزلزلة","فَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٍ خَيۡرٗا يَرَهُۥ","فمن يعمل وزن نملة صغيرة خيرًا، ير ثوابه في الآخرة، ومن يعمل وزن نملة صغيرة شرًا، ير عقابه في الآخرة."],[103,3,"العصر","إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ","إلا الذين آمنوا بالله وعملوا عملا صالحًا، وأوصى بعضهم بعضًا بالاستمساك بالحق، والعمل بطاعة الله، والصبر على ذلك."],[108,1,"الكوثر","إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ","إنا أعطيناك -أيها النبي- الخير الكثير في الدنيا والآخرة، ومن ذلك نهر الكوثر في الجنة الذي حافتاه خيام اللؤلؤ المجوَّف، وطينه المسك."],[110,3,"النصر","فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا","إذا وقع ذلك فتهيأ للقاء ربك بالإكثار من التسبيح بحمده والإكثار من استغفاره، إنه كان توابًا على المسبحين والمستغفرين، يتوب عليهم ويرحمهم ويقبل توبتهم."],[112,1,"الإخلاص","قُلۡ هُوَ ٱللَّهُ أَحَدٌ","قل -أيها الرسول-: هو الله المتفرد بالألوهية والربوبية والأسماء والصفات، لا يشاركه أحد فيها."]],"short":{"1":["الفاتحة",["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","مَٰلِكِ يَوۡمِ ٱلدِّينِ","إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ"]],"103":["العصر",["وَٱلۡعَصۡرِ","إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ","إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ"]],"105":["الفيل",["أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ","أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٖ","وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ","تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ","فَجَعَلَهُمۡ كَعَصۡفٖ مَّأۡكُولِۭ"]],"106":["قريش",["لِإِيلَٰفِ قُرَيۡشٍ","إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ","فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ","ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ"]],"107":["الماعون",["أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ","فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ","وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ","فَوَيۡلٞ لِّلۡمُصَلِّينَ","ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ","ٱلَّذِينَ هُمۡ يُرَآءُونَ","وَيَمۡنَعُونَ ٱلۡمَاعُونَ"]],"108":["الكوثر",["إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ","فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ","إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ"]],"109":["الكافرون",["قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ","لَآ أَعۡبُدُ مَا تَعۡبُدُونَ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ"]],"110":["النصر",["إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ","وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجٗا","فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا"]],"111":["المسد",["تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ","مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ","سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ","وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ","فِي جِيدِهَا حَبۡلٞ مِّن مَّسَدِۭ"]],"112":["الإخلاص",["قُلۡ هُوَ ٱللَّهُ أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ","وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ"]],"113":["الفلق",["قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]],"114":["الناس",["قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","مَلِكِ ٱلنَّاسِ","إِلَٰهِ ٱلنَّاسِ","مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ","ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ","مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ"]]}};
 const QX=window.QA||null,PID=QX?(QX.J("qa-profile",null)?.id||""):"";
@@ -1324,11 +1521,11 @@ drawHeat();
  $("#tl").onclick=e=>{const b=e.target.closest(".jdel");if(!b)return;if(b.dataset.c){const a=get();a.splice(+b.dataset.i,1);put(a);draw()}else{b.dataset.c=1;b.textContent="اضغط مرة أخرى للحذف"}};
  draw()}
 /* الاتجاهان: أ الشجرة في الواجهة والمصحف في «احفظ»، ب المصحف في الواجهة والشجرة في «تحدّي اليوم» */
-function setDir(d){document.body.dataset.dir=d;store.set("dir",d);$("#dA").setAttribute("aria-pressed",d=="a");$("#dB").setAttribute("aria-pressed",d=="b");const T=$("#tree"),M=$("#mus");if(d=="a"){$("#heroPic").append(T);$("#slotHifz").append(M)}else{$("#heroPic").append(M);$("#slotToday").append(T)}}
+function setDir(d){document.body.dataset.dir=d;store.set("dir",d);$("#dA").setAttribute("aria-pressed",d=="a");$("#dB").setAttribute("aria-pressed",d=="b");$("#treeCard").append($("#tree"));$("#slotHifz").append($("#mus"))}
 $("#pvHide").onclick=()=>{$(".pv").hidden=true;store.set("pvHide",1)};if(store.get("pvHide"))$(".pv").hidden=true;
 $("#dA").onclick=()=>setDir("a");$("#dB").onclick=()=>setDir("b");
 setTheme(store.get("theme")=="dark"?"dark":"light");setFs(fs);
-setName(+(store.get("nm2")||0));setAge(age);setDir(store.get("dir")||"a");homeInit();
+setName(0);setAge(age);setDir(store.get("dir")||"a");homeInit();
 }
 </script>
 </body></html>
