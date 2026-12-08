@@ -421,6 +421,15 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
 .wt b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wt small,.wavs small{color:var(--soft);font-size:.82rem}
 .wt.add{border-style:dashed}
+.wg{display:flex;gap:10px;margin-top:12px}
+.wg button{flex:1;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 1.2rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.wg button[aria-pressed=true]{border-color:var(--p);background:var(--p);color:var(--onp)}
+.whi{text-align:center;padding:8px 0}
+.whi .av{font-size:4.5rem;line-height:1.1;display:block}
+.whi h2{padding:0!important;margin:8px 0!important;font-size:1.9rem!important}
+.whi p{color:var(--soft);margin:0 0 6px}
+.whi .wacts{justify-content:center}
+.gask{font-size:.95rem;color:var(--soft)}
 .wt.add .av{color:var(--p)}
 @media(max-width:420px){.wavs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ===== المقاسات ===== */
@@ -793,7 +802,7 @@ async function sync(){
   if(cl&&cl.id&&Date.now()-(+cl.at||0)<3*864e5){
     const lp=J(progKey(cl.id),null);if(lp){ls.set(progKey(''),JSON.stringify(merge(lp,J(progKey(''),{}))));changed=true}
     const a=J('qa-locals',[]),x=a.find(p=>p&&p.id==cl.id);
-    if(x){if(x.av)ls.set('qa-acct-av',x.av);ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.del(progKey(cl.id))}
+    if(x){if(x.av)ls.set('qa-acct-av',x.av);if(x.g){ls.set('qa-acct-g',x.g);const S=J(progKey(''),{});S.g=x.g;ls.set(progKey(''),JSON.stringify(S))}ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.del(progKey(cl.id))}
     const ap=J('qa-profile',null);if(ap&&ap.id==cl.id){ls.del('qa-profile');changed=true}
   }
   if(cl)ls.del('qa-claim');
@@ -872,23 +881,26 @@ const locals=()=>J('qa-locals',[]).filter(p=>p&&p.id&&p.name);
 const saveLocals=a=>ls.set('qa-locals',JSON.stringify(a));
 const active=()=>J('qa-profile',null);
 function use(p){if(p&&p.id)ls.set('qa-profile',JSON.stringify(p));else ls.del('qa-profile')}
-function addLocal(name,av){
+function addLocal(name,av,g){
   name=String(name||'').trim().replace(/\s+/g,' ').slice(0,30);if(!name)return null;
-  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',at:Date.now()};
+  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',g:g=='b'||g=='g'?g:'',at:Date.now()};
   /* أول اسم على جهاز حفظ عليه صاحبه قبل الأسماء (ولا حساب فيه): يأخذ ذلك التقدّم، وتبقى نسخة احتياطية */
   if(!a.length&&!session()&&!(active()&&active().id)){const old=ls.get(progKey(''));if(old){ls.set(progKey(id),old);ls.set('hifz-proto-v1-before-names',old);ls.del(progKey(''))}}
-  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,local:1});return p}
-function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,local:1})}
+  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,g:p.g,local:1});return p}
+function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
 function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
 /* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
 function who(){const ap=active(),s=session();
-  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',local:!!l}}
-  if(s)return{pid:'',name:String(s.user.name||'').split(' ')[0],av:ls.get('qa-acct-av')||'⭐',acct:true};
+  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',g:(l||ap).g||'',local:!!l}}
+  if(s)return{pid:'',name:String(s.user.name||'').split(' ')[0],av:ls.get('qa-acct-av')||'⭐',g:ls.get('qa-acct-g')||(J(progKey(''),{}).g)||'',acct:true};
   return null}
 /* إضافة البريد لاحقاً: نتذكّر أي اسم يُنقل تقدّمه إلى الحساب، ويتمّ الدمج بعد الدخول (QA_CLOUD.sync) */
 function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));else ls.del('qa-claim')}
+/* لقب التشجيع: «الحافظ أحمد» و«الحافظة سارة» */
+const hafiz=W=>W&&W.g=='b'?'الحافظ':W&&W.g=='g'?'الحافظة':'';
+function setG(W,g){if(!W)return;if(W.local)editLocal(W.pid,{g});else if(W.acct){ls.set('qa-acct-g',g);const S=J(progKey(''),{});S.g=g;ls.set(progKey(''),JSON.stringify(S))}}
 const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
-return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,
   name(){return NAMES[+(ls.get('nm2')||0)]||NAMES[0]||['الموقع','','']}};
 })();
 
@@ -966,37 +978,44 @@ function whoList(){
   const W=QA.who(),L=QA.locals(),tiles=[];
   if(SES)tiles.push({pid:"",name:SES.user.name.split(" ")[0],av:QA.ls.get("qa-acct-av")||"⭐",note:"حسابي"});
   if(SES)QA.kids().filter(k=>k.kind=="local").forEach(k=>tiles.push({pid:k.id,name:k.name,av:"🌱",note:"ملف في حسابي",age:k.age}));
-  L.forEach(p=>tiles.push({pid:p.id,name:p.name,av:p.av,local:1}));
+  L.forEach(p=>tiles.push({pid:p.id,name:p.name,av:p.av,g:p.g,local:1}));
   const cur=W?W.pid:null;
   return `<h2>من يحفظ الآن؟</h2><p class="wsub">اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.</p>
-  <div class="wtiles">${tiles.map(x=>{const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${x.av}</span><b>${QA.esc(x.name)}</b><small>${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
+  <div class="wtiles">${tiles.map(x=>{const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${x.av}</span><b>${QA.esc(x.name)}</b><small>${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
   <button class="wt add" data-step="name"><span class="av">＋</span><b>اسم جديد</b><small>لأخ أو أخت أو صديق</small></button></div>
   <p class="wfoot">الأسماء والتقدّم محفوظة على هذا الجهاز فقط. <a href="account.html#names">تعديل الأسماء أو حفظها في حساب</a></p>`}
 function whoName(){return `<h2>ما اسمك؟</h2><p class="wsub">اكتب اسمك الأول أو لقباً تحبه.</p>
-  <form id="wName"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: سارة" aria-label="الاسم"><p class="werr" id="wErr" role="alert"></p>
+  <form id="wName"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: سارة" aria-label="الاسم">
+  <div class="wg" role="radiogroup" aria-label="ولد أم بنت"><button type="button" data-g="b" aria-pressed="${wG=="b"}">ولد</button><button type="button" data-g="g" aria-pressed="${wG=="g"}">بنت</button></div>
+  <p class="werr" id="wErr" role="alert"></p>
   <div class="wacts"><button class="btn" type="submit">التالي</button>${QA.locals().length||SES?`<button class="btn o" type="button" data-step="list">رجوع</button>`:""}</div></form>
   <p class="wfoot">لا نطلب بريداً ولا صورة حقيقية. يُحفظ اسمك على هذا الجهاز فقط.</p>`}
 function whoAv(name){return `<h2>اختر صورتك يا ${QA.esc(name)}</h2><p class="wsub">اضغط الصورة التي تحبها.</p>
   <div class="wavs">${QA.AV.map(([e,n])=>`<button data-av="${e}" aria-label="${n}" title="${n}"><span>${e}</span><small>${n}</small></button>`).join("")}</div>
   <div class="wacts"><button class="btn o" type="button" data-step="name">رجوع</button></div>`}
-let wNm="";
+let wNm="",wG="";
+function whoHi(W){const h=QA.hafiz(W);return `<div class="whi"><span class="av">${W.av}</span><h2>${h?`مرحباً ب${h} ${QA.esc(W.name)}`:`مرحباً يا ${QA.esc(W.name)}`}</h2>
+  <p>${W.g=="g"?"أنتِ الآن من حافظات القرآن بإذن الله. احفظي أول آية فتنبت شجرتك، وتكبر مع كل آية.":"أنت الآن من حفّاظ القرآن بإذن الله. احفظ أول آية فتنبت شجرتك، وتكبر مع كل آية."}</p>
+  <div class="wacts"><a class="btn" href="hifz.html?s=${(P0.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||{n:114}).n}#learn">${W.g=="g"?"هيّا نبدأ":"هيّا نبدأ"}</a><button class="btn o" type="button" data-close>لاحقاً</button></div></div>`}
 function whoShow(step){
   const b=$("#whoBody");step=step||(QA.locals().length||SES?"list":"name");
-  b.innerHTML=step=="list"?whoList():step=="av"?whoAv(wNm):whoName();
+  b.innerHTML=step=="list"?whoList():step=="av"?whoAv(wNm):step=="hi"?whoHi(QA.who()):whoName();
   if(step=="name"){const i=$("#wIn");i.value=wNm;setTimeout(()=>i.focus(),50);
-    $("#wName").onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){$("#wErr").textContent="اكتب اسمك أولاً.";i.focus();return}wNm=v;whoShow("av")}}
+    $$(".wg [data-g]").forEach(x=>x.onclick=()=>{wG=x.dataset.g;$$(".wg [data-g]").forEach(y=>y.setAttribute("aria-pressed",y==x));$("#wErr").textContent=""});
+    $("#wName").onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){$("#wErr").textContent="اكتب اسمك أولاً.";i.focus();return}if(!wG){$("#wErr").textContent="اختر: ولد أم بنت.";return}wNm=v;whoShow("av")}}
   if(!WD.open)WD.showModal();
 }
-function whoOpen(step){wNm="";whoShow(step)}
+function whoOpen(step){wNm="";wG="";whoShow(step)}
 WD.addEventListener("click",e=>{
   if(e.target==WD||e.target.closest("[data-close]"))return WD.close();
   const s=e.target.closest("[data-step]");if(s)return whoShow(s.dataset.step);
-  const a=e.target.closest("[data-av]");if(a){QA.addLocal(wNm,a.dataset.av);WD.close();homeRefresh(true);return}
+  const a=e.target.closest("[data-av]");if(a){QA.addLocal(wNm,a.dataset.av,wG);homeRefresh(true);whoShow("hi");return}
   const p=e.target.closest("[data-pick]");if(p){const id=p.dataset.pick;
-    if(!id)QA.use(null);else{const l=QA.locals().find(x=>x.id==id),k=QA.kids().find(x=>x.id==id);QA.use(l?{id,name:l.name,av:l.av,local:1}:{id,name:k.name,age:k.age})}
+    if(!id)QA.use(null);else{const l=QA.locals().find(x=>x.id==id),k=QA.kids().find(x=>x.id==id);QA.use(l?{id,name:l.name,av:l.av,g:l.g,local:1}:{id,name:k.name,age:k.age})}
     WD.close();homeRefresh(true)}
 });
-document.addEventListener("click",e=>{if(e.target.closest("[data-who]")){e.preventDefault();whoOpen()}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-who]")){e.preventDefault();whoOpen()}
+  const s=e.target.closest("[data-setg]");if(s){QA.setG(QA.who(),s.dataset.setg);homeRefresh()}});
 /* يعيد رسم ما يتعلّق بصاحب الجهاز بعد اختيار اسم */
 function homeRefresh(hello){
   P0=QA.prog(QA.J('qa-profile',null)?.id||'');const W=QA.who();
@@ -1004,7 +1023,7 @@ function homeRefresh(hello){
   $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
   const h=$("#hello");h.className=W?"hello":"noname";
   if(!W)h.innerHTML=`<a href="hifz.html#learn">أو ابدأ دون اسم</a>`;
-  else h.innerHTML=`<span class="av" aria-hidden="true">${W.av}</span><span>${hello&&!P0.any?"أهلاً بك":"أهلاً"} يا <b>${QA.esc(W.name)}</b></span><button class="lnk" data-who>${QA.locals().length+(SES?1:0)>1?"تبديل":"لست "+QA.esc(W.name)+"؟"}</button>`;
+  else h.innerHTML=`<span class="av" aria-hidden="true">${W.av}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}<button class="lnk" data-who>${QA.locals().length+(SES?1:0)>1?"تبديل":"لست "+QA.esc(W.name)+"؟"}</button>`;
   const wb=$("#whoBtn");wb.hidden=!W;if(W){wb.textContent=W.av;wb.title=wb.ariaLabel="يحفظ الآن: "+W.name}
 }
 /* تحدّي اليوم: من تقدّم المتعلّم الفعلي */
