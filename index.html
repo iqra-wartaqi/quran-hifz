@@ -845,7 +845,7 @@ const QS=["ما اسم أول سورة حفظتها من القرآن الكري
   "ما اسم أول معلّم علّمك القرآن؟","ما اسم مدرستك الأولى؟","ما اسم المدينة التي وُلدت فيها؟","ما اسم أعزّ صديق لك؟"];
 /* توحيد الإجابة: بلا تشكيل ولا مسافات زائدة، والألف والتاء المربوطة والياء موحّدة */
 const norm=a=>String(a||'').normalize('NFKC').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
-  .replace(/[^\p{L}\p{N} ]/gu,' ').toLowerCase().replace(/\s+/g,' ').trim().replace(/^(سوره|مسجد|جامع|الشيخ|الاستاذ|الاستاذه|المعلم|المعلمه|مدرسه|مدينه) /,'');
+  .replace(/[^\p{L}\p{N} ]/gu,' ').toLowerCase().replace(/\s+/g,' ').trim().replace(/^(سوره|السوره|مسجد|المسجد|جامع|الجامع|المدرسه|المدينه|الشيخ|الاستاذ|الاستاذه|المعلم|المعلمه|مدرسه|مدينه) /,'');
 const get=id=>L().find(x=>x.id==id)||{};
 const has=id=>!!get(id).pin, hasSec=id=>!!(get(id).sec||[]).length, hasRc=id=>!!get(id).rc;
 const secQs=id=>(get(id).sec||[]).map(x=>x.q);
@@ -853,7 +853,7 @@ async function upd(id,f){const a=L(),p=a.find(x=>x.id==id);if(!p)return;await f(
 const set=(id,pin)=>upd(id,async p=>{if(pin)p.pin=await rec(pin);else delete p.pin});
 const setSec=(id,list)=>upd(id,async p=>{p.sec=[];for(const x of list)p.sec.push(Object.assign({q:x.q},await rec(norm(x.a))))});
 const setRc=(id,code)=>upd(id,async p=>{p.rc=await rec(String(code).replace(/\D/g,''))});
-const newRc=()=>{const n=crypto.getRandomValues(new Uint32Array(2));return String(n[0]%1e4).padStart(4,'0')+String(n[1]%1e4).padStart(4,'0')};
+const newRc=()=>{const n=crypto.getRandomValues(new Uint32Array(1));return String(n[0]%1e6).padStart(6,'0')};
 const LK=k=>'qa-pinlock:'+k;
 function wait(k){try{const x=JSON.parse(localStorage.getItem(LK(k))||'null');return x&&x.until>Date.now()?Math.ceil((x.until-Date.now())/1000):0}catch(e){return 0}}
 /* محاولة: {ok:true} أو {ok:false,wait}. بعد 3 أخطاء: 30 ثانية، وتتضاعف حتى 5 دقائق (للسؤال ورمز الاسترداد: حتى 15 دقيقة) */
@@ -1294,8 +1294,8 @@ function stSec(){return `${R.setpin?"":dots(5)}<h2>سؤال الأمان</h2><p 
   <button class="lnk" type="button" data-addq>+ أضف سؤالاً آخر (اختياري)</button>
   <p class="wnote">⚠️ احفظ إجابتك جيداً، واكتبها كما ستتذكرها. لن نعرضها عليك مرة أخرى.</p>
   <p class="werr" id="wErr" role="alert"></p><div class="wacts"><button class="btn" type="submit">التالي</button></div></form>`}
-function stRc(){return `${R.setpin?"":dots(5)}<h2>رمز الاسترداد</h2><p class="wsub">هذا رمز احتياطي لاسمك. إن نسيت رمزك وإجابتك معاً فتحت اسمك به.</p>
-  <div class="rcode" dir="ltr">${R.rc.slice(0,4)} ${R.rc.slice(4)}</div>
+function stRc(){return `${R.setpin?"":dots(5)}<h2>رمز الاسترداد</h2><p class="wsub">هذا رمز احتياطي لاسمك من 6 أرقام. إن نسيت رمزك وإجابتك معاً فتحت اسمك به.</p>
+  <div class="rcode" dir="ltr">${R.rc.slice(0,3)} ${R.rc.slice(3)}</div>
   <div class="wacts" style="justify-content:center"><button class="btn o" type="button" data-rccopy>انسخه</button><button class="btn o" type="button" data-rcprint>اطبعه</button></div>
   <p class="wnote">⚠️ اكتبه في ورقة واحتفظ به مع وليّ أمرك. لن يظهر مرة أخرى.</p>
   <p class="werr" id="wErr" role="alert"></p><div class="wacts"><button class="btn" type="button" data-rcdone>كتبته وحفظته</button></div>`}
@@ -1304,8 +1304,8 @@ function stForgot(){const id=R.pick,w=QA.locals().find(x=>x.id==id)||{},qs=QAPIN
   if(R.fm!="rc"&&qs.length){if(R.fq==null||!qs.includes(R.fq))R.fq=qs[Math.floor(Math.random()*qs.length)]}else R.fm=rc?"rc":"none";
   const head=`<div class="pav">${QAV.html(w.av)}</div><h2>نسيت رمزك يا ${QA.esc(w.name||"")}؟</h2>`;
   if(R.fm=="none")return head+`<p class="wsub">لم يُحفظ لهذا الاسم سؤال أمان ولا رمز استرداد. إن كنت أضفت بريداً لاسمك فادخل به من صفحة «حسابي». وإلا فلا يمكن فتح هذا الاسم، وتستطيع التسجيل باسم جديد يبدأ من البداية.</p><div class="wacts"><button class="btn o" type="button" data-step="list">رجوع</button></div>`;
-  return head+`<p class="wsub">${R.fm=="rc"?"اكتب رمز الاسترداد المكوّن من 8 أرقام، ثم اختر رمزاً جديداً.":"أجب عن سؤالك، ثم اختر رمزاً جديداً. يبقى تقدّمك كما هو."}</p>
-  <form id="wF">${R.fm=="rc"?`<input id="fA" inputmode="numeric" maxlength="12" autocomplete="off" dir="ltr" placeholder="0000 0000" aria-label="رمز الاسترداد">`:`<label class="fq"><b>${QAPIN.QS[R.fq]}</b><input id="fA" maxlength="40" autocomplete="off" placeholder="إجابتك"></label>`}
+  return head+`<p class="wsub">${R.fm=="rc"?"اكتب رمز الاسترداد المكوّن من 6 أرقام، ثم اختر رمزاً جديداً.":"أجب عن سؤالك، ثم اختر رمزاً جديداً. يبقى تقدّمك كما هو."}</p>
+  <form id="wF">${R.fm=="rc"?`<input id="fA" inputmode="numeric" maxlength="12" autocomplete="off" dir="ltr" placeholder="000 000" aria-label="رمز الاسترداد">`:`<label class="fq"><b>${QAPIN.QS[R.fq]}</b><input id="fA" maxlength="40" autocomplete="off" placeholder="إجابتك"></label>`}
   <p class="werr" id="wErr" role="alert"></p>
   <div class="wacts"><button class="btn" type="submit">تحقّق</button>${R.fm=="rc"?(qs.length?`<button class="btn o" type="button" data-fm="q">أجيب عن سؤالي</button>`:""):(rc?`<button class="btn o" type="button" data-fm="rc">لديّ رمز الاسترداد</button>`:"")}<button class="btn o" type="button" data-step="list">رجوع</button></div></form>
   ${rc||qs.length?`<p class="wfoot">إن لم تتذكر شيئاً من ذلك: ادخل بالبريد إن كنت أضفته، وإلا فسجّل باسم جديد يبدأ من البداية.</p>`:""}`}
@@ -1335,7 +1335,7 @@ function wireSecSteps(step){const err=m=>{$("#wErr").textContent=m};
       if(new Set(rows.map(x=>x.q)).size<rows.length){err("اختر أسئلة مختلفة.");return}
       R.sec=rows;R.rc=QAPIN.newRc();whoShow("rc")};
     setTimeout(()=>$("#wSq .sqA")&&$("#wSq .sqA").focus(),50)}
-  if(step=="forgot"&&$("#wF")){const id=R.pick,k=id+(R.fm=="rc"?":rc":":sec");lockTick(k,"#wF [type=submit]");setTimeout(()=>$("#fA").focus(),50);
+  if(step=="forgot"&&$("#wF")){const id=R.pick,k=id+(R.fm=="rc"?":rc":":sec");lockTick(k,"#wF [type=submit]");setTimeout(()=>{const f=$("#fA");if(f)f.focus()},50);
     $("#wF").onsubmit=async e=>{e.preventDefault();const v=$("#fA").value;if(!v.trim()){err(R.fm=="rc"?"اكتب رمز الاسترداد.":"اكتب إجابتك.");return}
       const r=R.fm=="rc"?await QAPIN.checkRc(id,v):await QAPIN.checkSec(id,R.fq,v);
       if(r.ok){const l=QA.locals().find(x=>x.id==id)||{};R={setpin:id,reset:1,name:l.name,pm:"new",login:1};return whoShow("pin")}
@@ -1381,8 +1381,8 @@ WD.addEventListener("click",e=>{
   if(e.target.closest("[data-forgot]")){R.fm=null;R.fq=null;return whoShow("forgot")}
   const fm=e.target.closest("[data-fm]");if(fm){R.fm=fm.dataset.fm;return whoShow("forgot")}
   if(e.target.closest("[data-addq]")){const n=$$("#wSq .sq").length;if(n<3){const used=$$("#wSq .sqQ").map(x=>+x.value);const q=QAPIN.QS.findIndex((_,k)=>!used.includes(k));$("#wSq").insertAdjacentHTML("beforeend",sqRow(n,q));$$("#wSq .sqA")[n].focus()}if(n>=2)e.target.closest("[data-addq]").hidden=true;return}
-  if(e.target.closest("[data-rccopy]")){const t=R.rc.slice(0,4)+" "+R.rc.slice(4);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("#wErr").textContent="نُسخ الرمز."},()=>{$("#wErr").textContent="لم يتيسّر النسخ، اكتبه في ورقة."});return}
-  if(e.target.closest("[data-rcprint]")){const w=open("","_blank");if(w){w.document.write(`<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>رمز الاسترداد</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h2>اقرأ وارتقِ: رمز الاسترداد</h2><p>الاسم: ${QA.esc(R.name||"")}</p><p style="font-size:42px;letter-spacing:6px;direction:ltr">${R.rc.slice(0,4)} ${R.rc.slice(4)}</p><p>احتفظ بهذه الورقة مع وليّ الأمر. به يُفتح الاسم إن نُسي الرمز.</p><script>print()<\/script></body></html>`);w.document.close()}return}
+  if(e.target.closest("[data-rccopy]")){const t=R.rc.slice(0,3)+" "+R.rc.slice(3);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("#wErr").textContent="نُسخ الرمز."},()=>{$("#wErr").textContent="لم يتيسّر النسخ، اكتبه في ورقة."});return}
+  if(e.target.closest("[data-rcprint]")){const w=open("","_blank");if(w){w.document.write(`<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>رمز الاسترداد</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h2>اقرأ وارتقِ: رمز الاسترداد</h2><p>الاسم: ${QA.esc(R.name||"")}</p><p style="font-size:42px;letter-spacing:6px;direction:ltr">${R.rc.slice(0,3)} ${R.rc.slice(3)}</p><p>احتفظ بهذه الورقة مع وليّ الأمر. به يُفتح الاسم إن نُسي الرمز.</p><script>print()<\/script></body></html>`);w.document.close()}return}
   if(e.target.closest("[data-rcdone]")){pinFinish();return}
   if(e.target.closest("[data-pinset]")){const W=QA.who();R={setpin:W.pid,name:W.name,pm:QAPIN.has(W.pid)?"old":"new"};return whoShow("pin")}
   const p=e.target.closest("[data-pick]");if(p){const id=p.dataset.pick,W0=QA.who();
