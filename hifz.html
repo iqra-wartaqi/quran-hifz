@@ -3,30 +3,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <script>/* الرمز السري للأسماء على الجهاز (2026-12-08): يمنع أخاً من الدخول باسم أخيه، بلا بريد.
-   يُحفظ مجزّأً (SHA-256 مع ملح) داخل قائمة الأسماء qa-locals، لا نصاً صريحاً.
+   الرمز وإجابات أسئلة الأمان ورمز الاسترداد تُحفظ مجزّأة (SHA-256 مع ملح) داخل قائمة الأسماء qa-locals، لا نصاً صريحاً.
    ملاحظة: البيانات على الجهاز نفسه، فالرمز يمنع الفضول لا الاختراق الجاد. */
 window.QAPIN=(()=>{
 const L=()=>{try{return JSON.parse(localStorage.getItem('qa-locals')||'[]')||[]}catch(e){return[]}};
 const S=a=>localStorage.setItem('qa-locals',JSON.stringify(a));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-async function hash(salt,pin){const t=salt+':'+pin;
+const salt=()=>hex(crypto.getRandomValues(new Uint8Array(8)));
+async function hash(s,v){const t=s+':'+v;
   try{if(crypto&&crypto.subtle)return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))}catch(e){}
   let h=2166136261;for(let r=0;r<2000;r++)for(let i=0;i<t.length;i++){h^=t.charCodeAt(i)+r;h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}
-const has=id=>!!(L().find(p=>p.id==id)||{}).pin;
-async function set(id,pin){const a=L(),p=a.find(x=>x.id==id);if(!p)return;
-  if(pin){const s=hex(crypto.getRandomValues(new Uint8Array(8)));p.pin={s,h:await hash(s,pin)}}else delete p.pin;S(a)}
-const LK=id=>'qa-pinlock:'+id;
-function wait(id){try{const x=JSON.parse(localStorage.getItem(LK(id))||'null');return x&&x.until>Date.now()?Math.ceil((x.until-Date.now())/1000):0}catch(e){return 0}}
-/* يُرجع {ok:true} أو {ok:false,wait:ثوانٍ}. بعد 3 أخطاء: 30 ثانية، وتتضاعف حتى 5 دقائق */
-const rec=id=>{if(id=='parent'){try{return JSON.parse(localStorage.getItem('qa-ppin')||'null')}catch(e){return null}}return(L().find(x=>x.id==id)||{}).pin};
-const hasParent=()=>!!rec('parent');
-async function setParent(pin){const s=hex(crypto.getRandomValues(new Uint8Array(8)));localStorage.setItem('qa-ppin',JSON.stringify({s,h:await hash(s,pin)}))}
-async function check(id,pin){const pr=rec(id);if(!pr)return{ok:id!='parent'};
-  const w=wait(id);if(w)return{ok:false,wait:w};
-  if(await hash(pr.s,pin)===pr.h){localStorage.removeItem(LK(id));return{ok:true}}
-  let x={n:0};try{x=JSON.parse(localStorage.getItem(LK(id))||'{"n":0}')}catch(e){}
-  x.n=(x.n||0)+1;x.until=x.n>=3?Date.now()+Math.min(300,30*2**(x.n-3))*1000:0;localStorage.setItem(LK(id),JSON.stringify(x));
-  return{ok:false,wait:wait(id),left:Math.max(0,3-x.n)}}
+const rec=async v=>{const s=salt();return{s,h:await hash(s,v)}};
+/* أسئلة الأمان: يختار الطفل سؤالاً أو أكثر ويكتب إجابته */
+const QS=["ما اسم أول سورة حفظتها من القرآن الكريم؟","ما اسم المسجد الذي اعتدت الصلاة فيه وأنت صغير؟","ما اسم الشخص الذي شجّعك على حفظ القرآن الكريم؟",
+  "ما اسم أول معلّم علّمك القرآن؟","ما اسم مدرستك الأولى؟","ما اسم المدينة التي وُلدت فيها؟","ما اسم أعزّ صديق لك؟"];
+/* توحيد الإجابة: بلا تشكيل ولا مسافات زائدة، والألف والتاء المربوطة والياء موحّدة */
+const norm=a=>String(a||'').normalize('NFKC').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[^\p{L}\p{N} ]/gu,' ').toLowerCase().replace(/\s+/g,' ').trim().replace(/^(سوره|مسجد|جامع|الشيخ|الاستاذ|الاستاذه|المعلم|المعلمه|مدرسه|مدينه) /,'');
+const get=id=>L().find(x=>x.id==id)||{};
+const has=id=>!!get(id).pin, hasSec=id=>!!(get(id).sec||[]).length, hasRc=id=>!!get(id).rc;
+const secQs=id=>(get(id).sec||[]).map(x=>x.q);
+async function upd(id,f){const a=L(),p=a.find(x=>x.id==id);if(!p)return;await f(p);S(a)}
+const set=(id,pin)=>upd(id,async p=>{if(pin)p.pin=await rec(pin);else delete p.pin});
+const setSec=(id,list)=>upd(id,async p=>{p.sec=[];for(const x of list)p.sec.push(Object.assign({q:x.q},await rec(norm(x.a))))});
+const setRc=(id,code)=>upd(id,async p=>{p.rc=await rec(String(code).replace(/\D/g,''))});
+const newRc=()=>{const n=crypto.getRandomValues(new Uint32Array(2));return String(n[0]%1e4).padStart(4,'0')+String(n[1]%1e4).padStart(4,'0')};
+const LK=k=>'qa-pinlock:'+k;
+function wait(k){try{const x=JSON.parse(localStorage.getItem(LK(k))||'null');return x&&x.until>Date.now()?Math.ceil((x.until-Date.now())/1000):0}catch(e){return 0}}
+/* محاولة: {ok:true} أو {ok:false,wait}. بعد 3 أخطاء: 30 ثانية، وتتضاعف حتى 5 دقائق (للسؤال ورمز الاسترداد: حتى 15 دقيقة) */
+async function verify(k,r,v,cap){if(!r)return{ok:false};const w=wait(k);if(w)return{ok:false,wait:w};
+  if(await hash(r.s,v)===r.h){localStorage.removeItem(LK(k));return{ok:true}}
+  let x={n:0};try{x=JSON.parse(localStorage.getItem(LK(k))||'{"n":0}')}catch(e){}
+  x.n=(x.n||0)+1;x.until=x.n>=3?Date.now()+Math.min(cap||300,30*2**(x.n-3))*1000:0;localStorage.setItem(LK(k),JSON.stringify(x));
+  return{ok:false,wait:wait(k)}}
+const check=(id,pin)=>get(id).pin?verify(id,get(id).pin,pin):Promise.resolve({ok:true});
+const checkSec=(id,q,a)=>verify(id+':sec',(get(id).sec||[]).find(x=>x.q==q),norm(a),900);
+const checkRc=(id,c)=>verify(id+':rc',get(id).rc,String(c).replace(/\D/g,''),900);
 /* نهاية الجلسة: اسم له رمز يخرج تلقائياً بعد ساعتين بلا استعمال */
 const IDLE=2*3600e3;
 try{const ap=JSON.parse(localStorage.getItem('qa-profile')||'null'),t=+localStorage.getItem('qa-act')||0;
@@ -34,7 +46,7 @@ try{const ap=JSON.parse(localStorage.getItem('qa-profile')||'null'),t=+localStor
   localStorage.setItem('qa-act',String(Date.now()));
   let last=Date.now();addEventListener('pointerdown',()=>{if(Date.now()-last>6e4){last=Date.now();localStorage.setItem('qa-act',String(last))}},{passive:true});
 }catch(e){}
-return{has,set,check,wait,hasParent,setParent}})();
+return{QS,norm,has,hasSec,hasRc,secQs,set,setSec,setRc,newRc,check,checkSec,checkRc,wait}})();
 </script>
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const f=[.9,1,1.12,1.25,1.4][+(localStorage.getItem("fs")??1)];if(f)document.documentElement.style.setProperty("--fs",f)}catch(e){}</script>
 </head><body><style>
