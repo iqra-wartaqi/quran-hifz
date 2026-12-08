@@ -228,7 +228,17 @@ function flush(){for(const pid in pushT){clearTimeout(pushT[pid]);delete pushT[p
 /* يجلب تقدّم الحساب ويدمجه مع الجهاز ويرفع الناتج. يُرجع true إن تغيّر شيء على هذا الجهاز. */
 async function sync(){
   if(!hasSession())return false;const sb=await client();const c=await refresh();if(!c)return false;
-  const mine=['',...c.kids.map(k=>k.id)];let changed=false;
+  let changed=false;
+  /* اسم على الجهاز أضاف صاحبه بريده: يُدمج تقدّمه في تقدّم الحساب (دمج لا استبدال)، ثم يصير الحساب هو صاحبه */
+  const cl=J('qa-claim',null);
+  if(cl&&cl.id&&Date.now()-(+cl.at||0)<3*864e5){
+    const lp=J(progKey(cl.id),null);if(lp){ls.set(progKey(''),JSON.stringify(merge(lp,J(progKey(''),{}))));changed=true}
+    const a=J('qa-locals',[]),x=a.find(p=>p&&p.id==cl.id);
+    if(x){if(x.av)ls.set('qa-acct-av',x.av);ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.del(progKey(cl.id))}
+    const ap=J('qa-profile',null);if(ap&&ap.id==cl.id){ls.del('qa-profile');changed=true}
+  }
+  if(cl)ls.del('qa-claim');
+  const mine=['',...c.kids.map(k=>k.id)];
   const {data,error}=await sb.from('progress').select('owner_id,profile,state,updated_at');if(error)throw error;
   const rows=data||[];
   for(const pid of mine){
@@ -296,8 +306,30 @@ function kids(){
   const linked=Object.values(db.links||{}).filter(l=>l.parent===s.user.id&&l.status==='approved').map(l=>{const u=db.users[l.child];return u&&{id:u.id,name:u.name,age:u.age,kind:'linked'}}).filter(Boolean);
   return[...local,...linked];
 }
+/* ===== «ابدأ باسمك»: أسماء على هذا الجهاز بلا بريد ولا بيانات شخصية =====
+   كل اسم ملف مستقل: تقدّمه في hifz-proto-v1:<id>، والنشط في qa-profile كبقية الملفات. */
+const AV=[["🌴","نخلة"],["🌙","هلال"],["📖","كتاب"],["🐦","طائر"],["⭐","نجمة"],["☀️","شمس"],["🌸","زهرة"],["🐟","سمكة"],["🐪","جمل"],["🌳","شجرة"],["🦋","فراشة"],["🐢","سلحفاة"]];
+const locals=()=>J('qa-locals',[]).filter(p=>p&&p.id&&p.name);
+const saveLocals=a=>ls.set('qa-locals',JSON.stringify(a));
+const active=()=>J('qa-profile',null);
+function use(p){if(p&&p.id)ls.set('qa-profile',JSON.stringify(p));else ls.del('qa-profile')}
+function addLocal(name,av){
+  name=String(name||'').trim().replace(/\s+/g,' ').slice(0,30);if(!name)return null;
+  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',at:Date.now()};
+  /* أول اسم على جهاز حفظ عليه صاحبه قبل الأسماء (ولا حساب فيه): يأخذ ذلك التقدّم، وتبقى نسخة احتياطية */
+  if(!a.length&&!session()&&!(active()&&active().id)){const old=ls.get(progKey(''));if(old){ls.set(progKey(id),old);ls.set('hifz-proto-v1-before-names',old);ls.del(progKey(''))}}
+  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,local:1});return p}
+function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,local:1})}
+function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
+/* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
+function who(){const ap=active(),s=session();
+  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',local:!!l}}
+  if(s)return{pid:'',name:String(s.user.name||'').split(' ')[0],av:ls.get('qa-acct-av')||'⭐',acct:true};
+  return null}
+/* إضافة البريد لاحقاً: نتذكّر أي اسم يُنقل تقدّمه إلى الحساب، ويتمّ الدمج بعد الدخول (QA_CLOUD.sync) */
+function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));else ls.del('qa-claim')}
 const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
-return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,
   name(){return NAMES[+(ls.get('nm2')||0)]||NAMES[0]||['الموقع','','']}};
 })();
 
@@ -438,6 +470,23 @@ const activeProfile=()=>J("qa-profile",null);
 function setProfile(p){if(p&&p.id)ls.set("qa-profile",JSON.stringify(p));else ls.del("qa-profile")}
 function progLine(P){return P.any?`${count(P.mem,["آية واحدة محفوظة","آيتان محفوظتان","آيات محفوظة","آية محفوظة"])}، و${count(P.full.length,["سورة واحدة متقنة","سورتان متقنتان","سور متقنة","سورة متقنة"])}`+(P.due?`، و${num(P.due)} للمراجعة`:""):"لم يبدأ الحفظ بعد"}
 function statsBox(P){return `<div class="stats"><div><b>${num(P.mem)}</b><span>آية محفوظة</span></div><div><b>${num(P.full.length)}</b><span>سورة متقنة</span></div><div><b>${num(P.due)}</b><span>للمراجعة اليوم</span></div><div><b>${num(P.streak)}</b><span>أيام متتالية</span></div></div>`}
+/* الأسماء على هذا الجهاز («ابدأ باسمك» في الرئيسية): بلا بريد، ويمكن لصاحبها أن يضيف بريده فيُنقل تقدّمه إلى حساب */
+function namesCard(u){const L=QA.locals(),ap=activeProfile();
+  if(!L.length)return u?"":`<div class="card" id="names"><h3>ابدأ باسمك دون بريد</h3><p class="muted" style="margin:0">اختر اسماً وصورة من الرئيسية، فيُحفظ تقدّمك باسمك على هذا الجهاز. ويمكنك لاحقاً أن تضيف بريدك فيُنقل تقدّمك كاملاً إلى حساب.</p><div class="acts"><a class="btn o" href="./#who">ابدأ باسمك</a></div></div>`;
+  return `<div class="card" id="names"><h3>الأسماء على هذا الجهاز</h3>
+  <p class="muted" style="margin:0">${u?"كل اسم ملف مستقل محفوظ على هذا الجهاز. يمكنك أن تنقل تقدّم أي اسم منها إلى حسابك، فيُدمج معه ولا يضيع منه شيء.":"كل اسم ملف مستقل محفوظ على هذا الجهاز. أضف بريداً لأي اسم، فيُنقل تقدّمه كاملاً إلى حساب يحفظه ويكمل منه على أي جهاز."}</p>
+  <div class="kids">${L.map(p=>{const P=QA.prog(p.id),on=ap&&ap.id==p.id;return `<div class="kid ${on?"on":""}"><div><b><span style="font-size:1.4rem">${p.av}</span> ${esc(p.name)}</b><div class="st">${progLine(P)}</div></div>${on?'<span class="pill">يحفظ الآن</span>':""}
+    <div class="ka"><button class="btn s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:""):`<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></div>`}).join("")}</div>
+  <div class="acts"><a class="btn o s" href="./#who">أضف اسماً</a></div></div>`}
+function wireNames(){
+  $$("[data-loc]").forEach(b=>b.onclick=()=>{const p=QA.locals().find(x=>x.id==b.dataset.loc);if(p)QA.use({id:p.id,name:p.name,av:p.av,local:1});location.href="hifz.html#learn"});
+  $$("[data-ldel]").forEach(b=>b.onclick=()=>{if(b.dataset.c){QA.delLocal(b.dataset.ldel);flash="حُذف الاسم وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
+  $$("[data-move]").forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent="يُدمج مع تقدّمك ويُزال الاسم. اضغط للتأكيد";return}
+    QA.claim(b.dataset.move);b.disabled=true;
+    try{if(CLOUD)await QA_CLOUD.sync();else localMove(b.dataset.move);flash="نُقل التقدّم إلى حسابك ودُمج معه.";}catch(x){flash=esc(x.message||"تعذّر النقل الآن، وسيتمّ عند المزامنة القادمة.")}render()});
+}
+/* النسخة التجريبية (بلا خادم): الدمج على الجهاز */
+function localMove(id){const k=QA.progKey,a=QA.J(k(id),null);if(a){const b=QA.J(k(""),{});const m=Object.assign({},b,a);m.ay=Object.assign({},b.ay||{},a.ay||{});ls.set(k(""),JSON.stringify(m))}QA.delLocal(id);QA.claim(null)}
 let flash="";
 function go(h){if(location.hash.slice(1)==h)render();else location.hash=h}
 
@@ -455,17 +504,25 @@ home(){const P=QA.prog("");return `
   <p class="muted" style="margin:0">لا كلمة مرور: ندخلك برابط يصل إلى بريدك.</p>
   <div class="acts"><a class="btn" href="#signup">أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب</a></div>
 </div>
-<div class="card"><h3>تقدّمك على هذا الجهاز</h3><p class="muted" style="margin:0">${progLine(P)}</p>${P.any?statsBox(P):`<div class="acts"><a class="btn o" href="hifz.html#learn">ابدأ الحفظ دون حساب</a></div>`}</div>`},
-signup(role){return `
+${QA.locals().length&&!P.any?"":`<div class="card"><h3>تقدّمك على هذا الجهاز</h3><p class="muted" style="margin:0">${progLine(P)}</p>${P.any?statsBox(P):`<div class="acts"><a class="btn o" href="hifz.html#learn">ابدأ الحفظ دون حساب</a></div>`}</div>`}
+${namesCard(null)}`},
+claim(id){const p=QA.locals().find(x=>x.id==id);if(!p)return V.home();const P=QA.prog(id);return `
+<div class="card">
+  <h2><span style="font-size:1.6rem">${p.av}</span> احفظ تقدّم ${esc(p.name)} في حساب</h2>
+  <p class="muted">${P.any?`${progLine(P)}. `:""}بعد أن تضغط رابط التأكيد في بريدك يُنقل هذا التقدّم كله إلى الحساب ويُدمج معه، فلا يضيع منه شيء، وتكمل من أي جهاز.</p>
+  <div class="acts"><a class="btn" href="#signup=claim">ليس لي حساب: أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب: ادخل</a></div>
+  <p class="muted" style="margin:0;font-size:.92rem">الصغير الذي لا بريد له يكفيه اسمه على هذا الجهاز، ويستطيع وليّ أمره أن يضيفه ملفاً في حساب العائلة.</p>
+</div>`},
+signup(role){const cp=role=="claim"&&QA.locals().find(x=>x.id==(QA.J("qa-claim",null)||{}).id);return `
 <div class="card">
   <h2>أنشئ حساباً</h2>
-  <p class="muted">أربع معلومات فقط، ولا نطلب كلمة مرور.</p>
+  <p class="muted">أربع معلومات فقط، ولا نطلب كلمة مرور.</p>${cp?`<div class="ok" style="margin-bottom:12px">${cp.av} سيُنقل تقدّم ${esc(cp.name)} المحفوظ على هذا الجهاز إلى الحساب بعد تأكيد البريد.</div>`:""}
   <form class="f" id="fSign" novalidate>
     <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:8px">الحساب لـ</legend>
       <div class="seg2"><label><input type="radio" name="role" value="learner" ${role!="parent"?"checked":""}><span>متعلّم (أحفظ لنفسي)</span></label><label><input type="radio" name="role" value="parent" ${role=="parent"?"checked":""}><span>وليّ أمر (أتابع أبنائي)</span></label></div>
     </fieldset>
     <div class="grid2">
-      <label><span>الاسم</span><input type="text" name="name" autocomplete="name" required maxlength="60"></label>
+      <label><span>الاسم</span><input type="text" name="name" autocomplete="name" required maxlength="60" value="${cp?esc(cp.name):""}"></label>
       <label><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" dir="ltr" required></label>
       <label><span>البلد</span><select name="country" required><option value="">اختر البلد</option>${COUNTRIES.map(c=>`<option>${c}</option>`).join("")}</select></label>
       <label id="ageWrap"><span>العمر</span><input type="number" name="age" min="4" max="120" inputmode="numeric"><div class="hint">نختار به مستوى الشرح المناسب.</div></label>
@@ -531,6 +588,7 @@ dash(){const u=API.me(),links=API.links(),ap=activeProfile();
 <div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>`;
   if(u.role=="learner"){const P=QA.prog(""),mine=links.filter(l=>l.child==u.id);
     return head+`
+${namesCard(u)}
 <div class="card"><h3>تقدّمي</h3><p class="muted" style="margin:0">${progLine(P)}</p>${statsBox(P)}<div class="acts"><a class="btn" href="hifz.html#learn">واصل الحفظ</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div></div>
 <div class="card"><h3>وليّ الأمر</h3>
   ${mine.length?`<ul class="list">${mine.map(l=>`<li><b>${esc(l.p.name)}</b><span class="muted" dir="ltr">${esc(l.p.email)}</span><span class="sp">${l.status=="approved"?`<span class="pill">مربوط</span> <button class="btn o s d" data-unlink="${l.id}">إلغاء الربط</button>`:l.status=="pending"?(CLOUD?`<span class="pill wait">يطلب الربط بصفته وليّ أمرك</span> <button class="btn s" data-ans="${l.id}" data-yes="1">نعم، هو وليّ أمري</button> <button class="btn o s" data-ans="${l.id}">لا أوافق</button>`:`<span class="pill wait">ينتظر موافقتك من بريدك</span>`):`<span class="pill no">رفضتَ الطلب</span>`}</span></li>`).join("")}</ul>`
@@ -547,6 +605,7 @@ dash(){const u=API.me(),links=API.links(),ap=activeProfile();
     ${ks.map(kidCard).join("")}
   </div>
 </div>
+${namesCard(u)}
 <div class="card" id="parent"><h3>أضف ابناً أو ابنة</h3>
   <div class="tabs2" role="tablist"><button role="tab" aria-selected="true" data-t="new">طفل ليس له حساب</button><button role="tab" aria-selected="false" data-t="link">ابن له حساب</button></div>
   <form class="f" id="fKid" novalidate>
@@ -571,17 +630,18 @@ function render(){
   if(k=="approve"){el.innerHTML=V.approve(v);const ans=yes=>API.answerLink(v,yes).then(s=>{el.innerHTML=`<div class="card big">${ICON_OK}<h2>${s=="approved"?"تمّ الربط":"لم يُربط شيء"}</h2><p class="muted">${s=="approved"?"أرسلنا تأكيداً إلى وليّ أمرك، وصار يرى تقدّمك.":"أبلغنا صاحب الطلب أنك لم توافق."}</p><a class="btn o" href="#">حسابي</a></div>`;mailUI()}).catch(e=>$("#err").textContent=e.message);
     $("#yes")&&($("#yes").onclick=()=>ans(true));$("#no")&&($("#no").onclick=()=>ans(false));return}
   if(k=="sent"){el.innerHTML=V.sent(v||"");return}
-  if(u&&(!k||k=="parent"||k=="profiles"||k=="login"||k=="signup")){el.innerHTML=V.dash();flash="";wireDash();if(k=="parent"||k=="profiles")$("#"+k)?.scrollIntoView({block:"start"});return}
+  if(k=="claim"){if(u){go("names");return}if(QA.locals().some(x=>x.id==v))QA.claim(v);el.innerHTML=V.claim(v);return}
+  if(u&&(!k||k=="parent"||k=="profiles"||k=="names"||k=="login"||k=="signup")){el.innerHTML=V.dash();flash="";wireDash();wireNames();if(k=="parent"||k=="profiles"||k=="names")$("#"+k)?.scrollIntoView({block:"start"});return}
   if(k=="signup"){el.innerHTML=V.signup(v);wireSign();return}
   if(k=="login"){el.innerHTML=V.login();wireLogin();return}
   if(k=="parent"){el.innerHTML=V.signup("parent");wireSign();return}
-  el.innerHTML=V.home();
+  el.innerHTML=(flash?`<div class="card"><div class="ok">${flash}</div></div>`:"")+V.home();flash="";wireNames();if(k=="names")$("#names")?.scrollIntoView({block:"start"});
 }
 function wireSign(){const f=$("#fSign"),age=()=>{const r=f.role.value;$("#ageWrap").hidden=r!="learner";const a=+f.age.value;$("#kidNote").hidden=!(r=="learner"&&a&&a<16)};
   f.onchange=f.oninput=age;age();
   f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));let m="";
     if(!d.name.trim())m="اكتب الاسم.";else if(!okEmail(normEmail(d.email)))m="اكتب بريداً صحيحاً، مثل name@example.com";else if(!d.country)m="اختر البلد.";else if(d.role=="learner"&&!(+d.age>=4&&+d.age<=120))m="اكتب العمر بالأرقام.";
-    $("#err").textContent=m;if(m)return;const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.signUp(d);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
+    $("#err").textContent=m;if(m)return;if(d.role=="parent")QA.claim(null);const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.signUp(d);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
 function wireLogin(){const f=$("#fLogin");f.onsubmit=async e=>{e.preventDefault();const em=normEmail(f.email.value);if(!okEmail(em)){$("#err").textContent="اكتب بريداً صحيحاً.";return}const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.requestLogin(em);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
 function wireDash(){
   $("#out").onclick=async()=>{await API.logout();flash="";go("")};
