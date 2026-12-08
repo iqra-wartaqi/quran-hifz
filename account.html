@@ -234,7 +234,7 @@ async function sync(){
   if(cl&&cl.id&&Date.now()-(+cl.at||0)<3*864e5){
     const lp=J(progKey(cl.id),null);if(lp){ls.set(progKey(''),JSON.stringify(merge(lp,J(progKey(''),{}))));changed=true}
     const a=J('qa-locals',[]),x=a.find(p=>p&&p.id==cl.id);
-    if(x){if(x.av)ls.set('qa-acct-av',x.av);ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.del(progKey(cl.id))}
+    if(x){if(x.av)ls.set('qa-acct-av',x.av);if(x.g){ls.set('qa-acct-g',x.g);const S=J(progKey(''),{});S.g=x.g;ls.set(progKey(''),JSON.stringify(S))}ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.del(progKey(cl.id))}
     const ap=J('qa-profile',null);if(ap&&ap.id==cl.id){ls.del('qa-profile');changed=true}
   }
   if(cl)ls.del('qa-claim');
@@ -313,23 +313,26 @@ const locals=()=>J('qa-locals',[]).filter(p=>p&&p.id&&p.name);
 const saveLocals=a=>ls.set('qa-locals',JSON.stringify(a));
 const active=()=>J('qa-profile',null);
 function use(p){if(p&&p.id)ls.set('qa-profile',JSON.stringify(p));else ls.del('qa-profile')}
-function addLocal(name,av){
+function addLocal(name,av,g){
   name=String(name||'').trim().replace(/\s+/g,' ').slice(0,30);if(!name)return null;
-  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',at:Date.now()};
+  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',g:g=='b'||g=='g'?g:'',at:Date.now()};
   /* أول اسم على جهاز حفظ عليه صاحبه قبل الأسماء (ولا حساب فيه): يأخذ ذلك التقدّم، وتبقى نسخة احتياطية */
   if(!a.length&&!session()&&!(active()&&active().id)){const old=ls.get(progKey(''));if(old){ls.set(progKey(id),old);ls.set('hifz-proto-v1-before-names',old);ls.del(progKey(''))}}
-  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,local:1});return p}
-function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,local:1})}
+  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,g:p.g,local:1});return p}
+function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
 function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
 /* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
 function who(){const ap=active(),s=session();
-  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',local:!!l}}
-  if(s)return{pid:'',name:String(s.user.name||'').split(' ')[0],av:ls.get('qa-acct-av')||'⭐',acct:true};
+  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',g:(l||ap).g||'',local:!!l}}
+  if(s)return{pid:'',name:String(s.user.name||'').split(' ')[0],av:ls.get('qa-acct-av')||'⭐',g:ls.get('qa-acct-g')||(J(progKey(''),{}).g)||'',acct:true};
   return null}
 /* إضافة البريد لاحقاً: نتذكّر أي اسم يُنقل تقدّمه إلى الحساب، ويتمّ الدمج بعد الدخول (QA_CLOUD.sync) */
 function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));else ls.del('qa-claim')}
+/* لقب التشجيع: «الحافظ أحمد» و«الحافظة سارة» */
+const hafiz=W=>W&&W.g=='b'?'الحافظ':W&&W.g=='g'?'الحافظة':'';
+function setG(W,g){if(!W)return;if(W.local)editLocal(W.pid,{g});else if(W.acct){ls.set('qa-acct-g',g);const S=J(progKey(''),{});S.g=g;ls.set(progKey(''),JSON.stringify(S))}}
 const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
-return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,
   name(){return NAMES[+(ls.get('nm2')||0)]||NAMES[0]||['الموقع','','']}};
 })();
 
@@ -475,11 +478,11 @@ function namesCard(u){const L=QA.locals(),ap=activeProfile();
   if(!L.length)return u?"":`<div class="card" id="names"><h3>ابدأ باسمك دون بريد</h3><p class="muted" style="margin:0">اختر اسماً وصورة من الرئيسية، فيُحفظ تقدّمك باسمك على هذا الجهاز. ويمكنك لاحقاً أن تضيف بريدك فيُنقل تقدّمك كاملاً إلى حساب.</p><div class="acts"><a class="btn o" href="./#who">ابدأ باسمك</a></div></div>`;
   return `<div class="card" id="names"><h3>الأسماء على هذا الجهاز</h3>
   <p class="muted" style="margin:0">${u?"كل اسم ملف مستقل محفوظ على هذا الجهاز. يمكنك أن تنقل تقدّم أي اسم منها إلى حسابك، فيُدمج معه ولا يضيع منه شيء.":"كل اسم ملف مستقل محفوظ على هذا الجهاز. أضف بريداً لأي اسم، فيُنقل تقدّمه كاملاً إلى حساب يحفظه ويكمل منه على أي جهاز."}</p>
-  <div class="kids">${L.map(p=>{const P=QA.prog(p.id),on=ap&&ap.id==p.id;return `<div class="kid ${on?"on":""}"><div><b><span style="font-size:1.4rem">${p.av}</span> ${esc(p.name)}</b><div class="st">${progLine(P)}</div></div>${on?'<span class="pill">يحفظ الآن</span>':""}
+  <div class="kids">${L.map(p=>{const P=QA.prog(p.id),on=ap&&ap.id==p.id;return `<div class="kid ${on?"on":""}"><div><b><span style="font-size:1.4rem">${p.av}</span> ${QA.hafiz(p)?QA.hafiz(p)+" ":""}${esc(p.name)}</b><div class="st">${progLine(P)}</div></div>${on?'<span class="pill">يحفظ الآن</span>':""}
     <div class="ka"><button class="btn s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:""):`<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></div>`}).join("")}</div>
   <div class="acts"><a class="btn o s" href="./#who">أضف اسماً</a></div></div>`}
 function wireNames(){
-  $$("[data-loc]").forEach(b=>b.onclick=()=>{const p=QA.locals().find(x=>x.id==b.dataset.loc);if(p)QA.use({id:p.id,name:p.name,av:p.av,local:1});location.href="hifz.html#learn"});
+  $$("[data-loc]").forEach(b=>b.onclick=()=>{const p=QA.locals().find(x=>x.id==b.dataset.loc);if(p)QA.use({id:p.id,name:p.name,av:p.av,g:p.g,local:1});location.href="hifz.html#learn"});
   $$("[data-ldel]").forEach(b=>b.onclick=()=>{if(b.dataset.c){QA.delLocal(b.dataset.ldel);flash="حُذف الاسم وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
   $$("[data-move]").forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent="يُدمج مع تقدّمك ويُزال الاسم. اضغط للتأكيد";return}
     QA.claim(b.dataset.move);b.disabled=true;

@@ -349,7 +349,7 @@ async function sync(){
   if(cl&&cl.id&&Date.now()-(+cl.at||0)<3*864e5){
     const lp=J(progKey(cl.id),null);if(lp){ls.set(progKey(''),JSON.stringify(merge(lp,J(progKey(''),{}))));changed=true}
     const a=J('qa-locals',[]),x=a.find(p=>p&&p.id==cl.id);
-    if(x){if(x.av)ls.set('qa-acct-av',x.av);ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.del(progKey(cl.id))}
+    if(x){if(x.av)ls.set('qa-acct-av',x.av);if(x.g){ls.set('qa-acct-g',x.g);const S=J(progKey(''),{});S.g=x.g;ls.set(progKey(''),JSON.stringify(S))}ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.del(progKey(cl.id))}
     const ap=J('qa-profile',null);if(ap&&ap.id==cl.id){ls.del('qa-profile');changed=true}
   }
   if(cl)ls.del('qa-claim');
@@ -818,7 +818,7 @@ const setTh=t=>{R.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}
 $('#hbTheme').onclick=()=>setTh(R.dataset.theme==='dark'?'light':'dark');setTh(R.dataset.theme==='dark'?'dark':'light');
 let who=null;try{const db=JSON.parse(localStorage.getItem('qa-demo-db')||'{}'),ss=JSON.parse(localStorage.getItem('qa-session')||'null');who=ss&&db.users&&db.users[ss.uid]}catch(e){}
 if(who)$('#hbAcc').textContent=who.name.split(' ')[0];
-$('#hbProf').innerHTML=PROF&&PROF.id?`يحفظ الآن: ${PROF.av?esc(PROF.av)+' ':''}<b>${esc(PROF.name)}</b> · <a href="${PROF.local?'./#who':'account.html#profiles'}">تغيير</a>`:(who&&who.role==='parent'?`يحفظ الآن: <b>${esc(who.name.split(' ')[0])}</b> · <a href="account.html#profiles">تغيير</a>`:(window.QA_CLOUD&&QA_CLOUD.hasSession()?'تقدّمك يُحفظ في حسابك':'تقدّمك محفوظ على هذا الجهاز · <a href="./#who">ابدأ باسمك</a>'));}
+$('#hbProf').innerHTML=PROF&&PROF.id?`يحفظ الآن: ${PROF.av?esc(PROF.av)+' ':''}${PROF.g=='b'?'الحافظ ':PROF.g=='g'?'الحافظة ':''}<b>${esc(PROF.name)}</b> · <a href="${PROF.local?'./#who':'account.html#profiles'}">تغيير</a>`:(who&&who.role==='parent'?`يحفظ الآن: <b>${esc(who.name.split(' ')[0])}</b> · <a href="account.html#profiles">تغيير</a>`:(window.QA_CLOUD&&QA_CLOUD.hasSession()?'تقدّمك يُحفظ في حسابك':'تقدّمك محفوظ على هذا الجهاز · <a href="./#who">ابدأ باسمك</a>'));}
 }
 </script>
 </body></html>
