@@ -308,22 +308,41 @@ function kids(){
 }
 /* ===== «ابدأ باسمك»: أسماء على هذا الجهاز بلا بريد ولا بيانات شخصية =====
    كل اسم ملف مستقل: تقدّمه في hifz-proto-v1:<id>، والنشط في qa-profile كبقية الملفات. */
-const AV=[["🌴","نخلة"],["🌙","هلال"],["📖","كتاب"],["🐦","طائر"],["⭐","نجمة"],["☀️","شمس"],["🌸","زهرة"],["🐟","سمكة"],["🐪","جمل"],["🌳","شجرة"],["🦋","فراشة"],["🐢","سلحفاة"]];
+const AV=[["📖","مصحف"],["🕌","مسجد"],["🌙","هلال"],["⭐","نجمة"],["💡","نور"],["✏️","قلم"],["🎧","أستمع"],["🌴","نخلة"],["🌱","نبتة"],["🌳","شجرة"],["🧭","هداية"],["🏆","فوز"]];
 const locals=()=>J('qa-locals',[]).filter(p=>p&&p.id&&p.name);
 const saveLocals=a=>ls.set('qa-locals',JSON.stringify(a));
 const active=()=>J('qa-profile',null);
 function use(p){if(p&&p.id)ls.set('qa-profile',JSON.stringify(p));else ls.del('qa-profile')}
-function addLocal(name,av,g){
+function addLocal(name,av,g,x){x=x||{};
   name=String(name||'').trim().replace(/\s+/g,' ').slice(0,30);if(!name)return null;
-  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',g:g=='b'||g=='g'?g:'',at:Date.now()};
+  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',g:g=='b'||g=='g'?g:'',age:+x.age||null,country:x.country||'',at:Date.now()};
   /* أول اسم على جهاز حفظ عليه صاحبه قبل الأسماء (ولا حساب فيه): يأخذ ذلك التقدّم، وتبقى نسخة احتياطية */
   if(!a.length&&!session()&&!(active()&&active().id)){const old=ls.get(progKey(''));if(old){ls.set(progKey(id),old);ls.set('hifz-proto-v1-before-names',old);ls.del(progKey(''))}}
-  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,g:p.g,local:1});return p}
+  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,g:p.g,age:p.age,local:1});
+  /* بيانات الملف تُحفظ مع التقدّم أيضاً، فتنتقل إلى الحساب بالدمج */
+  const S=J(progKey(id),{});S.g=p.g;S.prof={age:p.age,country:p.country};ls.set(progKey(id),JSON.stringify(S));return p}
+const SUR_JUZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+/* ما يحفظه من قبل: يُعلَّم محفوظاً وتوزَّع مراجعته على الأيام القادمة. يُرجع عدد الآيات */
+function setPrior(pid,pr){
+  const S=J(progKey(pid),{}),ay=S.ay=S.ay||{},t=today(),keys=[];
+  const all=[];SUR.forEach(([n,,c])=>{for(let i=1;i<=c;i++)all.push([n,i])});
+  const jz=all.map(([n,i])=>{let j=0;SUR_JUZ.forEach(([s,a],k)=>{if(n>s||(n==s&&i>=a))j=k+1});return j});
+  if(pr.k=='all')all.forEach(x=>keys.push(x));
+  else if(pr.k=='surahs'){const set=new Set(pr.s||[]);all.forEach(x=>{if(set.has(x[0]))keys.push(x)})}
+  else if(pr.k=='juz'){const n=Math.max(1,Math.min(30,+pr.n||1)),ok=j=>pr.d=='start'?j<=n:j>30-n;all.forEach((x,k)=>{if(ok(jz[k]))keys.push(x)})}
+  keys.forEach(([n,i],k)=>{const key=n+':'+i;if(!ay[key]||!ay[key].mem)ay[key]={mem:1,b:4,due:t+1+(n%14),prior:1}});
+  S.prof=Object.assign(S.prof||{},{prior:{k:pr.k,n:pr.n,d:pr.d,s:pr.s}});
+  ls.set(progKey(pid),JSON.stringify(S));return Object.values(ay).filter(x=>x.mem).length}
+/* خطة الحفظ والمراجعة: حفظ جديد (يستعمله المصحف goal) ومراجعة يومية */
+function planOf(pid){const S=J(progKey(pid),{});return{new:S.plan?S.plan.new:(S.goal||5),rev:(S.plan&&S.plan.rev)||0}}
+function savePlan(pid,pl){const S=J(progKey(pid),{}),ay=S.ay||{};if(+pl.new>0)S.goal=+pl.new;S.plan={new:+pl.new||0,rev:+pl.rev||0,at:Date.now()};
+  const nx=SUR.slice().reverse().find(([n,,c])=>{for(let i=1;i<=c;i++)if(!(ay[n+':'+i]&&ay[n+':'+i].mem))return true;return false});if(nx)S.surah=nx[0];
+  ls.set(progKey(pid),JSON.stringify(S))}
 function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
 function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
 /* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
 function who(){const ap=active(),s=session();
-  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',g:(l||ap).g||'',local:!!l}}
+  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||'⭐',g:(l||ap).g||'',age:(l||ap).age||null,local:!!l}}
   if(s)return{pid:'',name:String(s.user.name||'').split(' ')[0],av:ls.get('qa-acct-av')||'⭐',g:ls.get('qa-acct-g')||(J(progKey(''),{}).g)||'',acct:true};
   return null}
 /* إضافة البريد لاحقاً: نتذكّر أي اسم يُنقل تقدّمه إلى الحساب، ويتمّ الدمج بعد الدخول (QA_CLOUD.sync) */
@@ -332,8 +351,8 @@ function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));e
 const hafiz=W=>W&&W.g=='b'?'الحافظ':W&&W.g=='g'?'الحافظة':'';
 function setG(W,g){if(!W)return;if(W.local)editLocal(W.pid,{g});else if(W.acct){ls.set('qa-acct-g',g);const S=J(progKey(''),{});S.g=g;ls.set(progKey(''),JSON.stringify(S))}}
 const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
-return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,
-  name(){return NAMES[+(ls.get('nm2')||0)]||NAMES[0]||['الموقع','','']}};
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,setPrior,planOf,savePlan,
+  name(){return NAMES[0]||['اقرأ وارتقِ','','']}};
 })();
 
 </script>
