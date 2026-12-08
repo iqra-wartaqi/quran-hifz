@@ -432,6 +432,43 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
 .gask{font-size:.95rem;color:var(--soft)}
 .wt.add .av{color:var(--p)}
 @media(max-width:420px){.wavs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ===== الرئيسية المختصرة ===== */
+details.more>summary{cursor:pointer;font-weight:700;color:var(--p);list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+details.more[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.today details.more{margin-top:6px}
+.today .heat{margin-top:10px}
+.steps .step{text-decoration:none;color:inherit;display:block}
+.steps .step:hover{border-color:var(--p)}
+.demos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);margin-top:clamp(20px,3vw,32px);align-items:start}
+.dm h3{font-size:1.3rem;margin:0 0 4px}
+.dsub{color:var(--soft);margin:0 0 14px;font-size:.98rem}
+.dm #slotHifz{display:flex;justify-content:center}
+.dm:has(#slotHifz:empty){display:none}
+.demos:has(#slotHifz:empty){grid-template-columns:minmax(0,1fr)}
+.dm .lvl{box-shadow:none}
+.jw{max-width:var(--max,1240px);margin:0 auto}
+details.big{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px)}
+details.big>summary{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;color:var(--ink)}
+details.big>summary .eyebrow{margin:0;grid-row:span 2}
+details.big>summary .st{font-size:1.3rem;color:var(--p)}
+details.big>summary small{grid-column:2;color:var(--soft);font-weight:400}
+details.big>summary::after{grid-column:3;grid-row:1/span 2;color:var(--p)}
+details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,40px);padding:0}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,26px)}
+.fc h3{font-size:1.3rem;margin:0 0 6px;color:var(--p)}
+.fc .rep{box-shadow:none;margin-top:4px}
+.fc .cay{font-family:"Amiri Quran",serif;font-size:1.35rem;color:var(--p);margin:0 0 6px;line-height:2}
+.fc .cbox{margin-top:12px;box-shadow:none}
+.fc .cacts{margin:6px 0 4px}
+.more2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);margin-top:clamp(20px,3vw,32px)!important;align-items:start}
+.more2 .ideas{padding:0;background:none;margin-top:10px}
+.more2 .vol{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.more2 .vol h3{margin:0 0 6px;font-size:1.15rem}
+.more2 .vol p{color:var(--soft);margin:0 0 10px;font-size:.95rem}
+@media(max-width:900px){.demos,.fgrid,.more2,details.big>.in{grid-template-columns:minmax(0,1fr)}}
 /* ===== المقاسات ===== */
 @media(max-width:980px){.links{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in{grid-template-columns:repeat(3,minmax(0,1fr))}footer .about{grid-column:1/-1}}
 @media(max-width:760px){
@@ -452,7 +489,7 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
 
 <nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
   <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c3 5 3 9 0 12-3-3-3-7 0-12z" fill="var(--p)"/><circle cx="20" cy="26" r="11" fill="var(--p2)"/><circle cx="16" cy="23" r="3" fill="#fff" opacity=".5"/></svg><span class="nm"></span></a>
-  <div class="links"><a href="hifz.html">المصحف</a><a href="#hifz">احفظ</a><a href="#fahm">افهم</a><a href="#today">خطة اليوم</a><a href="#journal">رحلتي</a><a href="#par">لوليّ الأمر</a></div>
+  <div class="links"><a href="hifz.html">المصحف</a><a href="#today">يومك</a><a href="#hifz">احفظ وافهم</a><a href="#journal">رحلتي</a><a href="#par">للعائلة</a></div>
   <div class="tools">
     <span class="tgrp" role="group" aria-label="حجم الخط"><button class="tool" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="tool" id="fsUp" aria-label="تكبير الخط">أ+</button></span>
     <a class="tool one" href="#share" aria-label="شارك الموقع" title="شارك الموقع"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.8" fill="currentColor"/><circle cx="6" cy="12" r="2.8" fill="currentColor"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9" stroke="currentColor" stroke-width="2"/></svg></a>
@@ -473,34 +510,33 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
   </div>
   <div class="pic" id="heroPic"></div>
   <div class="facts">
-    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني بالكامل<small>بلا إعلانات ولا اشتراكات</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن بالرسم العثماني<small>بدأنا بجزء عمّ، وتتوالى الأجزاء</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="9" y="17" width="4" height="7" rx="1" fill="var(--p)"/><rect x="15" y="13" width="4" height="11" rx="1" fill="var(--p)"/><rect x="21" y="9" width="4" height="15" rx="1" fill="var(--p2)"/></svg><span>شرح بثلاثة مستويات<small>للصغار واليافعين والكبار</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="14" y="7" width="6" height="12" rx="3" fill="var(--acc)"/><path d="M10 16q0 7 7 7t7-7M17 23v4" stroke="var(--p)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>بصوت معلّم حقيقي<small>وتسميع بصوتك أنت</small></span></div>
   </div>
 </div></header>
 
-<section class="pray band" id="pray" aria-labelledby="prayH"><div class="in"><div class="pbox">
-  <div class="phead">
-    <div>
-      <h2 id="prayH"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-1.5 3-6 5-6 10v2h12v-2c0-5-4.5-7-6-10z" fill="var(--p)"/><rect x="7" y="15" width="18" height="13" rx="2" fill="var(--p)"/><path d="M13 28v-6a3 3 0 0 1 6 0v6z" fill="var(--p2)"/><rect x="3" y="11" width="3" height="17" rx="1.5" fill="var(--p2)"/><rect x="26" y="11" width="3" height="17" rx="1.5" fill="var(--p2)"/></svg>مواقيت الصلاة</h2>
-      <p class="pmeta"><b id="pPlace"></b> · <span id="pDate"></span> <span class="pguess" id="pGuess" hidden>(مدينة مقترحة من توقيت جهازك)</span></p>
+<section class="today band alt2" id="today"><div class="in">
+  <div class="tmain">
+    <div class="shead">
+      <span class="eyebrow"><b>1</b>يومك</span>
+      <h2>حفظ جديد، ومراجعة قريبة وبعيدة</h2>
+      <p class="lead">خمس دقائق تكفي: آيات جديدة تُنضج ثمار شجرتك، ومراجعة تحفظ ما حفظت من النسيان.</p>
     </div>
-    <div class="pact">
-      <button class="chip" id="pLoc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>حدّد موقعي</button>
-      <button class="chip" id="pSet" aria-expanded="false" aria-controls="pSetBox">تغيير المدينة</button>
-    </div>
+    <div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div>
+    <p id="streakTxt"></p>
+    <details class="more"><summary>خريطة المواظبة في 12 أسبوعاً</summary><div class="heat" id="heat">
+      <h3>خريطة المواظبة<small id="heatNote">مثال توضيحي</small></h3>
+      <div class="hgrid" id="hgrid" role="img" aria-label="الأيام التي قرأت فيها خلال 12 أسبوعاً"></div>
+      <div class="hkey"><span>أقل</span><i style="background:var(--field)"></i><i style="background:color-mix(in srgb,var(--p) 40%,var(--field))"></i><i style="background:color-mix(in srgb,var(--p) 70%,var(--field))"></i><i style="background:var(--p)"></i><span>أكثر</span></div>
+      <div class="hsum" id="hsum"></div>
+    </div></details>
+    
   </div>
-  <p class="pmsg" id="pMsg" role="status"></p>
-  <div class="pset" id="pSetBox" hidden>
-    <label>المدينة<select id="pCity"></select></label>
-    <label>طريقة الحساب<select id="pMethod"></select></label>
-    <label>وقت العصر<select id="pAsr"><option value="1">الجمهور (ظل الشيء مثله)</option><option value="2">الحنفي (ظل الشيء مثلاه)</option></select></label>
-  </div>
-  <ol class="ptimes" id="pTimes"></ol>
-  <p class="pnext" id="pNext" aria-live="polite"></p>
-  <p class="pnote"><span id="pHow"></span> تُحسب المواقيت على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم بلدك الرسمي، والعبرة بأذان مسجدك.</p>
-</div></div></section>
+  <ul class="tasks" id="tasks"></ul>
+  <div id="slotToday"></div>
+</div></section>
 
 <section class="daily band" id="daily" style="padding-bottom:0"><div class="in">
   <article class="dcard" aria-labelledby="aydH">
@@ -525,80 +561,60 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
   </article>
 </div></section>
 
+<section class="pray band" id="pray" aria-labelledby="prayH"><div class="in"><div class="pbox">
+  <div class="phead">
+    <div>
+      <h2 id="prayH"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-1.5 3-6 5-6 10v2h12v-2c0-5-4.5-7-6-10z" fill="var(--p)"/><rect x="7" y="15" width="18" height="13" rx="2" fill="var(--p)"/><path d="M13 28v-6a3 3 0 0 1 6 0v6z" fill="var(--p2)"/><rect x="3" y="11" width="3" height="17" rx="1.5" fill="var(--p2)"/><rect x="26" y="11" width="3" height="17" rx="1.5" fill="var(--p2)"/></svg>مواقيت الصلاة</h2>
+      <p class="pmeta"><b id="pPlace"></b> · <span id="pDate"></span> <span class="pguess" id="pGuess" hidden>(مدينة مقترحة من توقيت جهازك)</span></p>
+    </div>
+    <div class="pact">
+      <button class="chip" id="pLoc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>حدّد موقعي</button>
+      <button class="chip" id="pSet" aria-expanded="false" aria-controls="pSetBox">تغيير المدينة</button>
+    </div>
+  </div>
+  <p class="pmsg" id="pMsg" role="status"></p>
+  <div class="pset" id="pSetBox" hidden>
+    <label>المدينة<select id="pCity"></select></label>
+    <label>طريقة الحساب<select id="pMethod"></select></label>
+    <label>وقت العصر<select id="pAsr"><option value="1">الجمهور (ظل الشيء مثله)</option><option value="2">الحنفي (ظل الشيء مثلاه)</option></select></label>
+  </div>
+  <ol class="ptimes" id="pTimes"></ol>
+  <p class="pnext" id="pNext" aria-live="polite"></p>
+  <p class="pnote"><span id="pHow"></span> تُحسب المواقيت على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم بلدك الرسمي، والعبرة بأذان مسجدك.</p>
+</div></div></section>
+
 <section class="band" id="hifz"><div class="in">
   <div class="shead">
-    <span class="eyebrow"><b>1</b>احفظ</span>
+    <span class="eyebrow"><b>2</b>احفظ وافهم</span>
     <h2>أربع خطوات لكل سورة</h2>
     <p class="lead">من أول سماع إلى الحفظ المتقن، والمراجعة تأتي في وقتها حتى لا تنسى.</p>
   </div>
   <div class="steps">
-    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>بصوت القارئ آيةً آية، ثم تختفي الكلمات تدريجياً لتختبر نفسك.</p></div>
-    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من ذاكرتك، فيلوّن الموقع ما أتقنته ويشير إلى الكلمة التي أخطأت فيها.</p></div>
-    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>معاني الكلمات والهدايات بثلاثة مستويات، بصوت معلّم حقيقي.</p></div>
-    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في وقتها</h3><p>جدول مراجعة متباعد يذكّرك بالسورة قبل أن تنساها.</p></div>
+    <a class="step" href="hifz.html#learn"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>بصوت القارئ آيةً آية، ثم تختفي الكلمات تدريجياً لتختبر نفسك.</p></a>
+    <a class="step" href="hifz.html#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من ذاكرتك، فيلوّن الموقع ما أتقنته ويشير إلى الكلمة التي أخطأت فيها.</p></a>
+    <a class="step" href="hifz.html#understand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>معاني الكلمات والهدايات بثلاثة مستويات، بصوت معلّم حقيقي.</p></a>
+    <a class="step" href="hifz.html#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في وقتها</h3><p>جدول مراجعة متباعد يذكّرك بالسورة قبل أن تنساها.</p></a>
   </div>
-  <div class="demo">
-    <div>
-      <h3>هكذا يستمع إليك المصحف</h3>
-      <p style="color:var(--soft)">اقرأ السورة من حفظك، وتتلوّن الكلمات أمامك وأنت تقرأ.</p>
-      <ul class="ticks"><li>الأخضر: كلمة أتقنتها</li><li>الأحمر: كلمة تحتاج مراجعة، مع تصحيحها بالصوت</li><li>الرمادي: ما لم تصل إليه بعد</li></ul>
-    </div>
-    <div id="slotHifz"></div>
-  </div>
-  <div class="go"><a class="btn" href="hifz.html#learn">افتح المصحف واحفظ</a><a class="btn o" href="hifz.html#test">سمّع بصوتك</a><a class="btn o" href="hifz.html#review">راجع ما حان موعده</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
-</div></section>
-
-<section class="und band alt" id="fahm"><div class="in">
-  <div>
-    <div class="shead">
-      <span class="eyebrow"><b>2</b>افهم</span>
-      <h2>شرح على قدر عمرك</h2>
-      <p class="lead">الآية نفسها بثلاثة مستويات من الشرح، وبعد الشرح سؤال قصير يثبّت الفهم.</p>
-    </div>
-    <div class="lvls">
-      <div><i>5+</i><p style="margin:0"><b>الصغار</b><span>قصة قصيرة ومعنى بسيط</span></p></div>
-      <div><i>10+</i><p style="margin:0"><b>اليافعون</b><span>معاني الكلمات والهدايات</span></p></div>
-      <div><i>16+</i><p style="margin:0"><b>الكبار</b><span>التفسير الميسّر وهدايات أعمق</span></p></div>
-    </div>
-  </div>
-  <div class="lvl">
+  <div class="demos">
+    <div class="dm"><h3>هكذا يستمع إليك المصحف</h3><p class="dsub">اقرأ من حفظك فتتلوّن الكلمات: الأخضر أتقنتها، والأحمر تحتاج مراجعة.</p><div id="slotHifz"></div></div>
+    <div class="dm" id="fahm"><h3>شرح على قدر عمرك</h3><p class="dsub">الآية نفسها بثلاثة مستويات، وبعدها سؤال قصير.</p><div class="lvl">
     <div class="tabs"><button class="chip" data-age="k">الصغار</button><button class="chip" data-age="t">اليافعون</button><button class="chip" data-age="a">الكبار</button></div>
     <h3>سورة الكوثر</h3>
     <div class="ay">إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ</div>
     <div class="body" id="lvlBody"></div>
     <div class="qz" id="qz"></div>
     <div class="src" id="lvlSrc"></div>
-    <div class="go" style="margin-top:16px"><a class="btn" href="hifz.html?s=108#understand">افتح بطاقة الكوثر كاملة</a><a class="btn o" href="hifz.html#understand">بطاقات كل السور</a></div>
+    <div class="go" style="margin-top:14px"><a class="btn o" href="hifz.html?s=108#understand">بطاقة الكوثر كاملة</a><a class="btn o" href="hifz.html#understand">بطاقات كل السور</a></div>
+  </div></div>
   </div>
+  <div class="go"><a class="btn" href="hifz.html#learn">افتح المصحف</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
 </div></section>
 
-<section class="today band alt2" id="today"><div class="in">
-  <div class="tmain">
-    <div class="shead">
-      <span class="eyebrow"><b>3</b>خطتك اليوم</span>
-      <h2>حفظ جديد، ومراجعة قريبة وبعيدة</h2>
-      <p class="lead">خمس دقائق تكفي. الحفظ الجديد يُنضج ثمرة في شجرتك، والمراجعة القريبة تثبّت ما حفظته هذا الأسبوع، والبعيدة تحفظ القديم من النسيان.</p>
-    </div>
-    <div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div>
-    <p id="streakTxt"></p>
-    <div class="heat" id="heat">
-      <h3>خريطة المواظبة<small id="heatNote">مثال توضيحي</small></h3>
-      <div class="hgrid" id="hgrid" role="img" aria-label="الأيام التي قرأت فيها خلال 12 أسبوعاً"></div>
-      <div class="hkey"><span>أقل</span><i style="background:var(--field)"></i><i style="background:color-mix(in srgb,var(--p) 40%,var(--field))"></i><i style="background:color-mix(in srgb,var(--p) 70%,var(--field))"></i><i style="background:var(--p)"></i><span>أكثر</span></div>
-      <div class="hsum" id="hsum"></div>
-    </div>
-  </div>
-  <ul class="tasks" id="tasks"></ul>
-  <div id="slotToday"></div>
-</div></section>
-
-<section class="jour band" id="journal"><div class="in">
+<section class="jour band" id="journal"><div class="jw">
+  <details class="more big" id="jdet"><summary><span class="eyebrow"><b>3</b>رحلتي</span><b class="st">دفتر رحلتك مع القرآن</b><small>احمد الله على ما يسّر، وسجّل إنجازك، واكتب فائدة وقفت عندها. يُحفظ على جهازك ولا يراه غيرك.</small></summary>
+  <div class="in">
   <div>
-    <div class="shead" style="margin-bottom:14px">
-      <span class="eyebrow"><b>4</b>رحلتي</span>
-      <h2>دوّن رحلتك مع القرآن</h2>
-      <p class="lead">دفتر صغير لك: احمد الله على ما يسّر، وسجّل إنجازك، واكتب خاطرة أو فائدة وقفت عندها. تعود إليه فتفرح بما قطعت من الطريق.</p>
-    </div>
+    
     <form class="jform" id="jform">
       <div class="jk" role="radiogroup" aria-label="نوع التدوينة"><button type="button" class="chip" data-jk="thk" aria-pressed="true">حمد وشكر</button><button type="button" class="chip" data-jk="ach" aria-pressed="false">إنجاز</button><button type="button" class="chip" data-jk="idea" aria-pressed="false">خاطرة</button></div>
       <textarea id="jtext" placeholder="مثلاً: الحمد لله، أتممت اليوم حفظ سورة الملك" aria-label="تدوينتك"></textarea>
@@ -610,19 +626,24 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
     <p class="jex" id="jex">أمثلة توضيحية، وتظهر تدويناتك هنا حين تكتبها.</p>
     <ol class="tl" id="tl"></ol>
   </div>
+</div></details>
 </div></section>
 
-<section class="comp band alt" id="compete"><div class="in">
-  <div>
-    <div class="shead" style="margin-bottom:0">
-      <span class="eyebrow"><b>5</b>تنافسوا</span>
-      <h2>﴿وَفِي ذَٰلِكَ فَلۡيَتَنَافَسِ ٱلۡمُتَنَافِسُونَ﴾</h2>
-      <p class="lead">أنشئ مسابقة خاصة لأصدقائك أو عائلتك أو حلقتك: اختر الهدف والمدة، وأرسل رمز الدعوة، وتابعوا تقدّمكم معاً.</p>
+<section class="fam band alt" id="par"><div class="in">
+  <div class="shead"><span class="eyebrow"><b>4</b>للعائلة والحلقات</span><h2>تابعوا وتنافسوا في الخير</h2></div>
+  <div class="fgrid">
+    <div class="fc"><h3>لوليّ الأمر: تابع دون أن تراقب</h3><p class="dsub">تقرير بسيط عن حفظ ابنك أو ابنتك: ما حُفظ، وما يحتاج مراجعة، وكم يوماً واظب. حساب واحد للعائلة وملف لكل طفل، ولا يُربط حساب ابنك إلا بموافقته.</p><div class="rep" id="rep">
+    <div class="kidsel" id="kidsel" hidden></div>
+    <header><b id="repName">تقرير سارة، 7 سنوات</b><span id="repNote">مثال توضيحي</span></header>
+    <div id="repBody">
+    <div class="row"><span>الحفظ</span><div class="bar"><i style="width:24%"></i></div><em>9 من 37 سورة</em></div>
+    <div class="row"><span>المراجعة</span><div class="bar"><i style="width:80%"></i></div><em>4 من 5 في وقتها</em></div>
+    <div class="row"><span>الفهم</span><div class="bar"><i style="width:66%"></i></div><em>6 بطاقات</em></div>
+    <div class="sum"><div><b>5</b><span>أيام هذا الأسبوع</span></div><div><b>38</b><span>دقيقة</span></div><div><b>الكوثر</b><span>آخر سورة أتقنتها</span></div></div>
     </div>
-    <ul class="ticks"><li>مسابقة خاصة بمن تدعوهم فقط، ولا ترتيب عاماً على الموقع</li><li>الهدف حفظ أو مراجعة أو قراءة، بجزء أو سور تختارونها</li><li>مشرف للمسابقة، كالأب أو المعلّم، يتابع ويشجّع</li></ul>
-    <div class="cacts"><span class="btn" aria-disabled="true">أنشئ مسابقة <span class="soon">قريباً</span></span><span class="btn o" aria-disabled="true">انضمّ برمز</span></div>
-  </div>
-  <div class="cbox">
+  </div><div class="go"><a class="btn" href="account.html#signup=parent" id="parBtn">أنشئ حساب العائلة</a></div></div>
+    <div class="fc" id="compete"><h3>تنافسوا</h3><p class="cay">﴿وَفِي ذَٰلِكَ فَلۡيَتَنَافَسِ ٱلۡمُتَنَافِسُونَ﴾</p><p class="dsub">مسابقة خاصة لعائلتك أو حلقتك: اختاروا الهدف والمدة، وتابعوا تقدّمكم معاً. لا ترتيب عاماً على الموقع.</p><div class="cacts"><span class="btn" aria-disabled="true">أنشئ مسابقة <span class="soon">قريباً</span></span><span class="btn o" aria-disabled="true">انضمّ برمز</span></div>
+      <details class="more"><summary>مثال لمسابقة</summary><div class="cbox">
     <div class="chead"><span class="pc">29٪</span><div><b>حفظ جزء عمّ في رمضان</b><small>مثال توضيحي · تنتهي بعد 12 يوماً</small></div></div>
     <div class="cmeta"><div>المشرف<b>أبو أحمد</b></div><div>المشاركون<b>5</b></div><div>رمز الدعوة<code>X49RVG</code></div></div>
     <ol class="cpl">
@@ -632,39 +653,13 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
       <li><span>أحمد</span><div class="bar"><i style="width:27%"></i></div><em>27٪</em></li>
       <li><span>عبدالله</span><div class="bar"><i style="width:25%"></i></div><em>25٪</em></li>
     </ol>
+  </div></details></div>
   </div>
-</div></section>
-
-<section class="par band" id="par"><div class="in">
-  <div>
-    <div class="shead" style="margin-bottom:0">
-      <span class="eyebrow"><b>6</b>لوليّ الأمر</span>
-      <h2>تابع دون أن تراقب</h2>
-      <p class="lead">تقرير أسبوعي بسيط يصلك عن حفظ ابنك أو ابنتك: ما حُفظ، وما يحتاج مراجعة، وكم يوماً واظب.</p>
-    </div>
-    <ul class="ticks"><li>كل الخدمات متاحة دون حساب، والحساب اختياري</li><li>حساب واحد للعائلة، وملف لكل طفل</li><li>لا لوحات ترتيب عامة ولا مقارنة بالآخرين</li><li>لا يُربط حساب ابنك بحسابك إلا بعد موافقته من بريده</li></ul>
-    <div class="go"><a class="btn" href="account.html#signup=parent" id="parBtn">أنشئ حساب العائلة</a></div>
-  </div>
-  <div class="rep" id="rep">
-    <div class="kidsel" id="kidsel" hidden></div>
-    <header><b id="repName">تقرير سارة، 7 سنوات</b><span id="repNote">مثال توضيحي</span></header>
-    <div id="repBody">
-    <div class="row"><span>الحفظ</span><div class="bar"><i style="width:24%"></i></div><em>9 من 37 سورة</em></div>
-    <div class="row"><span>المراجعة</span><div class="bar"><i style="width:80%"></i></div><em>4 من 5 في وقتها</em></div>
-    <div class="row"><span>الفهم</span><div class="bar"><i style="width:66%"></i></div><em>6 بطاقات</em></div>
-    <div class="sum"><div><b>5</b><span>أيام هذا الأسبوع</span></div><div><b>38</b><span>دقيقة</span></div><div><b>الكوثر</b><span>آخر سورة أتقنتها</span></div></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="free band" style="padding-top:0"><div class="in">
-  <div class="box a"><h2>مجاني، لوجه الله</h2><p>بلا إعلانات ولا اشتراكات ولا ميزات مقفلة. القرآن حق للجميع، والموقع كذلك.</p><a class="btn" href="hifz.html#learn">ابدأ الآن</a></div>
-  <div class="box b"><h2>هل أنت قارئ متقن؟</h2><p>نرحّب بالقرّاء المتطوعين لتسجيل السور بأصواتهم. أرسل تلاوة قصيرة للتقييم، ونتواصل معك بعد اعتمادها.</p><span class="btn o" aria-disabled="true">قريباً إن شاء الله</span></div>
 </div></section>
 
 <section class="share band" id="share"><div class="in">
   <div>
-    <span class="eyebrow"><b>♥</b>شارك الأجر</span>
+    <span class="eyebrow"><b>5</b>شارك الأجر</span>
     <h2>ادعُ من تحب إلى الموقع</h2>
     <p class="lead">«مَن دَلَّ على خيرٍ فله مثلُ أجرِ فاعله». أرسل الموقع إلى أهلك وأصدقائك وزملائك، وإلى مجموعات المدرسة والحيّ والعائلة.</p>
   </div>
@@ -681,20 +676,9 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
     <div class="msg"><b>نص الرسالة</b><span id="shMsg"></span></div>
     <div class="copied" id="shOk" role="status"></div>
   </div>
-</div></section>
-
-<section class="ideas band" id="ideas"><div class="in">
-  <div>
-    <span class="eyebrow"><b>✎</b>شاركنا فكرتك</span>
-    <h2>الموقع يكبر بأفكاركم</h2>
-    <p class="lead">أنت ترى الموقع بعين المتعلّم أو وليّ الأمر أو المعلّم. أخبرنا بما يسهّل عليك الحفظ والفهم، وبما تحب أن نضيفه، وبأي خطأ تلاحظه.</p>
-    <ul class="ilist">
-      <li><i>💡</i><span>فكرة لميزة جديدة أو لعبة أو تحدٍّ</span></li>
-      <li><i>📖</i><span>ملاحظة على شرح أو تفسير أو تلاوة</span></li>
-      <li><i>🛠️</i><span>مشكلة واجهتك في الاستخدام</span></li>
-    </ul>
-  </div>
-  <form class="iform" id="iform">
+</div>
+<div class="in more2">
+  <details class="more" id="ideas"><summary>شاركنا فكرتك أو ملاحظتك</summary><div class="ideas"><form class="iform" id="iform">
     <fieldset><legend>نوع المشاركة</legend>
       <label><input type="radio" name="kind" value="idea" checked><span class="rchip">فكرة جديدة</span></label>
       <label><input type="radio" name="kind" value="content"><span class="rchip">ملاحظة على المحتوى</span></label>
@@ -706,7 +690,8 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
       <label><span>بريدك للرد عليك <small>(اختياري)</small></span><input type="email" autocomplete="email" dir="ltr"></label>
     </div>
     <button class="btn" type="submit">أرسل فكرتك</button>
-  </form>
+  </form></div></details>
+  <div class="vol"><h3>هل أنت قارئ متقن؟</h3><p>نرحّب بالقرّاء المتطوعين لتسجيل السور بأصواتهم. أرسل تلاوة قصيرة للتقييم، ونتواصل معك بعد اعتمادها.</p><span class="btn o" aria-disabled="true">قريباً إن شاء الله</span></div>
 </div></section>
 
 <footer class="band"><div class="in">
@@ -1259,6 +1244,8 @@ draw();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 })();
 
+function openFold(){const h=location.hash.slice(1);const d=h&&document.getElementById(h==="journal"?"jdet":h);if(d&&d.tagName==="DETAILS")d.open=true}
+addEventListener("hashchange",openFold);openFold();
 /* الأسماء */
 $("#nm").innerHTML=NAMES.map((n,i)=>`<option value="${i}">${n[0]}</option>`).join("");
 function setName(i){const n=NAMES[i]||NAMES[0];$("#nm").value=i;store.set("nm2",i);$$(".nm").forEach(e=>e.textContent=n[0]);$("#nmTag").textContent=n[2];$("#dom").textContent=`النطاق المقترح: ${n[1]}.com (لم يُتحقق من توفره بعد).`;document.title=n[0]+": احفظ القرآن وافهمه";setShare(n)}
