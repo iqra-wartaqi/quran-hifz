@@ -1,10 +1,16 @@
 # يُبقي مشروع Supabase المجاني نشطاً حتى لا يتوقف بعد 7 أيام بلا نشاط.
-# طلب قراءة خفيف بالمفتاح العام كل 3 أيام، لا يكتب شيئاً.
+# كل يوم: استدعاء الدالة keepalive_ping (supabase/keepalive.sql) التي تكتب
+# وقت النبضة في جدول بسطر واحد، فيصل نشاط حقيقي إلى قاعدة البيانات.
+# أي رد غير 200 يُفشل المهمة، فيصل بريد فشل من GitHub لصاحب المستودع.
+#
+# العنوان والمفتاح العام يُقرآن من متغيرات المستودع (Settings > Secrets and
+# variables > Actions > Variables) باسم SUPABASE_URL و SUPABASE_ANON_KEY إن
+# وُجدت، وإلا فالقيم الافتراضية أدناه، فلا يتأثر بنقل المستودع إلى منظمة أخرى.
 name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: "17 6 */3 * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,14 +20,19 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Read-only request to Supabase
+      - name: Write a heartbeat row in Supabase
         env:
-          SB_URL: https://igvjhyskbejhqpdcawic.supabase.co
-          SB_KEY: sb_publishable_scmaRFsCydWPc8Ysp3Zhiw_lL5hBBz9
+          SB_URL: ${{ vars.SUPABASE_URL || 'https://igvjhyskbejhqpdcawic.supabase.co' }}
+          SB_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_scmaRFsCydWPc8Ysp3Zhiw_lL5hBBz9' }}
         run: |
-          code=$(curl -s -o /tmp/out.txt -w '%{http_code}' \
-            "$SB_URL/rest/v1/profiles?select=id&limit=1" \
-            -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY")
-          echo "HTTP $code"; head -c 300 /tmp/out.txt; echo
-          # الرفض بالصلاحيات (401) يعني أن قاعدة البيانات ردّت، وهذا يكفي نشاطاً.
-          test "$code" -lt 500 && test "$code" -gt 0
+          for i in 1 2 3; do
+            code=$(curl -s -o /tmp/out.txt -w '%{http_code}' -X POST \
+              "$SB_URL/rest/v1/rpc/keepalive_ping" \
+              -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" \
+              -H "Content-Type: application/json" -d '{}')
+            echo "Try $i: HTTP $code"; head -c 300 /tmp/out.txt; echo
+            [ "$code" = 200 ] && exit 0
+            sleep 30
+          done
+          echo "::error::Supabase keep-alive failed (HTTP $code). Run supabase/keepalive.sql in the SQL Editor, or resume the project from the dashboard."
+          exit 1
