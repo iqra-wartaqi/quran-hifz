@@ -1045,6 +1045,16 @@ return{on,CFG,client,hasSession,refresh,cache,sync,push,flush,merge,canon,sendId
 })();
 
 /* مشترك بين الرئيسية وصفحة الحساب: الإعدادات، قراءة التقدّم المحفوظ على الجهاز، والجلسة */
+/* نقل بيانات الجهاز من الرابط القديم (drabdulhafizjumah-crypto.github.io) بعد نقل الموقع 2026-12-10:
+   الصفحة القديمة تحوّل إلى ‎#import=‎ ومعها مفاتيح التخزين. لا يُكتب مفتاح موجود، ولا يُقبل إلا من الرابط القديم. */
+(()=>{try{const h=location.hash;if(!h.startsWith('#import='))return;
+const clean=()=>history.replaceState(null,'',location.pathname+location.search);
+if(!/^https:\/\/drabdulhafizjumah-crypto\.github\.io\//.test(document.referrer)){clean();return}
+const b=atob(decodeURIComponent(h.slice(8))),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+const d=JSON.parse(new TextDecoder().decode(u));let n=0;
+for(const k in d){if(!/^(hifz-|qa-|theme$|fs$|age$|rec-ui$)/.test(k)||/^qa-(session|act)$/.test(k)||typeof d[k]!=='string')continue;
+ if(localStorage.getItem(k)===null){localStorage.setItem(k,d[k]);n++}}
+clean();if(n)location.reload()}catch(e){}})();
 window.QA=(()=>{
 const CFG={
   // رابط الموقع الذي يُرسل في المشاركة ورسائل البريد. يُستبدل بالنطاق بعد شرائه.
