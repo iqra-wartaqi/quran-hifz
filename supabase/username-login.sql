@@ -29,9 +29,11 @@ create table if not exists public.pin_logins(
   locked_until timestamptz,
   rc_fails int not null default 0,
   rc_locked_until timestamptz,
+  owner_off boolean not null default false, -- الجهاز الأول (صاحب الحساب) أُخرج بعد تعيين رمز جديد من جهاز آخر
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.pin_logins add column if not exists owner_off boolean not null default false;
 alter table public.pin_logins enable row level security;
 revoke all on public.pin_logins from anon, authenticated;
 
@@ -57,7 +59,8 @@ revoke all on public.login_fails from anon, authenticated;
 -- ========== من صاحب الحساب على هذا الجهاز؟ ==========
 create or replace function public.acct() returns uuid
 language sql stable security definer set search_path = '' as $$
-  select coalesce((select d.account_id from public.device_links d where d.device_id = auth.uid()), auth.uid());
+  select coalesce((select d.account_id from public.device_links d where d.device_id = auth.uid()),
+    case when exists (select 1 from public.pin_logins p where p.account_id = auth.uid() and p.owner_off) then null else auth.uid() end);
 $$;
 revoke execute on function public.acct() from public, anon;
 grant execute on function public.acct() to authenticated;
@@ -234,17 +237,20 @@ language plpgsql security definer set search_path = '' as $$
 declare uid uuid := auth.uid(); r public.pin_logins;
 begin
   if uid is null then raise exception 'not_signed_in'; end if;
-  if exists (select 1 from public.profiles where id = uid) then raise exception 'signed_in'; end if;
   if public.device_blocked() then return jsonb_build_object('ok', false, 'err', 'too_many', 'wait', 3600); end if;
   select * into r from public.pin_logins where ukey = public.ukey(u) for update;
+  if exists (select 1 from public.profiles where id = uid) and uid is distinct from r.account_id then raise exception 'signed_in'; end if;
   if r.account_id is null then perform public.device_fail(); return jsonb_build_object('ok', false, 'err', 'bad'); end if;
   if r.locked_until > now() then
     return jsonb_build_object('ok', false, 'err', 'locked', 'wait', ceil(extract(epoch from r.locked_until - now())));
   end if;
   if r.pin_hash = extensions.crypt(coalesce(pin, ''), r.pin_hash) then
-    update public.pin_logins set fails = 0, locked_until = null where account_id = r.account_id;
-    insert into public.device_links(device_id, account_id) values (uid, r.account_id)
-      on conflict (device_id) do update set account_id = excluded.account_id, created_at = now();
+    update public.pin_logins set fails = 0, locked_until = null, owner_off = case when uid = r.account_id then false else owner_off end
+      where account_id = r.account_id;
+    if uid <> r.account_id then
+      insert into public.device_links(device_id, account_id) values (uid, r.account_id)
+        on conflict (device_id) do update set account_id = excluded.account_id, created_at = now();
+    end if;
     return jsonb_build_object('ok', true);
   end if;
   perform public.device_fail();
@@ -272,7 +278,9 @@ begin
   if r.rc_hash = extensions.crypt(c, r.rc_hash) then
     update public.pin_logins set pin_hash = extensions.crypt(new_pin, extensions.gen_salt('bf', 8)),
       rc_hash = extensions.crypt(nrc, extensions.gen_salt('bf', 8)), fails = 0, locked_until = null,
-      rc_fails = 0, rc_locked_until = null, updated_at = now() where account_id = r.account_id;
+      rc_fails = 0, rc_locked_until = null, updated_at = now(),
+      owner_off = (uid <> r.account_id and (select p.email from public.profiles p where p.id = r.account_id) is null)
+      where account_id = r.account_id;
     delete from public.device_links where account_id = r.account_id and device_id <> uid;
     if uid <> r.account_id then
       insert into public.device_links(device_id, account_id) values (uid, r.account_id)

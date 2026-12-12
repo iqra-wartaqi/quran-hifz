@@ -1482,7 +1482,7 @@ function stURc(){return `<h2>${R.ureset?"تمّ. هذا رمز استردادك 
   <p class="werr" id="wErr" role="alert"></p><div class="wacts"><button class="btn" type="button" data-urcdone>كتبته وحفظته</button></div>`}
 let uT=0;
 function wireU(step){const err=m=>{const e=$("#wErr");if(e)e.textContent=m};
-  if(step=="uname"){const i=$("#uIn"),av=$("#uAv");setTimeout(()=>i.focus(),50);
+  if(step=="uname"){const i=$("#uIn"),av=$("#uAv");setTimeout(()=>{if(i.isConnected)i.focus()},50);
     const chk=async()=>{const v=i.value,bad=uShape(v);av.className="uav";if(!v.trim()){av.textContent="";return}if(bad){av.textContent=bad;av.className="uav no";return}
       av.textContent="نتحقّق…";try{const r=await QA_CLOUD.uAvailable(v);if(i.value!==v)return;av.textContent=r=="ok"?"✓ الاسم متاح":r=="taken"?"هذا الاسم مأخوذ، فاختر غيره.":"اسم غير صالح.";av.className="uav "+(r=="ok"?"ok":"no")}catch(x){av.textContent=x.message;av.className="uav no"}};
     i.oninput=()=>{clearTimeout(uT);uT=setTimeout(chk,450)};if(i.value)chk();
@@ -1490,9 +1490,9 @@ function wireU(step){const err=m=>{const e=$("#wErr");if(e)e.textContent=m};
       const bt=$("#wF [type=submit]");bt.disabled=true;let r;try{r=await QA_CLOUD.uAvailable(v)}catch(x){err(x.message);bt.disabled=false;return}
       if(r!="ok"){err(r=="taken"?"هذا الاسم مأخوذ، فاختر غيره.":"اسم غير صالح.");bt.disabled=false;return}
       R.u=QA_CLOUD.digits(v);R.srv=1;R.len=6;R.pm="new";whoShow("pin")}}
-  if(step=="ulogin"){const i=$("#uIn");if(!i.value)setTimeout(()=>i.focus(),50);
+  if(step=="ulogin"){const i=$("#uIn");if(!i.value)setTimeout(()=>{if(i.isConnected)i.focus()},50);
     i.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();i.blur()}};R.pv="";R.len=6;R.ul=1}
-  if(step=="ureset"){const i=$("#uIn");setTimeout(()=>(i.value?$("#fA"):i).focus(),50);R.rerr="";
+  if(step=="ureset"){const i=$("#uIn");setTimeout(()=>{const x=i.value?$("#fA"):$("#uIn");if(x)x.focus()},50);R.rerr="";
     $("#wF").onsubmit=e=>{e.preventDefault();const u=i.value.trim(),c=QA_CLOUD.digits($("#fA").value).replace(/\D/g,"");
       if(!u){err("اكتب اسم المستخدم.");return}if(c.length!=12){err("رمز الاسترداد 12 رقماً.");return}
       R={u,rcIn:c,ureset:1,srv:1,len:6,pm:"new"};whoShow("pin")}}}
@@ -1585,7 +1585,7 @@ WD.addEventListener("click",e=>{
     WD.close();homeRefresh()}
 });
 /* لوحة المفاتيح: الأرقام تكتب في لوحة الرمز (إلا داخل حقل نص) */
-WD.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,select,textarea"))return;
+document.addEventListener("keydown",e=>{if(!WD.open||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,select,textarea")))return;
   const k=e.key=="Backspace"?"x":e.key&&e.key.length==1&&/\d/.test(QA_CLOUD.digits(e.key))?QA_CLOUD.digits(e.key):null;
   const b=k&&WD.querySelector(`[data-pd="${k}"]`);if(b){e.preventDefault();b.click()}});
 function logout(){const W=QA.who();
