@@ -279,7 +279,7 @@ body{zoom:var(--fs,1)}
           <div class="row"><button class="btn pri" id="play">▶ تشغيل المقطع</button><button class="btn" id="stop">⏸ إيقاف</button><button class="btn" id="resume" disabled title="يتابع من حيث أوقفت">⏯ متابعة</button></div>
           <div class="row" style="margin-top:10px">
             <label class="f">التكرار<select id="rep"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label>
-            <label class="f">السرعة<select id="rate"><option value="0.7">بطيئة</option><option value="0.85">متوسطة</option><option value="1" selected>عادية</option></select></label>
+            <label class="f">السرعة<select id="rate"><option value="0.7">بطيئة</option><option value="0.85">متوسطة</option><option value="1" selected>عادية</option><option value="1.25">سريعة</option><option value="1.5">سريعة جداً</option></select></label>
           </div>
           <p class="muted" id="audioMsg" style="margin:8px 0 0">اضغط آية لسماعها وحدها.</p>
         </div>
@@ -659,6 +659,7 @@ function audioFail(){playing=false;$$('.ay.playing').forEach(x=>x.classList.remo
 audio.onended=next;audio.onerror=()=>{if(playing)audioFail()};
 $('#play').onclick=()=>{const [f,t]=range();const l=[];for(let a=f;a<=t;a++)l.push(a);playList(l,+$('#rep').value)};
 $('#stop').onclick=()=>{if(!playing){if(!paused)next();return}playing=false;audio.pause();setPaused($('#audioMsg').textContent||1);$('#audioMsg').textContent='أوقفت التلاوة. اضغط «متابعة» لتكمل من حيث توقفت، أو «تشغيل المقطع» لتبدأ من أوله.'};
+$('#rate').onchange=()=>{audio.playbackRate=+$('#rate').value};
 $('#resume').onclick=()=>{if(!paused)return;if(typeof paused=='string')$('#audioMsg').textContent=paused;setPaused(0);playing=true;audio.play().catch(()=>next())};
 
 // ---------- grading ----------
