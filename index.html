@@ -1323,7 +1323,7 @@ function whoList(){
   return `<h2>${W?"تبديل الاسم أو الخروج":"من سيحفظ اليوم؟"}</h2><p class="wsub">${W?"اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.":"اضغط اسمك، ثم اكتب رمزك السري."}</p>
   <div class="wtiles">${tiles.map(x=>{if(x.uname)return `<button class="wt" data-upick="${QA.esc(x.uname)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${QA.esc(x.note)}</small></button>`;const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${x.local&&QAPIN.has(x.pid)?"🔒 ":""}${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
   <button class="wt add" data-step="name"><span class="av">＋</span><b>تسجيل جديد</b><small>لك أو لأخ أو أخت</small></button></div>
-  ${W?`<div class="wacts">${W.local?`<button class="btn o" type="button" data-chav>غيّر صورتي</button><button class="btn o" type="button" data-pinset>${QAPIN.has(W.pid)?"غيّر رمزي":"اختر رمزاً سرياً"}</button>`:""}<button class="btn o" type="button" data-logout>خروج${W.acct?" من الحساب":` (${QA.esc(W.name)})`}</button></div>`:""}
+  ${W?`<div class="wacts">${W.acct?`<button class="btn o" type="button" data-chav>غيّر صورتي</button>`:""}${W.local?`<button class="btn o" type="button" data-chav>غيّر صورتي</button><button class="btn o" type="button" data-pinset>${QAPIN.has(W.pid)?"غيّر رمزي":"اختر رمزاً سرياً"}</button>`:""}<button class="btn o" type="button" data-logout>خروج${W.acct?" من الحساب":` (${QA.esc(W.name)})`}</button></div>`:""}
   ${W&&W.local&&CL&&!(SES&&!myU)?`<div class="wnote" style="background:var(--tint,#eef7f0);color:inherit"><b>🌐 تريد أن تكمل من جهاز آخر؟</b> اختر اسم مستخدم ورمزاً من 6 أرقام، فيُحفظ تقدّمك على الخادم وتدخل به من أي جهاز. لا يضيع شيء مما حفظت.<div class="wacts" style="margin-top:8px"><button class="btn" type="button" data-act>فعّل الدخول من أي جهاز</button></div></div>`:""}
   <p class="wfoot">${CL&&!SES?`لديك اسم مستخدم؟ <button class="lnk" type="button" data-step="ulogin">ادخل من أي جهاز</button> · `:""}${SES?"":`لديك حساب بالبريد؟ <a href="account.html#login">ادخل إليه</a> · `}<a href="account.html#names">إدارة الأسماء وإضافة البريد</a></p>`}
 function stName(){return `${dots(1)}<h2>ما اسمك؟</h2><p class="wsub">اكتب اسمك الأول أو لقباً تحبه.</p>
@@ -1348,7 +1348,7 @@ function priorExtra(){const p=R.prior||{k:"none"},x=$("#wPx");if(!x)return;
   else x.innerHTML=""}
 function stAv(){return `${dots(4)}<h2>اختر صورتك يا ${QA.esc(R.name)}</h2><p class="wsub">${R.g=="g"?"اختاري الصورة الأقرب إليكِ.":R.g=="b"?"اختر الصورة الأقرب إليك.":"اضغط الصورة التي تحبها."}</p>
   <div class="wavs">${QAV.list(R.g).map(([e,n])=>`<button data-av="${e}" aria-label="${n}" title="${n}"${R.av==e?' aria-pressed="true"':""}><span>${QAV.svg(e)}</span><small>${n}</small></button>`).join("")}</div>
-  <div class="wacts"><button class="btn o" type="button" data-step="${R.edit?"list":"prior"}">رجوع</button></div>`}
+  <div class="wacts"><button class="btn o" type="button" data-step="${R.edit||R.eacct?"list":"prior"}">رجوع</button></div>`}
 /* الخطة المقترحة بحسب العمر وما يحفظه */
 function proposePlan(age,priorN){
   const nw=age<=7?2:age<=10?3:age<=13?5:age<=17?7:10;
@@ -1570,8 +1570,11 @@ WD.addEventListener("click",e=>{
   if(e.target==WD||e.target.closest("[data-close]")){WD.close();return}
   if(e.target.closest("[data-logout]")){logout();return}
   const s=e.target.closest("[data-step]");if(s)return whoShow(s.dataset.step);
-  if(e.target.closest("[data-chav]")){const W=QA.who();R={edit:W.pid,name:W.name,g:W.g,av:W.av};return whoShow("av")}
-  const a=e.target.closest("[data-av]");if(a&&R.edit){QA.editLocal(R.edit,{av:a.dataset.av});R={};homeRefresh();whoShow("list");return}
+  if(e.target.closest("[data-chav]")){const W=QA.who();R={edit:W.pid,eacct:!!W.acct,name:W.name,g:W.g,av:W.av};return whoShow("av")}
+  const a=e.target.closest("[data-av]");
+  /* صورة صاحب الحساب: تُحفظ مع التقدّم فتظهر على كل أجهزته */
+  if(a&&R.eacct){const v=a.dataset.av;QA.ls.set("qa-acct-av",v);const S=QA.J(QA.progKey(""),{});S.av=v;QA.ls.set(QA.progKey(""),JSON.stringify(S));if(window.QA_CLOUD)QA_CLOUD.push("");R={};homeRefresh();whoShow("list");return}
+  if(a&&R.edit){QA.editLocal(R.edit,{av:a.dataset.av});R={};homeRefresh();whoShow("list");return}
   if(a){R.av=a.dataset.av;R.pm="new";whoShow(window.QA_CLOUD&&QA_CLOUD.on?"store":"pin");return}
   const st=e.target.closest("[data-store]");if(st){if(st.dataset.store=="srv"){R.srv=1;whoShow("uname")}else{R.srv=0;R.len=4;R.pm="new";whoShow("pin")}return}
   const up=e.target.closest("[data-upick]");if(up){R={u:up.dataset.upick};return whoShow("ulogin")}
