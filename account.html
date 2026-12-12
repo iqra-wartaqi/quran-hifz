@@ -799,6 +799,11 @@ sent(email){return `
   <p class="muted" style="font-size:.92rem">لم يصل؟ انظر في مجلد الرسائل غير المرغوبة، أو <a href="#login">اطلب رابطاً جديداً</a>.</p>
   ${CLOUD?`<p class="muted" style="font-size:.92rem">إن لم يكن لك حساب بهذا البريد فلن يصلك شيء، <a href="#signup">فأنشئ حساباً</a>.</p>`:`<div class="ok" style="text-align:start">في هذه النسخة التجريبية تجد الرسالة في «البريد التجريبي» أسفل الصفحة.</div>`}
 </div>`},
+/* نسخ احتياطية من التقدّم على هذا الجهاز (اسم نُقل إلى حساب، تقدّم زائر، تقدّم قبل الأسماء): تُعرض وتُدمج في الحساب بضغطة */
+backups(){const B=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^hifz-proto-v1(:l-.*-moved|-guest|-before-names)$/.test(k)){const S=J(k,null),n=S&&S.ay?Object.values(S.ay).filter(x=>x&&x.mem).length:0;if(n)B.push({k,n,done:!!ls.get(k+"-merged")})}}
+  if(!B.length)return"";
+  return `<div class="card" id="backups"><h3>نسخ احتياطية على هذا الجهاز</h3><p class="muted" style="margin:0">تقدّم محفوظ على هذا الجهاز من قبل. ادمج ما هو لك في حسابك، فيُضاف إليه ولا يُحذف منه شيء.</p>
+  <ul class="list">${B.map(b=>`<li><b>${count(b.n,["آية واحدة محفوظة","آيتان محفوظتان","آيات محفوظة","آية محفوظة"])}</b><span class="muted">${/moved/.test(b.k)?"اسم نُقل إلى حساب":/guest/.test(b.k)?"تقدّم بلا اسم على الجهاز":"تقدّم قبل الأسماء"}${b.done?" · دُمج من قبل":""}</span><span class="sp"><button class="btn s" data-bk="${esc(b.k)}">ادمجه في حسابي</button></span></li>`).join("")}</ul></div>`},
 /* الدخول من أي جهاز باسم مستخدم ورمز (2026-12-12): إضافته لحساب البريد، أو تغيير الرمز */
 ucard(u){return u.username?`
 <div class="card" id="upin"><h3>🌐 الدخول من أي جهاز</h3>
@@ -854,7 +859,7 @@ dash(){const u=API.me(),links=API.links(),ap=activeProfile();
     <div class="acts" style="margin:0"><button class="btn s" type="submit">حفظ</button><button class="btn o s" type="button" id="cancelEdit">إلغاء</button></div>
   </form>
 </div>
-<div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>${CLOUD&&!u.pendingProfile?V.ucard(u):""}`;
+<div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>${CLOUD&&!u.pendingProfile?V.ucard(u):""}${V.backups()}`;
   if(u.role=="learner"){const P=QA.prog(""),mine=links.filter(l=>l.child==u.id);
     return head+`
 ${namesCard(u)}
@@ -914,6 +919,9 @@ function wireSign(){const f=$("#fSign"),age=()=>{const r=f.role.value;$("#ageWra
 function wireLogin(){const f=$("#fLogin");f.onsubmit=async e=>{e.preventDefault();const em=normEmail(f.email.value);if(!okEmail(em)){$("#err").textContent="اكتب بريداً صحيحاً.";return}const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.requestLogin(em);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
 function wireDash(){
   $("#out").onclick=async()=>{$("#out").disabled=true;await API.logout();flash="";go("")};
+  $$("[data-bk]").forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent="يُضاف إلى تقدّمك. اضغط للتأكيد";return}b.disabled=true;
+    const k=b.dataset.bk,src=J(k,null);if(src){ls.set(QA.progKey(""),JSON.stringify(QA_CLOUD.merge(J(QA.progKey(""),{}),src)));ls.set(k+"-merged","1")}
+    try{if(CLOUD)await QA_CLOUD.sync();flash="دُمج التقدّم في حسابك.";}catch(x){flash=esc(x.message||"دُمج على الجهاز، ويُرفع عند المزامنة القادمة.")}render()});
   const fp=$("#fPin");if(fp)fp.onsubmit=async e=>{e.preventDefault();const f=e.target,er=$("#errP"),p1=QA_CLOUD.digits(f.p1.value),bt=f.querySelector("[type=submit]");
     if(QA_CLOUD.weakPin(p1)){er.textContent="اختر رمزاً من 6 أرقام ليست متتالية ولا مكرّرة.";return}if(p1!==QA_CLOUD.digits(f.p2.value)){er.textContent="الرمزان الجديدان مختلفان.";return}
     bt.disabled=true;er.textContent="";
