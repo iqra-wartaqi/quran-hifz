@@ -1379,7 +1379,7 @@ function stPin(){const m=R.pm,w=R.pick?QA.locals().find(x=>x.id==R.pick):null,n=
   <div class="pdots" aria-hidden="true">${"<i></i>".repeat(n)}</div><p class="werr" id="wErr" role="alert"></p>
   <div class="ppad" dir="ltr">${[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-pd="${d}">${d}</button>`).join("")}<span></span><button type="button" data-pd="0">0</button><button type="button" data-pd="x" aria-label="امسح">⌫</button></div>
   <div class="wacts">${m=="enter"?`<button class="btn o" type="button" data-forgot>نسيت الرمز؟</button>`:""}${R.force||m=="confirm"?"":`<button class="btn o" type="button" data-step="${R.srv?(R.ureset?"ureset":"uname"):reg?(window.QA_CLOUD&&QA_CLOUD.on?"store":"av"):"list"}">رجوع</button>`}</div>
-  ${m=="new"&&reg?`<p class="wfoot">الرمز يمنع إخوتك من الدخول باسمك على هذا الجهاز.</p>`:""}`}
+  ${m=="new"&&reg&&!R.srv?`<p class="wfoot">الرمز يمنع إخوتك من الدخول باسمك على هذا الجهاز.</p>`:""}`}
 /* سؤال الأمان: واحد على الأقل، وله أن يضيف حتى ثلاثة */
 function sqRow(i,q){return `<div class="sq"><select class="sqQ" aria-label="السؤال ${i+1}">${QAPIN.QS.map((t,k)=>`<option value="${k}"${k==q?" selected":""}>${t}</option>`).join("")}</select><input class="sqA" maxlength="40" autocomplete="off" placeholder="اكتب إجابتك" aria-label="إجابة السؤال ${i+1}"></div>`}
 function stSec(){return `${R.setpin?"":dots(5)}<h2>سؤال الأمان</h2><p class="wsub">إن نسيت رمزك يوماً سألناك سؤالك، فإن أجبت اخترت رمزاً جديداً. اختر سؤالاً تعرف جوابه، واكتب إجابتك.</p>
