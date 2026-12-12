@@ -401,7 +401,7 @@ async function pushNow(pid){
   const c=cache();if(!c)return;const sb=await client();
   const st=J(progKey(pid),null);if(!st)return;
   const {error}=await sb.from('progress').upsert({owner_id:c.user.id,profile:pid||'',state:st,updated_at:new Date().toISOString()});
-  if(!error)ls.set(SYNCED,String(Date.now()))}
+  if(error)throw error;ls.set(SYNCED,String(Date.now()))}
 /* يُستدعى بعد كل حفظ في المصحف: يرفع بعد ثوانٍ قليلة من آخر تغيير */
 function push(pid){if(!hasSession())return;pid=pid||'';
   const c=J(CACHE,null);if(pid&&!(c&&c.kids.some(k=>k.id==pid)))return; // ملف حساب مربوط: للقراءة فقط
@@ -416,7 +416,7 @@ async function sync(){
   if(cl&&cl.id&&Date.now()-(+cl.at||0)<3*864e5){
     const lp=J(progKey(cl.id),null);if(lp){ls.set(progKey(''),JSON.stringify(merge(lp,J(progKey(''),{}))));changed=true}
     const a=J('qa-locals',[]),x=a.find(p=>p&&p.id==cl.id);
-    if(x){if(x.av){ls.set('qa-acct-av',x.av);const S=J(progKey(''),{});S.av=x.av;ls.set(progKey(''),JSON.stringify(S))}if(x.g){ls.set('qa-acct-g',x.g);const S=J(progKey(''),{});S.g=x.g;ls.set(progKey(''),JSON.stringify(S))}ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.del(progKey(cl.id))}
+    if(x){if(x.av){ls.set('qa-acct-av',x.av);const S=J(progKey(''),{});S.av=x.av;ls.set(progKey(''),JSON.stringify(S))}if(x.g){ls.set('qa-acct-g',x.g);const S=J(progKey(''),{});S.g=x.g;ls.set(progKey(''),JSON.stringify(S))}ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.set('qa-moved:'+cl.id,c.user.id);ls.del(progKey(cl.id))}
     const ap=J('qa-profile',null);if(ap&&ap.id==cl.id){ls.del('qa-profile');changed=true}
   }
   if(cl)ls.del('qa-claim');
@@ -428,7 +428,7 @@ async function sync(){
     if(!row&&!loc)continue;
     const m=merge(loc||{},row?row.state:{});
     if(canon(m)!=canon(loc||{})){ls.set(progKey(pid),JSON.stringify(m));changed=true}
-    if(!row||canon(m)!=canon(row.state))await sb.from('progress').upsert({owner_id:c.user.id,profile:pid,state:m,updated_at:new Date().toISOString()});
+    if(!row||canon(m)!=canon(row.state)){const {error:e2}=await sb.from('progress').upsert({owner_id:c.user.id,profile:pid,state:m,updated_at:new Date().toISOString()});if(e2)throw e2}
   }
   /* تقدّم الأبناء المربوطين بموافقتهم: نسخة للعرض فقط */
   for(const l of c.links)if(l.side=='parent'&&l.status=='approved'){
@@ -477,10 +477,21 @@ async function uLogin(u,pin){
   const {sb}=await deviceSession();
   const {data,error}=await sb.rpc('pin_login',{u:cleanU(u),pin:digits(pin)});if(error)throw uerr(error);
   if(!data||!data.ok)return data||{ok:false,err:'bad'};
+  const known=unames().some(x=>x.u.toLowerCase()==cleanU(u).toLowerCase());
   stashGuest();ls.del('qa-acct-av');ls.del('qa-acct-g');ls.del('qa-profile');
   await sync();const c=cache();
+  if(c&&c.user&&recoverMoved(c.user.id,known)){await sync()}
   if(c&&c.user){const S=J(progKey(''),{});remember({u:c.user.username||cleanU(u),name:c.user.name,av:S.av||'',g:S.g||''})}
   return{ok:true}}
+/* نسخة احتياطية لاسم محلي فُعّل على هذا الجهاز ولم يُرفع تقدّمه (خلل 2026-12-12): تُدمج في حسابه عند الدخول.
+   تُعرف بربطها بالحساب (qa-moved:<id>)، أو إن كان على الجهاز اسم واحد فقط فُعّل بلا ربط وهذا الحساب فُعّل من هنا. */
+function recoverMoved(acc,known){let done=false;const keys=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^hifz-proto-v1:l-.*-moved$/.test(k)&&!ls.get(k+'-merged'))keys.push(k)}}catch(e){}
+  const id=k=>k.slice('hifz-proto-v1:'.length,-'-moved'.length);
+  const mine=keys.filter(k=>ls.get('qa-moved:'+id(k))==acc),loose=keys.filter(k=>!ls.get('qa-moved:'+id(k)));
+  const use=mine.length?mine:(known&&loose.length==1?loose:[]);
+  for(const k of use){const b=J(k,null);if(b&&b.ay){ls.set(progKey(''),JSON.stringify(merge(J(progKey(''),{}),b)));done=true}ls.set('qa-moved:'+id(k),acc);ls.set(k+'-merged','1')}
+  return done}
 /* نسيت الرمز: رمز الاسترداد + رمز جديد. يُرجع {ok:true,rc} أو {ok:false,...} */
 async function uReset(u,rc,pin){
   if(weakPin(pin))throw new Error(UERR.weak_pin);
