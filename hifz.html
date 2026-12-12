@@ -267,6 +267,10 @@ body{zoom:var(--fs,1)}
       <option value="Husary_Muallim_128kbps">الحصري (المصحف المعلم)</option>
       <option value="Minshawy_Murattal_128kbps">محمد صديق المنشاوي</option>
       <option value="Abdul_Basit_Murattal_192kbps">عبد الباسط عبد الصمد</option>
+      <option value="Ayman_Sowaid_64kbps">أيمن سويد</option>
+      <option value="Muhammad_Ayyoub_128kbps">محمد أيوب</option>
+      <option value="Abdullah_Basfar_64kbps">عبد الله بصفر</option>
+      <option value="khalefa_al_tunaiji_64kbps">خليفة الطنيجي</option>
     </select></label>
     <label class="f">وضع الصغار<select id="kids"><option value="0">لا</option><option value="1">نعم</option></select></label>
   </div>
@@ -280,6 +284,7 @@ body{zoom:var(--fs,1)}
           <div class="row" style="margin-top:10px">
             <label class="f">التكرار<select id="rep"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label>
             <label class="f">السرعة<select id="rate"><option value="0.7">بطيئة</option><option value="0.85">متوسطة</option><option value="1" selected>عادية</option><option value="1.25">سريعة</option><option value="1.5">سريعة جداً</option></select></label>
+            <label class="f">الترديد<select id="gap"><option value="0">بلا وقفة</option><option value="1">وقفة أردّد فيها بعد كل آية</option></select></label>
           </div>
           <p class="muted" id="audioMsg" style="margin:8px 0 0">اضغط آية لسماعها وحدها.</p>
         </div>
@@ -646,7 +651,7 @@ $('#lText').onclick=e=>{
 const audio=new Audio();let queue=[],qi=0,playing=false;
 const url=(s,a)=>`https://everyayah.com/data/${$('#reciter').value}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 let paused=0;function setPaused(v){paused=v;const r=$('#resume');if(r)r.disabled=!v}
-function playList(list,rep){setPaused(0);queue=[];for(let r=0;r<rep;r++)queue.push(...list);qi=0;playing=true;next()}
+function playList(list,rep){setPaused(0);clearTimeout(gapT);inGap=0;queue=[];for(let r=0;r<rep;r++)queue.push(...list);qi=0;playing=true;next()}
 function next(){
   $$('.ay.playing').forEach(x=>x.classList.remove('playing'));
   if(!playing||qi>=queue.length){playing=false;$('#audioMsg').textContent='اضغط آية لسماعها وحدها.';return}
@@ -656,11 +661,11 @@ function next(){
   audio.play().catch(()=>audioFail());
 }
 function audioFail(){playing=false;$$('.ay.playing').forEach(x=>x.classList.remove('playing'));$('#audioMsg').textContent='تعذّر تحميل التلاوة هنا. في المعاينة قد يُمنع الصوت الخارجي، ويعمل عند فتح الملف في المتصفح مباشرة.'}
-audio.onended=next;audio.onerror=()=>{if(playing)audioFail()};
+let gapT=0,inGap=0;audio.onended=()=>{if(playing&&$('#gap')&&$('#gap').value=='1'){inGap=1;const d=(audio.duration||3)/(+$('#rate').value||1);$('#audioMsg').textContent='🗣️ ردّد الآية الآن…';gapT=setTimeout(()=>{inGap=0;next()},d*1000+600)}else next()};audio.onerror=()=>{if(playing)audioFail()};
 $('#play').onclick=()=>{const [f,t]=range();const l=[];for(let a=f;a<=t;a++)l.push(a);playList(l,+$('#rep').value)};
-$('#stop').onclick=()=>{if(!playing){if(!paused)next();return}playing=false;audio.pause();setPaused($('#audioMsg').textContent||1);$('#audioMsg').textContent='أوقفت التلاوة. اضغط «متابعة» لتكمل من حيث توقفت، أو «تشغيل المقطع» لتبدأ من أوله.'};
+$('#stop').onclick=()=>{if(!playing){if(!paused)next();return}clearTimeout(gapT);playing=false;audio.pause();setPaused($('#audioMsg').textContent||1);$('#audioMsg').textContent='أوقفت التلاوة. اضغط «متابعة» لتكمل من حيث توقفت، أو «تشغيل المقطع» لتبدأ من أوله.'};
 $('#rate').onchange=()=>{audio.playbackRate=+$('#rate').value};
-$('#resume').onclick=()=>{if(!paused)return;if(typeof paused=='string')$('#audioMsg').textContent=paused;setPaused(0);playing=true;audio.play().catch(()=>next())};
+$('#resume').onclick=()=>{if(!paused)return;if(typeof paused=='string')$('#audioMsg').textContent=paused;setPaused(0);playing=true;if(inGap){inGap=0;next()}else audio.play().catch(()=>next())};
 
 // ---------- grading ----------
 function grade(s,a,q){ // q: 2 good, 1 hesitant, 0 forgot
