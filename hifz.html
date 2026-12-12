@@ -276,7 +276,7 @@ body{zoom:var(--fs,1)}
       <div class="mushaf"><div class="in"><div class="sname"><span id="lName"></span></div><div id="lBasm" class="basm"></div><div id="lText" class="qt"></div><div class="tjbar" id="tjBar"></div></div></div>
       <div class="side">
         <div class="box"><h3>1. استمع</h3>
-          <div class="row"><button class="btn pri" id="play">▶ تشغيل المقطع</button><button class="btn" id="stop">إيقاف</button></div>
+          <div class="row"><button class="btn pri" id="play">▶ تشغيل المقطع</button><button class="btn" id="stop">⏸ إيقاف</button><button class="btn" id="resume" disabled title="يتابع من حيث أوقفت">⏯ متابعة</button></div>
           <div class="row" style="margin-top:10px">
             <label class="f">التكرار<select id="rep"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label>
             <label class="f">السرعة<select id="rate"><option value="0.7">بطيئة</option><option value="0.85">متوسطة</option><option value="1" selected>عادية</option></select></label>
@@ -645,7 +645,8 @@ $('#lText').onclick=e=>{
 // ---------- audio ----------
 const audio=new Audio();let queue=[],qi=0,playing=false;
 const url=(s,a)=>`https://everyayah.com/data/${$('#reciter').value}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
-function playList(list,rep){queue=[];for(let r=0;r<rep;r++)queue.push(...list);qi=0;playing=true;next()}
+let paused=0;function setPaused(v){paused=v;const r=$('#resume');if(r)r.disabled=!v}
+function playList(list,rep){setPaused(0);queue=[];for(let r=0;r<rep;r++)queue.push(...list);qi=0;playing=true;next()}
 function next(){
   $$('.ay.playing').forEach(x=>x.classList.remove('playing'));
   if(!playing||qi>=queue.length){playing=false;$('#audioMsg').textContent='اضغط آية لسماعها وحدها.';return}
@@ -657,7 +658,8 @@ function next(){
 function audioFail(){playing=false;$$('.ay.playing').forEach(x=>x.classList.remove('playing'));$('#audioMsg').textContent='تعذّر تحميل التلاوة هنا. في المعاينة قد يُمنع الصوت الخارجي، ويعمل عند فتح الملف في المتصفح مباشرة.'}
 audio.onended=next;audio.onerror=()=>{if(playing)audioFail()};
 $('#play').onclick=()=>{const [f,t]=range();const l=[];for(let a=f;a<=t;a++)l.push(a);playList(l,+$('#rep').value)};
-$('#stop').onclick=()=>{playing=false;audio.pause();next()};
+$('#stop').onclick=()=>{if(!playing){if(!paused)next();return}playing=false;audio.pause();setPaused($('#audioMsg').textContent||1);$('#audioMsg').textContent='أوقفت التلاوة. اضغط «متابعة» لتكمل من حيث توقفت، أو «تشغيل المقطع» لتبدأ من أوله.'};
+$('#resume').onclick=()=>{if(!paused)return;if(typeof paused=='string')$('#audioMsg').textContent=paused;setPaused(0);playing=true;audio.play().catch(()=>next())};
 
 // ---------- grading ----------
 function grade(s,a,q){ // q: 2 good, 1 hesitant, 0 forgot
@@ -1038,4 +1040,7 @@ return{list:g=>g=="b"?LIST.b:g=="g"?LIST.g:LIST.b.concat(LIST.g),svg,html,inner}
 </script><script>(()=>{try{const J=k=>JSON.parse(localStorage.getItem(k)||"null");const p=J("qa-profile"),L=J("qa-locals")||[];
 let w=p&&p.id?(L.find(x=>x.id==p.id)||p):null;
 if(!w&&window.QA&&QA.who)w=QA.who();
+/* صاحب حساب (اسم مستخدم أو بريد): صفحة المصحف لا تحمّل QA، فنقرأ الحساب من ذاكرة الجهاز */
+if(!w){const C=J("qa-cache"),u=C&&C.user;let s=0;for(let i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))s=1;
+  if(s&&u&&u.name){const S=J("hifz-proto-v1")||{};w={name:u.name,g:localStorage.getItem("qa-acct-g")||S.g||"",av:localStorage.getItem("qa-acct-av")||S.av||"",acct:1}}}
 const e=document.getElementById("regX");if(e&&w&&w.name){const g=w.g=="b"?"الحافظ ":w.g=="g"?"الحافظة ":"";e.querySelector(".av").innerHTML=window.QAV?QAV.html(w.av||(w.g=="g"?"g1":w.g=="b"?"b1":"⭐")):(w.av||"⭐");e.querySelector(".tx").textContent=g+w.name;e.title="تبديل الاسم";document.getElementById("newX").hidden=true;const o=document.getElementById("outX");o.hidden=false;o.onclick=ev=>{if(p&&p.id){localStorage.removeItem("qa-profile")}else{ev.preventDefault();location.href="account.html"}}}}catch(_){}})()</script></body></html>

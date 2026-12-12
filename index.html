@@ -429,6 +429,7 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
 .uin{width:100%;min-height:50px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 1.2rem "IBM Plex Sans Arabic",sans-serif;text-align:center;box-sizing:border-box}
 .uin:focus{border-color:var(--p);outline:none}
 .uav{min-height:1.3em;margin:6px 0 0;font-size:.95rem;text-align:center;color:var(--soft)}.uav.ok{color:var(--p);font-weight:700}.uav.no{color:#c0392b;font-weight:700}
+.uideas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0 0;font-size:.9rem;color:var(--soft)}.uideas:empty{display:none}.uidea{border:1.5px solid var(--p);background:none;color:var(--p);border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}.uidea:hover{background:var(--p);color:#fff}
 .rcode.l{max-width:380px;font-size:1.7rem;letter-spacing:3px}.uname-b{display:block;text-align:center;font-size:1.3rem;margin-top:6px}
 .wopt2{display:grid;gap:10px;margin-top:8px}.wopt2 button{text-align:start;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .wopt2 button b{display:block;font-size:1.1rem;margin-bottom:2px}.wopt2 button small{color:var(--soft);font-size:.92rem}.wopt2 button:hover{border-color:var(--p)}
@@ -1327,7 +1328,7 @@ function whoList(){
   ${W&&W.local&&CL&&!(SES&&!myU)?`<div class="wnote" style="background:var(--tint,#eef7f0);color:inherit"><b>🌐 تريد أن تكمل من جهاز آخر؟</b> اختر اسم مستخدم ورمزاً من 6 أرقام، فيُحفظ تقدّمك على الخادم وتدخل به من أي جهاز. لا يضيع شيء مما حفظت.<div class="wacts" style="margin-top:8px"><button class="btn" type="button" data-act>فعّل الدخول من أي جهاز</button></div></div>`:""}
   <p class="wfoot">${CL&&!SES?`لديك اسم مستخدم؟ <button class="lnk" type="button" data-step="ulogin">ادخل من أي جهاز</button> · `:""}${SES?"":`لديك حساب بالبريد؟ <a href="account.html#login">ادخل إليه</a> · `}<a href="account.html#names">إدارة الأسماء وإضافة البريد</a></p>`}
 function stName(){return `${dots(1)}<h2>ما اسمك؟</h2><p class="wsub">اكتب اسمك الأول أو لقباً تحبه.</p>
-  <form id="wF"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: أحمد" aria-label="الاسم" value="${QA.esc(R.name||"")}">
+  <form id="wF"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: محمد أو مريم" aria-label="الاسم" value="${QA.esc(R.name||"")}">
   <div class="wg" role="radiogroup" aria-label="ولد أم بنت"><button type="button" data-g="b" aria-pressed="${R.g=="b"}">ولد</button><button type="button" data-g="g" aria-pressed="${R.g=="g"}">بنت</button></div>
   <p class="werr" id="wErr" role="alert"></p>
   <div class="wacts"><button class="btn" type="submit">التالي</button>${QA.locals().length||SES?`<button class="btn o" type="button" data-step="list">رجوع</button>`:""}</div></form>
@@ -1464,13 +1465,26 @@ function stStore(){return `${dots(5)}<h2>كيف تدخل باسمك يا ${QA.es
 /* اختيار اسم المستخدم */
 function stUname(){const l=R.act?QA.locals().find(x=>x.id==R.act):null;
   return `${R.act?"":dots(5)}${l?`<div class="pav">${QAV.html(l.av)}</div>`:""}<h2>اختر اسم مستخدم${R.act?` لـ ${QA.esc(R.name)}`:""}</h2>
-  <p class="wsub">اسم فريد تكتبه مع رمزك حين تدخل من أي جهاز. من 3 إلى 20 حرفاً: حروف وأرقام و _ بلا مسافات. مثل: <bdi dir="ltr">ahmad_2015</bdi> أو <bdi>أحمد_الحافظ</bdi></p>
+  <p class="wsub">اسم فريد تكتبه مع رمزك حين تدخل من أي جهاز. من 3 إلى 20 حرفاً: حروف وأرقام و _ بلا مسافات. مثل: <bdi dir="ltr">mohammad_2015</bdi> أو <bdi>مريم_الحافظة</bdi></p>
   <form id="wF"><input class="uin" id="uIn" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto" placeholder="اسم المستخدم" aria-label="اسم المستخدم" value="${QA.esc(R.u||"")}">
-  <p class="uav" id="uAv" role="status"></p>
+  <p class="uav" id="uAv" role="status"></p><div class="uideas" id="uIdeas"></div>
+  ${R.act&&uShape(R.name)?`<p class="wsub" style="margin:8px 0 0">اسمك «${QA.esc(R.name)}» يبقى كما هو في الموقع. اسم المستخدم شيء آخر تكتبه عند الدخول فقط، فلا يقبل الرموز مثل ❤ والمسافات.</p>`:""}
   ${R.act?`<p class="wsub" style="margin:8px 0 0">يُنقل تقدّم ${QA.esc(R.name)} كله إلى الخادم، ثم تدخل به من هنا ومن أي جهاز. لا يُنقل رمزك القديم، فتختار رمزاً جديداً من 6 أرقام.</p>`:""}
   <p class="werr" id="wErr" role="alert"></p>
   <div class="wacts"><button class="btn" type="submit">التالي</button><button class="btn o" type="button" data-step="${R.act?"list":"store"}">رجوع</button></div></form>`}
-const uShape=v=>{v=QA_CLOUD.digits(v).trim();return v.length<3?"قصير: 3 أحرف على الأقل.":/\s/.test(v)?"بلا مسافات. استعمل _ بدل المسافة.":/^[0-9_.]+$/.test(v)?"أضف حروفاً، لا أرقاماً فقط.":!/^[A-Za-z0-9_.ء-يً-ْٰـ]+$/.test(v)?"حروف وأرقام و _ أو نقطة فقط.":""};
+const uShape=v=>{v=QA_CLOUD.digits(v).trim();return v.length<3?"قصير: 3 أحرف على الأقل.":/\s/.test(v)?"بلا مسافات. استعمل _ بدل المسافة.":/^[0-9_.]+$/.test(v)?"أضف حروفاً، لا أرقاماً فقط.":!/^[A-Za-z0-9_.ء-يً-ْٰـ]+$/.test(v)?uBad(v):[...v].length>20?"طويل: 20 حرفاً على الأكثر.":""};
+/* الحرف غير المسموح بعينه، ليعرف الطفل ما يحذف */
+function uBad(v){const b=[...v].filter(ch=>!/[A-Za-z0-9_.ء-يً-ْٰـ]/.test(ch));const u=[...new Set(b)].slice(0,3).map(ch=>"«"+ch+"»").join(" و");
+  return `${u} ${b.length>1?"غير مسموحة":"غير مسموح"} في اسم المستخدم. استعمل حروفاً عربية أو إنجليزية وأرقاماً و _ أو نقطة فقط.`}
+/* أسماء مقترحة صالحة من الاسم المكتوب (يُحذف منه ما لا يُسمح به كالرموز والمسافات) */
+function uIdeas(name){let b=QA_CLOUD.digits(name||"").toLowerCase().replace(/\s+/g,"_").replace(/[^a-z0-9_.ء-ي]/g,"").replace(/[._]{2,}/g,"_").replace(/^[._]+|[._]+$/g,"").slice(0,14);
+  if(!/[a-zء-ي]/.test(b))b=b?"hafiz_"+b:"hafiz";const r=()=>String(100+Math.floor(Math.random()*900));
+  const a=[b.length>=3?b:"",b+"_"+r(),b+"_"+r(),b+"."+new Date().getFullYear()];return[...new Set(a.filter(x=>x&&x.length<=20))]}
+async function uSuggest(name){const box=$("#uIdeas");if(!box)return;const ok=[];
+  for(const x of uIdeas(name)){if(ok.length>=3)break;try{if(await QA_CLOUD.uAvailable(x)=="ok")ok.push(x)}catch(_){break}}
+  if(!ok.length||!box.isConnected)return;
+  box.innerHTML=`<span>اقتراحات متاحة:</span>${ok.map(x=>`<button type="button" class="uidea" data-uidea="${QA.esc(x)}" dir="ltr">${QA.esc(x)}</button>`).join("")}`;
+  box.querySelectorAll("[data-uidea]").forEach(bt=>bt.onclick=()=>{const i=$("#uIn");i.value=bt.dataset.uidea;i.dispatchEvent(new Event("input"));i.focus()})}
 /* الدخول باسم المستخدم */
 function stULogin(){return `<div class="whi"><span class="av">🌐</span><h2>الدخول من أي جهاز</h2><p>اكتب اسم المستخدم، ثم رمزك السري (6 أرقام).</p></div>
   <input class="uin" id="uIn" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto" placeholder="اسم المستخدم" aria-label="اسم المستخدم" value="${QA.esc(R.u||"")}">
@@ -1496,7 +1510,7 @@ function wireU(step){const err=m=>{const e=$("#wErr");if(e)e.textContent=m};
   if(step=="uname"){const i=$("#uIn"),av=$("#uAv");setTimeout(()=>{if(i.isConnected)i.focus()},50);
     const chk=async()=>{const v=i.value,bad=uShape(v);av.className="uav";if(!v.trim()){av.textContent="";return}if(bad){av.textContent=bad;av.className="uav no";return}
       av.textContent="نتحقّق…";try{const r=await QA_CLOUD.uAvailable(v);if(i.value!==v)return;av.textContent=r=="ok"?"✓ الاسم متاح":r=="taken"?"هذا الاسم مأخوذ، فاختر غيره.":"اسم غير صالح.";av.className="uav "+(r=="ok"?"ok":"no")}catch(x){av.textContent=x.message;av.className="uav no"}};
-    i.oninput=()=>{clearTimeout(uT);uT=setTimeout(chk,450)};if(i.value)chk();
+    i.oninput=()=>{clearTimeout(uT);uT=setTimeout(chk,450)};if(i.value)chk();uSuggest(R.name);
     $("#wF").onsubmit=async e=>{e.preventDefault();const v=i.value.trim(),bad=uShape(v);if(!v){err("اكتب اسم مستخدم.");return}if(bad){err(bad);return}
       const bt=$("#wF [type=submit]");bt.disabled=true;let r;try{r=await QA_CLOUD.uAvailable(v)}catch(x){err(x.message);bt.disabled=false;return}
       if(r!="ok"){err(r=="taken"?"هذا الاسم مأخوذ، فاختر غيره.":"اسم غير صالح.");bt.disabled=false;return}
@@ -1526,9 +1540,9 @@ async function srvFinish(){const err=m=>{$("#wErr").textContent=m};$$("[data-pd]
       R.rc=r.rc;R.after="reload";return whoShow("urc")}
     if(QA_CLOUD.isUname())await QA_CLOUD.uLogout();
     if(R.act){const l=QA.locals().find(x=>x.id==R.act);if(!l)throw new Error("لم نجد هذا الاسم على الجهاز.");
-      QA_CLOUD.stashGuest();QA.claim(l.id);
-      const rc=await QA_CLOUD.uRegister({u:R.u,pin:R.p1,name:l.name,country:l.country,age:l.age,av:l.av,g:l.g});
-      try{await QA_CLOUD.sync()}catch(_){}
+      QA_CLOUD.stashGuest();QA.claim(l.id);err("ننشئ اسم المستخدم على الخادم…");const slow=setTimeout(()=>err("ما زلنا ننشئه… الاتصال بطيء، لا تغلق الصفحة."),12000);
+      let rc;try{rc=await QA_CLOUD.uRegister({u:R.u,pin:R.p1,name:l.name,country:l.country,age:l.age,av:l.av,g:l.g})}finally{clearTimeout(slow)}
+      err("ننقل تقدّمك إلى الخادم…");try{await Promise.race([QA_CLOUD.sync(),new Promise(r=>setTimeout(r,20000))])}catch(_){}
       R.rc=rc;R.after="reload";return whoShow("urc")}
     /* تسجيل جديد: الحساب لصاحبه، وتقدّم الزائر على الجهاز له إن لم تكن على الجهاز أسماء أخرى */
     if(QA.locals().length)QA_CLOUD.stashGuest();
