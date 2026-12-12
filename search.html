@@ -673,7 +673,7 @@ function render(more){
   }
   const part=list.slice(shown,shown+PAGE);shown+=part.length;
   $("#res").insertAdjacentHTML("beforeend",part.map(h=>`<li><div class="hd"><b>${esc(DATA[h.x.s-1][0])}</b><span class="muted">الآية ${h.x.a}</span>`+
-    (HAS.has(h.x.s)?`<a class="go" href="hifz.html?s=${h.x.s}&a=${h.x.a}#learn">افتحها في المصحف ←</a>`:`<span class="soon">ستُضاف هذه السورة إلى المصحف قريباً</span>`)+
+    (HAS.has(h.x.s)?`<a class="go" href="hifz.html?s=${h.x.s}&a=${h.x.a}">افتحها في المصحف ←</a>`:`<span class="soon">ستُضاف هذه السورة إلى المصحف قريباً</span>`)+
     `</div><p class="ay">${ayahHTML(h)}</p></li>`).join(""));
   $("#more").parentNode.hidden=shown>=list.length;
   if(shown>PAGE)$("#more").textContent=`عرض المزيد (بقي ${list.length-shown})`;

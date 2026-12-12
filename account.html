@@ -758,7 +758,7 @@ function namesCard(u){const L=QA.locals(),ap=activeProfile();
 function wireNames(){
   const locked=id=>window.QAPIN&&QAPIN.has(id)&&(QA.active()||{}).id!=id;
   const askPin=async id=>{const p=QA.locals().find(x=>x.id==id),v=prompt(`اكتب الرمز السري لـ ${p?p.name:""}`);if(v==null)return false;const r=await QAPIN.check(id,v.trim());if(!r.ok)alert(r.wait?`أخطأت عدة مرات. انتظر ${r.wait} ثانية.`:"الرمز غير صحيح.");return r.ok};
-  $$("[data-loc]").forEach(b=>b.onclick=()=>{if(locked(b.dataset.loc)){location.href="./#who";return}const p=QA.locals().find(x=>x.id==b.dataset.loc);if(p)QA.use({id:p.id,name:p.name,av:p.av,g:p.g,local:1});location.href="hifz.html#learn"});
+  $$("[data-loc]").forEach(b=>b.onclick=()=>{if(locked(b.dataset.loc)){location.href="./#who";return}const p=QA.locals().find(x=>x.id==b.dataset.loc);if(p)QA.use({id:p.id,name:p.name,av:p.av,g:p.g,local:1});location.href="./#hifz"});
   $$("[data-ldel]").forEach(b=>b.onclick=async()=>{if(locked(b.dataset.ldel)&&!b.dataset.ok){if(!await askPin(b.dataset.ldel))return;b.dataset.ok=1}if(b.dataset.c){QA.delLocal(b.dataset.ldel);flash="حُذف الاسم وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
   $$("[data-move]").forEach(b=>b.onclick=async()=>{if(locked(b.dataset.move)&&!b.dataset.ok){if(!await askPin(b.dataset.move))return;b.dataset.ok=1}if(!b.dataset.c){b.dataset.c=1;b.textContent="يُدمج مع تقدّمك ويُزال الاسم. اضغط للتأكيد";return}
     QA.claim(b.dataset.move);b.disabled=true;
@@ -783,7 +783,7 @@ home(){const P=QA.prog("");return `
   <p class="muted" style="margin:0">لا كلمة مرور: ندخلك برابط يصل إلى بريدك.${CLOUD?" أو بلا بريد: اسم مستخدم ورمز سري من 6 أرقام، تدخل بهما من أي جهاز.":""}</p>
   <div class="acts"><a class="btn" href="#signup">أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب</a>${CLOUD?`<a class="btn o" href="./#ulogin">الدخول باسم المستخدم</a>`:""}</div>
 </div>
-${QA.locals().length&&!P.any?"":`<div class="card"><h3>تقدّمك على هذا الجهاز</h3><p class="muted" style="margin:0">${progLine(P)}</p>${P.any?statsBox(P):`<div class="acts"><a class="btn o" href="hifz.html#learn">ابدأ الحفظ دون حساب</a></div>`}</div>`}
+${QA.locals().length&&!P.any?"":`<div class="card"><h3>تقدّمك على هذا الجهاز</h3><p class="muted" style="margin:0">${progLine(P)}</p>${P.any?statsBox(P):`<div class="acts"><a class="btn o" href="./#hifz">ابدأ الحفظ دون حساب</a></div>`}</div>`}
 ${namesCard(null)}`},
 claim(id){const p=QA.locals().find(x=>x.id==id);if(!p)return V.home();const P=QA.prog(id);return `
 <div class="card">
@@ -897,7 +897,7 @@ dash(){const u=API.me(),links=API.links(),ap=activeProfile();
   if(u.role=="learner"){const P=QA.prog(""),mine=links.filter(l=>l.child==u.id);
     return head+`
 ${namesCard(u)}
-<div class="card"><h3>تقدّمي</h3><p class="muted" style="margin:0">${progLine(P)}</p>${statsBox(P)}<div class="acts"><a class="btn" href="hifz.html#learn">واصل الحفظ</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div></div>
+<div class="card"><h3>تقدّمي</h3><p class="muted" style="margin:0">${progLine(P)}</p>${statsBox(P)}<div class="acts"><a class="btn" href="./#hifz">واصل الحفظ</a><a class="btn o" href="./#hifz">خريطة حفظي</a></div></div>
 <div class="card"><h3>وليّ الأمر</h3>
   ${mine.length?`<ul class="list">${mine.map(l=>`<li><b>${esc(l.p.name)}</b><span class="muted" dir="ltr">${esc(l.p.email)}</span><span class="sp">${l.status=="approved"?`<span class="pill">مربوط</span> <button class="btn o s d" data-unlink="${l.id}">إلغاء الربط</button>`:l.status=="pending"?(CLOUD?`<span class="pill wait">يطلب الربط بصفته وليّ أمرك</span> <button class="btn s" data-ans="${l.id}" data-yes="1">نعم، هو وليّ أمري</button> <button class="btn o s" data-ans="${l.id}">لا أوافق</button>`:`<span class="pill wait">ينتظر موافقتك من بريدك</span>`):`<span class="pill no">رفضتَ الطلب</span>`}</span></li>`).join("")}</ul>`
   :`<p class="muted" style="margin:0">لا يوجد وليّ أمر مربوط بحسابك. يستطيع وليّ أمرك أن يرسل إليك طلب ربط من حسابه، فيصلك بريد للموافقة.</p>`}
@@ -971,7 +971,7 @@ function wireDash(){
   $("#fEdit").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!d.name.trim()){$("#err2").textContent="اكتب الاسم.";return}if("age"in d)d.age=+d.age||null;try{await API.updateMe(d);flash="حُفظت بياناتك.";render()}catch(x){$("#err2").textContent=x.message}};
   $$("[data-unlink]").forEach(b=>b.onclick=async()=>{if(b.dataset.c){try{await API.unlink(b.dataset.unlink)}catch(x){flash=esc(x.message);render();return}const ap=activeProfile();if(ap&&!QA.kids().some(k=>k.id==ap.id))setProfile(null);flash="أُلغي الربط.";render()}else{b.dataset.c=1;b.textContent="اضغط مرة أخرى للتأكيد"}});
   $$("[data-ans]").forEach(b=>b.onclick=async()=>{try{const s=await API.answerById(b.dataset.ans,!!b.dataset.yes);flash=s=="approved"?"تمّ الربط. صار وليّ أمرك يرى تقدّمك، ويمكنك إلغاء الربط في أي وقت.":"لم يُربط شيء.";render()}catch(x){flash=esc(x.message);render()}});
-  $$("[data-use]").forEach(b=>b.onclick=()=>{const id=b.dataset.use,k=QA.kids().find(k=>k.id==id);setProfile(k?{id:k.id,name:k.name,age:k.age}:null);location.href="hifz.html#learn"});
+  $$("[data-use]").forEach(b=>b.onclick=()=>{const id=b.dataset.use,k=QA.kids().find(k=>k.id==id);setProfile(k?{id:k.id,name:k.name,age:k.age}:null);location.href="./#hifz"});
   $$("[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.c){try{await API.removeKid(b.dataset.del)}catch(x){flash=esc(x.message);render();return}if(activeProfile()?.id==b.dataset.del)setProfile(null);flash=CLOUD?"حُذف الملف وتقدّمه.":"حُذف الملف وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
   const tb=$(".tabs2");if(!tb)return;
   tb.onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;$$(".tabs2 button").forEach(x=>x.setAttribute("aria-selected",x==b));$("#fKid").hidden=b.dataset.t!="new";$("#fLink").hidden=b.dataset.t!="link"};
