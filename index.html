@@ -524,6 +524,9 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 .card h3{margin:0 0 8px;color:var(--p);font-size:1.25rem}
 .sub3{font-size:1.2rem;margin:8px 0 12px}
 .testw{display:flex;justify-content:center}
+.labslot{margin-bottom:clamp(22px,4vw,36px)}
+.labslot:empty::before{content:"جارٍ التحميل…";color:var(--soft)}
+.howto{margin-top:18px}.howto>summary{cursor:pointer;font-weight:800;font-size:1.15rem;padding:8px 0;color:var(--p)}
 .fahmw{max-width:760px}
 .view[hidden]{display:none!important}
 .wbig{display:grid;gap:10px;margin-top:8px}.wbig .btn{min-height:54px;font-size:1.1rem}
@@ -625,7 +628,7 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
     <h1 class="nm"></h1>
     <p class="tag">احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ.</p>
     <p class="sub">مصحف يستمع إليك ويدلّك على موضع الخطأ، وشرح يناسب عمرك، وتحدٍّ صغير كل يوم.</p>
-    <div class="acts"><button class="btn" type="button" id="whoStart" data-who>سجّل وابدأ الحفظ</button><a class="btn" href="hifz.html#learn" id="startBtn" hidden>ابدأ الحفظ الآن</a><a class="btn o" href="account.html#parent">أنا وليّ أمر</a></div>
+    <div class="acts"><button class="btn" type="button" id="whoStart" data-who>سجّل وابدأ الحفظ</button><a class="btn" href="./#hifz" id="startBtn" hidden>ابدأ الحفظ الآن</a><a class="btn o" href="account.html#parent">أنا وليّ أمر</a></div>
     <p class="hello" id="hello"></p>
   </div>
   <a class="pic mini" id="heroPic" href="#hifz" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
@@ -701,38 +704,39 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 
 <div class="view" data-v="hifz" hidden>
 <section class="band vhead" id="hifz"><div class="in">
-  <div class="shead"><span class="eyebrow"><b>📖</b>احفظ</span><h2>شجرتك وخطتك</h2><p class="lead">كل آية تحفظها تُنبت شجرتك، وكل سورة تتقنها من جزء عمّ تُنضج فيها ثمرة.</p></div>
+  <div class="shead"><span class="eyebrow"><b>📖</b>احفظ</span><h2>احفظ، وتنمو شجرتك</h2><p class="lead">اختر السورة والآيات، واستمع إليها، ثم أخفِ الكلمات تدريجياً حتى تقرأها من ذاكرتك. كل آية تحفظها تُنبت شجرتك.</p></div>
+  <div class="labslot" data-lab="learn"></div>
+  <h3 class="sub3">شجرتك وخطتك</h3>
   <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
-  <h3 class="sub3">طريقة الحفظ في أربع خطوات</h3>
-  <div class="steps">
-    <a class="step" href="hifz.html#learn"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>بصوت القارئ آيةً آية، ثم تختفي الكلمات تدريجياً لتختبر نفسك.</p></a>
-    <a class="step" href="hifz.html#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من ذاكرتك، فيلوّن الموقع ما أتقنته ويشير إلى الكلمة التي أخطأت فيها.</p></a>
-    <a class="step" href="hifz.html#understand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>معاني الكلمات والهدايات بثلاثة مستويات، بصوت معلّم حقيقي.</p></a>
-    <a class="step" href="hifz.html#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في وقتها</h3><p>جدول مراجعة متباعد يذكّرك بالسورة قبل أن تنساها.</p></a>
-  </div>
-  <div class="go"><a class="btn" href="hifz.html#learn">افتح المصحف واحفظ</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
+  <details class="howto"><summary>طريقة الحفظ في أربع خطوات</summary><div class="steps">
+    <a class="step" href="./#hifz"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>بصوت القارئ آيةً آية، ثم تختفي الكلمات تدريجياً لتختبر نفسك.</p></a>
+    <a class="step" href="./#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من ذاكرتك، فيلوّن الموقع ما أتقنته ويشير إلى الكلمة التي أخطأت فيها.</p></a>
+    <a class="step" href="./#fahm"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>معاني الكلمات والهدايات بثلاثة مستويات، بصوت معلّم حقيقي.</p></a>
+    <a class="step" href="./#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في وقتها</h3><p>جدول مراجعة متباعد يذكّرك بالسورة قبل أن تنساها.</p></a>
+  </div></details>
 </div></section>
 </div>
 
 <div class="view" data-v="test" hidden>
 <section class="band vhead" id="test"><div class="in">
   <div class="shead"><span class="eyebrow"><b>🎙️</b>سمّع</span><h2>اقرأ من حفظك، والمصحف يستمع إليك</h2><p class="lead">تتلوّن الكلمات وأنت تقرأ: الأخضر أتقنته، والأحمر يحتاج مراجعة مع تصحيحه بالصوت، والرمادي ما لم تصل إليه.</p></div>
-  <div class="testw"><div id="slotHifz"></div></div>
-  <div class="go"><a class="btn" href="hifz.html#test">سمّع الآن</a></div>
+  <div class="labslot" data-lab="test"></div>
+  <div hidden><div id="slotHifz"></div></div>
 </div></section>
 </div>
 
 <div class="view" data-v="fahm" hidden>
 <section class="band vhead" id="fahm"><div class="in">
   <div class="shead"><span class="eyebrow"><b>💡</b>افهم</span><h2>افهم الآيات بكلمات تناسبك</h2><p class="lead">اختر ما يناسبك: شرح للصغار، أو للناشئة، أو للكبار. وبعد الشرح سؤال قصير يثبّت الفهم.</p></div>
-  <div class="fahmw"><div class="lvl">
+  <div class="labslot" data-lab="understand"></div>
+  <div hidden><div class="lvl">
     <div class="tabs"><button class="chip" data-age="k">الصغار</button><button class="chip" data-age="t">اليافعون</button><button class="chip" data-age="a">الكبار</button></div>
     <h3>سورة الكوثر</h3>
     <div class="ay">إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ</div>
     <div class="body" id="lvlBody"></div>
     <div class="qz" id="qz"></div>
     <div class="src" id="lvlSrc"></div>
-    <div class="go" style="margin-top:14px"><a class="btn o" href="hifz.html?s=108#understand">بطاقة الكوثر كاملة</a><a class="btn o" href="hifz.html#understand">بطاقات كل السور</a></div>
+    <div class="go" style="margin-top:14px"><a class="btn o" href="./?s=108#fahm">بطاقة الكوثر كاملة</a><a class="btn o" href="./#fahm">بطاقات كل السور</a></div>
   </div></div>
 </div></section>
 </div>
@@ -740,13 +744,13 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 <div class="view" data-v="review" hidden>
 <section class="band vhead" id="review"><div class="in">
   <div class="shead"><span class="eyebrow"><b>🔁</b>راجع</span><h2>المراجعة تحفظ ما حفظت</h2><p class="lead">تأتيك الآية للمراجعة في وقتها: القريبة كل أيام، والبعيدة كل أسابيع، حتى لا يُنسى شيء.</p></div>
+  <div class="labslot" data-lab="review"></div>
   <div class="hgrid2"><div class="card" id="revCard"></div><div><div class="heat" id="heat">
       <h3>خريطة المواظبة<small id="heatNote">مثال توضيحي</small></h3>
       <div class="hgrid" id="hgrid" role="img" aria-label="الأيام التي قرأت فيها خلال 12 أسبوعاً"></div>
       <div class="hkey"><span>أقل</span><i style="background:var(--field)"></i><i style="background:color-mix(in srgb,var(--p) 40%,var(--field))"></i><i style="background:color-mix(in srgb,var(--p) 70%,var(--field))"></i><i style="background:var(--p)"></i><span>أكثر</span></div>
       <div class="hsum" id="hsum"></div>
     </div></div></div>
-  <div class="go"><a class="btn" href="hifz.html#review">ابدأ المراجعة</a></div>
 </div></section>
 </div>
 
@@ -845,7 +849,7 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 
 <footer class="band"><div class="in">
   <div class="about"><a class="logo" href="./"><span class="nm"></span></a><p id="nmTag" style="margin-top:6px"></p></div>
-  <div><h4>تعلّم</h4><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#understand">افهم</a><a href="hifz.html#review">راجع</a></div>
+  <div><h4>تعلّم</h4><a href="./#hifz">احفظ</a><a href="./#test">سمّع</a><a href="./#fahm">افهم</a><a href="./#review">راجع</a></div>
   <div><h4>للعائلة</h4><a href="account.html#parent">لوليّ الأمر</a><a href="account.html">حسابي</a><a href="#home">تحدّي اليوم</a></div>
   <div><h4>عن الموقع</h4><a href="#ideas">تواصل معنا</a><a href="#share">شارك الموقع</a><a href="#ideas">اقترح فكرة</a></div>
   <div class="legal">النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد. <span id="dom"></span></div>
@@ -1325,6 +1329,26 @@ let age=store.get("age")||"k";
 function setAge(a){age=a;store.set("age",a);$$("[data-age]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.age==a));const L=LV[a];$("#lvlBody").innerHTML=L.b;$("#lvlSrc").textContent=L.s;$("#qz").innerHTML=`<b>${L.q[0]}</b>`+L.q[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join("");$$("#qz button").forEach(b=>b.onclick=()=>{b.classList.add(+b.dataset.i==L.q[2]?"right":"wrong")})}
 $$("[data-age]").forEach(b=>b.onclick=()=>setAge(b.dataset.age));
 
+/* ===== محرّك التعلّم في صفحات احفظ وسمّع وافهم وراجع (2026-12-12) =====
+   الأدوات نفسها التي كانت في المصحف، تُحمَّل من lab.js عند أول فتح لإحدى هذه الصفحات،
+   ويُنقل عنصرها إلى الصفحة المفتوحة. المصحف (hifz.html) صار للقراءة فقط. */
+const LABV={hifz:"learn",test:"test",fahm:"understand",review:"review"},LABH={learn:"hifz",test:"test",understand:"fahm",review:"review"};
+let LABI=null,labP=null,labT=0;
+function labLoad(){
+  if(labP)return labP;
+  labP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="lab.js";s.onload=ok;s.onerror=()=>{labP=null;no()};document.head.appendChild(s)}).then(()=>{
+    const el=document.createElement("div");el.id="lab";
+    LABI=window.QALAB(el,{strip:1,nav:m=>{location.hash="#"+(LABH[m]||"hifz")},
+      onSave:()=>{clearTimeout(labT);labT=setTimeout(()=>{try{homeRefresh()}catch(_){}},400)}});
+    LABI.el=el;window.QALABI=LABI;return LABI});
+  return labP}
+function labView(v){
+  const m=LABV[v];
+  if(!m){if(LABI)LABI.hide();return}
+  const slot=document.querySelector(`.view[data-v="${v}"] .labslot`);if(!slot)return;
+  labLoad().then(L=>{if(document.querySelector(`.view[data-v="${v}"]`).hidden)return;if(L.el.parentNode!==slot){L.hide();slot.appendChild(L.el)}L.show(m)})
+    .catch(()=>{slot.textContent="تعذّر تحميل أدوات الحفظ. تأكّد من الاتصال بالإنترنت ثم أعد فتح الصفحة."})}
+
 /* ===== ربط الرئيسية بالمصحف وبالتقدّم المحفوظ على الجهاز ===== */
 let P0=QA.prog(QA.J('qa-profile',null)?.id||'');   // تقدّم من يحفظ الآن على هذا الجهاز
 const SES=QA.session();
@@ -1354,7 +1378,7 @@ function drawTree(P){
   // الثمار الناضجة أولاً في أسفل الشجرة، ثم ما يُحفظ الآن، ثم ما لم يبدأ
   const order=[...st.keys()].sort((a,b)=>"rgu".indexOf(st[a])-"rgu".indexOf(st[b]));
   g+=pts.map(([x,y],i)=>{const k=order[i];if(k==null)return"";const S=st[k],sr=juz[k];const f=S=="r"?"var(--p2)":S=="g"?"var(--acc)":"color-mix(in srgb,var(--p) 30%,var(--bg))";const r=S=="u"?11:15;
-    return `<a href="hifz.html?s=${sr.n}#learn"><title>${QA.esc(sr.name)}${ex?"":`: ${QA.num(sr.m)} من ${QA.num(sr.c)} آية`}</title><path d="M${x} ${y-r}q4-8 10-8" stroke="#3d6b2c" stroke-width="2.5" fill="none"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${S=="u"?'stroke="color-mix(in srgb,var(--p) 60%,var(--bg))" stroke-width="1.5"':''}/>${S!="u"?`<circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.28}" fill="#fff" opacity=".55"/>`:""}</a>`}).join("");
+    return `<a href="./?s=${sr.n}#hifz"><title>${QA.esc(sr.name)}${ex?"":`: ${QA.num(sr.m)} من ${QA.num(sr.c)} آية`}</title><path d="M${x} ${y-r}q4-8 10-8" stroke="#3d6b2c" stroke-width="2.5" fill="none"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${S=="u"?'stroke="color-mix(in srgb,var(--p) 60%,var(--bg))" stroke-width="1.5"':''}/>${S!="u"?`<circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.28}" fill="#fff" opacity=".55"/>`:""}</a>`}).join("");
   sv.innerHTML=g+"</g>";
   const top=Math.max(0,Math.round(420-405*k-10));sv.setAttribute("viewBox",`0 ${top} 520 ${450-top}`);
   sv.setAttribute("aria-label",(ex?"مثال لشجرة الحفظ: ":"شجرة حفظك: ")+QA.num(nR)+" ثمرة ناضجة من 37");
@@ -1364,7 +1388,7 @@ function drawSeed(W){
   $("#treeSvg").setAttribute("viewBox","0 180 520 270");
   $("#treeSvg").innerHTML=`<ellipse cx="260" cy="420" rx="230" ry="26" fill="color-mix(in srgb,var(--p) 25%,var(--bg))"/><ellipse cx="260" cy="408" rx="60" ry="16" fill="#8a5a33" opacity=".8"/><path d="M260 404c0-30 2-50 6-66" stroke="#3d6b2c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M264 352c-30-4-48-20-50-44 26 0 46 16 50 44z" fill="var(--p)"/><path d="M266 340c10-26 34-38 58-34-4 26-28 38-58 34z" fill="var(--p2)"/>${QAV.inner(W.av)?`<clipPath id="avClip"><circle cx="260" cy="246" r="30"/></clipPath><g clip-path="url(#avClip)"><svg x="230" y="216" width="60" height="60" viewBox="0 0 100 100">${QAV.inner(W.av)}</svg></g>`:`<text x="260" y="262" text-anchor="middle" font-size="52">${QA.esc(W.av)}</text>`}`;
   $("#treeSvg").setAttribute("aria-label",`بذرة ${W.name}: تنبت حين تحفظ أول آية`);
-  $("#treeKey").innerHTML=`<span style="flex-basis:100%;text-align:center">احفظ أول آية فتنبت شجرتك، وتنضج فيها ثمرة لكل سورة تتقنها من جزء عمّ.</span><a class="btn" href="hifz.html?s=${(P0.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||{n:114}).n}#learn">احفظ أول آية</a>`;
+  $("#treeKey").innerHTML=`<span style="flex-basis:100%;text-align:center">احفظ أول آية فتنبت شجرتك، وتنضج فيها ثمرة لكل سورة تتقنها من جزء عمّ.</span><a class="btn" href="./?s=${(P0.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||{n:114}).n}#hifz">احفظ أول آية</a>`;
 }
 /* ===== التسجيل باسمك (بلا بريد): الاسم والجنس، ثم العمر والبلد، ثم ما تحفظه، ثم صورتك، ثم خطة مقترحة =====
    يُحفظ على هذا الجهاز فوراً، ويُنقل إلى حساب بالبريد لاحقاً بالدمج. */
@@ -1480,7 +1504,7 @@ function wirePlan(box,first){const W=QA.who();if(!W)return;let D=QA.planOf(W.pid
     if(e.target.closest("[data-plan-reset]")){const P=QA.prog(W.pid),age=+((P.S.prof||{}).age)||W.age||12;D=Object.assign(QA.planOf(W.pid),proposePlan(age,P.mem),{start:0,goal:0,days:{h:[1,1,1,1,1,1,1],t:[1,1,1,1,1,1,1],r:[1,1,1,1,1,1,1]}});return draw("هذه خطة مقترحة. اضغط «احفظ خطتي» لاعتمادها.")}
     if(e.target.closest("[data-plan-ok]")){if(!D.days.h.some(Boolean)&&QA.prog(W.pid).mem<6236){const m=box.querySelector(".pMsg");if(m)m.textContent="ضع ✓ «أحفظ» في يوم واحد على الأقل.";return}
       const C=planCalc(W,QA.prog(W.pid),D);D.start=D.start||C.start;D.goal=D.goal||C.goal;QA.savePlan(W.pid,D);if(window.QA_CLOUD)QA_CLOUD.push(W.pid);
-      if(first){const nx=QA.nextSurah(W.pid);location.href=`hifz.html?s=${nx?nx.n:114}#${nx?"learn":"review"}`}
+      if(first){const nx=QA.nextSurah(W.pid);location.href=`./?s=${nx?nx.n:114}#${nx?"hifz":"review"}`}
       else{homeRefresh();const m=$("#planCard .pMsg");if(m)m.textContent="✓ حُفظت خطتك."}}};
   box.onchange=e=>{const t=e.target;
     if(t.dataset.pd){D.days[t.dataset.pd][+t.dataset.i]=t.checked?1:0;return draw()}
@@ -1491,7 +1515,7 @@ function planRemind(){const W=QA.who();if(!W||document.querySelector(".premind")
   const P=QA.prog(W.pid),C=planCalc(W,P,D),wd=C.wd,L=[];
   if(D.days.h[wd]&&C.nx&&D.new&&!C.full)L.push(`احفظ ${QA.count(D.new,["آية واحدة","آيتين","آيات","آية"])} من سورة ${C.nx.name}`);if(D.days.t[wd])L.push("سمّع");if(D.days.r[wd]&&P.mem)L.push(`راجع ${QA.count(C.rev,["آية واحدة","آيتين","آيات","آية"])}`);
   if(!L.length)return;const b=document.createElement("div");b.className="premind";b.setAttribute("role","status");
-  b.innerHTML=`<span>📋 خطتك اليوم${D.time?" ("+TIMES[D.time]+")":""}: ${L.join("، ثم ")}.</span><a class="btn" href="hifz.html?s=${C.nx?C.nx.n:114}#${D.days.h[wd]?"learn":"review"}">ابدأ</a><button type="button" class="lnk" aria-label="إخفاء">✕</button>`;
+  b.innerHTML=`<span>📋 خطتك اليوم${D.time?" ("+TIMES[D.time]+")":""}: ${L.join("، ثم ")}.</span><a class="btn" href="./?s=${C.nx?C.nx.n:114}#${D.days.h[wd]?"hifz":"review"}">ابدأ</a><button type="button" class="lnk" aria-label="إخفاء">✕</button>`;
   b.querySelector("button").onclick=()=>{QA.ls.set(k,String(t));b.remove()};document.body.append(b)}
 /* ===== الرمز السري (إلزامي، 2026-12-08): لوحة أرقام كبيرة للأطفال.
    ولاستعادته دون بريد: سؤال أمان يختاره الطفل ويكتب إجابته، ورمز استرداد يُعطى مرة واحدة ويُحفظ مع وليّ الأمر ===== */
@@ -1747,8 +1771,8 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-who]")){e.preve
 function showView(h,scroll){
   h=(h||"").replace(/^#/,"")||"home";let v=document.querySelector(`.view[data-v="${CSS.escape(h)}"]`);
   if(!v){const el=document.getElementById(h);v=el&&el.closest(".view");if(!v)return false;
-    $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);el.scrollIntoView({block:"start"});return true}
-  $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);
+    $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);labView(v.dataset.v);el.scrollIntoView({block:"start"});return true}
+  $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);labView(v.dataset.v);
   if(scroll!==false)scrollTo({top:0,behavior:"instant"in document.documentElement.style?"instant":"auto"});
   return true}
 function markTab(k){$$(".tabbar [data-tab]").forEach(a=>{if(a.dataset.tab==k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -1793,10 +1817,10 @@ function drawToday(P){
   const tag=(c,x)=>`<span class="tag ${c}">${x}</span><br>`;
   const W2=QA.who(),PL=W2?QA.planOf(W2.pid):null,offH=PL&&P.mem<6236&&!PL.days.h[new Date(t*864e5).getUTCDay()];
   const tasks=[
-    offH?{done:true,t:tag("","حفظ جديد")+"اليوم ليس يوم حفظ في خطتك",s:"سمّع وراجع ما حفظت",pts:"✓",href:"hifz.html#review"}:{done:P.doneToday>=P.goal,t:tag("","حفظ جديد")+`احفظ ${QA.count(P.goal,["آية جديدة","آيتين جديدتين","آيات جديدة","آية جديدة"])}`,s:P.any?`سورة ${sr.name}، أتقنت اليوم ${QA.num(Math.min(P.doneToday,P.goal))} من ${QA.num(P.goal)}`:`ابدأ بسورة ${next.name}`,pts:`${QA.num(Math.min(P.doneToday,P.goal))}/${QA.num(P.goal)}`,href:`hifz.html?s=${(P.any?sr:next).n}#learn`},
-    {done:P.mem>0&&!near,t:tag("near","مراجعة قريبة")+(near?`راجع ${QA.count(near,["آية واحدة","آيتين","آيات","آية"])} حفظتها حديثاً`:P.mem?"لا مراجعة قريبة اليوم":"تبدأ بعد أول حفظ"),s:near?sn(nearS):"ما حفظته في الأيام الأخيرة",pts:near?QA.num(near):"✓",href:"hifz.html#review"},
-    {done:P.mem>0&&!far,t:tag("far","مراجعة بعيدة")+(far?`راجع ${QA.count(far,["آية واحدة","آيتين","آيات","آية"])} من محفوظك القديم`:P.mem?"لا مراجعة بعيدة اليوم":"تبدأ حين يثبت حفظك"),s:far?sn(farS):"ما حفظته منذ أسابيع، حتى لا يُنسى",pts:far?QA.num(far):"✓",href:"hifz.html#review"},
-    {done:(P.S.quiz||{})[sr.n]>=1,t:tag("und","افهم")+`افهم سورة ${sr.name}`,s:"اقرأ الشرح وأجب عن الأسئلة",pts:"افهم",href:`hifz.html?s=${sr.n}#understand`}
+    offH?{done:true,t:tag("","حفظ جديد")+"اليوم ليس يوم حفظ في خطتك",s:"سمّع وراجع ما حفظت",pts:"✓",href:"./#review"}:{done:P.doneToday>=P.goal,t:tag("","حفظ جديد")+`احفظ ${QA.count(P.goal,["آية جديدة","آيتين جديدتين","آيات جديدة","آية جديدة"])}`,s:P.any?`سورة ${sr.name}، أتقنت اليوم ${QA.num(Math.min(P.doneToday,P.goal))} من ${QA.num(P.goal)}`:`ابدأ بسورة ${next.name}`,pts:`${QA.num(Math.min(P.doneToday,P.goal))}/${QA.num(P.goal)}`,href:`./?s=${(P.any?sr:next).n}#hifz`},
+    {done:P.mem>0&&!near,t:tag("near","مراجعة قريبة")+(near?`راجع ${QA.count(near,["آية واحدة","آيتين","آيات","آية"])} حفظتها حديثاً`:P.mem?"لا مراجعة قريبة اليوم":"تبدأ بعد أول حفظ"),s:near?sn(nearS):"ما حفظته في الأيام الأخيرة",pts:near?QA.num(near):"✓",href:"./#review"},
+    {done:P.mem>0&&!far,t:tag("far","مراجعة بعيدة")+(far?`راجع ${QA.count(far,["آية واحدة","آيتين","آيات","آية"])} من محفوظك القديم`:P.mem?"لا مراجعة بعيدة اليوم":"تبدأ حين يثبت حفظك"),s:far?sn(farS):"ما حفظته منذ أسابيع، حتى لا يُنسى",pts:far?QA.num(far):"✓",href:"./#review"},
+    {done:(P.S.quiz||{})[sr.n]>=1,t:tag("und","افهم")+`افهم سورة ${sr.name}`,s:"اقرأ الشرح وأجب عن الأسئلة",pts:"افهم",href:`./?s=${sr.n}#fahm`}
   ];
   $("#tasks").innerHTML=tasks.map(x=>`<li class="${x.done?"done":""}"><a href="${x.href}"><span class="ck">${x.done?"✓":""}</span><div>${x.t}<small>${x.s}</small></div><span class="pts">${x.pts}</span></a></li>`).join("");
 }
@@ -1848,7 +1872,7 @@ if(/^#(ulogin|act=.+)$/.test(location.hash)&&window.QA_CLOUD&&QA_CLOUD.on){const
   if(SES){$("#accBtn").textContent=SES.user.name.split(" ")[0];$("#accBtn").title="حسابي"}
   if(SES&&SES.user.role=="parent"){$("#parBtn").textContent="ملفات أبنائي";$("#parBtn").href="account.html#parent"}
   /* بعد الدخول: نجلب التقدّم من الحساب ونعيد الرسم إن تغيّر */
-  if(window.QA_CLOUD&&QA_CLOUD.hasSession())QA_CLOUD.sync().then(ch=>{if(!ch)return;homeRefresh();drawReport()}).catch(()=>{});
+  if(window.QA_CLOUD&&QA_CLOUD.hasSession())QA_CLOUD.sync().then(ch=>{if(!ch)return;homeRefresh();drawReport();if(window.QALABI)QALABI.reload()}).catch(()=>{});
   /* أفكار حُفظت على الجهاز قبل ربط الخادم: نرسلها مرة واحدة */
   if(window.QA_CLOUD&&QA_CLOUD.on){const o=QA.J("qa-ideas-outbox",[]);if(o.length)Promise.all(o.map(d=>QA_CLOUD.sendIdea(d).catch(()=>false))).then(r=>{const left=o.filter((_,i)=>!r[i]);if(left.length)QA.ls.set("qa-ideas-outbox",JSON.stringify(left));else QA.ls.del("qa-ideas-outbox")})}
 }
@@ -2315,7 +2339,7 @@ const P1=QX?QX.prog(PID):null,NU=QX?"latn":"arab";
 {const T=tday(),[s,a,nm,v,tf]=HD.ayd[T%HD.ayd.length];
  $("#aydText").innerHTML=`${esc(v)} <span class="am">${num(a)}</span>`;$("#aydRef").textContent=`سورة ${nm}، الآية ${num(a)}`;$("#aydTf").textContent=tf;
  try{$("#aydDate").textContent=new Intl.DateTimeFormat("ar-u-ca-islamic-umalqura-nu-"+NU,{day:"numeric",month:"long"}).format(new Date())}catch(e){}
- $("#aydOpen").href=QX?`hifz.html?s=${s}&a=${a}#learn`:"#hifz";
+ $("#aydOpen").href=QX?`./?s=${s}&a=${a}#hifz`:"#hifz";
  const au=new Audio();let on=false;
  $("#aydPlay").onclick=()=>{if(on){au.pause();on=false;$("#aydPlay").lastChild.textContent="استمع إليها";return}
    au.src=`https://everyayah.com/data/Alafasy_128kbps/${pad(s)}${pad(a)}.mp3`;au.play().then(()=>{on=true;$("#aydPlay").lastChild.textContent="أوقف";$("#aydMsg").textContent=""}).catch(()=>{$("#aydMsg").textContent="تعذّر تشغيل التلاوة هنا، وتعمل في الموقع."})};
@@ -2340,7 +2364,7 @@ const P1=QX?QX.prog(PID):null,NU=QX?"latn":"arab";
    $("#qzFrom").textContent=`سورة ${nm}`+(mine.length?"، مما حفظت":"");
    $("#qzAy").innerHTML=`${esc(V[i-1])} <span class="am">${num(i)}</span>`;
    $("#qzRes").textContent="";$("#qzRes").className="qres";
-   $("#qzMore").href=QX?`hifz.html?s=${n}#test`:"#hifz";
+   $("#qzMore").href=QX?`./?s=${n}#test`:"#hifz";
    const opts=shuf([right,...others]);
    $("#qzOpts").innerHTML=opts.map(o=>`<button data-r="${o===right?1:0}">${esc(o)}</button>`).join("");
    $$("#qzOpts button").forEach(b=>b.onclick=()=>{const good=b.dataset.r=="1";b.classList.add(good?"right":"wrong");
