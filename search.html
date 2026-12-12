@@ -321,10 +321,13 @@ function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
 async function refresh(){
   const sb=await client();const {data:{session}}=await sb.auth.getSession();
   if(!session){ls.del(CACHE);return null}
-  const uid=session.user.id;
-  const [p,k,l]=await Promise.all([sb.from('profiles').select('*').eq('id',uid).maybeSingle(),sb.from('children').select('*').order('created_at'),sb.rpc('my_links')]);
+  /* حساب البريد: صاحبه هو المستخدم نفسه. الدخول باسم مستخدم: الجهاز مستخدم مجهول مربوط بالحساب، فنقرأ الملف بقواعد الخادم (acct) */
+  const anon=!!session.user.is_anonymous;
+  const [p,k,l]=await Promise.all([anon?sb.from('profiles').select('*').maybeSingle():sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle(),sb.from('children').select('*').order('created_at'),sb.rpc('my_links')]);
   if(p.error)throw p.error;
-  const user=p.data?{...p.data,id:uid}:{id:uid,email:session.user.email,name:(session.user.user_metadata?.name)||session.user.email.split('@')[0],role:session.user.user_metadata?.role||'learner',country:'',age:null,pendingProfile:true};
+  if(anon&&!p.data){ls.del(CACHE);return null}   // جهاز لم يدخل بعد إلى حساب
+  const uid=p.data?p.data.id:session.user.id;
+  const user=p.data?{...p.data,id:uid}:{id:uid,email:session.user.email,name:(session.user.user_metadata?.name)||String(session.user.email||'').split('@')[0],role:session.user.user_metadata?.role||'learner',country:'',age:null,pendingProfile:true};
   const kids=(k.data||[]).map(x=>({id:x.id,name:x.name,age:x.age,kind:'local'}));
   const links=(l.data||[]);
   const c={user,kids,links,at:Date.now()};ls.set(CACHE,JSON.stringify(c));return c}
@@ -372,6 +375,73 @@ async function sync(){
   {const S=J(progKey(''),{});if(S.av&&!ls.get('qa-acct-av'))ls.set('qa-acct-av',S.av)}
   ls.set(SYNCED,String(Date.now()));return changed}
 
+/* ===== الدخول من أي جهاز باسم مستخدم ورمز سري (2026-12-12) =====
+   الجهاز يدخل دخولاً مجهولاً (جلسة Supabase حقيقية)، ثم تتحقّق دوال الخادم من الاسم والرمز وتربطه بالحساب.
+   الرمز لا يُخزَّن على الجهاز، ويُجزَّأ ويُحدّ عدد محاولاته في الخادم. */
+const UNAMES='qa-unames';
+const digits=s=>String(s??'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0);   // أرقام عربية/فارسية ← 0-9 (بترميز \u لأن البناء يحوّل الأرقام)
+const cleanU=u=>digits(u).trim();
+/* رمز ضعيف (كما في الخادم): أقل من 6 أرقام، أو رقم مكرّر، أو أرقام متتالية */
+function weakPin(p){p=digits(p);return!/^\d{6,12}$/.test(p)||/^(.)\1+$/.test(p)||'01234567890123456789'.includes(p)||'98765432109876543210'.includes(p)}
+const UERR={bad_username:'اسم المستخدم من 3 إلى 20 حرفاً: حروف عربية أو إنجليزية وأرقام و _ أو نقطة، بلا مسافات.',username_taken:'هذا الاسم مأخوذ، فاختر اسماً آخر.',
+  weak_pin:'اختر رمزاً أصعب: 6 أرقام ليست متتالية ولا مكرّرة.',has_username:'لهذا الحساب اسم مستخدم من قبل.',signed_in:'اخرج من الحساب الحالي أولاً.',
+  not_signed_in:'تعذّر الاتصال بالخادم. أعد المحاولة.',no_username:'ليس لهذا الحساب اسم مستخدم.'};
+function uerr(e){const m=String(e&&e.message||e||'');for(const k in UERR)if(m.includes(k))return new Error(UERR[k]);
+  if(/anonymous.*disabled|Anonymous sign-ins are disabled/i.test(m))return new Error('الدخول باسم المستخدم لم يُفعَّل على الخادم بعد.');
+  if(/rate|too many|security purposes/i.test(m))return new Error('محاولات كثيرة من هذا الجهاز. انتظر قليلاً ثم حاول.');
+  if(/fetch|network|Failed|الاتصال/i.test(m))return new Error('تعذّر الاتصال بالخادم. تحقّق من الإنترنت ثم أعد المحاولة.');
+  return new Error('حدث خطأ، أعد المحاولة. ('+m.slice(0,80)+')')}
+/* جلسة لهذا الجهاز: الموجودة، أو دخول مجهول جديد */
+async function deviceSession(){const sb=await client();const {data:{session}}=await sb.auth.getSession();if(session)return{sb,session};
+  const {data,error}=await sb.auth.signInAnonymously();if(error)throw uerr(error);return{sb,session:data.session}}
+const unames=()=>J(UNAMES,[]).filter(x=>x&&x.u);
+function remember(x){const a=unames().filter(y=>y.u.toLowerCase()!=x.u.toLowerCase());a.unshift(x);ls.set(UNAMES,JSON.stringify(a.slice(0,8)))}
+function forget(u){ls.set(UNAMES,JSON.stringify(unames().filter(y=>y.u.toLowerCase()!=String(u).toLowerCase())))}
+const isUname=()=>{const c=cache();return!!(c&&c.user&&c.user.username&&!c.user.email)};
+async function uAvailable(u){const sb=await client();const {data,error}=await sb.rpc('pin_available',{u:cleanU(u)});if(error)throw uerr(error);return data}
+/* تقدّم الجهاز بلا صاحب (زائر) لا يُدمج في حساب غيره: نحفظه جانباً */
+function stashGuest(){const v=ls.get(progKey(''));if(v){ls.set(progKey('')+'-guest',v);ls.del(progKey(''))}}
+/* إنشاء حساب باسم مستخدم (أو إضافته لحساب بالبريد). d: {u,pin,name,country,age,role}. يُرجع رمز الاسترداد */
+async function uRegister(d){
+  if(weakPin(d.pin))throw new Error(UERR.weak_pin);
+  const {sb}=await deviceSession();
+  const {data,error}=await sb.rpc('pin_register',{u:cleanU(d.u),pin:digits(d.pin),p_name:d.name||null,p_country:d.country||null,p_age:+d.age||null,p_role:d.role||'learner'});
+  if(error)throw uerr(error);
+  const c=await refresh();if(c&&c.user)remember({u:c.user.username||cleanU(d.u),name:c.user.name,av:d.av||'',g:d.g||''});
+  return data}
+/* الدخول من أي جهاز. يُرجع {ok:true} أو {ok:false,err,wait,left} */
+async function uLogin(u,pin){
+  if(hasSession()&&cache())throw new Error(UERR.signed_in);
+  const {sb}=await deviceSession();
+  const {data,error}=await sb.rpc('pin_login',{u:cleanU(u),pin:digits(pin)});if(error)throw uerr(error);
+  if(!data||!data.ok)return data||{ok:false,err:'bad'};
+  stashGuest();ls.del('qa-acct-av');ls.del('qa-acct-g');ls.del('qa-profile');
+  await sync();const c=cache();
+  if(c&&c.user){const S=J(progKey(''),{});remember({u:c.user.username||cleanU(u),name:c.user.name,av:S.av||'',g:S.g||''})}
+  return{ok:true}}
+/* نسيت الرمز: رمز الاسترداد + رمز جديد. يُرجع {ok:true,rc} أو {ok:false,...} */
+async function uReset(u,rc,pin){
+  if(weakPin(pin))throw new Error(UERR.weak_pin);
+  const {sb}=await deviceSession();
+  const {data,error}=await sb.rpc('pin_reset',{u:cleanU(u),rc:digits(rc),new_pin:digits(pin)});if(error)throw uerr(error);
+  if(!data||!data.ok)return data||{ok:false,err:'bad'};
+  if(!cache()){stashGuest();ls.del('qa-acct-av');ls.del('qa-acct-g');ls.del('qa-profile')}
+  await sync();const c=cache();if(c&&c.user){const S=J(progKey(''),{});remember({u:c.user.username||cleanU(u),name:c.user.name,av:S.av||'',g:S.g||''})}
+  return data}
+async function uChange(oldPin,pin){if(weakPin(pin))throw new Error(UERR.weak_pin);const sb=await client();
+  const {data,error}=await sb.rpc('pin_change',{old_pin:digits(oldPin),new_pin:digits(pin)});if(error)throw uerr(error);return data}
+/* الخروج من حساب باسم مستخدم: يُرفع التقدّم، ويُفكّ ربط الجهاز، ويُزال تقدّم الحساب من الجهاز حتى لا يراه غيره */
+async function uLogout(){
+  const sb=await client();let pushed=true;
+  for(const pid in pushT){clearTimeout(pushT[pid]);delete pushT[pid]}
+  try{await pushNow('')}catch(e){pushed=false}
+  const c=cache();if(c)for(const k of c.kids)try{await pushNow(k.id)}catch(e){pushed=false}
+  try{await sb.rpc('pin_logout')}catch(e){}
+  try{await sb.auth.signOut()}catch(e){}
+  ls.del(CACHE);ls.del('qa-profile');ls.del('qa-acct-av');ls.del('qa-acct-g');
+  if(pushed){ls.del(progKey(''));if(c)for(const k of c.kids)ls.del(progKey(k.id))}
+  return pushed}
+
 /* نموذج «شاركنا فكرتك» */
 async function sendIdea(d){if(!on)return false;
   const r=await fetch(CFG.url+'/rest/v1/ideas',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -379,10 +449,21 @@ async function sendIdea(d){if(!on)return false;
   return r.ok}
 
 if(on&&typeof addEventListener=='function'){addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush()})}
-return{on,CFG,client,hasSession,refresh,cache,sync,push,flush,merge,canon,sendIdea,lastSync:()=>+(ls.get(SYNCED)||0)};
+return{on,CFG,client,hasSession,refresh,cache,sync,push,flush,merge,canon,sendIdea,lastSync:()=>+(ls.get(SYNCED)||0),
+  weakPin,uAvailable,uRegister,uLogin,uReset,uChange,uLogout,unames,remember,forget,isUname,stashGuest,digits};
 })();
 
 /* مشترك بين الرئيسية وصفحة الحساب: الإعدادات، قراءة التقدّم المحفوظ على الجهاز، والجلسة */
+/* نقل بيانات الجهاز من الرابط القديم (drabdulhafizjumah-crypto.github.io) بعد نقل الموقع 2026-12-10:
+   الصفحة القديمة تحوّل إلى ‎#import=‎ ومعها مفاتيح التخزين. لا يُكتب مفتاح موجود، ولا يُقبل إلا من الرابط القديم. */
+(()=>{try{const h=location.hash;if(!h.startsWith('#import='))return;
+const clean=()=>history.replaceState(null,'',location.pathname+location.search);
+if(!/^https:\/\/drabdulhafizjumah-crypto\.github\.io\//.test(document.referrer)){clean();return}
+const b=atob(decodeURIComponent(h.slice(8))),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+const d=JSON.parse(new TextDecoder().decode(u));let n=0;
+for(const k in d){if(!/^(hifz-|qa-|theme$|fs$|age$|rec-ui$)/.test(k)||/^qa-(session|act)$/.test(k)||typeof d[k]!=='string')continue;
+ if(localStorage.getItem(k)===null){localStorage.setItem(k,d[k]);n++}}
+clean();if(n)location.reload()}catch(e){}})();
 window.QA=(()=>{
 const CFG={
   // رابط الموقع الذي يُرسل في المشاركة ورسائل البريد. يُستبدل بالنطاق بعد شرائه.

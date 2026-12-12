@@ -332,10 +332,13 @@ function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
 async function refresh(){
   const sb=await client();const {data:{session}}=await sb.auth.getSession();
   if(!session){ls.del(CACHE);return null}
-  const uid=session.user.id;
-  const [p,k,l]=await Promise.all([sb.from('profiles').select('*').eq('id',uid).maybeSingle(),sb.from('children').select('*').order('created_at'),sb.rpc('my_links')]);
+  /* حساب البريد: صاحبه هو المستخدم نفسه. الدخول باسم مستخدم: الجهاز مستخدم مجهول مربوط بالحساب، فنقرأ الملف بقواعد الخادم (acct) */
+  const anon=!!session.user.is_anonymous;
+  const [p,k,l]=await Promise.all([anon?sb.from('profiles').select('*').maybeSingle():sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle(),sb.from('children').select('*').order('created_at'),sb.rpc('my_links')]);
   if(p.error)throw p.error;
-  const user=p.data?{...p.data,id:uid}:{id:uid,email:session.user.email,name:(session.user.user_metadata?.name)||session.user.email.split('@')[0],role:session.user.user_metadata?.role||'learner',country:'',age:null,pendingProfile:true};
+  if(anon&&!p.data){ls.del(CACHE);return null}   // جهاز لم يدخل بعد إلى حساب
+  const uid=p.data?p.data.id:session.user.id;
+  const user=p.data?{...p.data,id:uid}:{id:uid,email:session.user.email,name:(session.user.user_metadata?.name)||String(session.user.email||'').split('@')[0],role:session.user.user_metadata?.role||'learner',country:'',age:null,pendingProfile:true};
   const kids=(k.data||[]).map(x=>({id:x.id,name:x.name,age:x.age,kind:'local'}));
   const links=(l.data||[]);
   const c={user,kids,links,at:Date.now()};ls.set(CACHE,JSON.stringify(c));return c}
@@ -383,6 +386,73 @@ async function sync(){
   {const S=J(progKey(''),{});if(S.av&&!ls.get('qa-acct-av'))ls.set('qa-acct-av',S.av)}
   ls.set(SYNCED,String(Date.now()));return changed}
 
+/* ===== الدخول من أي جهاز باسم مستخدم ورمز سري (2026-12-12) =====
+   الجهاز يدخل دخولاً مجهولاً (جلسة Supabase حقيقية)، ثم تتحقّق دوال الخادم من الاسم والرمز وتربطه بالحساب.
+   الرمز لا يُخزَّن على الجهاز، ويُجزَّأ ويُحدّ عدد محاولاته في الخادم. */
+const UNAMES='qa-unames';
+const digits=s=>String(s??'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0);   // أرقام عربية/فارسية ← 0-9 (بترميز \u لأن البناء يحوّل الأرقام)
+const cleanU=u=>digits(u).trim();
+/* رمز ضعيف (كما في الخادم): أقل من 6 أرقام، أو رقم مكرّر، أو أرقام متتالية */
+function weakPin(p){p=digits(p);return!/^\d{6,12}$/.test(p)||/^(.)\1+$/.test(p)||'01234567890123456789'.includes(p)||'98765432109876543210'.includes(p)}
+const UERR={bad_username:'اسم المستخدم من 3 إلى 20 حرفاً: حروف عربية أو إنجليزية وأرقام و _ أو نقطة، بلا مسافات.',username_taken:'هذا الاسم مأخوذ، فاختر اسماً آخر.',
+  weak_pin:'اختر رمزاً أصعب: 6 أرقام ليست متتالية ولا مكرّرة.',has_username:'لهذا الحساب اسم مستخدم من قبل.',signed_in:'اخرج من الحساب الحالي أولاً.',
+  not_signed_in:'تعذّر الاتصال بالخادم. أعد المحاولة.',no_username:'ليس لهذا الحساب اسم مستخدم.'};
+function uerr(e){const m=String(e&&e.message||e||'');for(const k in UERR)if(m.includes(k))return new Error(UERR[k]);
+  if(/anonymous.*disabled|Anonymous sign-ins are disabled/i.test(m))return new Error('الدخول باسم المستخدم لم يُفعَّل على الخادم بعد.');
+  if(/rate|too many|security purposes/i.test(m))return new Error('محاولات كثيرة من هذا الجهاز. انتظر قليلاً ثم حاول.');
+  if(/fetch|network|Failed|الاتصال/i.test(m))return new Error('تعذّر الاتصال بالخادم. تحقّق من الإنترنت ثم أعد المحاولة.');
+  return new Error('حدث خطأ، أعد المحاولة. ('+m.slice(0,80)+')')}
+/* جلسة لهذا الجهاز: الموجودة، أو دخول مجهول جديد */
+async function deviceSession(){const sb=await client();const {data:{session}}=await sb.auth.getSession();if(session)return{sb,session};
+  const {data,error}=await sb.auth.signInAnonymously();if(error)throw uerr(error);return{sb,session:data.session}}
+const unames=()=>J(UNAMES,[]).filter(x=>x&&x.u);
+function remember(x){const a=unames().filter(y=>y.u.toLowerCase()!=x.u.toLowerCase());a.unshift(x);ls.set(UNAMES,JSON.stringify(a.slice(0,8)))}
+function forget(u){ls.set(UNAMES,JSON.stringify(unames().filter(y=>y.u.toLowerCase()!=String(u).toLowerCase())))}
+const isUname=()=>{const c=cache();return!!(c&&c.user&&c.user.username&&!c.user.email)};
+async function uAvailable(u){const sb=await client();const {data,error}=await sb.rpc('pin_available',{u:cleanU(u)});if(error)throw uerr(error);return data}
+/* تقدّم الجهاز بلا صاحب (زائر) لا يُدمج في حساب غيره: نحفظه جانباً */
+function stashGuest(){const v=ls.get(progKey(''));if(v){ls.set(progKey('')+'-guest',v);ls.del(progKey(''))}}
+/* إنشاء حساب باسم مستخدم (أو إضافته لحساب بالبريد). d: {u,pin,name,country,age,role}. يُرجع رمز الاسترداد */
+async function uRegister(d){
+  if(weakPin(d.pin))throw new Error(UERR.weak_pin);
+  const {sb}=await deviceSession();
+  const {data,error}=await sb.rpc('pin_register',{u:cleanU(d.u),pin:digits(d.pin),p_name:d.name||null,p_country:d.country||null,p_age:+d.age||null,p_role:d.role||'learner'});
+  if(error)throw uerr(error);
+  const c=await refresh();if(c&&c.user)remember({u:c.user.username||cleanU(d.u),name:c.user.name,av:d.av||'',g:d.g||''});
+  return data}
+/* الدخول من أي جهاز. يُرجع {ok:true} أو {ok:false,err,wait,left} */
+async function uLogin(u,pin){
+  if(hasSession()&&cache())throw new Error(UERR.signed_in);
+  const {sb}=await deviceSession();
+  const {data,error}=await sb.rpc('pin_login',{u:cleanU(u),pin:digits(pin)});if(error)throw uerr(error);
+  if(!data||!data.ok)return data||{ok:false,err:'bad'};
+  stashGuest();ls.del('qa-acct-av');ls.del('qa-acct-g');ls.del('qa-profile');
+  await sync();const c=cache();
+  if(c&&c.user){const S=J(progKey(''),{});remember({u:c.user.username||cleanU(u),name:c.user.name,av:S.av||'',g:S.g||''})}
+  return{ok:true}}
+/* نسيت الرمز: رمز الاسترداد + رمز جديد. يُرجع {ok:true,rc} أو {ok:false,...} */
+async function uReset(u,rc,pin){
+  if(weakPin(pin))throw new Error(UERR.weak_pin);
+  const {sb}=await deviceSession();
+  const {data,error}=await sb.rpc('pin_reset',{u:cleanU(u),rc:digits(rc),new_pin:digits(pin)});if(error)throw uerr(error);
+  if(!data||!data.ok)return data||{ok:false,err:'bad'};
+  if(!cache()){stashGuest();ls.del('qa-acct-av');ls.del('qa-acct-g');ls.del('qa-profile')}
+  await sync();const c=cache();if(c&&c.user){const S=J(progKey(''),{});remember({u:c.user.username||cleanU(u),name:c.user.name,av:S.av||'',g:S.g||''})}
+  return data}
+async function uChange(oldPin,pin){if(weakPin(pin))throw new Error(UERR.weak_pin);const sb=await client();
+  const {data,error}=await sb.rpc('pin_change',{old_pin:digits(oldPin),new_pin:digits(pin)});if(error)throw uerr(error);return data}
+/* الخروج من حساب باسم مستخدم: يُرفع التقدّم، ويُفكّ ربط الجهاز، ويُزال تقدّم الحساب من الجهاز حتى لا يراه غيره */
+async function uLogout(){
+  const sb=await client();let pushed=true;
+  for(const pid in pushT){clearTimeout(pushT[pid]);delete pushT[pid]}
+  try{await pushNow('')}catch(e){pushed=false}
+  const c=cache();if(c)for(const k of c.kids)try{await pushNow(k.id)}catch(e){pushed=false}
+  try{await sb.rpc('pin_logout')}catch(e){}
+  try{await sb.auth.signOut()}catch(e){}
+  ls.del(CACHE);ls.del('qa-profile');ls.del('qa-acct-av');ls.del('qa-acct-g');
+  if(pushed){ls.del(progKey(''));if(c)for(const k of c.kids)ls.del(progKey(k.id))}
+  return pushed}
+
 /* نموذج «شاركنا فكرتك» */
 async function sendIdea(d){if(!on)return false;
   const r=await fetch(CFG.url+'/rest/v1/ideas',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -390,10 +460,21 @@ async function sendIdea(d){if(!on)return false;
   return r.ok}
 
 if(on&&typeof addEventListener=='function'){addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush()})}
-return{on,CFG,client,hasSession,refresh,cache,sync,push,flush,merge,canon,sendIdea,lastSync:()=>+(ls.get(SYNCED)||0)};
+return{on,CFG,client,hasSession,refresh,cache,sync,push,flush,merge,canon,sendIdea,lastSync:()=>+(ls.get(SYNCED)||0),
+  weakPin,uAvailable,uRegister,uLogin,uReset,uChange,uLogout,unames,remember,forget,isUname,stashGuest,digits};
 })();
 
 /* مشترك بين الرئيسية وصفحة الحساب: الإعدادات، قراءة التقدّم المحفوظ على الجهاز، والجلسة */
+/* نقل بيانات الجهاز من الرابط القديم (drabdulhafizjumah-crypto.github.io) بعد نقل الموقع 2026-12-10:
+   الصفحة القديمة تحوّل إلى ‎#import=‎ ومعها مفاتيح التخزين. لا يُكتب مفتاح موجود، ولا يُقبل إلا من الرابط القديم. */
+(()=>{try{const h=location.hash;if(!h.startsWith('#import='))return;
+const clean=()=>history.replaceState(null,'',location.pathname+location.search);
+if(!/^https:\/\/drabdulhafizjumah-crypto\.github\.io\//.test(document.referrer)){clean();return}
+const b=atob(decodeURIComponent(h.slice(8))),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+const d=JSON.parse(new TextDecoder().decode(u));let n=0;
+for(const k in d){if(!/^(hifz-|qa-|theme$|fs$|age$|rec-ui$)/.test(k)||/^qa-(session|act)$/.test(k)||typeof d[k]!=='string')continue;
+ if(localStorage.getItem(k)===null){localStorage.setItem(k,d[k]);n++}}
+clean();if(n)location.reload()}catch(e){}})();
 window.QA=(()=>{
 const CFG={
   // رابط الموقع الذي يُرسل في المشاركة ورسائل البريد. يُستبدل بالنطاق بعد شرائه.
@@ -593,17 +674,17 @@ if(CLOUD)Object.assign(API,{
     // لا نكشف إن كان البريد مسجّلاً: الشاشة واحدة في الحالتين
     if(error&&/rate|security purposes|too many|fetch|network/i.test(error.message))throw cerr(error);return{sent:email}},
   me(){const c=QA_CLOUD.cache();return c&&c.user},
-  async logout(){try{const sb=await QA_CLOUD.client();QA_CLOUD.flush();await sb.auth.signOut()}catch(e){}ls.del("qa-cache");ls.del("qa-profile")},
+  async logout(){if(QA_CLOUD.isUname()){try{await QA_CLOUD.uLogout()}catch(e){}return}try{const sb=await QA_CLOUD.client();QA_CLOUD.flush();await sb.auth.signOut()}catch(e){}ls.del("qa-cache");ls.del("qa-profile")},
   async updateMe(d){const sb=await QA_CLOUD.client(),me=this.me(),x={name:d.name.trim(),country:d.country};if("age"in d)x.age=d.age;
     const {error}=await sb.from("profiles").update(x).eq("id",me.id);if(error)throw cerr(error);await QA_CLOUD.refresh();return this.me()},
   async addKid(name,age){const sb=await QA_CLOUD.client();const {data,error}=await sb.from("children").insert({name:name.trim(),age:+age||null}).select().single();
     if(error)throw cerr(error);await QA_CLOUD.refresh();return data},
   async removeKid(id){const sb=await QA_CLOUD.client();const {error}=await sb.from("children").delete().eq("id",id);if(error)throw cerr(error);ls.del(QA.progKey(id));await QA_CLOUD.refresh()},
   async requestLink(childEmail){const sb=await QA_CLOUD.client(),email=normEmail(childEmail);
-    if(email==this.me().email)throw new Error(ERR.self);
+    if(email==this.me().email||email==String(this.me().username||"").toLowerCase())throw new Error(ERR.self);
     const {data,error}=await sb.rpc("request_link",{child_email:email});if(error)throw cerr(error);await QA_CLOUD.refresh();
-    return data=="pending"?{msg:`أرسلنا الطلب. يراه صاحب البريد ${esc(email)} في صفحة حسابه حين يدخل، ولا يتم الربط إلا بموافقته، ثم يظهر هنا.`}
-      :{msg:`لا يوجد حساب بالبريد ${esc(email)}. ادعُه إلى إنشاء حساب من «${N[0]}»، ثم أرسل طلب الربط مرة أخرى.`}},
+    return data=="pending"?{msg:`أرسلنا الطلب. يراه صاحب ${email.includes("@")?"البريد":"الحساب"} ${esc(email)} في صفحة حسابه حين يدخل، ولا يتم الربط إلا بموافقته، ثم يظهر هنا.`}
+      :{msg:`لا يوجد حساب ${email.includes("@")?"بالبريد":"باسم المستخدم"} ${esc(email)}. ادعُه إلى إنشاء حساب من «${N[0]}»، ثم أرسل طلب الربط مرة أخرى.`}},
   async answerById(id,yes){const sb=await QA_CLOUD.client();const {data,error}=await sb.rpc("answer_link",{link_id:id,approve:yes});if(error)throw cerr(error);await QA_CLOUD.refresh();return data},
   async unlink(id){const sb=await QA_CLOUD.client();const {error}=await sb.rpc("unlink",{link_id:id});if(error)throw cerr(error);await QA_CLOUD.refresh()},
   links(){const c=QA_CLOUD.cache();if(!c)return[];const me=c.user;
@@ -627,7 +708,7 @@ function namesCard(u){const L=QA.locals(),ap=activeProfile();
   return `<div class="card" id="names"><h3>الأسماء على هذا الجهاز</h3>
   <p class="muted" style="margin:0">${u?"كل اسم ملف مستقل محفوظ على هذا الجهاز. يمكنك أن تنقل تقدّم أي اسم منها إلى حسابك، فيُدمج معه ولا يضيع منه شيء.":"كل اسم ملف مستقل محفوظ على هذا الجهاز. أضف بريداً لأي اسم، فيُنقل تقدّمه كاملاً إلى حساب يحفظه ويكمل منه على أي جهاز."}</p>
   <div class="kids">${L.map(p=>{const P=QA.prog(p.id),on=ap&&ap.id==p.id;return `<div class="kid ${on?"on":""}"><div><b><span style="font-size:1.4rem">${QAV.html(p.av)}</span> ${QA.hafiz(p)?QA.hafiz(p)+" ":""}${esc(p.name)}</b><div class="st">${progLine(P)}</div></div>${on?'<span class="pill">يحفظ الآن</span>':""}
-    <div class="ka"><button class="btn s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:""):`<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></div>`}).join("")}</div>
+    <div class="ka"><button class="btn s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:""):`${CLOUD?`<a class="btn s" href="./#act=${p.id}">🌐 فعّل الدخول من أي جهاز</a>`:""}<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></div>`}).join("")}</div>
   <div class="acts"><a class="btn o s" href="./#who">أضف اسماً</a></div></div>`}
 function wireNames(){
   const locked=id=>window.QAPIN&&QAPIN.has(id)&&(QA.active()||{}).id!=id;
@@ -654,8 +735,8 @@ home(){const P=QA.prog("");return `
     <div class="why"><b>تابع أبناءك</b><span>حساب واحد للعائلة وملف لكل طفل.</span></div>
     <div class="why"><b>شارك في التحديات</b><span>تحدّيات فردية وعائلية، بلا لوحات ترتيب عامة.</span></div>
   </div>
-  <p class="muted" style="margin:0">لا كلمة مرور: ندخلك برابط يصل إلى بريدك.</p>
-  <div class="acts"><a class="btn" href="#signup">أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب</a></div>
+  <p class="muted" style="margin:0">لا كلمة مرور: ندخلك برابط يصل إلى بريدك.${CLOUD?" أو بلا بريد: اسم مستخدم ورمز سري من 6 أرقام، تدخل بهما من أي جهاز.":""}</p>
+  <div class="acts"><a class="btn" href="#signup">أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب</a>${CLOUD?`<a class="btn o" href="./#ulogin">الدخول باسم المستخدم</a>`:""}</div>
 </div>
 ${QA.locals().length&&!P.any?"":`<div class="card"><h3>تقدّمك على هذا الجهاز</h3><p class="muted" style="margin:0">${progLine(P)}</p>${P.any?statsBox(P):`<div class="acts"><a class="btn o" href="hifz.html#learn">ابدأ الحفظ دون حساب</a></div>`}</div>`}
 ${namesCard(null)}`},
@@ -686,6 +767,7 @@ signup(role){const cp=role=="claim"&&QA.locals().find(x=>x.id==(QA.J("qa-claim",
     <button class="btn" type="submit">أرسلوا لي رابط التأكيد</button>
   </form>
   <p class="muted" style="margin:14px 0 0">لديك حساب؟ <a href="#login">ادخل برابط إلى بريدك</a></p>
+  ${CLOUD?`<p class="muted" style="margin:8px 0 0">لا تريد بريداً؟ <a href="./#new">سجّل باسم مستخدم ورمز سري</a></p>`:""}
 </div>`},
 login(){return `
 <div class="card">
@@ -697,6 +779,7 @@ login(){return `
     <button class="btn" type="submit">أرسلوا لي رابط الدخول</button>
   </form>
   <p class="muted" style="margin:14px 0 0">ليس لديك حساب؟ <a href="#signup">أنشئ حساباً</a></p>
+  ${CLOUD?`<p class="muted" style="margin:8px 0 0">لك اسم مستخدم ورمز؟ <a href="./#ulogin">الدخول من أي جهاز بلا بريد</a></p>`:""}
 </div>`},
 sent(email){return `
 <div class="card big">${ICON_MAIL}
@@ -705,6 +788,28 @@ sent(email){return `
   <p class="muted" style="font-size:.92rem">لم يصل؟ انظر في مجلد الرسائل غير المرغوبة، أو <a href="#login">اطلب رابطاً جديداً</a>.</p>
   ${CLOUD?`<p class="muted" style="font-size:.92rem">إن لم يكن لك حساب بهذا البريد فلن يصلك شيء، <a href="#signup">فأنشئ حساباً</a>.</p>`:`<div class="ok" style="text-align:start">في هذه النسخة التجريبية تجد الرسالة في «البريد التجريبي» أسفل الصفحة.</div>`}
 </div>`},
+/* الدخول من أي جهاز باسم مستخدم ورمز (2026-12-12): إضافته لحساب البريد، أو تغيير الرمز */
+ucard(u){return u.username?`
+<div class="card" id="upin"><h3>🌐 الدخول من أي جهاز</h3>
+  <p class="muted" style="margin:0">اسم المستخدم: <b dir="auto">${esc(u.username)}</b>. ادخل به من الصفحة الرئيسية بزر «دخول» ثم «الدخول من أي جهاز»، مع رمزك السري.${u.email?" ويبقى الدخول بالبريد كما هو.":""}</p>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">غيّر رمزي السري</summary>
+  <form class="f" id="fPin" novalidate style="margin-top:10px"><div class="grid2">
+    <label><span>الرمز الحالي</span><input name="old" inputmode="numeric" maxlength="12" autocomplete="current-password" type="password" dir="ltr"></label>
+    <label><span>الرمز الجديد (6 أرقام)</span><input name="p1" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label>
+    <label><span>أعد كتابة الرمز الجديد</span><input name="p2" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label></div>
+    <div class="err" id="errP" role="alert"></div><button class="btn s" type="submit">غيّر الرمز</button></form></details>
+</div>`:`
+<div class="card" id="upin"><h3>🌐 الدخول باسم مستخدم ورمز</h3>
+  <p class="muted" style="margin:0">أضف اسم مستخدم ورمزاً من 6 أرقام، فتدخل من أي جهاز دون انتظار رسالة البريد. يبقى الدخول بالبريد كما هو، ولا يتغيّر شيء في تقدّمك.</p>
+  <form class="f" id="fPin" novalidate style="margin-top:10px"><div class="grid2">
+    <label><span>اسم المستخدم</span><input name="u" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto"><div class="hint" id="uAv">من 3 إلى 20 حرفاً: حروف وأرقام و _ بلا مسافات.</div></label>
+    <label><span>الرمز السري (6 أرقام)</span><input name="p1" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label>
+    <label><span>أعد كتابة الرمز</span><input name="p2" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label></div>
+    <div class="err" id="errP" role="alert"></div><button class="btn s" type="submit">أضف اسم المستخدم</button></form>
+</div>`},
+urc(u,rc){return `<div class="card" id="upin"><h3>رمز الاسترداد</h3><p class="muted" style="margin:0">صار اسم مستخدمك <b dir="auto">${esc(u)}</b>. إن نسيت رمزك السري يوماً فتحت حسابك بهذا الرمز. اكتبه في ورقة واحتفظ به، فلن يظهر مرة أخرى.</p>
+  <div dir="ltr" style="margin:14px auto;max-width:380px;padding:14px;border:2.5px dashed var(--p);border-radius:16px;text-align:center;font:800 1.7rem 'IBM Plex Sans Arabic',monospace;letter-spacing:3px;color:var(--p)">${String(rc).replace(/(\d{4})(?=\d)/g,"$1 ")}</div>
+  <div class="acts"><button class="btn" id="rcOk">كتبته وحفظته</button></div></div>`},
 error(msg){return `<div class="card"><h2>تعذّر ذلك</h2><p class="muted">${esc(msg)}</p><div class="acts"><a class="btn" href="#login">اطلب رابطاً جديداً</a><a class="btn o" href="./">الرئيسية</a></div></div>`},
 approve(token){const x=API.peekLink(token);
   if(!x)return V.error("لم نجد هذا الطلب. ربما أُلغي.");
@@ -726,7 +831,7 @@ dash(){const u=API.me(),links=API.links(),ap=activeProfile();
   const head=`
 <div class="card">
   ${flash?`<div class="ok" style="margin-bottom:14px">${flash}</div>`:""}
-  <div class="who"><div><h2>السلام عليكم، ${esc(u.name.split(" ")[0])}</h2><div class="meta">${ROLE[u.role]} · <span dir="ltr">${esc(u.email)}</span> · ${esc(u.country||"")}${u.age?" · "+QA.ageText(u.age):""}</div></div>
+  <div class="who"><div><h2>السلام عليكم، ${esc(u.name.split(" ")[0])}</h2><div class="meta">${ROLE[u.role]} · ${u.email?`<span dir="ltr">${esc(u.email)}</span>`:`اسم المستخدم: <b dir="auto">${esc(u.username||"")}</b>`} · ${esc(u.country||"")}${u.age?" · "+QA.ageText(u.age):""}</div></div>
   <div class="acts" style="margin:0"><button class="btn o s" id="edit">تعديل بياناتي</button><button class="btn o s" id="out">خروج</button></div></div>
   <form class="f" id="fEdit" hidden novalidate>
     <div class="grid2">
@@ -738,7 +843,7 @@ dash(){const u=API.me(),links=API.links(),ap=activeProfile();
     <div class="acts" style="margin:0"><button class="btn s" type="submit">حفظ</button><button class="btn o s" type="button" id="cancelEdit">إلغاء</button></div>
   </form>
 </div>
-<div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>`;
+<div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>${CLOUD&&!u.pendingProfile?V.ucard(u):""}`;
   if(u.role=="learner"){const P=QA.prog(""),mine=links.filter(l=>l.child==u.id);
     return head+`
 ${namesCard(u)}
@@ -768,7 +873,7 @@ ${namesCard(u)}
   </form>
   <form class="f" id="fLink" hidden novalidate>
     <p class="muted" style="margin:0">اكتب بريد حساب ابنك. نرسل إليه طلباً، ولا يتم الربط إلا بعد موافقته من بريده، ثم يصلك تأكيد.</p>
-    <label><span>بريد الابن أو الابنة</span><input type="email" name="email" dir="ltr" required></label>
+    <label><span>${CLOUD?"بريد الابن أو الابنة، أو اسم المستخدم":"بريد الابن أو الابنة"}</span><input type="${CLOUD?"text":"email"}" name="email" dir="auto" autocapitalize="none" required></label>
     <div class="err" id="err4" role="alert"></div><button class="btn" type="submit">أرسل طلب الربط</button>
   </form>
   ${mineL.length?`<h3 style="margin-top:18px">طلبات الربط</h3><ul class="list">${mineL.map(l=>`<li><b>${esc(l.c.name)}</b><span class="muted" dir="ltr">${esc(l.c.email)}</span><span class="sp">${l.status=="pending"?'<span class="pill wait">ينتظر موافقته</span>':'<span class="pill no">لم يوافق</span>'}</span></li>`).join("")}</ul>`:""}
@@ -797,7 +902,17 @@ function wireSign(){const f=$("#fSign"),age=()=>{const r=f.role.value;$("#ageWra
     $("#err").textContent=m;if(m)return;if(d.role=="parent")QA.claim(null);const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.signUp(d);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
 function wireLogin(){const f=$("#fLogin");f.onsubmit=async e=>{e.preventDefault();const em=normEmail(f.email.value);if(!okEmail(em)){$("#err").textContent="اكتب بريداً صحيحاً.";return}const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.requestLogin(em);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
 function wireDash(){
-  $("#out").onclick=async()=>{await API.logout();flash="";go("")};
+  $("#out").onclick=async()=>{$("#out").disabled=true;await API.logout();flash="";go("")};
+  const fp=$("#fPin");if(fp)fp.onsubmit=async e=>{e.preventDefault();const f=e.target,er=$("#errP"),p1=QA_CLOUD.digits(f.p1.value),bt=f.querySelector("[type=submit]");
+    if(QA_CLOUD.weakPin(p1)){er.textContent="اختر رمزاً من 6 أرقام ليست متتالية ولا مكرّرة.";return}if(p1!==QA_CLOUD.digits(f.p2.value)){er.textContent="الرمزان الجديدان مختلفان.";return}
+    bt.disabled=true;er.textContent="";
+    try{if(f.u){const u=f.u.value.trim();if(u.length<3||/\s/.test(u)){er.textContent="اسم المستخدم من 3 إلى 20 حرفاً بلا مسافات.";bt.disabled=false;return}
+        const a=await QA_CLOUD.uAvailable(u);if(a!="ok"){er.textContent=a=="taken"?"هذا الاسم مأخوذ، فاختر غيره.":"اسم غير صالح: حروف وأرقام و _ أو نقطة فقط.";bt.disabled=false;return}
+        const rc=await QA_CLOUD.uRegister({u,pin:p1});$("#upin").outerHTML=V.urc(u,rc);$("#rcOk").onclick=()=>{flash="أُضيف اسم المستخدم. تستطيع الآن الدخول به من أي جهاز.";render()};return}
+      const r=await QA_CLOUD.uChange(f.old.value,p1);
+      if(r.ok){flash="تغيّر رمزك السري.";render();return}
+      er.textContent=r.err=="locked"?`أخطأت عدة مرات. حاول بعد ${Math.ceil((r.wait||60)/60)} دقيقة.`:"الرمز الحالي غير صحيح.";bt.disabled=false}
+    catch(x){er.textContent=x.message;bt.disabled=false}};
   $("#edit").onclick=()=>{$("#fEdit").hidden=false;$("#edit").hidden=true};
   $("#cancelEdit").onclick=()=>{$("#fEdit").hidden=true;$("#edit").hidden=false};
   $("#fEdit").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!d.name.trim()){$("#err2").textContent="اكتب الاسم.";return}if("age"in d)d.age=+d.age||null;try{await API.updateMe(d);flash="حُفظت بياناتك.";render()}catch(x){$("#err2").textContent=x.message}};
@@ -808,7 +923,7 @@ function wireDash(){
   const tb=$(".tabs2");if(!tb)return;
   tb.onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;$$(".tabs2 button").forEach(x=>x.setAttribute("aria-selected",x==b));$("#fKid").hidden=b.dataset.t!="new";$("#fLink").hidden=b.dataset.t!="link"};
   $("#fKid").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){$("#err3").textContent="اكتب اسم الطفل.";return}if(!(+f.age.value>=3)){$("#err3").textContent="اكتب العمر بالأرقام.";return}let k;try{k=await API.addKid(f.name.value,f.age.value)}catch(x){$("#err3").textContent=x.message;return}flash=`أُضيف ملف ${esc(k.name)}. اضغط «ابدأ الحفظ باسمه» قبل أن يحفظ.`;render()};
-  $("#fLink").onsubmit=async e=>{e.preventDefault();const em=normEmail(e.target.email.value);if(!okEmail(em)){$("#err4").textContent="اكتب بريداً صحيحاً.";return}
+  $("#fLink").onsubmit=async e=>{e.preventDefault();const em=normEmail(e.target.email.value);if(!okEmail(em)&&!(CLOUD&&em.length>=3&&!em.includes("@"))){$("#err4").textContent=CLOUD?"اكتب بريداً صحيحاً أو اسم المستخدم.":"اكتب بريداً صحيحاً.";return}
     try{const r=await API.requestLink(em);flash=r.msg?r.msg:r.pending?`أرسلنا طلب الموافقة إلى بريد ${esc(r.pending)}، وسيصلك تأكيد حين يوافق.`:`لا يوجد حساب بهذا البريد، فأرسلنا إليه دعوة للتسجيل. بعد تسجيله أرسل طلب الربط مرة أخرى.`;mailUI(true);render()}catch(x){$("#err4").textContent=x.message}};
 }
 /* ===== البريد التجريبي ===== */
