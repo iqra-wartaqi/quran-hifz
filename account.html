@@ -979,4 +979,7 @@ else{
 <script>(()=>{try{const J=k=>JSON.parse(localStorage.getItem(k)||"null");const p=J("qa-profile"),L=J("qa-locals")||[];
 let w=p&&p.id?(L.find(x=>x.id==p.id)||p):null;
 if(!w&&window.QA&&QA.who)w=QA.who();
+/* صاحب حساب (اسم مستخدم أو بريد): صفحة المصحف لا تحمّل QA، فنقرأ الحساب من ذاكرة الجهاز */
+if(!w){const C=J("qa-cache"),u=C&&C.user;let s=0;for(let i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))s=1;
+  if(s&&u&&u.name){const S=J("hifz-proto-v1")||{};w={name:u.name,g:localStorage.getItem("qa-acct-g")||S.g||"",av:localStorage.getItem("qa-acct-av")||S.av||"",acct:1}}}
 const e=document.getElementById("regX");if(e&&w&&w.name){const g=w.g=="b"?"الحافظ ":w.g=="g"?"الحافظة ":"";e.querySelector(".av").innerHTML=window.QAV?QAV.html(w.av||(w.g=="g"?"g1":w.g=="b"?"b1":"⭐")):(w.av||"⭐");e.querySelector(".tx").textContent=g+w.name;e.title="تبديل الاسم";document.getElementById("newX").hidden=true;const o=document.getElementById("outX");o.hidden=false;o.onclick=ev=>{if(p&&p.id){localStorage.removeItem("qa-profile")}else{ev.preventDefault();location.href="account.html"}}}}catch(_){}})()</script></body></html>
