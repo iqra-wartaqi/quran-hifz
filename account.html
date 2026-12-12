@@ -559,10 +559,40 @@ function setPrior(pid,pr){
   S.prof=Object.assign(S.prof||{},{prior:{k:pr.k,n:pr.n,d:pr.d,s:pr.s}});
   ls.set(progKey(pid),JSON.stringify(S));return Object.values(ay).filter(x=>x.mem).length}
 /* خطة الحفظ والمراجعة: حفظ جديد (يستعمله المصحف goal) ومراجعة يومية */
-function planOf(pid){const S=J(progKey(pid),{});return{new:S.plan?S.plan.new:(S.goal||5),rev:(S.plan&&S.plan.rev)||0}}
-function savePlan(pid,pl){const S=J(progKey(pid),{}),ay=S.ay||{};if(+pl.new>0)S.goal=+pl.new;S.plan={new:+pl.new||0,rev:+pl.rev||0,at:Date.now()};
-  const nx=SUR.slice().reverse().find(([n,,c])=>{for(let i=1;i<=c;i++)if(!(ay[n+':'+i]&&ay[n+':'+i].mem))return true;return false});if(nx)S.surah=nx[0];
-  ls.set(progKey(pid),JSON.stringify(S))}
+/* الخطة المفصّلة (2026-12-12): الهدف بالأجزاء، سورة البداية، مقدار الحفظ، أيام الحفظ والتسميع والمراجعة (0=الأحد)،
+   دورة المراجعة بالأيام، والإضافات. new = آيات في يوم الحفظ، rev = آيات المراجعة في يوم المراجعة (تُحسب من الدورة) */
+const CYCLES=[7,14,30,60];
+function surJuz(n){let j=1;SUR_JUZ.forEach(([s,a],k)=>{if(n>s||(n==s&&a<=1))j=k+1});return j}
+const juzSur=j=>SUR.filter(([n])=>surJuz(n)==j).map(([n])=>n);
+/* ترتيب السور بعد سورة البداية: إلى آخر جزئها، ثم ما قبلها من الجزء صعوداً، ثم الأجزاء السابقة كل جزء من أوله، ثم اللاحقة.
+   والبداية بالفاتحة: بعدها الناس ثم الفلق صعوداً، كما يحفظ أكثر الصغار */
+function planOrder(start){start=+start||114;const out=[],seen=new Set(),add=n=>{if(!seen.has(n)){seen.add(n);out.push(n)}};
+  if(start==1){add(1);start=114}const j0=surJuz(start),L=juzSur(j0);
+  L.filter(n=>n>=start).forEach(add);L.filter(n=>n<start).reverse().forEach(add);
+  for(let j=j0-1;j>=1;j--)juzSur(j).forEach(add);for(let j=j0+1;j<=30;j++)juzSur(j).forEach(add);SUR.forEach(([n])=>add(n));return out}
+/* لكل جزء: عدد آياته والمحفوظ منها */
+function juzStats(pid){const ay=(J(progKey(pid),{}).ay)||{},z=Array.from({length:31},()=>({t:0,m:0}));
+  SUR.forEach(([n,,c])=>{for(let i=1;i<=c;i++){let j=1;for(let k=SUR_JUZ.length-1;k>=0;k--){const [s,a]=SUR_JUZ[k];if(n>s||(n==s&&i>=a)){j=k+1;break}}z[j].t++;if(ay[n+':'+i]&&ay[n+':'+i].mem)z[j].m++}});return z}
+/* السورة المقترحة للبداية: سورة بدأها ولم يتمّها، وإلا أول سورة من الجزء التالي لمحفوظه، والفاتحة لمن لم يحفظ شيئاً */
+function suggestStart(pid){const P=prog(pid);if(!P.mem)return 1;
+  const st=P.surahs.filter(s=>s.m>0&&s.m<s.c);if(st.length)return st[st.length-1].n;
+  const fromStart=((P.S.prof||{}).prior||{}).d=='start';
+  const nx=fromStart?P.surahs.find(s=>s.m<s.c):P.surahs.slice().reverse().find(s=>s.m<s.c);if(!nx)return 1;
+  return fromStart?nx.n:(juzSur(surJuz(nx.n))[0]||nx.n)}
+/* السورة التي يحفظ منها الآن، وأول آية لم يحفظها */
+function nextSurah(pid,start){const S=J(progKey(pid),{}),ay=S.ay||{};start=start||(S.plan&&S.plan.start)||suggestStart(pid);
+  for(const n of planOrder(start)){const c=SUR[n-1][2];for(let i=1;i<=c;i++)if(!(ay[n+':'+i]&&ay[n+':'+i].mem))return{n,name:SUR[n-1][1],c,from:i}}return null}
+function planOf(pid){const S=J(progKey(pid),{}),p=S.plan||{},P=prog(pid),age=+((S.prof||{}).age)||0,one=[1,1,1,1,1,1,1];
+  const o={new:S.plan?(+p.new||0):(S.goal||5),cycle:+p.cycle||0,goal:+p.goal||0,start:+p.start||0,
+    days:{h:(p.days&&p.days.h)||one.slice(),t:(p.days&&p.days.t)||one.slice(),r:(p.days&&p.days.r)||one.slice()},
+    fahm:p.fahm==null?1:+p.fahm,remind:+p.remind||0,time:p.time||"",at:p.at||0};
+  if(!o.cycle){const r=+p.rev||0;o.cycle=r&&P.mem?CYCLES.reduce((b,c)=>Math.abs(c-P.mem/r)<Math.abs(b-P.mem/r)?c:b,30):(age&&age<=10?60:30)}
+  o.rev=planRev(P.mem,o);return o}
+/* آيات المراجعة في كل يوم مراجعة: المحفوظ ÷ أيام المراجعة في الدورة */
+function planRev(mem,o){if(!mem)return 0;const r=Math.max(1,(o.days&&o.days.r||[1]).filter(Boolean).length);return Math.max(1,Math.ceil(mem/(o.cycle*r/7)))}
+function savePlan(pid,pl){const S=J(progKey(pid),{}),P=prog(pid);const o=Object.assign({},planOf(pid),pl);o.rev=planRev(P.mem,o);
+  if(+o.new>0)S.goal=+o.new;S.plan=Object.assign({},o,{at:Date.now()});ls.set(progKey(pid),JSON.stringify(S));
+  const nx=nextSurah(pid,o.start);if(nx){const T=J(progKey(pid),{});T.surah=nx.n;ls.set(progKey(pid),JSON.stringify(T))}}
 function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
 function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
 /* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
@@ -576,7 +606,7 @@ function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));e
 const hafiz=W=>W&&W.g=='b'?'الحافظ':W&&W.g=='g'?'الحافظة':'';
 function setG(W,g){if(!W)return;if(W.local)editLocal(W.pid,{g});else if(W.acct){ls.set('qa-acct-g',g);const S=J(progKey(''),{});S.g=g;ls.set(progKey(''),JSON.stringify(S))}}
 const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
-return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,setPrior,planOf,savePlan,
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,setPrior,planOf,savePlan,planOrder,juzStats,suggestStart,nextSurah,surJuz,planRev,CYCLES,
   name(){return NAMES[0]||['اقرأ وارتقِ','','']}};
 })();
 
