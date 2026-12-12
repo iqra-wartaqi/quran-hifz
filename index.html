@@ -430,6 +430,8 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
 .uin:focus{border-color:var(--p);outline:none}
 .uav{min-height:1.3em;margin:6px 0 0;font-size:.95rem;text-align:center;color:var(--soft)}.uav.ok{color:var(--p);font-weight:700}.uav.no{color:#c0392b;font-weight:700}
 .rcode.l{max-width:380px;font-size:1.7rem;letter-spacing:3px}.uname-b{display:block;text-align:center;font-size:1.3rem;margin-top:6px}
+.wphoto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 8px;border:2px dashed var(--p);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;text-align:center}
+.wphoto span{font-size:2.2rem;line-height:1}.wphoto small{font-weight:700}.wphoto:hover{background:var(--tint,#eef7f0)}.wphoto[aria-pressed=true]{border-style:solid}
 .wopt2{display:grid;gap:10px;margin-top:8px}.wopt2 button{text-align:start;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .wopt2 button b{display:block;font-size:1.1rem;margin-bottom:2px}.wopt2 button small{color:var(--soft);font-size:.92rem}.wopt2 button:hover{border-color:var(--p)}
 .wt,.wavs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
@@ -941,12 +943,16 @@ function girl([c,bg,,si,dec,gl]){
   if(dec=="pearl")o+=[[30,66],[36,74],[44,78],[50,79],[56,78],[64,74],[70,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fffbea" stroke="#d8c98f" stroke-width=".5"/>`).join("");
   return o+face(s,50,1,gl)}
 const LIST={b:BOYS.map((x,i)=>["b"+(i+1),x[1]]),g:GIRLS.map((x,i)=>["g"+(i+1),x[2]])};
-function inner(code){const m=/^([bg])(\d+)$/.exec(code||"");if(!m)return null;const d=(m[1]=="b"?BOYS:GIRLS)[m[2]-1];return d?(m[1]=="b"?boy(d):girl(d)):null}
+/* صورة رفعها صاحبها من جهازه (2026-12-12): تُصغَّر إلى 160×160 وتُحفظ نصاً (data URL) مع الملف */
+const isPhoto=v=>typeof v=="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
+function inner(code){if(isPhoto(code))return `<image href="${code}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`;const m=/^([bg])(\d+)$/.exec(code||"");if(!m)return null;const d=(m[1]=="b"?BOYS:GIRLS)[m[2]-1];return d?(m[1]=="b"?boy(d):girl(d)):null}
 function svg(code,size){const i=inner(code);return i?`<svg class="avs" viewBox="0 0 100 100" width="${size||"1.6em"}" height="${size||"1.6em"}" aria-hidden="true" style="border-radius:50%;overflow:hidden;vertical-align:middle;flex:none">${i}</svg>`:null}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* يُرجع HTML: رسماً للرمز الجديد، أو الإيموجي القديم كما هو */
 function html(av,size){return svg(av,size)||esc(av||"⭐")}
-return{list:g=>g=="b"?LIST.b:g=="g"?LIST.g:LIST.b.concat(LIST.g),svg,html,inner}})();
+/* تصغير صورة من الجهاز: قصّ مربّع من الوسط ثم 160×160 JPEG */
+function fromFile(f){return new Promise((res,rej)=>{if(!f||!/^image\//.test(f.type))return rej(new Error("type"));const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const n=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement("canvas");c.width=c.height=160;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,160,160);x.drawImage(im,(im.naturalWidth-n)/2,(im.naturalHeight-n)/2,n,n,0,0,160,160);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.82))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("load"))};im.src=u})}
+return{list:g=>g=="b"?LIST.b:g=="g"?LIST.g:LIST.b.concat(LIST.g),svg,html,inner,isPhoto,fromFile}})();
 
 /* الربط بالخادم (Supabase): الدخول، ونسخ التقدّم إلى الحساب ومزامنته بين الأجهزة، ونموذج الأفكار.
    مشترك بين الصفحات الثلاث. إن كان الإعداد فارغاً يعمل الموقع كله على الجهاز كما كان.
@@ -1347,7 +1353,10 @@ function priorExtra(){const p=R.prior||{k:"none"},x=$("#wPx");if(!x)return;
     <div class="wopts sm"><button type="button" data-jd="end" aria-pressed="${p.d!="start"}">من آخر المصحف (عمّ، تبارك…)</button><button type="button" data-jd="start" aria-pressed="${p.d=="start"}">من أول المصحف (البقرة…)</button></div>`;
   else x.innerHTML=""}
 function stAv(){return `${dots(4)}<h2>اختر صورتك يا ${QA.esc(R.name)}</h2><p class="wsub">${R.g=="g"?"اختاري الصورة الأقرب إليكِ.":R.g=="b"?"اختر الصورة الأقرب إليك.":"اضغط الصورة التي تحبها."}</p>
-  <div class="wavs">${QAV.list(R.g).map(([e,n])=>`<button data-av="${e}" aria-label="${n}" title="${n}"${R.av==e?' aria-pressed="true"':""}><span>${QAV.svg(e)}</span><small>${n}</small></button>`).join("")}</div>
+  <div class="wavs">${QAV.list(R.g).map(([e,n])=>`<button data-av="${e}" aria-label="${n}" title="${n}"${R.av==e?' aria-pressed="true"':""}><span>${QAV.svg(e)}</span><small>${n}</small></button>`).join("")}
+  <label class="wphoto"${QAV.isPhoto(R.av)?' aria-pressed="true"':""}><input type="file" accept="image/*" id="avFile" hidden><span>${QAV.isPhoto(R.av)?QAV.svg(R.av,"64px"):"📷"}</span><small>صورة من جهازك</small></label></div>
+  <p class="werr" id="wErr" role="alert"></p>
+  <p class="wfoot">الصورة من جهازك تُصغَّر وتبقى خاصة بك: لا يراها إلا أنت${window.QA_CLOUD&&QA_CLOUD.on?"، ووليّ أمرك إن ربطت حسابك به":""}. وللصغار ننصح بالصور المرسومة.</p>
   <div class="wacts"><button class="btn o" type="button" data-step="${R.edit||R.eacct?"list":"prior"}">رجوع</button></div>`}
 /* الخطة المقترحة بحسب العمر وما يحفظه */
 function proposePlan(age,priorN){
@@ -1571,11 +1580,7 @@ WD.addEventListener("click",e=>{
   if(e.target.closest("[data-logout]")){logout();return}
   const s=e.target.closest("[data-step]");if(s)return whoShow(s.dataset.step);
   if(e.target.closest("[data-chav]")){const W=QA.who();R={edit:W.pid,eacct:!!W.acct,name:W.name,g:W.g,av:W.av};return whoShow("av")}
-  const a=e.target.closest("[data-av]");
-  /* صورة صاحب الحساب: تُحفظ مع التقدّم فتظهر على كل أجهزته */
-  if(a&&R.eacct){const v=a.dataset.av;QA.ls.set("qa-acct-av",v);const S=QA.J(QA.progKey(""),{});S.av=v;QA.ls.set(QA.progKey(""),JSON.stringify(S));if(window.QA_CLOUD)QA_CLOUD.push("");R={};homeRefresh();whoShow("list");return}
-  if(a&&R.edit){QA.editLocal(R.edit,{av:a.dataset.av});R={};homeRefresh();whoShow("list");return}
-  if(a){R.av=a.dataset.av;R.pm="new";whoShow(window.QA_CLOUD&&QA_CLOUD.on?"store":"pin");return}
+  const a=e.target.closest("[data-av]");if(a)return avChosen(a.dataset.av);
   const st=e.target.closest("[data-store]");if(st){if(st.dataset.store=="srv"){R.srv=1;whoShow("uname")}else{R.srv=0;R.len=4;R.pm="new";whoShow("pin")}return}
   const up=e.target.closest("[data-upick]");if(up){R={u:up.dataset.upick};return whoShow("ulogin")}
   if(e.target.closest("[data-act]")){const W=QA.who();if(W&&W.local){R={act:W.pid,name:W.name};return whoShow("uname")}return}
@@ -1602,6 +1607,14 @@ WD.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(!WD.open||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,select,textarea")))return;
   const k=e.key=="Backspace"?"x":e.key&&e.key.length==1&&/\d/.test(QA_CLOUD.digits(e.key))?QA_CLOUD.digits(e.key):null;
   const b=k&&WD.querySelector(`[data-pd="${k}"]`);if(b){e.preventDefault();b.click()}});
+/* اختيار الصورة: مرسومة أو مرفوعة من الجهاز */
+function avChosen(v){
+  /* صورة صاحب الحساب: تُحفظ مع التقدّم فتظهر على كل أجهزته */
+  if(R.eacct){QA.ls.set("qa-acct-av",v);const S=QA.J(QA.progKey(""),{});S.av=v;QA.ls.set(QA.progKey(""),JSON.stringify(S));if(window.QA_CLOUD)QA_CLOUD.push("");R={};homeRefresh();whoShow("list");return}
+  if(R.edit){QA.editLocal(R.edit,{av:v});R={};homeRefresh();whoShow("list");return}
+  R.av=v;R.pm="new";whoShow(window.QA_CLOUD&&QA_CLOUD.on?"store":"pin")}
+WD.addEventListener("change",async e=>{if(e.target.id!="avFile")return;const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{avChosen(await QAV.fromFile(f))}catch(_){const x=$("#wErr");if(x)x.textContent="تعذّر فتح هذه الصورة. اختر صورة أخرى (JPG أو PNG)."}});
 function logout(){const W=QA.who();
   if(W&&W.acct&&window.QA_CLOUD&&QA_CLOUD.isUname()){$("#whoBody").innerHTML=`<h2>نخرجك…</h2><p class="wsub">نحفظ تقدّمك في حسابك أولاً.</p>`;if(!WD.open)WD.showModal();QA_CLOUD.uLogout().finally(()=>location.replace(location.pathname));return}
   if(W&&W.acct){location.href="account.html";return}QA.use(null);R={};homeRefresh();whoShow("list")}
