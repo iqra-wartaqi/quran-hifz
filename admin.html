@@ -1,0 +1,288 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ: مصحف ملوّن بالتجويد، وتسميع ومراجعة، وشرح للصغار والكبار. مجاني لوجه الله."><meta name="robots" content="noindex,nofollow"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#177a41"><meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="طلبات القرّاء: إدارة"><meta property="og:description" content="احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ: مصحف ملوّن بالتجويد، وتسميع ومراجعة، وشرح للصغار والكبار. مجاني لوجه الله."><meta property="og:url" content="https://iqra-wartaqi.github.io/quran-hifz/admin.html"><meta property="og:image" content="https://iqra-wartaqi.github.io/quran-hifz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>طلبات القرّاء: إدارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+Bhaijaan+2:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+</head><body><style>
+/* ===== الألوان: غيّر القيم هنا فقط بعد اعتماد الاسم =====
+   كل لون له قيمتان: (الوضع النهاري، الوضع الليلي)
+   --p اللون الرئيسي · --p2 الثانوي · --acc لون التنبيه والميكروفون
+   --field خلفية الأقسام الملوّنة · --field2 خلفية فاتحة ثانية */
+:root{
+  --bg:#ffffff;--ink:#14231a;--soft:#4b5d51;--line:#e1e9e3;
+  --p:#177a41;--p2:#ffc83d;--acc:#c8452a;
+  --field:#eef8f1;--field2:#fff8e3;--card:#ffffff;--tint:#e2f4e8;
+  --onp:#ffffff;
+  --dfont:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;--r:22px;--fs:1;
+  color-scheme:light}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark]{
+  --bg:#0f1712;--ink:#eef4ef;--soft:#a9bcae;--line:#2a3a30;
+  --p:#4cc47c;--p2:#e7b234;--acc:#ff8466;
+  --field:#132018;--field2:#1a1d16;--card:#18231c;--tint:#1c3024;
+  --onp:#0f1712}}@supports (color:light-dark(#000,#fff)){:root{
+  --bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14231a,#eef4ef);--soft:light-dark(#4b5d51,#a9bcae);--line:light-dark(#e1e9e3,#2a3a30);
+  --p:light-dark(#177a41,#4cc47c);--p2:light-dark(#ffc83d,#e7b234);--acc:light-dark(#c8452a,#ff8466);
+  --field:light-dark(#eef8f1,#132018);--field2:light-dark(#fff8e3,#1a1d16);--card:light-dark(#ffffff,#18231c);--tint:light-dark(#e2f4e8,#1c3024);
+  --onp:light-dark(#ffffff,#0f1712)}}
+
+body[data-dir=b]{
+  --bg:#ffffff;--ink:#161b19;--soft:#56615c;--line:#e3e7e4;
+  --p:#0b6b50;--p2:#c9a55a;--acc:#c2362b;
+  --field:#f1f7f4;--field2:#faf7ef;--card:#ffffff;--tint:#e3f0ea;
+  --onp:#ffffff;
+  --dfont:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--r:8px}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] body[data-dir=b]{
+  --bg:#0c1411;--ink:#ecf1ee;--soft:#a3b2ab;--line:#26332d;
+  --p:#3fb08c;--p2:#c9a55a;--acc:#ff7a6b;
+  --field:#111d18;--field2:#17191a;--card:#121c18;--tint:#16291f;
+  --onp:#0c1411}}@supports (color:light-dark(#000,#fff)){body[data-dir=b]{
+  --bg:light-dark(#ffffff,#0c1411);--ink:light-dark(#161b19,#ecf1ee);--soft:light-dark(#56615c,#a3b2ab);--line:light-dark(#e3e7e4,#26332d);
+  --p:light-dark(#0b6b50,#3fb08c);--p2:light-dark(#c9a55a,#c9a55a);--acc:light-dark(#c2362b,#ff7a6b);
+  --field:light-dark(#f1f7f4,#111d18);--field2:light-dark(#faf7ef,#17191a);--card:light-dark(#ffffff,#121c18);--tint:light-dark(#e3f0ea,#16291f);
+  --onp:light-dark(#ffffff,#0c1411)}}
+:root[data-theme=dark]{color-scheme:dark}
+/* ===== الأساس ===== */
+html{font-size:calc(100% * var(--fs))}
+*{box-sizing:border-box;min-width:0}
+body{direction:rtl;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;margin:0;transition:background .25s,color .25s}
+.band{padding-block:clamp(44px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin-inline:auto}
+h1,h2,h3{font-family:var(--dfont);line-height:1.2;margin:0;letter-spacing:0}
+h2{font-size:var(--fs-h1)}
+h3{font-size:var(--fs-h3)}
+p{margin:0 0 .6em}
+a{color:inherit}
+.q{font-family:"Amiri Quran",serif;font-size:var(--fs-h1);line-height:2.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3rem;padding:0 1.4rem;border-radius:999px;border:2px solid var(--p);background:var(--p);color:var(--onp);font:700 var(--fs-h3)/1 "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--p)}
+.btn:hover{filter:brightness(1.08)}
+:is(.btn,.chip,.tool,.qz button,a):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body[data-dir=b] .btn{border-radius:6px}
+/* رأس كل قسم: شارة، عنوان، تمهيد */
+.shead{max-width:40em;margin-bottom:clamp(22px,3vw,36px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--fs-sm);color:var(--p);background:var(--tint);border-radius:999px;padding:4px 14px 4px 6px;margin-bottom:12px}
+.eyebrow b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--p);color:var(--onp);font-size:var(--fs-sm)}
+body[data-dir=b] .eyebrow,body[data-dir=b] .eyebrow b{border-radius:4px}
+.lead{color:var(--soft);font-size:var(--fs-h3);margin-top:10px}
+.alt{background:var(--field)}
+.alt2{background:var(--field2)}
+
+/* ===== شريط التنقل ===== */
+.site{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px!important}
+.site .in{display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--dfont);font-size:var(--fs-h2);font-weight:800;text-decoration:none;white-space:nowrap}
+.logo svg{width:36px;height:36px;flex:none}
+.links{display:flex;gap:4px;margin-inline-start:auto;font-weight:500}
+.links a{text-decoration:none;color:var(--soft);padding:6px 12px;border-radius:999px}
+.links a:hover{color:var(--p);background:var(--tint)}
+.tools{display:flex;align-items:center;gap:6px;margin-inline-start:8px}
+.links+.tools{margin-inline-start:8px}
+.tgrp{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.tool{display:grid;place-items:center;min-width:44px;height:44px;padding:0 8px;background:var(--card);border:0;color:var(--ink);font:700 var(--fs-body) "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tool:hover{background:var(--tint)}
+.tool:disabled{opacity:.35;cursor:default;background:var(--card)}
+.tool svg{width:20px;height:20px}
+.tool.one{border:1.5px solid var(--line);border-radius:999px}
+.tgrp .tool+.tool{border-inline-start:1.5px solid var(--line)}
+.tool{white-space:nowrap}
+body[data-dir=b] .tgrp,body[data-dir=b] .tool.one{border-radius:6px}
+.site .btn{min-height:44px;padding:0 1.1rem}
+.ic-sun{display:none}
+:root[data-theme=dark] .ic-sun{display:block}:root[data-theme=dark] .ic-moon{display:none}
+
+
+</style>
+<style>
+/* ===== إدارة طلبات القرّاء ===== */
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
+header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+header.top h1{font-size:var(--fs-h2);margin:0}
+.muted{color:var(--soft)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.login{max-width:460px;margin:40px auto}
+.login input{width:100%;box-sizing:border-box;font:var(--fs-h3) inherit;font-family:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;min-height:48px;margin:8px 0 12px;background:var(--bg);color:var(--ink)}
+.btn.s{min-height:2.4rem;padding:0 .9rem;font-size:var(--fs-sm)}
+.btn.red{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.o.red{background:transparent;color:var(--acc)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 var(--fs-sm) inherit;font-family:inherit;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:var(--onp)}
+.tabs b{font-weight:400;opacity:.8;margin-inline-start:4px}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.bulk label{display:flex;gap:6px;align-items:center;font-weight:700;margin-inline-end:auto}
+.app{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.app.st-accepted{border-inline-start:5px solid var(--p)}.app.st-rejected{border-inline-start:5px solid var(--acc);opacity:.85}.app.st-review{border-inline-start:5px solid var(--p2)}
+.ah{display:flex;gap:10px;align-items:flex-start}
+.ah input{width:20px;height:20px;margin-top:6px;accent-color:var(--p)}
+.ah h2{font-size:var(--fs-h3);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--fs-sm);color:var(--soft);margin:4px 0 8px}
+.meta a{color:var(--p)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:6px 0 10px;font-size:var(--fs-body)}
+dt{color:var(--soft)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.vid video,.vid audio{width:100%;max-width:480px;border-radius:10px;background:#000;display:block;margin:6px 0}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.acts .seg{display:flex;gap:4px;flex-wrap:wrap}
+.acts .seg button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;font:700 var(--fs-sm) inherit;font-family:inherit;cursor:pointer;min-height:36px}
+.acts .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea.note{width:100%;box-sizing:border-box;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);min-height:60px;margin-top:8px}
+.st{display:inline-block;border-radius:999px;padding:1px 10px;font-size:var(--fs-cap);font-weight:700;background:var(--field)}
+.msg{min-height:1.3em;font-weight:700}.msg.err{color:var(--acc)}.msg.ok{color:var(--p)}
+.empty{text-align:center;padding:40px 10px;color:var(--soft)}
+.usage{font-size:var(--fs-sm)}
+</style>
+<div class="wrap">
+<header class="top"><h1>طلبات القرّاء المتطوعين</h1><div id="who" class="muted"></div></header>
+
+<section class="box login" id="login" hidden>
+  <h2 style="margin-top:0">دخول صاحب الموقع</h2>
+  <p class="muted">اكتب بريدك المسجّل مديراً للطلبات، ويصلك رابط دخول. هذا الدخول منفصل عن حسابك في الموقع ولا يؤثر فيه.</p>
+  <form id="lf"><input id="em" type="email" dir="ltr" required autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit">أرسل رابط الدخول</button></form>
+  <p class="msg" id="lmsg" role="status"></p>
+</section>
+
+<section id="panel" hidden>
+  <div class="box usage" id="usage"></div>
+  <div class="tabs" id="tabs" role="group" aria-label="تصفية الطلبات"></div>
+  <div class="bulk">
+    <label><input type="checkbox" id="all"> تحديد الظاهر</label>
+    <button class="btn o s" id="exp" disabled>تفريغ المحدد (ملف مضغوط)</button>
+    <button class="btn o s" id="csv">تنزيل بيانات الكل (CSV)</button>
+    <button class="btn o s red" id="del" disabled>حذف المحدد نهائياً</button>
+  </div>
+  <p class="msg" id="pmsg" role="status" aria-live="polite"></p>
+  <div id="list"></div>
+</section>
+</div>
+<script>
+{
+document.documentElement.dir="rtl";document.documentElement.lang="ar";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+const CFG={url:"https://igvjhyskbejhqpdcawic.supabase.co",key:"sb_publishable_scmaRFsCydWPc8Ysp3Zhiw_lL5hBBz9"},B="reader-videos",KEEP_DAYS=30;
+const LIB="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js",ZIP="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+const load=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("تعذّر تحميل مكتبة. تحقّق من الإنترنت."));document.head.append(s)});
+const MEM={all:"القرآن كاملاً","15+":"أكثر من 15 جزءاً","5-15":"من 5 إلى 15 جزءاً","<5":"أقل من 5 أجزاء"};
+const ST={new:"جديد",review:"قيد المراجعة",accepted:"مقبول",rejected:"مرفوض"};
+const TABS=[["new","الجديدة"],["review","قيد المراجعة"],["accepted","المقبولة"],["rejected","المرفوضة"],["all","الكل"]];
+const msg=(id,t,k)=>{const e=$(id);e.textContent=t||"";e.className="msg"+(k?" "+k:"")};
+const d=s=>{const x=new Date(s);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const fmt=s=>s?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):"";
+let sb,rows=[],tab="new",sel=new Set();
+
+async function start(){
+  await load(LIB);
+  sb=supabase.createClient(CFG.url,CFG.key,{auth:{storageKey:"qa-reader-admin",flowType:"implicit",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){$("#login").hidden=false;return}
+  const {data:ok}=await sb.rpc("is_reader_admin");
+  $("#who").innerHTML=esc(session.user.email||"")+' · <button class="btn o s" id="out">خروج</button>';$("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+  if(!ok){$("#login").hidden=false;msg("#lmsg","هذا البريد ليس مديراً للطلبات. اخرج وادخل بالبريد الصحيح.","err");$("#lf").hidden=true;return}
+  $("#panel").hidden=false;await refresh();cleanup();
+}
+$("#lf").onsubmit=async e=>{e.preventDefault();msg("#lmsg","نرسل الرابط…");
+  const {error}=await sb.auth.signInWithOtp({email:$("#em").value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
+  msg("#lmsg",error?"تعذّر الإرسال: "+error.message:"أرسلنا رابط الدخول إلى بريدك. افتحه على هذا الجهاز نفسه.",error?"err":"ok")};
+
+async function refresh(){
+  const {data,error}=await sb.from("reader_applications").select("*").order("created_at",{ascending:false});
+  if(error){msg("#pmsg","تعذّر جلب الطلبات: "+error.message,"err");return}
+  rows=data;sel=new Set([...sel].filter(id=>rows.some(r=>r.id==id)));render()}
+
+function render(){
+  const cnt=k=>k=="all"?rows.length:rows.filter(r=>r.status==k).length;
+  $("#tabs").innerHTML=TABS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==tab}">${l}<b>${cnt(k)}</b></button>`).join("");
+  const used=rows.reduce((s,r)=>s+(r.video_path?r.video_bytes||0:0),0);
+  $("#usage").innerHTML=`مساحة الفيديوهات المحفوظة: <b>${(used/1048576).toFixed(1)} ميغابايت</b> من 1024 (الخطة المجانية). يُحذف فيديو كل طلب مقبول بعد ${KEEP_DAYS} يوماً من قبوله وتبقى بياناته للتواصل، ويُحذف الطلب المرفوض كله بعد ${KEEP_DAYS} يوماً من رفضه. يجري ذلك عند فتحك هذه الصفحة.`;
+  const vis=rows.filter(r=>tab=="all"||r.status==tab);
+  $("#list").innerHTML=vis.length?vis.map(card).join(""):`<p class="empty">لا طلبات هنا.</p>`;
+  $("#all").checked=vis.length>0&&vis.every(r=>sel.has(r.id));upd()}
+function card(r){
+  const ph=r.phone?r.phone.replace(/[^\d+]/g,""):"";
+  const left=r.decided_at?Math.max(0,KEEP_DAYS-Math.floor((Date.now()-new Date(r.decided_at))/864e5)):null;
+  return `<article class="app st-${r.status}" data-id="${r.id}">
+  <div class="ah"><input type="checkbox" class="pick" ${sel.has(r.id)?"checked":""} aria-label="تحديد ${esc(r.name)}"><div style="flex:1">
+    <h2>${esc(r.name)} <span class="st">${ST[r.status]}</span></h2>
+    <div class="meta"><span>${r.gender=="f"?"قارئة":"قارئ"}، ${r.age} سنة${r.guardian_ok?" (بموافقة وليّ الأمر)":""}</span><span>${esc(r.country)}</span><span>${d(r.created_at)}</span>
+      <a href="mailto:${esc(r.email)}" dir="ltr">${esc(r.email)}</a>${ph?`<a href="https://wa.me/${esc(ph.replace(/^\+/,""))}" target="_blank" rel="noopener" dir="ltr">${esc(r.phone)}</a>`:""}</div></div></div>
+  <dl><dt>الحفظ</dt><dd>${MEM[r.memorized]||esc(r.memorized)}</dd>
+    <dt>الإجازة</dt><dd>${r.ijaza?"نعم"+(r.riwaya?"، "+esc(r.riwaya):"")+(r.ijaza_from?"، عن "+esc(r.ijaza_from):""):"لا"}</dd>
+    ${r.surahs?`<dt>يحب تسجيل</dt><dd>${esc(r.surahs)}</dd>`:""}${r.about?`<dt>نبذة</dt><dd>${esc(r.about)}</dd>`:""}</dl>
+  <div class="vid">${r.video_path?`<button class="btn o s" data-a="play">${r.audio_only?"استمع إلى التلاوة":"شاهد التلاوة"} ${fmt(r.video_secs)}</button> <button class="btn o s" data-a="dlv">نزّل الملف</button>`
+    :r.video_deleted_at?`<span class="muted">حُذف الفيديو في ${d(r.video_deleted_at)}</span>`:`<span class="muted">لم يكتمل رفع التلاوة</span>`}</div>
+  <div class="acts"><span class="seg">${Object.entries(ST).map(([k,l])=>`<button data-st="${k}" aria-pressed="${r.status==k}">${l}</button>`).join("")}</span>
+    <a class="btn o s" href="${mailto(r)}">راسله</a>
+    ${r.video_path?`<button class="btn o s" data-a="delv">احذف الفيديو فقط</button>`:""}
+    <button class="btn o s red" data-a="del">احذف الطلب نهائياً</button>
+    ${left!=null&&(r.video_path||r.status=="rejected")?`<span class="muted" style="font-size:.85rem">يُحذف ${r.status=="rejected"?"الطلب":"الفيديو"} تلقائياً بعد ${left} يوماً</span>`:""}</div>
+  <textarea class="note" placeholder="ملاحظاتك (لا يراها المتقدّم)">${esc(r.admin_note||"")}</textarea></article>`}
+function mailto(r){const s="طلبك للتطوع في «اقرأ وارتقِ»";
+  const b=r.status=="accepted"?`السلام عليكم ورحمة الله وبركاته ${r.name}،\n\nجزاك الله خيراً على تطوّعك. استمعنا إلى تلاوتك، ويسرّنا قبولك قارئاً في «اقرأ وارتقِ».\n\n`
+    :r.status=="rejected"?`السلام عليكم ورحمة الله وبركاته ${r.name}،\n\nجزاك الله خيراً على تطوّعك وحرصك. استمعنا إلى تلاوتك، ولا نستطيع اعتمادها في هذه المرحلة.\n\n`
+    :`السلام عليكم ورحمة الله وبركاته ${r.name}،\n\nوصلنا طلبك للتطوع في «اقرأ وارتقِ»، جزاك الله خيراً.\n\n`;
+  return "mailto:"+encodeURIComponent(r.email)+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(b)}
+function upd(){$("#exp").disabled=$("#del").disabled=!sel.size;$("#exp").textContent=`تفريغ المحدد${sel.size?" ("+sel.size+")":""} (ملف مضغوط)`;$("#del").textContent=`حذف المحدد نهائياً${sel.size?" ("+sel.size+")":""}`}
+const byId=id=>rows.find(r=>r.id==id);
+
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.k;render()};
+$("#all").onchange=e=>{rows.filter(r=>tab=="all"||r.status==tab).forEach(r=>e.target.checked?sel.add(r.id):sel.delete(r.id));render()};
+$("#list").onchange=e=>{if(!e.target.classList.contains("pick"))return;const id=+e.target.closest(".app").dataset.id;e.target.checked?sel.add(id):sel.delete(id);upd()};
+$("#list").addEventListener("focusout",async e=>{if(!e.target.classList.contains("note"))return;const r=byId(+e.target.closest(".app").dataset.id);const v=e.target.value.trim();
+  if(v==(r.admin_note||""))return;const {error}=await sb.from("reader_applications").update({admin_note:v||null}).eq("id",r.id);
+  if(error)msg("#pmsg","لم تُحفظ الملاحظة: "+error.message,"err");else{r.admin_note=v||null;msg("#pmsg","حُفظت الملاحظة.","ok")}});
+$("#list").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const el=b.closest(".app"),r=byId(+el.dataset.id);
+  if(b.dataset.st){if(b.dataset.st==r.status)return;const {data,error}=await sb.from("reader_applications").update({status:b.dataset.st}).eq("id",r.id).select().single();
+    if(error){msg("#pmsg","تعذّر التحديث: "+error.message,"err");return}Object.assign(r,data);msg("#pmsg",`${r.name}: ${ST[r.status]}.`,"ok");render();return}
+  const a=b.dataset.a;
+  if(a=="play"){const {data,error}=await sb.storage.from(B).createSignedUrl(r.video_path,3600);if(error){msg("#pmsg","تعذّر فتح الفيديو: "+error.message,"err");return}
+    const m=document.createElement(r.audio_only?"audio":"video");m.controls=true;m.playsInline=true;m.src=data.signedUrl;b.replaceWith(m);m.play().catch(()=>{})}
+  if(a=="dlv"){const {data,error}=await sb.storage.from(B).createSignedUrl(r.video_path,600,{download:fname(r)});if(error){msg("#pmsg",error.message,"err");return}location.href=data.signedUrl}
+  if(a=="delv"){if(!confirm(`حذف فيديو ${r.name} نهائياً؟ تبقى بياناته.`))return;await delVideo(r);render()}
+  if(a=="del"){if(!confirm(`حذف طلب ${r.name} وفيديوه نهائياً؟ لا يمكن التراجع.`))return;await delApp(r);render()}};
+const fname=r=>(r.name.replace(/[\\/:*?"<>|]+/g," ").trim()+"-"+r.id+"."+(r.video_path||"").split(".").pop());
+async function delVideo(r){if(!r.video_path)return true;const {error}=await sb.storage.from(B).remove([r.video_path]);
+  if(error){msg("#pmsg","تعذّر حذف الفيديو: "+error.message,"err");return false}
+  const {data}=await sb.from("reader_applications").update({video_path:null,video_deleted_at:new Date().toISOString()}).eq("id",r.id).select().single();if(data)Object.assign(r,data);return true}
+async function delApp(r){
+  // الملفات في مجلد مفتاح الرفع: نحذفها كلها (ولو لم يكتمل تسجيل المسار)
+  const {data:fs}=await sb.storage.from(B).list(r.upload_key);if(fs&&fs.length){const {error}=await sb.storage.from(B).remove(fs.map(f=>r.upload_key+"/"+f.name));if(error){msg("#pmsg","تعذّر حذف الفيديو: "+error.message,"err");return false}}
+  const {error}=await sb.from("reader_applications").delete().eq("id",r.id);if(error){msg("#pmsg","تعذّر الحذف: "+error.message,"err");return false}
+  rows=rows.filter(x=>x.id!=r.id);sel.delete(r.id);msg("#pmsg",`حُذف طلب ${r.name}.`,"ok");return true}
+$("#del").onclick=async()=>{const list=rows.filter(r=>sel.has(r.id));if(!list.length||!confirm(`حذف الطلبات المحددة (${list.length}) مع فيديوهاتها نهائياً؟ لا يمكن التراجع. يُستحسن تفريغها أولاً.`))return;
+  let n=0;for(const r of list)if(await delApp(r))n++;msg("#pmsg",`حُذف ${n} من ${list.length}.`,n==list.length?"ok":"err");render()};
+
+/* التفريغ: ملف CSV (يفتح في Excel بالعربية) + فيديو كل متقدّم، في ملف مضغوط واحد */
+const COLS=[["id","الرقم"],["created_at","التاريخ"],["status","الحالة"],["name","الاسم"],["email","البريد"],["phone","الهاتف"],["country","البلد"],["gender","الجنس"],["age","العمر"],["memorized","الحفظ"],["ijaza","الإجازة"],["riwaya","الرواية"],["ijaza_from","المجيز"],["surahs","سور يحب تسجيلها"],["about","نبذة"],["admin_note","ملاحظاتي"],["video_secs","مدة التلاوة (ثانية)"],["file","ملف التلاوة"]];
+function csv(list){const cell=v=>{v=String(v??"");return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const val=(r,k)=>k=="status"?ST[r.status]:k=="gender"?(r.gender=="f"?"امرأة":"رجل"):k=="memorized"?MEM[r.memorized]:k=="ijaza"?(r.ijaza?"نعم":"لا"):k=="created_at"?d(r.created_at):k=="file"?(r.video_path?"videos/"+fname(r):""):r[k];
+  return "﻿"+[COLS.map(c=>c[1]).join(","),...list.map(r=>COLS.map(([k])=>cell(val(r,k))).join(","))].join("\r\n")}
+const save=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},6e4)};
+$("#csv").onclick=()=>save(new Blob([csv(rows)],{type:"text/csv;charset=utf-8"}),"reader-applications-"+d(Date.now())+".csv");
+$("#exp").onclick=async()=>{const list=rows.filter(r=>sel.has(r.id));if(!list.length)return;
+  try{msg("#pmsg","نجهّز الملف المضغوط…");if(!window.JSZip)await load(ZIP);const z=new JSZip();z.file("applications.csv",csv(list));
+    let i=0;for(const r of list){if(!r.video_path)continue;i++;msg("#pmsg",`نزّل الفيديو ${i}…`);
+      const {data,error}=await sb.storage.from(B).download(r.video_path);if(error)throw new Error("فيديو "+r.name+": "+error.message);z.file("videos/"+fname(r),data)}
+    const blob=await z.generateAsync({type:"blob"});save(blob,"reader-applications-"+d(Date.now())+".zip");
+    msg("#pmsg",`نُزّل الملف المضغوط: الطلبات ${list.length}، والفيديوهات ${i}. بعد التأكد منه يمكنك حذفها من هنا.`,"ok")}
+  catch(err){msg("#pmsg","تعذّر التفريغ: "+err.message,"err")}};
+
+/* الحذف التلقائي بعد البتّ بـ30 يوماً */
+async function cleanup(){const lim=Date.now()-KEEP_DAYS*864e5;let n=0;
+  for(const r of rows.filter(r=>r.decided_at&&new Date(r.decided_at)<lim)){
+    if(r.status=="rejected"){if(await delApp(r))n++}else if(r.status=="accepted"&&r.video_path){if(await delVideo(r))n++}}
+  if(n){msg("#pmsg",`حُذف تلقائياً ما مضى عليه ${KEEP_DAYS} يوماً بعد البتّ (${n}).`,"ok");render()}}
+
+start().catch(e=>{$("#login").hidden=false;msg("#lmsg",e.message,"err")});
+}
+</script>
+<style>
+:root{--fs-cap:.8125rem;--fs-sm:.875rem;--fs-body:1rem;--fs-h3:1.125rem;--fs-h2:1.375rem;--fs-h1:1.75rem;--fs-hero:2.25rem;--fs-ayah:1.75rem;--fs-ayahc:1.375rem}
+@media(min-width:761px){:root{--fs-body:1.0625rem;--fs-h3:1.25rem;--fs-h2:1.75rem;--fs-h1:2.25rem;--fs-hero:3.25rem;--fs-ayah:2.125rem;--fs-ayahc:1.625rem}}
+h1,h2,.hb-logo,.logo .nm{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif}
+h1{font-size:var(--fs-h1);line-height:1.25}
+h2{font-size:var(--fs-h2);line-height:1.3}
+h3{font-size:var(--fs-h3);line-height:1.4}
+.btn{line-height:1.4}
+.qt{font-size:var(--fs-ayah)}
+body.kids .qt{font-size:calc(var(--fs-ayah) * 1.18)}
+.qopts button{font-size:var(--fs-ayahc);line-height:2}
+.qq,.ayd{font-size:var(--fs-ayahc)}
+</style><style>:root[data-theme=dark] .qa-logo .bk{fill:#2e9a59}</style></body></html>
