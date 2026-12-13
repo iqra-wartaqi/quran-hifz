@@ -1924,8 +1924,8 @@ function drawReport(){
 }
 /* المشاركة */
 let shareText="",shareUrl=QA.CFG.siteUrl;
-function setShare(n){shareText=`السلام عليكم، أدعوك إلى موقع «${n[0]}»: موقع مجاني لحفظ القرآن الكريم وتسميعه وفهمه، يناسب الصغار والكبار.`;const full=shareText+"\n"+shareUrl,e=encodeURIComponent;
-$("#shMsg").textContent=shareText+" "+shareUrl;
+function setShare(n){shareText=`السلام عليكم ورحمة الله وبركاته،\n\nيسرّنا دعوتكم إلى زيارة موقع «اقرأ وارتقِ»، رفيقكم في رحلة مع القرآن الكريم؛ حفظاً، وتسميعاً، وتدبّراً وفهماً.\n\nموقع مجاني، صُمّم ليكون عوناً للصغار والكبار على تعلّم القرآن الكريم، ومراجعته، والارتقاء في رحاب آياته.\n\n🌿 ابدأ رحلتك مع القرآن:`;const full=shareText+"\n"+shareUrl,e=encodeURIComponent;
+$("#shMsg").textContent=shareText+"\n";{const u=document.createElement("span");u.dir="ltr";u.style.unicodeBidi="isolate";u.textContent=shareUrl;$("#shMsg").append(u)}$("#shMsg").style.whiteSpace="pre-line";
 $("#shWa").href="https://wa.me/?text="+e(full);$("#shTg").href=`https://t.me/share/url?url=${e(shareUrl)}&text=${e(shareText)}`;
 $("#shEm").href=`mailto:?subject=${e("موقع «"+n[0]+"» لحفظ القرآن وفهمه")}&body=${e(full)}`;
 $("#shFb").href="https://www.facebook.com/sharer/sharer.php?u="+e(shareUrl);$("#shX").href=`https://x.com/intent/post?text=${e(shareText)}&url=${e(shareUrl)}`}
