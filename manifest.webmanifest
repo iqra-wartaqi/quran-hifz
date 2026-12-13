@@ -1,0 +1,22 @@
+{
+  "name": "اقرأ وارتقِ: احفظ القرآن وافهمه",
+  "short_name": "اقرأ وارتقِ",
+  "description": "احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ. مجاني للصغار والكبار.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/quran-hifz/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#177a41",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "المصحف", "url": "hifz.html", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "تقدّمي", "url": "./#progress", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}
