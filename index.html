@@ -454,7 +454,13 @@ body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
 .wphoto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 8px;border:2px dashed var(--p);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;text-align:center}
 .wphoto span{font-size:var(--fs-h1);line-height:1}.wphoto small{font-weight:700}.wphoto:hover{background:var(--tint,#eef7f0)}.wphoto[aria-pressed=true]{border-style:solid}
 .wopt2{display:grid;gap:10px;margin-top:8px}.wopt2 button{text-align:start;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.wopt2 button b{display:block;font-size:var(--fs-h3);margin-bottom:2px}.wopt2 button small{color:var(--soft);font-size:var(--fs-sm)}.wopt2 button:hover{border-color:var(--p)}
+.wopt2 :is(button,a) b{display:block;font-size:var(--fs-h3);margin-bottom:2px}.wopt2 :is(button,a) small{color:var(--soft);font-size:var(--fs-sm)}.wopt2 :is(button,a):hover{border-color:var(--p)}
+.wopt2 a{display:block;text-align:start;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.ltabs{display:flex;gap:6px;margin:4px 0 12px;padding:4px;background:var(--field,#f3f3f0);border-radius:999px}
+.ltabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:700 var(--fs-body) "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.ltabs button[aria-selected=true]{background:var(--card);color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#eIn{width:100%;min-height:50px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:600 var(--fs-h3) "IBM Plex Sans Arabic",sans-serif;box-sizing:border-box}
+#eIn:focus{outline:none;border-color:var(--p)}
 .wt,.wavs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 var(--fs-body) "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .wt:hover,.wavs button:hover{border-color:var(--p)}
 .wt.on{border-color:var(--p);background:var(--tint)}
@@ -1475,22 +1481,34 @@ function whoList(){
   if(CL)CL.unames().filter(x=>x.u.toLowerCase()!=myU.toLowerCase()).forEach(x=>tiles.push({uname:x.u,name:x.name,av:x.av||({b:"b1",g:"g1"})[x.g]||"⭐",g:x.g,note:"🌐 "+x.u}));
   const cur=W?W.pid:null;
   /* لا أسماء على هذا الجهاز ولا حساب: تسجيل جديد أو دخول بالبريد */
-  if(!tiles.length)return `<div class="whi"><span class="av">🔑</span><h2>أهلاً بك في اقرأ وارتقِ</h2><p>${CL?"سجّل أول مرة، أو ادخل باسم المستخدم أو بالبريد.":"سجّل باسمك أول مرة، أو ادخل إن كان لك حساب بالبريد."}</p></div>
-  <div class="wbig"><button class="btn" type="button" data-step="name">تسجيل جديد</button>${CL?`<button class="btn o" type="button" data-step="ulogin">لديّ اسم مستخدم: الدخول من أي جهاز</button>`:""}<a class="btn o" href="account.html#login">لديّ حساب: الدخول بالبريد</a></div>
-  <p class="wfoot">${CL?"سجّل باسم مستخدم ورمز سري فتدخل من أي جهاز، أو على هذا الجهاز وحده.":"التسجيل بالاسم يُحفظ على هذا الجهاز. ولتكمل من جهاز آخر أضف بريدك لاحقاً من صفحة «حسابي»."}</p>`;
+  if(!tiles.length)return `<div class="whi"><span class="av">🔑</span><h2>أهلاً بك في اقرأ وارتقِ</h2><p>أول مرة هنا؟ سجّل. ولك حساب؟ ادخل.</p></div>
+  <div class="wbig"><button class="btn" type="button" data-step="reg">تسجيل جديد</button><button class="btn o" type="button" data-step="login">دخول</button></div>`;
   return `<h2>${W?"تبديل الاسم أو الخروج":"من سيحفظ اليوم؟"}</h2><p class="wsub">${W?"اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.":"اضغط اسمك، ثم اكتب رمزك السري."}</p>
   <div class="wtiles">${tiles.map(x=>{if(x.uname)return `<button class="wt" data-upick="${QA.esc(x.uname)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${QA.esc(x.note)}</small></button>`;const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${x.local&&QAPIN.has(x.pid)?"🔒 ":""}${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
   <button class="wt add" data-step="name"><span class="av">＋</span><b>تسجيل جديد</b><small>لك أو لأخ أو أخت</small></button></div>
   ${W?`<div class="wacts">${W.acct?`<button class="btn o" type="button" data-chav>غيّر صورتي</button>`:""}${W.local?`<button class="btn o" type="button" data-chav>غيّر صورتي</button><button class="btn o" type="button" data-pinset>${QAPIN.has(W.pid)?"غيّر رمزي":"اختر رمزاً سرياً"}</button>`:""}<button class="btn o" type="button" data-logout>خروج${W.acct?" من الحساب":` (${QA.esc(W.name)})`}</button></div>`:""}
   ${W&&W.local?setupHtml(W,true).replace(/<button type="button" class="seti" data-setup="act">[\s\S]*?<\/button>/,""):""}
   ${W&&W.local&&CL&&!(SES&&!myU)?`<div class="wnote" style="background:var(--tint,#eef7f0);color:inherit"><b>🌐 تريد أن تكمل من جهاز آخر؟</b> اختر اسم مستخدم ورمزاً من 6 أرقام، فيُحفظ تقدّمك على الخادم وتدخل به من أي جهاز. لا يضيع شيء مما حفظت.<div class="wacts" style="margin-top:8px"><button class="btn" type="button" data-act>فعّل الدخول من أي جهاز</button></div></div>`:""}
-  <p class="wfoot">${CL&&!SES?`لديك اسم مستخدم؟ <button class="lnk" type="button" data-step="ulogin">ادخل من أي جهاز</button> · `:""}${SES?"":`لديك حساب بالبريد؟ <a href="account.html#login">ادخل إليه</a> · `}<a href="account.html#names">إدارة الأسماء وإضافة البريد</a></p>`}
+  <p class="wfoot">${SES?"":`لك حساب آخر؟ <button class="lnk" type="button" data-step="login">دخول</button> · `}<a href="account.html#names">إدارة الأسماء وإضافة البريد</a></p>`}
+/* تسجيل جديد: من يسجّل؟ */
+function stReg(){return `<h2>من يسجّل؟</h2><p class="wsub">اختر ما يناسبك.</p>
+  <div class="wopt2"><button type="button" data-step="name"><b>🌱 أنا أتعلّم</b><small>أحفظ القرآن وأراجعه. تكتب اسمك وعمرك وتختار صورتك، ولا نطلب بريداً.</small></button>
+  <a class="wopt" href="account.html#parent"><b>👪 أنا وليّ أمر</b><small>تسجّل ببريدك، ثم تضيف أبناءك وتتابع حفظهم.</small></a></div>
+  <div class="wacts"><button class="btn o" type="button" data-step="list">رجوع</button></div>
+  <p class="wfoot">لك حساب؟ <button class="lnk" type="button" data-step="login">دخول</button></p>`}
+/* الدخول: تبويبان، باسم المستخدم والرمز (الافتراضي) أو بالبريد */
+const ltabs=on=>window.QA_CLOUD&&QA_CLOUD.on?`<div class="ltabs" role="tablist" aria-label="طريقة الدخول"><button type="button" role="tab" data-step="ulogin" aria-selected="${on=="u"}">باسم المستخدم</button><button type="button" role="tab" data-step="elogin" aria-selected="${on=="e"}">بالبريد</button></div>`:"";
+function stELogin(){return `<h2>الدخول</h2>${ltabs("e")}<p class="wsub">اكتب بريدك، ونرسل إليك رابطاً تدخل به دون كلمة مرور.</p>
+  <form id="wF"><input id="eIn" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" aria-label="البريد الإلكتروني">
+  <p class="werr" id="wErr" role="alert"></p>
+  <div class="wacts"><button class="btn" type="submit">أرسل رابط الدخول</button><button class="btn o" type="button" data-step="list">رجوع</button></div></form>
+  <p class="wfoot">ليس لك حساب؟ <button class="lnk" type="button" data-step="reg">تسجيل جديد</button></p>`}
 function stName(){return `${dots(1)}<h2>ما اسمك؟</h2><p class="wsub">اكتب اسمك الأول أو لقباً تحبه.</p>
   <form id="wF"><input id="wIn" maxlength="30" autocomplete="off" placeholder="مثلاً: محمد أو مريم" aria-label="الاسم" value="${QA.esc(R.name||"")}">
   <div class="wg" role="radiogroup" aria-label="ولد أم بنت"><button type="button" data-g="b" aria-pressed="${R.g=="b"}">ولد</button><button type="button" data-g="g" aria-pressed="${R.g=="g"}">بنت</button></div>
   <p class="werr" id="wErr" role="alert"></p>
-  <div class="wacts"><button class="btn" type="submit">التالي</button>${QA.locals().length||SES?`<button class="btn o" type="button" data-step="list">رجوع</button>`:""}</div></form>
-  <p class="wfoot">لا نطلب بريداً. يُحفظ كل شيء على هذا الجهاز.</p>`}
+  <div class="wacts"><button class="btn" type="submit">التالي</button><button class="btn o" type="button" data-step="reg">رجوع</button></div></form>
+  <p class="wfoot">${window.QA_CLOUD&&QA_CLOUD.on?"لا نطلب بريداً. وبعد قليل تختار: الدخول من هذا الجهاز فقط، أو من أي جهاز.":"لا نطلب بريداً. يُحفظ كل شيء على هذا الجهاز."}</p>`}
 function stAbout(){const ages=[5,6,7,8,9,10,11,12,13,14,15,16,17,18];return `${dots(2)}<h2>كم عمرك يا ${QA.esc(R.name)}؟</h2><p class="wsub">نختار به الشرح المناسب وخطة الحفظ.</p>
   <form id="wF"><div class="wages" role="radiogroup" aria-label="العمر">${ages.map(a=>`<button type="button" data-age2="${a}" aria-pressed="${R.age==a}">${a==18?"18+":a}</button>`).join("")}</div>
   <label class="wlab">من أي بلد؟<select id="wCountry"><option value="">اختر البلد</option>${COUNTRIES.map(c=>`<option ${R.country==c?"selected":""}>${c}</option>`).join("")}</select></label>
@@ -1677,7 +1695,7 @@ function stStore(){return `${dots(5)}<h2>كيف تدخل باسمك يا ${QA.es
 /* اختيار اسم المستخدم */
 function stUname(){const l=R.act?QA.locals().find(x=>x.id==R.act):null;
   return `${R.act?"":dots(5)}${l?`<div class="pav">${QAV.html(l.av)}</div>`:""}<h2>اختر اسم مستخدم${R.act?` لـ ${QA.esc(R.name)}`:""}</h2>
-  <p class="wsub">اسم فريد تكتبه مع رمزك حين تدخل من أي جهاز. من 3 إلى 20 حرفاً: حروف وأرقام و _ بلا مسافات. مثل: <bdi dir="ltr">mohammad_2015</bdi> أو <bdi>مريم_الحافظة</bdi></p>
+  <p class="wsub">اسم فريد تكتبه مع رمزك حين تدخل من أي جهاز. من 3 إلى 20 حرفاً: حروف وأرقام و _ بلا مسافات. مثل: <bdi>محمد_2015</bdi> أو <bdi dir="ltr">maryam_2016</bdi></p>
   <form id="wF"><input class="uin" id="uIn" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto" placeholder="اسم المستخدم" aria-label="اسم المستخدم" value="${QA.esc(R.u||"")}">
   <p class="uav" id="uAv" role="status"></p><div class="uideas" id="uIdeas"></div>
   ${R.act&&uShape(R.name)?`<p class="wsub" style="margin:8px 0 0">اسمك «${QA.esc(R.name)}» يبقى كما هو في الموقع. اسم المستخدم شيء آخر تكتبه عند الدخول فقط، فلا يقبل الرموز مثل ❤ والمسافات.</p>`:""}
@@ -1695,14 +1713,14 @@ function uIdeas(name){let b=QA_CLOUD.digits(name||"").toLowerCase().replace(/\s+
 async function uSuggest(name){const box=$("#uIdeas");if(!box)return;const ok=[];
   for(const x of uIdeas(name)){if(ok.length>=3)break;try{if(await QA_CLOUD.uAvailable(x)=="ok")ok.push(x)}catch(_){break}}
   if(!ok.length||!box.isConnected)return;
-  box.innerHTML=`<span>اقتراحات متاحة:</span>${ok.map(x=>`<button type="button" class="uidea" data-uidea="${QA.esc(x)}" dir="ltr">${QA.esc(x)}</button>`).join("")}`;
+  box.innerHTML=`<span>اقتراحات متاحة:</span>${ok.map(x=>`<button type="button" class="uidea" data-uidea="${QA.esc(x)}" dir="auto">${QA.esc(x)}</button>`).join("")}`;
   box.querySelectorAll("[data-uidea]").forEach(bt=>bt.onclick=()=>{const i=$("#uIn");i.value=bt.dataset.uidea;i.dispatchEvent(new Event("input"));i.focus()})}
 /* الدخول باسم المستخدم */
-function stULogin(){return `<div class="whi"><span class="av">🌐</span><h2>الدخول من أي جهاز</h2><p>اكتب اسم المستخدم، ثم رمزك السري (6 أرقام).</p></div>
+function stULogin(){return `<h2>الدخول</h2>${ltabs("u")}<p class="wsub">اكتب اسم المستخدم، ثم رمزك من 6 أرقام. ليس رمز الجهاز ذا الأرقام الأربعة.</p>
   <input class="uin" id="uIn" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto" placeholder="اسم المستخدم" aria-label="اسم المستخدم" value="${QA.esc(R.u||"")}">
   <div class="pdots" aria-hidden="true">${"<i></i>".repeat(6)}</div><p class="werr" id="wErr" role="alert"></p>${pad6()}
   <div class="wacts"><button class="btn o" type="button" data-step="ureset">نسيت الرمز؟</button><button class="btn o" type="button" data-step="list">رجوع</button></div>
-  <p class="wfoot">لا اسم مستخدم لك؟ <button class="lnk" type="button" data-step="name">سجّل الآن</button></p>`}
+  <p class="wfoot">ليس لك حساب؟ <button class="lnk" type="button" data-step="reg">تسجيل جديد</button></p>`}
 /* نسيت الرمز: اسم المستخدم + رمز الاسترداد، ثم رمز جديد */
 function stUReset(){return `<h2>نسيت رمزك؟</h2><p class="wsub">اكتب اسم المستخدم ورمز الاسترداد (12 رقماً) الذي حفظته يوم التسجيل، ثم تختار رمزاً جديداً. يبقى تقدّمك كما هو.</p>
   <form id="wF"><input class="uin" id="uIn" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto" placeholder="اسم المستخدم" aria-label="اسم المستخدم" value="${QA.esc(R.u||"")}">
@@ -1768,10 +1786,14 @@ async function srvFinish(){const err=m=>{$("#wErr").textContent=m};$$("[data-pd]
     R.pm="new";whoShow("pin");$("#wErr").textContent=m}}
 function whoShow(step){
   const b=$("#whoBody");step=step||"list";R.step=step;
+  if(step=="login")step=window.QA_CLOUD&&QA_CLOUD.on?"ulogin":"elogin";
   if(/^(store|uname|ulogin|ureset|urc)$/.test(step)&&!(window.QA_CLOUD&&QA_CLOUD.on))step="list";
-  b.innerHTML=step=="list"?whoList():step=="about"?stAbout():step=="prior"?stPrior():step=="av"?stAv():step=="pin"?stPin():step=="sec"?stSec():step=="rc"?stRc():step=="forgot"?stForgot():step=="store"?stStore():step=="uname"?stUname():step=="ulogin"?stULogin():step=="ureset"?stUReset():step=="urc"?stURc():step=="plan"?"":stName();
+  b.innerHTML=step=="list"?whoList():step=="about"?stAbout():step=="prior"?stPrior():step=="av"?stAv():step=="pin"?stPin():step=="sec"?stSec():step=="rc"?stRc():step=="forgot"?stForgot():step=="store"?stStore():step=="uname"?stUname():step=="ulogin"?stULogin():step=="reg"?stReg():step=="elogin"?stELogin():step=="ureset"?stUReset():step=="urc"?stURc():step=="plan"?"":stName();
   if(step=="plan"){const W=QA.who(),P=QA.prog(W.pid);b.innerHTML=planHtml(W,P,QA.planOf(W.pid),true);wirePlan(b,true)}
   const err=m=>{$("#wErr").textContent=m};
+  if(step=="elogin"){const i=$("#eIn");setTimeout(()=>{if(i.isConnected)i.focus()},50);
+    $("#wF").onsubmit=e=>{e.preventDefault();const v=i.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err("اكتب بريداً صحيحاً، مثل name@example.com");i.focus();return}
+      try{sessionStorage.setItem("qa-login-email",v)}catch(_){}location.href="account.html#login"}}
   if(step=="name"){const i=$("#wIn");setTimeout(()=>i.focus(),50);
     $$(".wg [data-g]").forEach(x=>x.onclick=()=>{R.g=x.dataset.g;$$(".wg [data-g]").forEach(y=>y.setAttribute("aria-pressed",y==x));err("")});
     $("#wF").onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){err("اكتب اسمك أولاً.");i.focus();return}if(!R.g){err("اختر: ولد أم بنت.");return}R.name=v;whoShow("about")}}
@@ -1838,7 +1860,7 @@ function logout(){const W=QA.who();
   if(W&&W.acct&&window.QA_CLOUD&&QA_CLOUD.isUname()){$("#whoBody").innerHTML=`<h2>نخرجك…</h2><p class="wsub">نحفظ تقدّمك في حسابك أولاً.</p>`;if(!WD.open)WD.showModal();QA_CLOUD.uLogout().finally(()=>location.replace(location.pathname));return}
   if(W&&W.acct){location.href="account.html";return}QA.use(null);R={};homeRefresh();whoShow("list")}
 document.addEventListener("click",e=>{if(e.target.closest("[data-who]")){e.preventDefault();whoOpen()}
-  if(e.target.closest("[data-who-new]")){e.preventDefault();whoOpen("name")}
+  if(e.target.closest("[data-who-new]")){e.preventDefault();whoOpen("reg")}
   if(e.target.closest("[data-out]")){e.preventDefault();logout()}
   const s=e.target.closest("[data-setg]");if(s){QA.setG(QA.who(),s.dataset.setg);homeRefresh()}});
 /* ===== التبويب: لكل أيقونة صفحتها ===== */
@@ -1946,7 +1968,7 @@ function homeInit(){
 if(/^#(ulogin|act=.+)$/.test(location.hash)&&window.QA_CLOUD&&QA_CLOUD.on){const h=location.hash.slice(1);history.replaceState(null,"",location.pathname+location.search);
     if(h=="ulogin"){R={};whoShow("ulogin")}else{const id=decodeURIComponent(h.slice(4)),l=QA.locals().find(x=>x.id==id),ap=QA.active();
       if(l&&ap&&ap.id==id&&!QA_CLOUD.isUname()){R={act:id,name:l.name};whoShow("uname")}else if(l&&QAPIN.has(id)){R={pick:id,pm:"enter",then:"act"};whoShow("pin")}else if(l){QA.use({id,name:l.name,av:l.av,g:l.g,age:l.age,local:1});R={act:id,name:l.name};homeRefresh();whoShow("uname")}else whoOpen()}}
-  else if(location.hash=="#who"||location.hash=="#new"){const nw=location.hash=="#new";history.replaceState(null,"",location.pathname+location.search);whoOpen(nw?"name":undefined)}
+  else if(location.hash=="#who"||location.hash=="#new"){const nw=location.hash=="#new";history.replaceState(null,"",location.pathname+location.search);whoOpen(nw?"reg":undefined)}
   else showView(location.hash,false);
   if(SES){$("#accBtn").textContent=SES.user.name.split(" ")[0];$("#accBtn").title="حسابي"}
   if(SES&&SES.user.role=="parent"){$("#parBtn").textContent="ملفات أبنائي";$("#parBtn").href="account.html#parent"}

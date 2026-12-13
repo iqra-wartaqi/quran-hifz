@@ -871,7 +871,7 @@ signup(role){const cp=role=="claim"&&QA.locals().find(x=>x.id==(QA.J("qa-claim",
     <div class="ok" id="kidNote" hidden>إن كنت دون السادسة عشرة فيمكن لوليّ أمرك أن يربط حسابه بحسابك لاحقاً، ولا يُربط إلا بعد موافقتك من بريدك.</div>
     <p class="muted" style="margin:0;font-size:.9rem">نستعمل هذه البيانات لحفظ تقدّمك ومتابعة وليّ الأمر فقط، ولا نشاركها مع أحد.</p>
     <div class="err" id="err" role="alert"></div>
-    <button class="btn" type="submit">أرسلوا لي رابط التأكيد</button>
+    <button class="btn" type="submit">أرسل رابط التأكيد</button>
   </form>
   <p class="muted" style="margin:14px 0 0">لديك حساب؟ <a href="#login">ادخل برابط إلى بريدك</a></p>
   ${CLOUD?`<p class="muted" style="margin:8px 0 0">لا تريد بريداً؟ <a href="./#new">سجّل باسم مستخدم ورمز سري</a></p>`:""}
@@ -883,10 +883,10 @@ login(){return `
   <form class="f" id="fLogin" novalidate>
     <label><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" dir="ltr" required></label>
     <div class="err" id="err" role="alert"></div>
-    <button class="btn" type="submit">أرسلوا لي رابط الدخول</button>
+    <button class="btn" type="submit">أرسل رابط الدخول</button>
   </form>
-  <p class="muted" style="margin:14px 0 0">ليس لديك حساب؟ <a href="#signup">أنشئ حساباً</a></p>
-  ${CLOUD?`<p class="muted" style="margin:8px 0 0">لك اسم مستخدم ورمز؟ <a href="./#ulogin">الدخول من أي جهاز بلا بريد</a></p>`:""}
+  <p class="muted" style="margin:14px 0 0">ليس لك حساب؟ <a href="./#new">تسجيل جديد</a></p>
+  ${CLOUD?`<p class="muted" style="margin:8px 0 0">لك اسم مستخدم ورمز؟ <a href="./#ulogin">ادخل بهما</a></p>`:""}
 </div>`},
 sent(email){return `
 <div class="card big">${ICON_MAIL}
@@ -1012,7 +1012,7 @@ function wireSign(){const f=$("#fSign"),age=()=>{const r=f.role.value;$("#ageWra
   f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));let m="";
     if(!d.name.trim())m="اكتب الاسم.";else if(!okEmail(normEmail(d.email)))m="اكتب بريداً صحيحاً، مثل name@example.com";else if(!d.country)m="اختر البلد.";else if(d.role=="learner"&&!(+d.age>=4&&+d.age<=120))m="اكتب العمر بالأرقام.";
     $("#err").textContent=m;if(m)return;if(d.role=="parent")QA.claim(null);const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.signUp(d);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
-function wireLogin(){const f=$("#fLogin");f.onsubmit=async e=>{e.preventDefault();const em=normEmail(f.email.value);if(!okEmail(em)){$("#err").textContent="اكتب بريداً صحيحاً.";return}const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.requestLogin(em);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
+function wireLogin(){const f=$("#fLogin");{let em="";try{em=sessionStorage.getItem("qa-login-email")||"";sessionStorage.removeItem("qa-login-email")}catch(_){}if(em){f.email.value=em;setTimeout(()=>f.requestSubmit(),0)}}f.onsubmit=async e=>{e.preventDefault();const em=normEmail(f.email.value);if(!okEmail(em)){$("#err").textContent="اكتب بريداً صحيحاً.";return}const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.requestLogin(em);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
 function wireDash(){
   $("#out").onclick=async()=>{$("#out").disabled=true;await API.logout();flash="";go("")};
   $$("[data-bk]").forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent="يُضاف إلى تقدّمك. اضغط للتأكيد";return}b.disabled=true;
