@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="المصحف كاملاً بالرسم العثماني وألوان التجويد: احفظ آية آية، وسمّع بصوتك، وراجع ما حفظت."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1f8f4e"><meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="احفظ وسمّع: اقرأ وارتقِ"><meta property="og:description" content="المصحف كاملاً بالرسم العثماني وألوان التجويد: احفظ آية آية، وسمّع بصوتك، وراجع ما حفظت."><meta property="og:url" content="https://iqra-wartaqi.github.io/quran-hifz/hifz.html"><meta property="og:image" content="https://iqra-wartaqi.github.io/quran-hifz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>احفظ وسمّع: اقرأ وارتقِ</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="المصحف كاملاً بالرسم العثماني وألوان التجويد: احفظ آية آية، وسمّع بصوتك، وراجع ما حفظت."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1f8f4e"><meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="المصحف: اقرأ وارتقِ"><meta property="og:description" content="المصحف كاملاً بالرسم العثماني وألوان التجويد: احفظ آية آية، وسمّع بصوتك، وراجع ما حفظت."><meta property="og:url" content="https://iqra-wartaqi.github.io/quran-hifz/hifz.html"><meta property="og:image" content="https://iqra-wartaqi.github.io/quran-hifz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>المصحف: اقرأ وارتقِ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -218,6 +218,42 @@ body{zoom:var(--fs,1)}
 .hb-tools button:disabled{opacity:.4;cursor:default}
 .hb-tools :is(button,a):focus-visible{outline:2px solid var(--green);outline-offset:2px}
 
+/* شريط أدوات واحد للمصحف (الدفعة 3، المرحلة 2): السورة والآيات، ثم الوضع، ثم الإعدادات */
+header.top{padding-block:14px}
+header.top h1{margin:0}
+main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding:12px 0;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.bar .pick{display:flex;gap:8px;align-items:end}
+.bar .fsur select{min-width:190px}
+.bar .fnum input{width:5.2em}
+.bar nav.tabs{display:flex;gap:2px;margin:0;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.bar nav.tabs::-webkit-scrollbar{display:none}
+.bar nav.tabs button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;font:700 15px "IBM Plex Sans Arabic",sans-serif;color:var(--mute);opacity:1;background:none}
+.bar nav.tabs button[aria-selected=true]{background:var(--green);color:#fff}
+.bar nav.tabs button .qi{width:20px;height:20px}
+.bar nav.tabs .tmap{margin-inline-start:6px;border-inline-start:1px solid var(--line);border-radius:0 999px 999px 0}
+.bar nav.tabs .tmap[aria-selected=true]{border-radius:999px}
+.bar .setb{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-weight:700;margin-inline-start:auto}
+.bar .setb .qi{width:20px;height:20px}
+.bar .setb[aria-expanded=true]{background:var(--green2);color:var(--green);border-color:var(--green)}
+.setp{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:start;padding:14px 16px;margin:-6px 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.setp[hidden]{display:none}
+.setp small{color:var(--mute);font-size:13px}
+#resume:disabled{display:none}
+.stats[hidden]{display:none}
+@media(max-width:760px){
+  header.top{padding-block:10px}
+  header.top h1{font-size:24px}
+  header.top .sub{display:none}
+  main.wrap>.bar{gap:8px;padding:8px 0 10px}
+  .bar .pick{width:100%}
+  .bar .fsur{flex:1;min-width:0}.bar .fsur select{min-width:0;width:100%}
+  .bar nav.tabs{flex:1;min-width:0}
+  .bar nav.tabs button{flex:1 0 auto;padding:0 10px;justify-content:center}
+  .bar nav.tabs button .qi{display:none}
+  .bar nav.tabs .tmap span{display:none}.bar nav.tabs .tmap .qi{display:inline}
+  .bar .setb{padding:0 12px}.bar .setb span{display:none}
+}
+
 .tabbar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabbar .tin{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(2vw,10px)}
 .tabbar .tin::-webkit-scrollbar{display:none}
@@ -272,27 +308,31 @@ body{zoom:var(--fs,1)}
 
 
 <header class="top"><div class="wrap">
-  <div><h1>احفظ وسمّع</h1><p class="sub">القرآن الكريم كاملاً برواية حفص عن عاصم</p></div>
-  <div class="stats">
+  <div><h1>المصحف</h1><p class="sub">القرآن الكريم كاملاً برواية حفص عن عاصم</p></div>
+  <div class="stats" id="statsBox" hidden>
     <div class="stat"><b id="sPts">0</b><span>نقطة</span></div>
     <div class="stat"><b id="sStreak">0</b><span>أيام متتالية</span></div>
     <div class="stat"><b id="sMem">0</b><span>آية محفوظة</span></div>
     <div class="stat"><b id="sDue">0</b><span>للمراجعة</span></div>
   </div>
 </div>
-<div class="wrap"><nav class="tabs" role="tablist">
-  <button role="tab" data-tab="learn" aria-selected="true">احفظ</button>
-  <button role="tab" data-tab="understand" aria-selected="false">افهم</button>
-  <button role="tab" data-tab="test" aria-selected="false">سمّع</button>
-  <button role="tab" data-tab="review" aria-selected="false">راجع</button>
-  <button role="tab" data-tab="progress" aria-selected="false">إنجازي</button>
-</nav></div></header>
+</header>
 
 <main class="wrap">
   <div class="bar">
-    <label class="f">السورة<select id="surah"></select></label>
-    <label class="f">من آية<input type="number" id="from" min="1" value="1"></label>
-    <label class="f">إلى آية<input type="number" id="to" min="1" value="4"></label>
+    <div class="pick"><label class="f fsur">السورة<select id="surah"></select></label>
+    <label class="f fnum">من آية<input type="number" id="from" min="1" value="1"></label>
+    <label class="f fnum">إلى آية<input type="number" id="to" min="1" value="4"></label></div>
+    <nav class="tabs" role="tablist" aria-label="الوضع">
+      <button role="tab" data-tab="learn" aria-selected="true"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>احفظ</button>
+      <button role="tab" data-tab="test" aria-selected="false"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>سمّع</button>
+      <button role="tab" data-tab="understand" aria-selected="false"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>افهم</button>
+      <button role="tab" data-tab="review" aria-selected="false"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>راجع</button>
+      <button role="tab" data-tab="progress" aria-selected="false" class="tmap" title="خريطة حفظي"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/></svg><span>خريطة حفظي</span></button>
+    </nav>
+    <button class="btn setb" type="button" id="setBtn" aria-expanded="false" aria-controls="setPanel"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>الإعدادات</span></button>
+  </div>
+  <div class="setp" id="setPanel" hidden>
     <label class="f">القارئ<select id="reciter">
       <option value="Alafasy_128kbps">مشاري العفاسي</option>
       <option value="Husary_128kbps">محمود خليل الحصري</option>
@@ -304,7 +344,7 @@ body{zoom:var(--fs,1)}
       <option value="Abdullah_Basfar_64kbps">عبد الله بصفر</option>
       <option value="khalefa_al_tunaiji_64kbps">خليفة الطنيجي</option>
     </select></label>
-    <label class="f">وضع الصغار<select id="kids"><option value="0">لا</option><option value="1">نعم</option></select></label>
+    <label class="f">وضع الصغار<select id="kids"><option value="0">لا</option><option value="1">نعم</option></select><small>خط أكبر، وآيتان في كل مرة</small></label>
   </div>
 
   <section id="tab-learn">
@@ -316,7 +356,7 @@ body{zoom:var(--fs,1)}
           <div class="row" style="margin-top:10px">
             <label class="f">التكرار<select id="rep"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label>
             <label class="f">السرعة<select id="rate"><option value="0.7">بطيئة</option><option value="0.85">متوسطة</option><option value="1" selected>عادية</option><option value="1.25">سريعة</option><option value="1.5">سريعة جداً</option></select></label>
-            <label class="f">الترديد<select id="gap"><option value="0">بلا وقفة</option><option value="1">وقفة أردّد فيها بعد كل آية</option></select></label>
+            <label class="f">وقفة للترديد بعد كل آية<select id="gap"><option value="0">لا</option><option value="1">نعم</option></select></label>
           </div>
           <p class="muted" id="audioMsg" style="margin:8px 0 0">اضغط آية لسماعها وحدها.</p>
         </div>
@@ -713,6 +753,7 @@ function stats(){
   const t=today(),v=Object.values(S.ay);
   $('#sPts').textContent=AR(S.pts);$('#sStreak').textContent=AR(S.last>=t-1?S.streak:0);
   $('#sMem').textContent=AR(v.filter(x=>x.mem).length);$('#sDue').textContent=AR(dueKeys().length);
+  $('#statsBox').hidden=!(S.pts||v.length);
 }
 function drawRing(){
   const n=S.doneDay===today()?S.doneCount:0,g=S.goal,p=Math.min(1,n/g),C=2*Math.PI*26;
@@ -975,6 +1016,7 @@ function tab(n){
 }
 $('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)};
 $('#toTest').onclick=()=>tab('test');
+$('#setBtn').onclick=()=>{const p=$('#setPanel'),o=p.hidden;p.hidden=!o;$('#setBtn').setAttribute('aria-expanded',o)};
 function curTab(){return $$('nav.tabs button').find(b=>b.getAttribute('aria-selected')==='true').dataset.tab}
 /* الانتقال إلى سورة: تُحمَّل أولاً إن لم تكن محمّلة، ثم تُعرض. a = آية يُفتح عندها النطاق وتُبرز */
 let goSeq=0;
