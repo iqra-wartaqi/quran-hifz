@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ: مصحف ملوّن بالتجويد، وتسميع ومراجعة، وشرح للصغار والكبار. مجاني لوجه الله."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1f8f4e"><meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="اقرأ وارتقِ: احفظ القرآن وافهمه"><meta property="og:description" content="احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ: مصحف ملوّن بالتجويد، وتسميع ومراجعة، وشرح للصغار والكبار. مجاني لوجه الله."><meta property="og:url" content="https://iqra-wartaqi.github.io/quran-hifz/"><meta property="og:image" content="https://iqra-wartaqi.github.io/quran-hifz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>اقرأ وارتقِ</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ: مصحف ملوّن بالتجويد، وتسميع ومراجعة، وشرح للصغار والكبار. مجاني لوجه الله."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#177a41"><meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="اقرأ وارتقِ: احفظ القرآن وافهمه"><meta property="og:description" content="احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ: مصحف ملوّن بالتجويد، وتسميع ومراجعة، وشرح للصغار والكبار. مجاني لوجه الله."><meta property="og:url" content="https://iqra-wartaqi.github.io/quran-hifz/"><meta property="og:image" content="https://iqra-wartaqi.github.io/quran-hifz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>اقرأ وارتقِ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+Bhaijaan+2:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -9,18 +9,35 @@
    --p اللون الرئيسي · --p2 الثانوي · --acc لون التنبيه والميكروفون
    --field خلفية الأقسام الملوّنة · --field2 خلفية فاتحة ثانية */
 :root{
-  --bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14231a,#eef4ef);--soft:light-dark(#4b5d51,#a9bcae);--line:light-dark(#e1e9e3,#2a3a30);
-  --p:light-dark(#1f8f4e,#4cc47c);--p2:light-dark(#ffc83d,#e7b234);--acc:light-dark(#f2603f,#ff8466);
-  --field:light-dark(#eef8f1,#132018);--field2:light-dark(#fff8e3,#211e12);--card:light-dark(#ffffff,#18231c);--tint:light-dark(#e2f4e8,#1c3024);
-  --onp:light-dark(#ffffff,#0f1712);
+  --bg:#ffffff;--ink:#14231a;--soft:#4b5d51;--line:#e1e9e3;
+  --p:#177a41;--p2:#ffc83d;--acc:#c8452a;
+  --field:#eef8f1;--field2:#fff8e3;--card:#ffffff;--tint:#e2f4e8;
+  --onp:#ffffff;
   --dfont:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;--r:22px;--fs:1;
-  color-scheme:light}
+  color-scheme:light}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark]{
+  --bg:#0f1712;--ink:#eef4ef;--soft:#a9bcae;--line:#2a3a30;
+  --p:#4cc47c;--p2:#e7b234;--acc:#ff8466;
+  --field:#132018;--field2:#1a1d16;--card:#18231c;--tint:#1c3024;
+  --onp:#0f1712}}@supports (color:light-dark(#000,#fff)){:root{
+  --bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14231a,#eef4ef);--soft:light-dark(#4b5d51,#a9bcae);--line:light-dark(#e1e9e3,#2a3a30);
+  --p:light-dark(#177a41,#4cc47c);--p2:light-dark(#ffc83d,#e7b234);--acc:light-dark(#c8452a,#ff8466);
+  --field:light-dark(#eef8f1,#132018);--field2:light-dark(#fff8e3,#1a1d16);--card:light-dark(#ffffff,#18231c);--tint:light-dark(#e2f4e8,#1c3024);
+  --onp:light-dark(#ffffff,#0f1712)}}
+
 body[data-dir=b]{
+  --bg:#ffffff;--ink:#161b19;--soft:#56615c;--line:#e3e7e4;
+  --p:#0b6b50;--p2:#c9a55a;--acc:#c2362b;
+  --field:#f1f7f4;--field2:#faf7ef;--card:#ffffff;--tint:#e3f0ea;
+  --onp:#ffffff;
+  --dfont:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--r:8px}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] body[data-dir=b]{
+  --bg:#0c1411;--ink:#ecf1ee;--soft:#a3b2ab;--line:#26332d;
+  --p:#3fb08c;--p2:#c9a55a;--acc:#ff7a6b;
+  --field:#111d18;--field2:#17191a;--card:#121c18;--tint:#16291f;
+  --onp:#0c1411}}@supports (color:light-dark(#000,#fff)){body[data-dir=b]{
   --bg:light-dark(#ffffff,#0c1411);--ink:light-dark(#161b19,#ecf1ee);--soft:light-dark(#56615c,#a3b2ab);--line:light-dark(#e3e7e4,#26332d);
   --p:light-dark(#0b6b50,#3fb08c);--p2:light-dark(#c9a55a,#c9a55a);--acc:light-dark(#c2362b,#ff7a6b);
   --field:light-dark(#f1f7f4,#111d18);--field2:light-dark(#faf7ef,#17191a);--card:light-dark(#ffffff,#121c18);--tint:light-dark(#e3f0ea,#16291f);
-  --onp:light-dark(#ffffff,#0c1411);
-  --dfont:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--r:8px}
+  --onp:light-dark(#ffffff,#0c1411)}}
 :root[data-theme=dark]{color-scheme:dark}
 /* ===== الأساس ===== */
 html{font-size:calc(100% * var(--fs))}
@@ -267,7 +284,8 @@ body[data-dir=b] .qopts button,body[data-dir=b] .ayd,body[data-dir=b] .qq{border
 
 /* ===== خطة اليوم + خريطة المواظبة ===== */
 .tasks .tag{display:inline-block;font-size:var(--fs-cap);font-weight:700;border-radius:999px;padding:1px 9px;margin-bottom:3px;background:var(--tint);color:var(--p)}
-.tasks .tag.near{background:color-mix(in srgb,var(--p2) 30%,var(--card));color:light-dark(#6b4d00,#f3d27a)}
+
+.tasks .tag.near{background:color-mix(in srgb,var(--p2) 30%,var(--card));color:#6b4d00}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] .tasks .tag.near{color:#f3d27a}}@supports (color:light-dark(#000,#fff)){.tasks .tag.near{color:light-dark(#6b4d00,#f3d27a)}}
 .tasks .tag.far{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)}
 .tasks .tag.und{background:var(--field2);color:var(--soft)}
 .tasks .done .tag{opacity:.7}
@@ -302,7 +320,8 @@ body[data-dir=b] .qopts button,body[data-dir=b] .ayd,body[data-dir=b] .qq{border
 .tl .jc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .tl .jc header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
 .tl .jc header span{font-size:var(--fs-cap);font-weight:700;border-radius:999px;padding:1px 9px;background:var(--tint);color:var(--p)}
-.tl li.ach .jc header span{background:color-mix(in srgb,var(--p2) 30%,var(--card));color:light-dark(#6b4d00,#f3d27a)}
+
+.tl li.ach .jc header span{background:color-mix(in srgb,var(--p2) 30%,var(--card));color:#6b4d00}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] .tl li.ach .jc header span{color:#f3d27a}}@supports (color:light-dark(#000,#fff)){.tl li.ach .jc header span{color:light-dark(#6b4d00,#f3d27a)}}
 .tl li.thk .jc header span{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}
 .tl .jc time{font-size:var(--fs-cap);color:var(--soft)}
 .tl .jc p{margin:0;white-space:pre-wrap}
@@ -602,7 +621,7 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 </div></div>
 
 <nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
-  <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c3 5 3 9 0 12-3-3-3-7 0-12z" fill="var(--p)"/><circle cx="20" cy="26" r="11" fill="var(--p2)"/><circle cx="16" cy="23" r="3" fill="#fff" opacity=".5"/></svg><span class="nm"></span></a>
+  <a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33c-4.5-2.6-10-3.2-16-2V14.5c6-1.4 11.5-.6 16 2.2z" class="bk" fill="#177a41"/><path d="M20 33c4.5-2.6 10-3.2 16-2V14.5c-6-1.4-11.5-.6-16 2.2z" class="bk" fill="#177a41"/><path d="M20 16.7V33" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M7.5 19.5c3.5-.6 6.8-.2 9.5 1M7.5 23.5c3.5-.6 6.8-.2 9.5 1M32.5 19.5c-3.5-.6-6.8-.2-9.5 1M32.5 23.5c-3.5-.6-6.8-.2-9.5 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5" fill="none"/><path d="M20 16.5V9" stroke="#3fae6a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 11.5c-1-3.6-4-5.6-7.6-5.2.6 3.6 3.8 5.8 7.6 5.2z" fill="#3fae6a"/><path d="M20 9.5c.8-3.6 3.6-5.8 7.2-5.6-.4 3.6-3.4 6-7.2 5.6z" fill="#3fae6a"/></svg><span class="nm"></span></a>
   <style>
 /* ===== الرئيسية بوجهين (الدفعة 3، المرحلة 3) ===== */
 .view[data-v=home]{display:flex;flex-direction:column}
@@ -648,7 +667,7 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
 .qnav{display:flex;gap:4px;margin-inline:auto}
 .qnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;color:var(--soft,var(--mute,#4b5d51));font:700 var(--fs-sm)/1.3 "IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
 .qnav a:hover{background:var(--field,var(--green2,#eef4ef))}
-.qnav a[aria-current=page]{background:var(--tint,var(--green2,#e6f3ea));color:var(--p,var(--green,#1f8f4e))}
+.qnav a[aria-current=page]{background:var(--tint,var(--green2,#e6f3ea));color:var(--p,var(--green,#177a41))}
 .qnav a:focus-visible{outline:2px solid var(--p,var(--green));outline-offset:2px}
 .qnav .qn-acct{display:none}
 .qtools{display:inline-flex;align-items:center;gap:6px;position:relative}
@@ -1905,8 +1924,8 @@ function drawReport(){
 }
 /* المشاركة */
 let shareText="",shareUrl=QA.CFG.siteUrl;
-function setShare(n){shareText=`السلام عليكم، أدعوك إلى موقع «${n[0]}»: موقع مجاني لحفظ القرآن الكريم وتسميعه وفهمه، يناسب الصغار والكبار.`;const full=shareText+"\n"+shareUrl,e=encodeURIComponent;
-$("#shMsg").textContent=shareText+" "+shareUrl;
+function setShare(n){shareText=`السلام عليكم ورحمة الله وبركاته،\n\nيسرّنا دعوتكم إلى زيارة موقع «اقرأ وارتقِ»، رفيقكم في رحلة مع القرآن الكريم؛ حفظاً، وتسميعاً، وتدبّراً وفهماً.\n\nموقع مجاني، صُمّم ليكون عوناً للصغار والكبار على تعلّم القرآن الكريم، ومراجعته، والارتقاء في رحاب آياته.\n\n🌿 ابدأ رحلتك مع القرآن:`;const full=shareText+"\n"+shareUrl,e=encodeURIComponent;
+$("#shMsg").textContent=shareText+"\n";{const u=document.createElement("span");u.dir="ltr";u.style.unicodeBidi="isolate";u.textContent=shareUrl;$("#shMsg").append(u)}$("#shMsg").style.whiteSpace="pre-line";
 $("#shWa").href="https://wa.me/?text="+e(full);$("#shTg").href=`https://t.me/share/url?url=${e(shareUrl)}&text=${e(shareText)}`;
 $("#shEm").href=`mailto:?subject=${e("موقع «"+n[0]+"» لحفظ القرآن وفهمه")}&body=${e(full)}`;
 $("#shFb").href="https://www.facebook.com/sharer/sharer.php?u="+e(shareUrl);$("#shX").href=`https://x.com/intent/post?text=${e(shareText)}&url=${e(shareUrl)}`}
@@ -2515,4 +2534,4 @@ h3{font-size:var(--fs-h3);line-height:1.4}
 body.kids .qt{font-size:calc(var(--fs-ayah) * 1.18)}
 .qopts button{font-size:var(--fs-ayahc);line-height:2}
 .qq,.ayd{font-size:var(--fs-ayahc)}
-</style><script>if(document.documentElement.classList.contains("preview")){const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&display=swap";document.head.append(l)}</script></body></html>
+</style><script>if(document.documentElement.classList.contains("preview")){const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&display=swap";document.head.append(l)}</script><style>:root[data-theme=dark] .qa-logo .bk{fill:#2e9a59}</style></body></html>
