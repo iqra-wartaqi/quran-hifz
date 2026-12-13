@@ -249,8 +249,8 @@ legend{font-weight:800;font-size:var(--fs-h3);color:var(--p);padding:0 0 10px}
     </fieldset>
 
     <fieldset><legend>تلاوتك</legend>
-      <p class="muted small">اقرأ نحو دقيقة (90 ثانية على الأكثر) من سورة تختارها، بعد الاستعاذة والبسملة، في مكان هادئ. نريد أن نرى وجهك ونسمع صوتك لنتأكد أن التلاوة تلاوتك.</p>
-      <label class="chk" id="aoRow" hidden><input type="checkbox" id="audioOnly"><span>أفضّل إرسال تسجيل صوتي فقط بلا صورة.</span></label>
+      <p class="muted small">اقرأ نحو دقيقة (90 ثانية على الأكثر) من سورة تختارها، بعد الاستعاذة والبسملة، في مكان هادئ. أرسلها فيديو بصوتك وصورتك، أو تسجيلاً صوتياً فقط إن شئت.</p>
+      <label class="chk" id="aoRow"><input type="checkbox" id="audioOnly"><span>سجّل صوتي فقط بلا صورة.</span></label>
       <div class="rec" id="rec">
         <div class="stage" id="stage" hidden><video id="live" playsinline muted></video><audio id="playA" controls hidden></audio><video id="play" playsinline controls hidden></video>
           <div class="timer" id="timer" hidden>0:00 / 1:30</div></div>
@@ -739,7 +739,7 @@ const F=$("#vf");
 F.country.insertAdjacentHTML("beforeend",COUNTRIES.map(c=>`<option>${esc(c)}</option>`).join(""));
 const val=n=>{const e=F.elements[n];return e&&e.value!==undefined?e.value.trim():""};
 const rv=n=>{const r=F.querySelector(`input[name="${n}"]:checked`);return r?r.value:""};
-function sync(){const a=+val("age");$("#guardRow").hidden=!(a&&a<18);$("#aoRow").hidden=rv("gender")!="f";if(rv("gender")!="f"&&$("#audioOnly").checked){$("#audioOnly").checked=false;resetMedia()}$("#ijRow").hidden=rv("ijaza")!="1"}
+function sync(){const a=+val("age");$("#guardRow").hidden=!(a&&a<18);$("#ijRow").hidden=rv("ijaza")!="1"}
 F.addEventListener("input",sync);F.addEventListener("change",sync);
 
 /* ----- التسجيل ----- */
@@ -747,7 +747,7 @@ let media=null;   // {blob,type,secs,name}
 let rec=null,stream=null,tick=null,t0=0;
 const msg=(id,t,k)=>{const e=$(id);e.textContent=t||"";e.className="rmsg"+(k?" "+k:"")};
 const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
-const audioOnly=()=>$("#audioOnly").checked&&rv("gender")=="f";
+const audioOnly=()=>$("#audioOnly").checked;
 const pickType=a=>(a?["audio/mp4","audio/webm;codecs=opus","audio/webm"]:["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus","video/webm"]).find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
 const EXT={"video/webm":"webm","video/mp4":"mp4","video/quicktime":"mov","audio/webm":"webm","audio/mp4":"m4a","audio/x-m4a":"m4a","audio/mpeg":"mp3","audio/ogg":"ogg"};
 function stopStream(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}clearInterval(tick)}
@@ -784,8 +784,7 @@ $("#recBtn").onclick=async()=>{
 $("#pick").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   let t=(f.type||"").split(";")[0];if(!t){const x=(f.name.split(".").pop()||"").toLowerCase();t={mp4:"video/mp4",mov:"video/quicktime",webm:"video/webm",m4a:"audio/mp4",mp3:"audio/mpeg",ogg:"audio/ogg"}[x]||""}
   if(t=="audio/x-m4a")t="audio/mp4";
-  if(!EXT[t]){msg("#rmsg","هذا النوع من الملفات غير مقبول. اختر فيديو (mp4 أو mov أو webm).","err");return}
-  if(t.startsWith("audio")&&!audioOnly()){msg("#rmsg","نحتاج فيديو تظهر فيه وأنت تقرأ، لا تسجيلاً صوتياً.","err");return}
+  if(!EXT[t]){msg("#rmsg","هذا النوع من الملفات غير مقبول. اختر فيديو أو ملفاً صوتياً (mp4 أو mov أو m4a أو mp3).","err");return}
   if(f.size>MAXB){msg("#rmsg",`حجم الملف ${(f.size/1048576).toFixed(0)} ميغابايت، والحد 25. سجّل من هنا بزر «سجّل الآن» فهو أصغر حجماً، أو قصّ الفيديو إلى دقيقة.`,"err");return}
   const el=document.createElement(t.startsWith("audio")?"audio":"video");el.preload="metadata";el.src=URL.createObjectURL(f);
   el.onloadedmetadata=()=>{const d=el.duration;if(isFinite(d)&&d>MAXS+10){msg("#rmsg",`مدة الملف ${fmt(d)}، والحد دقيقة ونصف. قصّه ثم اختره من جديد، أو سجّل من هنا.`,"err");return}

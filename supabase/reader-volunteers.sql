@@ -42,7 +42,7 @@ create table if not exists public.reader_applications(
   ijaza_from text check (char_length(ijaza_from) <= 120),
   surahs text check (char_length(surahs) <= 300),     -- سور يحب تسجيلها
   about text check (char_length(about) <= 1000),
-  audio_only boolean not null default false,          -- تسجيل صوتي بلا صورة (للأخوات)
+  audio_only boolean not null default false,          -- تسجيل صوتي بلا صورة
   consent_publish boolean not null check (consent_publish),
   consent_contact boolean not null check (consent_contact),
   consent_data boolean not null check (consent_data),
@@ -114,7 +114,7 @@ begin
     values (btrim(p->>'name'), em, nullif(btrim(p->>'phone'), ''), btrim(p->>'country'), p->>'gender', (p->>'age')::int,
       coalesce((p->>'guardian_ok')::boolean, false), p->>'memorized', coalesce((p->>'ijaza')::boolean, false),
       nullif(btrim(p->>'riwaya'), ''), nullif(btrim(p->>'ijaza_from'), ''), nullif(btrim(p->>'surahs'), ''),
-      nullif(btrim(p->>'about'), ''), coalesce((p->>'audio_only')::boolean, false) and p->>'gender' = 'f',
+      nullif(btrim(p->>'about'), ''), coalesce((p->>'audio_only')::boolean, false),
       coalesce((p->>'consent_publish')::boolean, false), coalesce((p->>'consent_contact')::boolean, false),
       coalesce((p->>'consent_data')::boolean, false), ih)
     returning upload_key into k;
