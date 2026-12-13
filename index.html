@@ -603,15 +603,46 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 
 <nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
   <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c3 5 3 9 0 12-3-3-3-7 0-12z" fill="var(--p)"/><circle cx="20" cy="26" r="11" fill="var(--p2)"/><circle cx="16" cy="23" r="3" fill="#fff" opacity=".5"/></svg><span class="nm"></span></a>
+  <style>
+.qi{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qnav{display:flex;gap:4px;margin-inline:auto}
+.qnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;color:var(--soft,var(--mute,#4b5d51));font:700 15px/1.3 "IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
+.qnav a:hover{background:var(--field,var(--green2,#eef4ef))}
+.qnav a[aria-current=page]{background:var(--tint,var(--green2,#e6f3ea));color:var(--p,var(--green,#1f8f4e))}
+.qnav a:focus-visible{outline:2px solid var(--p,var(--green));outline-offset:2px}
+.qnav .qn-acct{display:none}
+.qtools{display:inline-flex;align-items:center;gap:6px;position:relative}
+.qtools .qib{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;text-decoration:none;padding:0}
+.qtools .qib[aria-expanded=true]{background:var(--tint,var(--green2));color:var(--p,var(--green))}
+.qpop{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:30;min-width:230px;background:var(--card,var(--bg,#fff));color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.2);padding:14px;display:grid;gap:12px}
+.qpop[hidden]{display:none}
+.qpop .qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 14px "IBM Plex Sans Arabic",sans-serif}
+.qpop .qrow>span:last-child{display:inline-flex;gap:6px}
+.qpop button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);font:700 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:inline-grid;place-items:center;padding:0 10px}
+.qpop button svg{width:20px;height:20px}
+/* زر الحساب واحد ومحايد: «دخول» أو الاسم والصورة؛ التسجيل والخروج داخل نافذته */
+#newBtn,#outBtn,#newX,#outX{display:none!important}
+.reg,.reg.gh{background:var(--bg,#fff)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;font-weight:700!important}
+@media(max-width:760px){
+  .qnav{position:fixed;inset-inline:0;bottom:0;z-index:40;margin:0;justify-content:space-around;gap:0;background:var(--bg,#fff);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .qnav a{flex-direction:column;gap:2px;min-height:52px;min-width:0;flex:1;padding:4px 2px;font-size:12px;background:none!important;border-radius:12px}
+  .qnav a .qi{width:24px;height:24px;padding:2px 12px;box-sizing:content-box;border-radius:999px}
+  .qnav a[aria-current=page] .qi{background:var(--tint,var(--green2,#e6f3ea))}
+  .qnav .qn-acct{display:flex}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .reg,.site .reg,.homebar .reg,.acc-on{display:none!important}
+  /* backdrop-filter يجعل الترويسة حاوية للعناصر الثابتة، فيلتصق الشريط بها لا بأسفل الشاشة */
+  .site,.homebar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg,#fff)!important}
+}
+</style><nav class="qnav" aria-label="أقسام الموقع"><a href="#home" data-tab="home" aria-current="page"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a><a href="hifz.html" data-tab="mushaf"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg><span>المصحف</span></a><a href="#progress" data-tab="progress"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-6M12 15c-4 0-7-2.5-7-6a7 7 0 0 1 14 0c0 3.5-3 6-7 6z"/><path d="M9 21h6"/></svg><span>تقدّمي</span></a><a href="#family" data-tab="family"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14.5 20c0-2.5 1.2-4.5 3.5-4.5s3.5 2 3.5 4.5"/></svg><span>العائلة</span></a><a href="#who" class="qn-acct" data-who><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>حسابي</span></a></nav>
   <div class="tools">
     <span class="tgrp" role="group" aria-label="حجم الخط"><button class="tool" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="tool" id="fsUp" aria-label="تكبير الخط">أ+</button></span>
     <a class="tool one" href="#share" aria-label="شارك الموقع" title="شارك الموقع"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.8" fill="currentColor"/><circle cx="6" cy="12" r="2.8" fill="currentColor"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9" stroke="currentColor" stroke-width="2"/></svg></a>
     <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <a class="acc-on" href="account.html" id="accBtn" hidden></a>
-  <button class="reg gh" id="newBtn" type="button" data-who-new><span class="av" aria-hidden="true">📝</span><span>تسجيل</span></button><button class="reg" id="regBtn" type="button" data-who><span class="av" id="regAv" aria-hidden="true">🔑</span><span id="regTx">دخول</span></button><button class="reg gh" id="outBtn" type="button" data-out hidden><span>خروج</span></button>
+  <button class="reg gh" id="newBtn" type="button" data-who-new><span class="av" aria-hidden="true">📝</span><span>تسجيل</span></button><button class="reg" id="regBtn" type="button" data-who><span class="av" id="regAv" aria-hidden="true"></span><span id="regTx">دخول</span></button><button class="reg gh" id="outBtn" type="button" data-out hidden><span>خروج</span></button>
 </div></nav>
-<nav class="tabbar" aria-label="أقسام الموقع"><div class="tin"><a href="#home" data-tab="home"><i aria-hidden="true">🏠</i><span>الرئيسية</span></a><a href="#hifz" data-tab="hifz"><i aria-hidden="true">📖</i><span>احفظ</span></a><a href="#test" data-tab="test"><i aria-hidden="true">🎙️</i><span>سمّع</span></a><a href="#fahm" data-tab="fahm"><i aria-hidden="true">💡</i><span>افهم</span></a><a href="#review" data-tab="review"><i aria-hidden="true">🔁</i><span>راجع</span></a><a href="#journal" data-tab="journal"><i aria-hidden="true">📔</i><span>رحلتي</span></a><a href="#family" data-tab="family"><i aria-hidden="true">🏡</i><span>العائلة</span></a><a href="#share" data-tab="share"><i aria-hidden="true">💌</i><span>شارك</span></a><a href="hifz.html" class="ext"><i aria-hidden="true">📗</i><span>المصحف</span></a><a href="search.html" class="ext"><i aria-hidden="true">🔍</i><span>البحث</span></a></div></nav>
 
 
 
@@ -631,7 +662,7 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
     <div class="acts"><button class="btn" type="button" id="whoStart" data-who>سجّل وابدأ الحفظ</button><a class="btn" href="hifz.html#learn" id="startBtn" hidden>ابدأ الحفظ الآن</a><a class="btn o" href="account.html#parent">أنا وليّ أمر</a></div>
     <p class="hello" id="hello"></p>
   </div>
-  <a class="pic mini" id="heroPic" href="#hifz" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
+  <a class="pic mini" id="heroPic" href="#progress" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
   <div class="facts">
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن بالرسم العثماني<small>بدأنا بجزء عمّ، وتتوالى الأجزاء</small></span></div>
@@ -656,6 +687,15 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
   
 </div></section>
 
+<section class="band how" id="how"><div class="in">
+  <div class="shead"><span class="eyebrow">كيف تتعلّم</span><h2>أربع خطوات، كلها في المصحف</h2><p class="lead">اختر السورة في المصحف، ثم انتقل بين الأوضاع: احفظ، ثم سمّع، ثم افهم، ثم راجع.</p></div>
+  <div class="steps">
+    <a class="step" href="hifz.html#learn"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>بصوت القارئ آيةً آية، ثم تختفي الكلمات تدريجياً لتختبر نفسك.</p></a>
+    <a class="step" href="hifz.html#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من ذاكرتك، فيلوّن الموقع ما أتقنته ويشير إلى الكلمة التي أخطأت فيها.</p></a>
+    <a class="step" href="hifz.html#understand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>معاني الكلمات والهدايات بثلاثة مستويات، بصوت معلّم حقيقي.</p></a>
+    <a class="step" href="hifz.html#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في وقتها</h3><p>جدول مراجعة متباعد يذكّرك بالسورة قبل أن تنساها.</p></a>
+  </div>
+</div></section>
 <section class="daily band" id="daily" style="padding-bottom:0"><div class="in">
   <article class="dcard" aria-labelledby="aydH">
     <div class="dh"><h2 id="aydH"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--tint)"/><path d="M7 10q4.5-2 9 1v12q-4.5-3-9-1zM25 10q-4.5-2-9 1v12q4.5-3 9-1z" fill="var(--p)"/><circle cx="16" cy="7" r="2" fill="var(--p2)"/></svg>آية اليوم</h2><small id="aydDate"></small></div>
@@ -664,7 +704,7 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
     <div class="tfs"><b>التفسير الميسّر</b><span id="aydTf"></span></div>
     <div class="dacts">
       <button class="chip" id="aydPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>استمع إليها</button>
-      <a class="chip" id="aydOpen" href="#hifz">اقرأها في المصحف</a>
+      <a class="chip" id="aydOpen" href="hifz.html">اقرأها في المصحف</a>
       <button class="chip" id="aydShare">شاركها</button>
     </div>
     <p class="qres" id="aydMsg" role="status" style="font-weight:500;color:var(--soft)"></p>
@@ -675,7 +715,7 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
     <p class="qq" id="qzAy"></p>
     <div class="qopts" id="qzOpts"></div>
     <p class="qres" id="qzRes" role="status"></p>
-    <div class="dacts"><button class="chip" id="qzNext">سؤال آخر</button><a class="chip" href="#hifz" id="qzMore">سمّع السورة كاملة</a></div>
+    <div class="dacts"><button class="chip" id="qzNext">سؤال آخر</button><a class="chip" href="hifz.html#test" id="qzMore">سمّع السورة كاملة</a></div>
   </article>
 </div></section>
 
@@ -702,21 +742,6 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 </div></div></section>
 </div>
 
-<div class="view" data-v="hifz" hidden>
-<section class="band vhead" id="hifz"><div class="in">
-  <div class="shead"><span class="eyebrow"><b>📖</b>احفظ</span><h2>شجرتك وخطتك</h2><p class="lead">كل آية تحفظها تُنبت شجرتك، وكل سورة تتقنها من جزء عمّ تُنضج فيها ثمرة.</p></div>
-  <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
-  <h3 class="sub3">طريقة الحفظ في أربع خطوات</h3>
-  <div class="steps">
-    <a class="step" href="hifz.html#learn"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>بصوت القارئ آيةً آية، ثم تختفي الكلمات تدريجياً لتختبر نفسك.</p></a>
-    <a class="step" href="hifz.html#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من ذاكرتك، فيلوّن الموقع ما أتقنته ويشير إلى الكلمة التي أخطأت فيها.</p></a>
-    <a class="step" href="hifz.html#understand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>معاني الكلمات والهدايات بثلاثة مستويات، بصوت معلّم حقيقي.</p></a>
-    <a class="step" href="hifz.html#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في وقتها</h3><p>جدول مراجعة متباعد يذكّرك بالسورة قبل أن تنساها.</p></a>
-  </div>
-  <div class="go"><a class="btn" href="hifz.html#learn">افتح المصحف واحفظ</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
-</div></section>
-</div>
-
 <div class="view" data-v="test" hidden>
 <section class="band vhead" id="test"><div class="in">
   <div class="shead"><span class="eyebrow"><b>🎙️</b>سمّع</span><h2>اقرأ من حفظك، والمصحف يستمع إليك</h2><p class="lead">تتلوّن الكلمات وأنت تقرأ: الأخضر أتقنته، والأحمر يحتاج مراجعة مع تصحيحه بالصوت، والرمادي ما لم تصل إليه.</p></div>
@@ -740,22 +765,24 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 </div></section>
 </div>
 
-<div class="view" data-v="review" hidden>
+<div class="view" data-v="progress" hidden>
+<section class="band vhead" id="hifz"><div class="in">
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>شجرتك وخطتك</h2><p class="lead">كل آية تحفظها تُنبت شجرتك، وكل سورة تتقنها من جزء عمّ تُنضج فيها ثمرة.</p></div>
+  <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
+  <div class="go"><a class="btn" href="hifz.html#learn">احفظ في المصحف</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
+</div></section>
 <section class="band vhead" id="review"><div class="in">
-  <div class="shead"><span class="eyebrow"><b>🔁</b>راجع</span><h2>المراجعة تحفظ ما حفظت</h2><p class="lead">تأتيك الآية للمراجعة في وقتها: القريبة كل أيام، والبعيدة كل أسابيع، حتى لا يُنسى شيء.</p></div>
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>المراجعة تحفظ ما حفظت</h2><p class="lead">تأتيك الآية للمراجعة في وقتها: القريبة كل بضعة أيام، والبعيدة كل أسابيع، حتى لا يُنسى شيء.</p></div>
   <div class="hgrid2"><div class="card" id="revCard"></div><div><div class="heat" id="heat">
       <h3>خريطة المواظبة<small id="heatNote">مثال توضيحي</small></h3>
       <div class="hgrid" id="hgrid" role="img" aria-label="الأيام التي قرأت فيها خلال 12 أسبوعاً"></div>
       <div class="hkey"><span>أقل</span><i style="background:var(--field)"></i><i style="background:color-mix(in srgb,var(--p) 40%,var(--field))"></i><i style="background:color-mix(in srgb,var(--p) 70%,var(--field))"></i><i style="background:var(--p)"></i><span>أكثر</span></div>
       <div class="hsum" id="hsum"></div>
     </div></div></div>
-  <div class="go"><a class="btn" href="hifz.html#review">ابدأ المراجعة</a></div>
+  <div class="go"><a class="btn" href="hifz.html#review">راجع في المصحف</a></div>
 </div></section>
-</div>
-
-<div class="view" data-v="journal" hidden>
 <section class="jour band vhead" id="journal"><div class="in">
-  <div class="shead"><span class="eyebrow"><b>📔</b>رحلتي</span><h2>دفتر رحلتك مع القرآن</h2><p class="lead">احمد الله على ما يسّر، وسجّل إنجازك، واكتب فائدة وقفت عندها. يُحفظ على جهازك ولا يراه غيرك.</p></div>
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>دفتري: رحلتك مع القرآن</h2><p class="lead">احمد الله على ما يسّر، وسجّل إنجازك، واكتب فائدة وقفت عندها. يُحفظ على جهازك ولا يراه غيرك.</p></div>
   <div class="jgrid">
   <div>
     
@@ -849,8 +876,8 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 <footer class="band"><div class="in">
   <div class="about"><a class="logo" href="./"><span class="nm"></span></a><p id="nmTag" style="margin-top:6px"></p></div>
   <div><h4>تعلّم</h4><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#understand">افهم</a><a href="hifz.html#review">راجع</a></div>
-  <div><h4>للعائلة</h4><a href="account.html#parent">لوليّ الأمر</a><a href="account.html">حسابي</a><a href="#home">تحدّي اليوم</a></div>
-  <div><h4>عن الموقع</h4><a href="#ideas">تواصل معنا</a><a href="#share">شارك الموقع</a><a href="#ideas">اقترح فكرة</a></div>
+  <div><h4>للعائلة</h4><a href="account.html#parent">لوليّ الأمر</a><a href="account.html">حسابي</a><a href="#daily">اختبر حفظك</a></div>
+  <div><h4>عن الموقع</h4><a href="#share">شارك الموقع</a><a href="search.html">ابحث في القرآن</a><a href="#ideas">اقترح أو أبلغ عن خطأ</a></div>
   <div class="legal">النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد. <span id="dom"></span></div>
 </div></footer>
 
@@ -1751,14 +1778,17 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-who]")){e.preve
   const s=e.target.closest("[data-setg]");if(s){QA.setG(QA.who(),s.dataset.setg);homeRefresh()}});
 /* ===== التبويب: لكل أيقونة صفحتها ===== */
 function showView(h,scroll){
-  h=(h||"").replace(/^#/,"")||"home";let v=document.querySelector(`.view[data-v="${CSS.escape(h)}"]`);
+  h=(h||"").replace(/^#/,"")||"home";
+  /* الأفعال صارت أوضاعاً في المصحف (2026-12-13): الروابط القديمة تفتح المصحف على الوضع نفسه */
+  {const M={test:"test",fahm:"understand"};if(M[h]){location.replace("hifz.html#"+M[h]);return true}}
+  let v=document.querySelector(`.view[data-v="${CSS.escape(h)}"]`);
   if(!v){const el=document.getElementById(h);v=el&&el.closest(".view");if(!v)return false;
     $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);el.scrollIntoView({block:"start"});return true}
   $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);
   if(scroll!==false)scrollTo({top:0,behavior:"instant"in document.documentElement.style?"instant":"auto"});
   return true}
-function markTab(k){$$(".tabbar [data-tab]").forEach(a=>{if(a.dataset.tab==k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  const c=document.querySelector(`.tabbar [data-tab="${k}"]`);if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest",inline:"nearest"})}
+function markTab(k){$$(".qnav [data-tab]").forEach(a=>{if(a.dataset.tab==k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  }
 addEventListener("hashchange",()=>showView(location.hash));
 /* يعيد رسم ما يتعلّق بصاحب الجهاز */
 function homeRefresh(){
@@ -1769,7 +1799,7 @@ function homeRefresh(){
   $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
   const h=$("#hello");h.className="hello";h.hidden=!W;
   if(W)h.innerHTML=`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}`;
-  $("#regAv").innerHTML=W?QAV.html(W.av):"🔑";$("#regTx").textContent=W?(QA.hafiz(W)?QA.hafiz(W)+" ":"")+W.name:"دخول";
+  $("#regAv").innerHTML=W?QAV.html(W.av):'<svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>';$("#regTx").textContent=W?(QA.hafiz(W)?QA.hafiz(W)+" ":"")+W.name:"دخول";
   $("#regBtn").title=W?"تبديل الاسم":"ادخل باسمك";$("#newBtn").hidden=!!W;$("#outBtn").hidden=!W;
   /* خطتي في صفحة «احفظ» */
   const pc=$("#planCard");
@@ -2321,7 +2351,7 @@ const P1=QX?QX.prog(PID):null,NU="latn";
 {const T=tday(),[s,a,nm,v,tf]=HD.ayd[T%HD.ayd.length];
  $("#aydText").innerHTML=`${esc(v)} <span class="am">${num(a)}</span>`;$("#aydRef").textContent=`سورة ${nm}، الآية ${num(a)}`;$("#aydTf").textContent=tf;
  try{$("#aydDate").textContent=new Intl.DateTimeFormat("ar-u-ca-islamic-umalqura-nu-"+NU,{day:"numeric",month:"long"}).format(new Date())}catch(e){}
- $("#aydOpen").href=QX?`hifz.html?s=${s}&a=${a}#learn`:"#hifz";
+ $("#aydOpen").href=QX?`hifz.html?s=${s}&a=${a}#learn`:"hifz.html";
  const au=new Audio();let on=false;
  $("#aydPlay").onclick=()=>{if(on){au.pause();on=false;$("#aydPlay").lastChild.textContent="استمع إليها";return}
    au.src=`https://everyayah.com/data/Alafasy_128kbps/${pad(s)}${pad(a)}.mp3`;au.play().then(()=>{on=true;$("#aydPlay").lastChild.textContent="أوقف";$("#aydMsg").textContent=""}).catch(()=>{$("#aydMsg").textContent="تعذّر تشغيل التلاوة هنا، وتعمل في الموقع."})};
@@ -2346,7 +2376,7 @@ const P1=QX?QX.prog(PID):null,NU="latn";
    $("#qzFrom").textContent=`سورة ${nm}`+(mine.length?"، مما حفظت":"");
    $("#qzAy").innerHTML=`${esc(V[i-1])} <span class="am">${num(i)}</span>`;
    $("#qzRes").textContent="";$("#qzRes").className="qres";
-   $("#qzMore").href=QX?`hifz.html?s=${n}#test`:"#hifz";
+   $("#qzMore").href=QX?`hifz.html?s=${n}#test`:"hifz.html#test";
    const opts=shuf([right,...others]);
    $("#qzOpts").innerHTML=opts.map(o=>`<button data-r="${o===right?1:0}">${esc(o)}</button>`).join("");
    $$("#qzOpts button").forEach(b=>b.onclick=()=>{const good=b.dataset.r=="1";b.classList.add(good?"right":"wrong");
@@ -2391,4 +2421,18 @@ setTheme(store.get("theme")=="dark"?"dark":"light");setFs(fs);
 setName(0);setAge(age);setDir(store.get("dir")||"a");homeInit();
 }
 </script>
-</body></html>
+<script>(()=>{const $=id=>document.getElementById(id);
+const d=$("fsDown")||$("hbFsD"),u=$("fsUp")||$("hbFsU"),t=$("theme")||$("hbTheme");if(!d||!u||!t)return;
+const host=d.closest(".tools,.hb-tools");if(!host)return;
+const ic=p=>`<svg class="qi" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const w=document.createElement("span");w.className="qtools";
+w.innerHTML=`<a class="qib" href="search.html" aria-label="ابحث في القرآن" title="ابحث في القرآن">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>')}</a><button class="qib" type="button" aria-label="إعدادات العرض: حجم الخط والوضع الليلي" title="إعدادات العرض" aria-expanded="false" aria-controls="qPop">${ic('<path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-8 3.5 8M16 16.5h5"/>')}</button><div class="qpop" id="qPop" hidden><div class="qrow"><span>حجم الخط</span><span class="qfs"></span></div><div class="qrow"><span>الوضع الليلي</span><span class="qth"></span></div></div>`;
+const b=w.querySelector("button.qib"),pop=w.querySelector(".qpop");
+w.querySelector(".qfs").append(d,u);w.querySelector(".qth").append(t);
+host.querySelectorAll('a[href="#share"],.tgrp').forEach(x=>x.remove());
+host.prepend(w);
+const open=o=>{pop.hidden=!o;b.setAttribute("aria-expanded",o)};
+b.onclick=e=>{e.stopPropagation();open(pop.hidden)};
+document.addEventListener("click",e=>{if(!w.contains(e.target))open(false)});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!pop.hidden){open(false);b.focus()}});
+})()</script></body></html>
