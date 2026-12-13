@@ -604,6 +604,33 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 <nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
   <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c3 5 3 9 0 12-3-3-3-7 0-12z" fill="var(--p)"/><circle cx="20" cy="26" r="11" fill="var(--p2)"/><circle cx="16" cy="23" r="3" fill="#fff" opacity=".5"/></svg><span class="nm"></span></a>
   <style>
+/* ===== الرئيسية بوجهين (الدفعة 3، المرحلة 3) ===== */
+.view[data-v=home]{display:flex;flex-direction:column}
+.view[data-v=home][hidden]{display:none}
+.view[data-v=home]>.hero{order:1}.view[data-v=home]>#today{order:2}.view[data-v=home]>#how{order:3}.view[data-v=home]>#daily{order:4}.view[data-v=home]>#pray{order:5}
+body:not(.known) #today{display:none}
+body.known .view[data-v=home]>#how{order:6}
+body.known .hero .facts,body.known .hero .sub,body.known #whoStart{display:none}
+body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(--soft)}
+.hero .hname{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:1.5rem;font-weight:800;color:var(--p);margin:0}
+.hero h1.tag{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:clamp(2.1rem,1.4rem + 2.6vw,3.25rem);line-height:1.25;font-weight:800;color:var(--ink);max-width:16em;margin:6px 0 12px}
+.hero .plink{align-self:center;font-weight:700;color:var(--p);text-decoration:underline;text-underline-offset:4px;padding:10px 6px}
+.tasks .lock .ck{border-color:var(--line)}
+.tasks .lock .pts{display:none}
+.tasks .lock>a>div{color:var(--soft)}
+/* مواقيت الصلاة مختصرة */
+.pcomp #pTimes,.pcomp .pnote,.pcomp #pLoc,.pcomp #pSet,.pcomp #pSetBox{display:none!important}
+.pcomp .pnext{margin:6px 0 0}
+.pbox:not(.pcomp) .pall{background:var(--tint);color:var(--p)}
+/* تقدّمي */
+.pjump{padding-block:24px 0!important}
+.pjump h1{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:clamp(1.75rem,1.4rem + 1vw,2.25rem);color:var(--ink);margin:0 0 10px}
+.pjump .in>div{display:flex;flex-wrap:wrap;gap:8px}
+.pjump .chip{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+.view[data-v=progress] .eyebrow{display:none}
+#compete h3 .soon{font-size:.8rem;vertical-align:middle}
+</style>
+  <style>
 .qi{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .qnav{display:flex;gap:4px;margin-inline:auto}
 .qnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;color:var(--soft,var(--mute,#4b5d51));font:700 15px/1.3 "IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
@@ -656,16 +683,16 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 <div class="view" data-v="home">
 <header class="hero band"><div class="in">
   <div>
-    <h1 class="nm"></h1>
-    <p class="tag">احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ.</p>
+    <p class="nm hname"></p>
+    <h1 class="tag">احفظ القرآن الكريم، وسمّع بصوتك، وافهم ما تحفظ.</h1>
     <p class="sub">مصحف يستمع إليك ويدلّك على موضع الخطأ، وشرح يناسب عمرك، وتحدٍّ صغير كل يوم.</p>
-    <div class="acts"><button class="btn" type="button" id="whoStart" data-who>سجّل وابدأ الحفظ</button><a class="btn" href="hifz.html#learn" id="startBtn" hidden>ابدأ الحفظ الآن</a><a class="btn o" href="account.html#parent">أنا وليّ أمر</a></div>
+    <div class="acts"><button class="btn" type="button" id="whoStart" data-who>سجّل وابدأ الحفظ</button><a class="btn" href="hifz.html#learn" id="startBtn" hidden>ابدأ الحفظ الآن</a><a class="plink" href="account.html#parent">لوليّ الأمر</a></div>
     <p class="hello" id="hello"></p>
   </div>
   <a class="pic mini" id="heroPic" href="#progress" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
   <div class="facts">
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
-    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن بالرسم العثماني<small>بدأنا بجزء عمّ، وتتوالى الأجزاء</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن كاملاً بالرسم العثماني<small>وشرح جزء عمّ، وتتوالى الأجزاء</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="9" y="17" width="4" height="7" rx="1" fill="var(--p)"/><rect x="15" y="13" width="4" height="11" rx="1" fill="var(--p)"/><rect x="21" y="9" width="4" height="15" rx="1" fill="var(--p2)"/></svg><span>شرح بثلاثة مستويات<small>للصغار واليافعين والكبار</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="14" y="7" width="6" height="12" rx="3" fill="var(--acc)"/><path d="M10 16q0 7 7 7t7-7M17 23v4" stroke="var(--p)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>بصوت معلّم حقيقي<small>وتسميع بصوتك أنت</small></span></div>
   </div>
@@ -719,7 +746,7 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
   </article>
 </div></section>
 
-<section class="pray band" id="pray" aria-labelledby="prayH"><div class="in"><div class="pbox">
+<section class="pray band" id="pray" aria-labelledby="prayH"><div class="in"><div class="pbox pcomp" id="pBox">
   <div class="phead">
     <div>
       <h2 id="prayH"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-1.5 3-6 5-6 10v2h12v-2c0-5-4.5-7-6-10z" fill="var(--p)"/><rect x="7" y="15" width="18" height="13" rx="2" fill="var(--p)"/><path d="M13 28v-6a3 3 0 0 1 6 0v6z" fill="var(--p2)"/><rect x="3" y="11" width="3" height="17" rx="1.5" fill="var(--p2)"/><rect x="26" y="11" width="3" height="17" rx="1.5" fill="var(--p2)"/></svg>مواقيت الصلاة</h2>
@@ -728,6 +755,7 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
     <div class="pact">
       <button class="chip" id="pLoc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>حدّد موقعي</button>
       <button class="chip" id="pSet" aria-expanded="false" aria-controls="pSetBox">تغيير المدينة</button>
+      <button class="chip pall" id="pAll" type="button" aria-expanded="false" aria-controls="pTimes">كل المواقيت</button>
     </div>
   </div>
   <p class="pmsg" id="pMsg" role="status"></p>
@@ -766,6 +794,7 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 </div>
 
 <div class="view" data-v="progress" hidden>
+<nav class="pjump band" aria-label="أجزاء تقدّمي"><div class="in"><h1>تقدّمي</h1><div><a class="chip" href="#hifz">شجرتي وخطتي</a><a class="chip" href="#review">المراجعة والمواظبة</a><a class="chip" href="#journal">دفتري</a><a class="chip" href="hifz.html#progress">خريطة حفظي</a></div></div></nav>
 <section class="band vhead" id="hifz"><div class="in">
   <div class="shead"><span class="eyebrow">تقدّمي</span><h2>شجرتك وخطتك</h2><p class="lead">كل آية تحفظها تُنبت شجرتك، وكل سورة تتقنها من جزء عمّ تُنضج فيها ثمرة.</p></div>
   <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
@@ -804,7 +833,7 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 <div class="view" data-v="family" hidden>
 
 <section class="fam band alt" id="family"><div class="in">
-  <div class="shead"><span class="eyebrow"><b>🏡</b>للعائلة والحلقات</span><h2>تابعوا وتنافسوا في الخير</h2></div>
+  <div class="shead"><span class="eyebrow">العائلة</span><h2>تابعوا وتنافسوا في الخير</h2></div>
   <div class="fgrid">
     <div class="fc"><h3>لوليّ الأمر: تابع دون أن تراقب</h3><p class="dsub">تقرير بسيط عن حفظ ابنك أو ابنتك: ما حُفظ، وما يحتاج مراجعة، وكم يوماً واظب. حساب واحد للعائلة وملف لكل طفل، ولا يُربط حساب ابنك إلا بموافقته.</p><div class="rep" id="rep">
     <div class="kidsel" id="kidsel" hidden></div>
@@ -816,15 +845,14 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
     <div class="sum"><div><b>5</b><span>أيام هذا الأسبوع</span></div><div><b>38</b><span>دقيقة</span></div><div><b>الكوثر</b><span>آخر سورة أتقنتها</span></div></div>
     </div>
   </div><div class="go"><a class="btn" href="account.html#signup=parent" id="parBtn">أنشئ حساب العائلة</a></div></div>
-    <div class="fc" id="compete"><h3>تنافسوا</h3><p class="cay">﴿وَفِي ذَٰلِكَ فَلۡيَتَنَافَسِ ٱلۡمُتَنَافِسُونَ﴾</p><p class="dsub">مسابقة خاصة لعائلتك أو حلقتك: اختاروا الهدف والمدة، وتابعوا تقدّمكم معاً. لا ترتيب عاماً على الموقع.</p><div class="cacts"><span class="btn" aria-disabled="true">أنشئ مسابقة <span class="soon">قريباً</span></span><span class="btn o" aria-disabled="true">انضمّ برمز</span></div>
-      <details class="more"><summary>مثال لمسابقة</summary><div class="cbox">
+    <div class="fc" id="compete"><h3>تنافسوا <span class="soon">قريباً</span></h3><p class="cay">﴿وَفِي ذَٰلِكَ فَلۡيَتَنَافَسِ ٱلۡمُتَنَافِسُونَ﴾</p><p class="dsub">مسابقة خاصة لعائلتك أو حلقتك: اختاروا الهدف والمدة، وتابعوا تقدّمكم معاً. لا ترتيب عاماً على الموقع.</p>      <details class="more"><summary>مثال لمسابقة</summary><div class="cbox">
     <div class="chead"><span class="pc">29٪</span><div><b>حفظ جزء عمّ في رمضان</b><small>مثال توضيحي · تنتهي بعد 12 يوماً</small></div></div>
     <div class="cmeta"><div>المشرف<b>أبو أحمد</b></div><div>المشاركون<b>5</b></div><div>رمز الدعوة<code>X49RVG</code></div></div>
     <ol class="cpl">
       <li><span>بلال</span><div class="bar"><i style="width:64%"></i></div><em>64٪</em></li>
-      <li><span>مصعب</span><div class="bar"><i style="width:41%"></i></div><em>41٪</em></li>
+      <li><span>مريم</span><div class="bar"><i style="width:41%"></i></div><em>41٪</em></li>
       <li class="me"><span>عادل</span><div class="bar"><i style="width:29%"></i></div><em>29٪</em></li>
-      <li><span>أحمد</span><div class="bar"><i style="width:27%"></i></div><em>27٪</em></li>
+      <li><span>فاطمة</span><div class="bar"><i style="width:27%"></i></div><em>27٪</em></li>
       <li><span>عبدالله</span><div class="bar"><i style="width:25%"></i></div><em>25٪</em></li>
     </ol>
   </div></details></div>
@@ -1797,6 +1825,7 @@ function homeRefresh(){
   /* الشجرة المصغّرة في الرئيسية */
   $("#miniTree").innerHTML=$("#treeSvg").outerHTML.replace('id="treeSvg"','');$("#miniH").innerHTML=$("#treeH").hidden?"":$("#treeH").innerHTML;
   $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
+  document.body.classList.toggle("known",!!W);{const ml=$("#heroPic .mlink");if(ml)ml.textContent=W?"شجرتي كاملة":"هكذا تنمو شجرتك"}
   const h=$("#hello");h.className="hello";h.hidden=!W;
   if(W)h.innerHTML=`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}`;
   $("#regAv").innerHTML=W?QAV.html(W.av):'<svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>';$("#regTx").textContent=W?(QA.hafiz(W)?QA.hafiz(W)+" ":"")+W.name:"دخول";
@@ -1830,11 +1859,11 @@ function drawToday(P){
   const W2=QA.who(),PL=W2?QA.planOf(W2.pid):null,offH=PL&&P.mem<6236&&!PL.days.h[new Date(t*864e5).getUTCDay()];
   const tasks=[
     offH?{done:true,t:tag("","حفظ جديد")+"اليوم ليس يوم حفظ في خطتك",s:"سمّع وراجع ما حفظت",pts:"✓",href:"hifz.html#review"}:{done:P.doneToday>=P.goal,t:tag("","حفظ جديد")+`احفظ ${QA.count(P.goal,["آية جديدة","آيتين جديدتين","آيات جديدة","آية جديدة"])}`,s:P.any?`سورة ${sr.name}، أتقنت اليوم ${QA.num(Math.min(P.doneToday,P.goal))} من ${QA.num(P.goal)}`:`ابدأ بسورة ${next.name}`,pts:`${QA.num(Math.min(P.doneToday,P.goal))}/${QA.num(P.goal)}`,href:`hifz.html?s=${(P.any?sr:next).n}#learn`},
-    {done:P.mem>0&&!near,t:tag("near","مراجعة قريبة")+(near?`راجع ${QA.count(near,["آية واحدة","آيتين","آيات","آية"])} حفظتها حديثاً`:P.mem?"لا مراجعة قريبة اليوم":"تبدأ بعد أول حفظ"),s:near?sn(nearS):"ما حفظته في الأيام الأخيرة",pts:near?QA.num(near):"✓",href:"hifz.html#review"},
-    {done:P.mem>0&&!far,t:tag("far","مراجعة بعيدة")+(far?`راجع ${QA.count(far,["آية واحدة","آيتين","آيات","آية"])} من محفوظك القديم`:P.mem?"لا مراجعة بعيدة اليوم":"تبدأ حين يثبت حفظك"),s:far?sn(farS):"ما حفظته منذ أسابيع، حتى لا يُنسى",pts:far?QA.num(far):"✓",href:"hifz.html#review"},
+    {done:P.mem>0&&!near,t:tag("near","مراجعة قريبة")+(near?`راجع ${QA.count(near,["آية واحدة","آيتين","آيات","آية"])} حفظتها حديثاً`:P.mem?"لا مراجعة قريبة اليوم":"تبدأ بعد أول حفظ"),s:near?sn(nearS):"ما حفظته في الأيام الأخيرة",pts:near?QA.num(near):"✓",href:"hifz.html#review",lock:!P.mem},
+    {done:P.mem>0&&!far,t:tag("far","مراجعة بعيدة")+(far?`راجع ${QA.count(far,["آية واحدة","آيتين","آيات","آية"])} من محفوظك القديم`:P.mem?"لا مراجعة بعيدة اليوم":"تبدأ حين يثبت حفظك"),s:far?sn(farS):"ما حفظته منذ أسابيع، حتى لا يُنسى",pts:far?QA.num(far):"✓",href:"hifz.html#review",lock:!P.mem},
     {done:(P.S.quiz||{})[sr.n]>=1,t:tag("und","افهم")+`افهم سورة ${sr.name}`,s:"اقرأ الشرح وأجب عن الأسئلة",pts:"افهم",href:`hifz.html?s=${sr.n}#understand`}
   ];
-  $("#tasks").innerHTML=tasks.map(x=>`<li class="${x.done?"done":""}"><a href="${x.href}"><span class="ck">${x.done?"✓":""}</span><div>${x.t}<small>${x.s}</small></div><span class="pts">${x.pts}</span></a></li>`).join("");
+  $("#tasks").innerHTML=tasks.map(x=>`<li class="${x.lock?"lock":x.done?"done":""}"><a href="${x.href}"><span class="ck">${x.done?"✓":""}</span><div>${x.t}<small>${x.s}</small></div><span class="pts">${x.pts}</span></a></li>`).join("");
 }
 /* تقرير وليّ الأمر: حقيقي إذا دخل وليّ أمر له أبناء، وإلا يبقى المثال */
 function drawReport(){
@@ -1888,6 +1917,9 @@ if(/^#(ulogin|act=.+)$/.test(location.hash)&&window.QA_CLOUD&&QA_CLOUD.on){const
   /* أفكار حُفظت على الجهاز قبل ربط الخادم: نرسلها مرة واحدة */
   if(window.QA_CLOUD&&QA_CLOUD.on){const o=QA.J("qa-ideas-outbox",[]);if(o.length)Promise.all(o.map(d=>QA_CLOUD.sendIdea(d).catch(()=>false))).then(r=>{const left=o.filter((_,i)=>!r[i]);if(left.length)QA.ls.set("qa-ideas-outbox",JSON.stringify(left));else QA.ls.del("qa-ideas-outbox")})}
 }
+
+/* مواقيت الصلاة: مختصرة افتراضياً، والجدول بزر «كل المواقيت» (الدفعة 3) */
+{const b=document.getElementById("pAll"),x=document.getElementById("pBox");if(b&&x)b.onclick=()=>{const o=x.classList.toggle("pcomp");b.setAttribute("aria-expanded",!o);b.textContent=o?"كل المواقيت":"أخفِ المواقيت"}}
 
 /* ===== مواقيت الصلاة: تُحسب على جهاز الزائر، بلا خدمة خارجية ولا مفتاح =====
    الطريقة الفلكية المعروفة (موقع الشمس وزاوية انخفاضها)، مع طرق الهيئات الرسمية المشهورة.
