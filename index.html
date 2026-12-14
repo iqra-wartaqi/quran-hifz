@@ -886,7 +886,7 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
 </div>
 
 <div class="view" data-v="progress" hidden>
-<nav class="pjump band" aria-label="أجزاء تقدّمي"><div class="in"><h1>تقدّمي</h1><div><a class="chip" href="#hifz">نخلتي وخطتي</a><a class="chip" href="#review">المراجعة والمواظبة</a><a class="chip" href="#shop">نقاطي والمتجر</a><a class="chip" href="#journal">دفتري</a><a class="chip" href="hifz.html#progress">خريطة حفظي</a></div></div></nav>
+<nav class="pjump band" aria-label="أجزاء تقدّمي"><div class="in"><h1>تقدّمي</h1><div><a class="chip" href="#hifz">نخلتي وخطتي</a><a class="chip" href="#review">المراجعة والمواظبة</a><a class="chip" href="#marks">علاماتي</a><a class="chip" href="#shop">نقاطي والمتجر</a><a class="chip" href="#journal">دفتري</a><a class="chip" href="hifz.html#progress">خريطة حفظي</a></div></div></nav>
 <section class="band vhead" id="hifz"><div class="in">
   <div class="shead"><span class="eyebrow">تقدّمي</span><h2>نخلتك وخطتك</h2><p class="lead">كل آية تحفظها تُعلي نخلتك، وكل يوم تُتمّ فيه وردك تخضرّ سعفته، وكل سورة تتمّها يتدلّى منها عذق تمر.</p></div>
   <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
@@ -901,6 +901,26 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
       <div class="hsum" id="hsum"></div>
     </div></div></div>
   <div class="go"><a class="btn" href="hifz.html#review">راجع في المصحف</a></div>
+</div></section>
+<section class="band vhead" id="marks"><div class="in">
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>علاماتي وملاحظاتي</h2><p class="lead">ما علّمته في المصحف: آيات للمراجعة، وأخرى صعبة، ومفضّلة، وملاحظاتك عليها. اضغط أيّاً منها لتفتح الآية.</p></div>
+  <div id="marksBody"></div>
+  <style>
+.mkchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mkchips .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
+.mkchips small{color:var(--soft);font-weight:600}
+.mkdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mk,var(--p))}
+.mklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.mklist li{border:1px solid var(--line);border-inline-start:4px solid var(--mk,var(--line));border-radius:8px;background:var(--card)}
+.mklist a{display:grid;gap:6px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.mklist a:hover{background:var(--field,var(--tint))}
+.mkh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mktag{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-cap,.8rem);font-weight:700;color:var(--mk)}
+.mkq{font-family:"Amiri Quran",serif;font-size:var(--fs-h3);line-height:2;color:var(--soft)}
+.mkt{font-size:var(--fs-sm,.9rem);background:var(--field,var(--tint));border-radius:8px;padding:6px 10px;white-space:pre-wrap}
+.mknone{padding:14px;color:var(--soft);border-style:dashed!important}
+.mkempty{max-width:36em}
+  </style>
 </div></section>
 <section class="band vhead" id="shop"><div class="in">
   <div class="shead"><span class="eyebrow">تقدّمي</span><h2>نقاطي ومتجري</h2><p class="lead">واظب على حفظك ومراجعتك، واجمع النقاط، واصرفها في صور جديدة وألوان لصفحة مصحفك.</p></div>
@@ -1309,6 +1329,7 @@ function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
   if('pts'in L||'pts'in R)M.pts=Math.max(+L.pts||0,+R.pts||0);
   if('last'in L||'last'in R){const ll=+L.last||0,rl=+R.last||0;if(rl>ll){M.last=rl;M.streak=R.streak||0}else if(rl==ll)M.streak=Math.max(+L.streak||0,+R.streak||0)}
   if('doneDay'in L||'doneDay'in R){const ld=+L.doneDay||0,rd=+R.doneDay||0;if(rd>ld){M.doneDay=rd;M.doneCount=R.doneCount||0}else if(rd==ld)M.doneCount=Math.max(+L.doneCount||0,+R.doneCount||0)}
+  if(L.nt||R.nt){const n={},a=L.nt||{},b=R.nt||{};for(const k of new Set([...Object.keys(a),...Object.keys(b)]))n[k]=!a[k]?b[k]:!b[k]?a[k]:((+a[k].at||0)>=(+b[k].at||0)?a[k]:b[k]);M.nt=n}  // علاماتي: الأحدث لكل آية
   if((L.w||R.w)&&window.QAW)M.w=QAW.merge(L.w,R.w);  // نقاطي: اتحاد الأيام والمشتريات
   for(const k of Object.keys(M))if(M[k]===undefined)delete M[k];
   return M}
@@ -2108,6 +2129,7 @@ function homeRefresh(){
   P0=QA.prog(QA.J('qa-profile',null)?.id||'');const W=QA.who();
   drawTree(P0);drawToday(P0);try{planRemind()}catch(_){}
   try{drawWallet(W)}catch(_){}
+  try{drawMarks(W)}catch(_){}
   /* الشجرة المصغّرة في الرئيسية */
   $("#miniTree").innerHTML=$("#treeSvg").outerHTML.replace('id="treeSvg"','');$("#miniH").innerHTML=$("#treeH").hidden?"":$("#treeH").innerHTML;
   $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
@@ -2342,6 +2364,23 @@ document.addEventListener("click",e=>{
     if(it.k=="bg"){S.w.eq.bg=it.id;return}
     if(W.local){QA.editLocal(W.pid,{av:it.id})}else if(W.acct){QA.ls.set("qa-acct-av",it.id);S.av=it.id}}
 });
+
+/* ===== «علاماتي» في صفحة تقدّمي (2026-12-14): العلامات والملاحظات التي وضعها في المصحف ===== */
+const MKS={r:["للمراجعة","#d39b1f"],h:["صعبة","#d0453a"],f:["مفضّلة","#2e8f5b"]};
+let mkFilter="all";
+function drawMarks(W){
+  const box=$("#marksBody");if(!box)return;
+  if(!W){box.innerHTML=`<div class="card"><h3>سجّل باسمك لتحفظ علاماتك</h3><p class="dsub">في المصحف اضغط رقم أي آية لتضع عليها علامة (للمراجعة، صعبة، مفضّلة) أو تكتب ملاحظة، فتجدها كلها هنا.</p><button class="btn" type="button" data-who>سجّل وابدأ</button></div>`;return}
+  const S=QA.J(QA.progKey(W.pid),{}),nt=S.nt||{};
+  const all=Object.entries(nt).filter(([,v])=>v&&!v.d&&(v.m||v.t)).map(([k,v])=>{const [s,a]=k.split(":").map(Number);return{s,a,...v}}).sort((x,y)=>x.s-y.s||x.a-y.a);
+  const cnt={all:all.length,r:0,h:0,f:0,t:0};all.forEach(x=>{if(x.m)cnt[x.m]++;if(x.t)cnt.t++});
+  const list=all.filter(x=>mkFilter=="all"||(mkFilter=="t"?x.t:x.m==mkFilter));
+  const chips=[["all","الكل"],["r","للمراجعة"],["h","صعبة"],["f","مفضّلة"],["t","فيها ملاحظة"]].map(([k,l])=>`<button type="button" class="chip" data-mkf="${k}" aria-pressed="${mkFilter==k}">${k!="all"&&k!="t"?`<i class="mkdot" style="--mk:${MKS[k][1]}"></i>`:""}${l} <small>${QA.num(cnt[k])}</small></button>`).join("");
+  box.innerHTML=!all.length?`<div class="card mkempty"><h3>لا علامات بعد</h3><p class="dsub">في المصحف اضغط رقم أي آية ﴿5﴾ لتضع عليها علامة ملوّنة أو تكتب ملاحظة قصيرة، فتجدها هنا مرتّبة بالسور.</p><a class="btn" href="hifz.html#learn">افتح المصحف</a></div>`:
+  `<div class="mkchips">${chips}</div><ul class="mklist">${list.map(x=>{const nm=(QA.SUR[x.s-1]||[])[1]||"";const m=MKS[x.m];
+    return `<li${m?` style="--mk:${m[1]}"`:""}><a href="hifz.html?s=${x.s}&a=${x.a}#learn"><span class="mkh"><b>سورة ${QA.esc(nm)}، الآية ${QA.num(x.a)}</b>${m?`<span class="mktag"><i class="mkdot"></i>${m[0]}</span>`:""}</span>${x.x?`<span class="mkq">${QA.esc(x.x)}…</span>`:""}${x.t?`<span class="mkt">${QA.esc(x.t)}</span>`:""}</a></li>`}).join("")||`<li class="mknone">لا شيء في هذا التصنيف.</li>`}</ul>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mkf]");if(!b)return;mkFilter=b.dataset.mkf;drawMarks(QA.who())});
 
 /* ===== مواقيت الصلاة: تُحسب على جهاز الزائر، بلا خدمة خارجية ولا مفتاح =====
    الطريقة الفلكية المعروفة (موقع الشمس وزاوية انخفاضها)، مع طرق الهيئات الرسمية المشهورة.
