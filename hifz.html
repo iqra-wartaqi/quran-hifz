@@ -199,6 +199,25 @@ input[type=number]{width:5.2em}
 .w.bad{background:linear-gradient(transparent 38%,var(--red2) 38%,var(--red2) 80%,transparent 80%);color:var(--red);text-decoration:underline wavy var(--red) 1px;text-underline-offset:10px}
 .w.cur{outline:2px solid var(--gold);outline-offset:1px}
 .ay{cursor:pointer}
+/* علاماتي وملاحظاتي (2026-12-14): رقم الآية يفتح قائمة صغيرة، مجانية للجميع */
+.num.nb{cursor:pointer;border-radius:999px;padding:0 .15em;transition:background .15s}
+.num.nb:hover,.num.nb:focus-visible{background:var(--gold2);outline:none}
+.num.nb[data-m]{background:color-mix(in srgb,var(--mk) 22%,transparent);box-shadow:inset 0 -.18em 0 var(--mk)}
+.num.nb[data-m=r]{--mk:#d39b1f}.num.nb[data-m=h]{--mk:#d0453a}.num.nb[data-m=f]{--mk:#2e8f5b}
+.num.nb .npen{display:inline-block;width:.5em;height:.5em;margin-inline-start:.08em;vertical-align:.55em;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--page)}
+.npop{position:absolute;z-index:60;width:min(320px,92vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:14px;font:var(--fs-sm)/1.5 "IBM Plex Sans Arabic",sans-serif;text-align:start}
+.npop h4{margin:0 0 2px;font-size:var(--fs-body)}.npop .nsub{margin:0 0 10px;color:var(--mute);font-size:var(--fs-cap)}
+.npop .nmk{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.npop .nmk button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 var(--fs-sm) inherit;font-family:inherit;cursor:pointer}
+.npop .nmk button i{width:12px;height:12px;border-radius:50%;background:var(--mk)}
+.npop .nmk button[aria-pressed=true]{border-color:var(--mk);background:color-mix(in srgb,var(--mk) 16%,var(--bg));font-weight:700}
+.npop textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:var(--fs-sm)/1.6 inherit;font-family:inherit;background:var(--panel);color:var(--ink)}
+.npop .nact{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}
+.npop .nact button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 var(--fs-sm) inherit;font-family:inherit;cursor:pointer}
+.npop .nact .nsave{background:var(--green);border-color:var(--green);color:#fff}
+.npop .nact .ndel{color:var(--red);border-color:transparent;background:none;padding:0 6px}
+.npop .ncnt{font-size:var(--fs-cap);color:var(--mute)}
+@media(max-width:600px){.npop{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;box-shadow:0 -8px 40px rgba(0,0,0,.25)}}
 .ay.playing .w:not(.hid){color:var(--green)}
 .num{font-family:"Amiri Quran",serif;color:var(--gold);font-size:.9em;margin:0 4px;white-space:nowrap}
 .side{display:flex;flex-direction:column;gap:14px}
@@ -547,6 +566,7 @@ function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
   if('pts'in L||'pts'in R)M.pts=Math.max(+L.pts||0,+R.pts||0);
   if('last'in L||'last'in R){const ll=+L.last||0,rl=+R.last||0;if(rl>ll){M.last=rl;M.streak=R.streak||0}else if(rl==ll)M.streak=Math.max(+L.streak||0,+R.streak||0)}
   if('doneDay'in L||'doneDay'in R){const ld=+L.doneDay||0,rd=+R.doneDay||0;if(rd>ld){M.doneDay=rd;M.doneCount=R.doneCount||0}else if(rd==ld)M.doneCount=Math.max(+L.doneCount||0,+R.doneCount||0)}
+  if(L.nt||R.nt){const n={},a=L.nt||{},b=R.nt||{};for(const k of new Set([...Object.keys(a),...Object.keys(b)]))n[k]=!a[k]?b[k]:!b[k]?a[k]:((+a[k].at||0)>=(+b[k].at||0)?a[k]:b[k]);M.nt=n}  // علاماتي: الأحدث لكل آية
   if((L.w||R.w)&&window.QAW)M.w=QAW.merge(L.w,R.w);  // نقاطي: اتحاد الأيام والمشتريات
   for(const k of Object.keys(M))if(M[k]===undefined)delete M[k];
   return M}
@@ -815,19 +835,50 @@ function wHtml(s,a,i,w){const r=tjOn()&&TJ[s]&&TJ[s][a-1]&&TJ[s][a-1][i];if(!r||
   const cs=[...w];let o='',p=0;for(const [st,en,k] of r){o+=esc(cs.slice(p,st).join(''))+`<span class="tj t${TG[k]}" data-r="${k}">${esc(cs.slice(st,en).join(''))}</span>`;p=en}return o+esc(cs.slice(p).join(''))}
 function tjBar(){$('#tjBar').innerHTML=`<button class="tjbtn" id="tjBtn" aria-pressed="${tjOn()}">🎨 ألوان التجويد: ${tjOn()?'ظاهرة':'مخفية'}</button>`+(tjOn()?`<div class="tjleg">${TJL.map(([c,l])=>`<span><i class="t${c}"></i>${l}</span>`).join('')}</div><p class="muted tjnote">المس الحرف الملوّن لترى اسم الحكم. التلوين على قراءة الوصل.</p>`:'');
   $('#tjBtn').onclick=()=>{S.tj=tjOn()?0:1;save();renderLearn()}}
+/* ===== علاماتي وملاحظاتي: S.nt["سورة:آية"]={m:r|h|f، t:نص، x:أول الآية، at:وقت}، والحذف يترك {d:1,at} للمزامنة ===== */
+const NMK=[['r','للمراجعة','#d39b1f'],['h','صعبة','#d0453a'],['f','مفضّلة','#2e8f5b']];
+const noteOf=(s,a)=>{const n=(S.nt||{})[s+':'+a];return n&&!n.d?n:null};
+function numHtml(s,a){const n=noteOf(s,a);
+  return `<span class="num nb" role="button" tabindex="0" data-s="${s}" data-a="${a}"${n&&n.m?` data-m="${n.m}"`:''} aria-label="الآية ${a}: علامة وملاحظة${n?(n.m?'، عليها علامة «'+NMK.find(x=>x[0]==n.m)[1]+'»':'')+(n.t?'، ولها ملاحظة':''):''}" title="علامة وملاحظة">﴿${AR(a)}﴾${n&&n.t?'<i class="npen" aria-hidden="true"></i>':''}</span>`}
+function notePop(el){
+  document.querySelectorAll('.npop').forEach(x=>x.remove());
+  const s=+el.dataset.s,a=+el.dataset.a,n=noteOf(s,a)||{},q=sur();let mk=n.m||'';
+  const p=document.createElement('div');p.className='npop';p.setAttribute('role','dialog');p.setAttribute('aria-label',`علامة وملاحظة للآية ${a}`);
+  p.innerHTML=`<h4>الآية ${AR(a)} من سورة ${esc(q.name)}</h4><p class="nsub">علامتك وملاحظتك لك وحدك، ومجانية دائماً.</p>
+  <div class="nmk">${NMK.map(([k,l,c])=>`<button type="button" data-k="${k}" style="--mk:${c}" aria-pressed="${mk==k}"><i></i>${l}</button>`).join('')}</div>
+  <textarea maxlength="300" placeholder="ملاحظة قصيرة: معنى، أو موضع تتشابه فيه، أو فائدة…" aria-label="ملاحظتك">${esc(n.t||'')}</textarea>
+  <div class="nact"><span><button type="button" class="nsave">احفظ</button> <button type="button" class="nx">إغلاق</button></span>${n.m||n.t?'<button type="button" class="ndel">احذف</button>':'<span class="ncnt"></span>'}</div>`;
+  document.body.appendChild(p);
+  const r=el.getBoundingClientRect(),W=p.offsetWidth;let x=r.left+r.width/2-W/2+scrollX;x=Math.max(scrollX+8,Math.min(x,scrollX+document.documentElement.clientWidth-W-8));
+  p.style.left=x+'px';p.style.top=(r.bottom+scrollY+8)+'px';
+  const ta=p.querySelector('textarea');
+  const close=()=>{p.remove();document.removeEventListener('mousedown',out,true);document.removeEventListener('keydown',esc_);el.focus()};
+  const out=e=>{if(!p.contains(e.target)&&e.target!==el)close()},esc_=e=>{if(e.key=='Escape')close()};
+  setTimeout(()=>{document.addEventListener('mousedown',out,true);document.addEventListener('keydown',esc_)},0);
+  const put=v=>{S.nt=S.nt||{};S.nt[s+':'+a]=v;save();renderLearn();try{QAW.badge()}catch(_){}};
+  p.querySelector('.nmk').onclick=e=>{const b=e.target.closest('button');if(!b)return;mk=mk==b.dataset.k?'':b.dataset.k;p.querySelectorAll('.nmk button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==mk))};
+  p.querySelector('.nsave').onclick=()=>{const tx=ta.value.trim().slice(0,300);close();
+    if(!mk&&!tx){if(n.m||n.t){put({d:1,at:Date.now()});toast('حُذفت العلامة')}return}
+    put({m:mk||undefined,t:tx||undefined,x:words(q.v[a-1]).slice(0,6).join(' '),at:Date.now()});toast('حُفظت في «علاماتي»')};
+  p.querySelector('.nx').onclick=close;
+  const d=p.querySelector('.ndel');if(d)d.onclick=()=>{close();put({d:1,at:Date.now()});toast('حُذفت')};
+  (p.querySelector('.nmk button[aria-pressed=true]')||p.querySelector('.nmk button')).focus();
+}
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('.num.nb')){e.preventDefault();notePop(e.target)}});
 function renderLearn(){
   header('#lName');$('#lBasm').textContent=basmHtml();
   const lim=[0,.25,.5,.75,1,1][stage];
   $('#lText').innerHTML=ayahs().map(x=>`<span class="ay" data-a="${x.a}">${x.w.map((w,i)=>{
     const h=hash(x.s+'-'+x.a+'-'+i)<lim&&stage>0;
     if(stage==4)return `<span class="w hint" data-full="${esc(w)}">${esc(firstLetter(w))}…</span>`;
-    return `<span class="w${h?' hid':''}">${wHtml(x.s,x.a,i,w)}</span>`}).join(' ')} <span class="num">﴿${AR(x.a)}﴾</span></span>`).join(' ');
+    return `<span class="w${h?' hid':''}">${wHtml(x.s,x.a,i,w)}</span>`}).join(' ')} ${numHtml(x.s,x.a)}</span>`).join(' ');
   tjBar();
   $('#stageTxt').textContent='المرحلة '+AR(stage+1)+': '+ST[stage]+(stage?'. اضغط كلمة مخفية لتظهر لحظة.':'');
   drawRing();
 }
 $('#stages').onclick=e=>{const b=e.target.closest('button');if(!b)return;stage=+b.dataset.s;$$('#stages button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLearn()};
 $('#lText').onclick=e=>{
+  const nb=e.target.closest('.num.nb');if(nb){e.stopPropagation();notePop(nb);return}
   const tjx=e.target.closest('.tj');if(tjx&&tjOn()&&!tjx.closest('.hid'))toast(TJN[+tjx.dataset.r]);
   const w=e.target.closest('.w');
   if(w&&(w.classList.contains('hid')||w.dataset.full)){
