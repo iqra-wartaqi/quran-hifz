@@ -165,6 +165,13 @@ legend{font-weight:800;font-size:var(--fs-h3);color:var(--p);padding:0 0 10px}
 .qtools .qib[aria-expanded=true]{background:var(--tint,var(--green2));color:var(--p,var(--green))}
 .qpop{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:30;min-width:230px;background:var(--card,var(--bg,#fff));color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.2);padding:14px;display:grid;gap:12px}
 .qpop[hidden]{display:none}
+/* ترويسة المصحف ثابتة في الأعلى مثل بقية الصفحات، فتبقى شارة النقاط ظاهرة */
+.homebar{position:sticky;top:0;z-index:20}
+.qpts{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 12px;border-radius:999px;border:1px solid color-mix(in srgb,#e0b44c 55%,var(--line));background:color-mix(in srgb,#e0b44c 12%,var(--bg,#fff));color:var(--ink);text-decoration:none;font:800 var(--fs-sm) "IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qpts svg{width:20px;height:20px;flex:none}
+.qpts:hover{background:color-mix(in srgb,#e0b44c 22%,var(--bg,#fff))}
+.qpts.fz{border-color:#9cc3e4;background:color-mix(in srgb,#dcecf9 60%,var(--bg,#fff));color:#2f6fa3}
+@media(max-width:760px){.qpts{height:40px;padding:0 10px;font-size:var(--fs-sm)}}
 .qpop .qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 var(--fs-sm) "IBM Plex Sans Arabic",sans-serif}
 .qpop .qrow>span:last-child{display:inline-flex;gap:6px}
 .qpop button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);font:700 var(--fs-sm) "IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:inline-grid;place-items:center;padding:0 10px}
@@ -426,6 +433,9 @@ const CFG={
   unfreeze:3,      // بعد الانقطاع: النقاط مجمّدة حتى يواظب 3 أيام متتالية
   restDay:true     // يوم راحة واحد في الأسبوع لا يقطع السلسلة (اعتمده صاحب الموقع 2026-12-14)
 };
+/* عدد آيات كل سورة (لمكافأة إتمام السورة في أي صفحة) */
+const AYAT=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const CNT={};AYAT.forEach((c,i)=>CNT[i+1]=c);
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
 /* المتجر: صور رمزية إضافية (رسوم في avatars.js) وألوان لصفحة المصحف */
 const ITEMS=[
@@ -456,7 +466,7 @@ function onGrade(S,o){const t=today(),x=day(S,t),ay=S.ay||{};x.g=(x.g||0)+1;
   if(o.c&&!W(S).sb[o.s]){let all=true;for(let i=1;i<=o.c;i++){const y=ay[o.s+':'+i];if(!(y&&y.mem&&!y.prior)){all=false;break}}if(all)S.w.sb[o.s]=t}}
 function onQuiz(S){day(S,today()).f=1}
 /* الحساب كله من السجل */
-function calc(S,counts){const w=W(S),t=today(),days=Object.keys(w.d).map(Number).filter(n=>n>0&&n<=t).sort((a,b)=>a-b);
+function calc(S,counts){counts=counts||CNT;const w=W(S),t=today(),days=Object.keys(w.d).map(Number).filter(n=>n>0&&n<=t).sort((a,b)=>a-b);
   let earned=0,streak=0,frozen=false,lastRest=-99,hist=[];
   const mult=s=>{for(const [n,m] of CFG.mult)if(s>=n)return m;return 1};
   if(days.length){for(let d=days[0];d<=t;d++){const x=w.d[d];
@@ -471,7 +481,7 @@ function calc(S,counts){const w=W(S),t=today(),days=Object.keys(w.d).map(Number)
   const need=frozen?Math.max(0,CFG.unfreeze-streak):0;
   return{earned:earned+bonus,spent,bal:Math.max(0,earned+bonus-spent),frozen,need,streak,actToday:act,mult:mult(run),nextMult:CFG.mult.slice().reverse().find(([n])=>n>run),
     todayPts:(hist.find(y=>y.d==t)||{pts:0}).pts+((hist.find(y=>y.d==t)||{}).sur||0),hist:hist.slice(-14),sb}}
-function buy(S,id,counts){const it=item(id),w=W(S);if(!it)return 'no';if(w.own[id])return 'own';const c=calc(S,counts);
+function buy(S,id,counts){counts=counts||CNT;const it=item(id),w=W(S);if(!it)return 'no';if(w.own[id])return 'own';const c=calc(S,counts);
   if(c.frozen)return 'frozen';if(c.bal<it.p)return 'poor';w.own[id]=today();return 'ok'}
 /* دمج جهازين: اتحاد الأيام والمشتريات، والأحدث محلياً لما يلبسه */
 function merge(L,R){if(!L&&!R)return undefined;L=L||{};R=R||{};const d={},ld=L.d||{},rd=R.d||{};
@@ -481,7 +491,19 @@ function merge(L,R){if(!L&&!R)return undefined;L=L||{};R=R||{};const d={},ld=L.d
   const M={d,sb:un(L.sb,R.sb),own:un(L.own,R.own),eq:Object.assign({},R.eq||{},L.eq||{})};if(L.rest||R.rest)M.rest=1;return M}
 /* لون صفحة المصحف: [فاتح، ليلي] */
 function bg(S){const id=(S&&S.w&&S.w.eq&&S.w.eq.bg)||'';const it=item(id);return it&&S.w.own[id]?it:null}
-return{CFG,ITEMS,item,today,touch,onGrade,onQuiz,calc,buy,merge,bg,W}})();
+/* شارة النقاط في الشريط العلوي لكل الصفحات (2026-12-14): للمسجّل باسم أو بحساب */
+function owner(){try{const J=k=>JSON.parse(localStorage.getItem(k)||"null"),p=J("qa-profile");if(p&&p.id)return"hifz-proto-v1:"+p.id;
+  const C=J("qa-cache");let s=0;for(let i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))s=1;return s&&C&&C.user?"hifz-proto-v1":null}catch(e){return null}}
+function badge(){const host=document.querySelector(".qtools");if(!host)return;let b=host.querySelector(".qpts");const k=owner();
+  if(!k){if(b)b.remove();return}
+  let S={};try{S=JSON.parse(localStorage.getItem(k)||"{}")}catch(e){}const c=calc(S);
+  if(!b){b=document.createElement("a");b.className="qpts";b.href="./#shop";host.appendChild(b)}
+  b.classList.toggle("fz",c.frozen);
+  b.title=c.frozen?`نقاطك مجمّدة: واظب ${c.need==1?"يوماً واحداً":c.need==2?"يومين متتاليين":c.need+" أيام متتالية"} لتعود إليك`:"نقاطي والمتجر";
+  b.setAttribute("aria-label",`رصيدك ${c.bal} نقطة${c.frozen?"، مجمّدة":""}. افتح المتجر`);
+  b.innerHTML=(c.frozen?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e0b44c"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2 .6 2.9-2.7-1.5-2.7 1.5.6-2.9-2.2-2 3-.4z" fill="#fff"/></svg>')+`<b>${c.bal}</b>`}
+addEventListener("storage",e=>{if(!e.key||/^(hifz-proto-v1|qa-profile)/.test(e.key))badge()});
+return{badge,CFG,ITEMS,item,today,touch,onGrade,onQuiz,calc,buy,merge,bg,W}})();
 
 /* الربط بالخادم (Supabase): الدخول، ونسخ التقدّم إلى الحساب ومزامنته بين الأجهزة، ونموذج الأفكار.
    مشترك بين الصفحات الثلاث. إن كان الإعداد فارغاً يعمل الموقع كله على الجهاز كما كان.
@@ -932,6 +954,7 @@ const b=w.querySelector("button.qib"),pop=w.querySelector(".qpop");
 w.querySelector(".qfs").append(d,u);w.querySelector(".qth").append(t);
 host.querySelectorAll('a[href="#share"],.tgrp').forEach(x=>x.remove());
 host.prepend(w);
+if(window.QAW)QAW.badge();
 const open=o=>{pop.hidden=!o;b.setAttribute("aria-expanded",o)};
 b.onclick=e=>{e.stopPropagation();open(pop.hidden)};
 document.addEventListener("click",e=>{if(!w.contains(e.target))open(false)});
