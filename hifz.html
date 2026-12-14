@@ -48,6 +48,77 @@ try{const ap=JSON.parse(localStorage.getItem('qa-profile')||'null'),t=+localStor
 }catch(e){}
 return{QS,norm,has,hasSec,hasRc,secQs,set,setSec,setRc,newRc,check,checkSec,checkRc,wait}})();
 </script>
+<script>/* نقاطي ومتجري (2026-12-14): نقاط يومية تُصرف في متجر صغير، بلا مال ولا إعلانات.
+   كل شيء في ملف التقدّم نفسه S.w (hifz-proto-v1[:id])، فينتقل مع المزامنة:
+     d:{يوم:{l:دخل، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:أتمّ «افهم»}}
+     sb:{سورة:يوم أتمّها}   own:{قطعة:يوم شرائها}   eq:{bg:لون صفحة المصحف}   rest:1 = يوم راحة أسبوعي (إن فُعّل في الموقع)
+   الرصيد لا يُخزَّن بل يُحسب من السجل، فلا يتعارض بين جهازين ولا يُعبث به برقم واحد. */
+window.QAW=(()=>{
+const CFG={
+  login:5,         // دخول اليوم
+  task:5,          // كل مهمة من «خطة اليوم»: حفظ اليوم، المراجعة القريبة، البعيدة، افهم
+  surah:20,        // إتمام سورة: 20 + عدد آياتها، مرة واحدة لكل سورة
+  mult:[[7,2],[3,1.5]],  // مضاعف المواظبة: من اليوم السابع ×2، ومن الثالث ×1.5
+  unfreeze:3,      // بعد الانقطاع: النقاط مجمّدة حتى يواظب 3 أيام متتالية
+  restDay:true     // يوم راحة واحد في الأسبوع لا يقطع السلسلة (اعتمده صاحب الموقع 2026-12-14)
+};
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+/* المتجر: صور رمزية إضافية (رسوم في avatars.js) وألوان لصفحة المصحف */
+const ITEMS=[
+ {id:'bs1',k:'av',g:'b',n:'ببشت ذهبي تحت الهلال',p:250},
+ {id:'bs2',k:'av',g:'b',n:'بالكمّة العُمانية ومصحف',p:150},
+ {id:'bs3',k:'av',g:'b',n:'بغترة حمراء والنخيل',p:200},
+ {id:'bs4',k:'av',g:'b',n:'بالطاقية البيضاء وفانوس',p:200},
+ {id:'gs1',k:'av',g:'g',n:'بحجاب مطرّز تحت الهلال',p:250},
+ {id:'gs2',k:'av',g:'g',n:'بحجاب أخضر ومصحف',p:150},
+ {id:'gs3',k:'av',g:'g',n:'بحجاب ليلكي والنخيل',p:200},
+ {id:'gs4',k:'av',g:'g',n:'بحجاب سماوي وفانوس',p:200},
+ {id:'pg1',k:'bg',n:'رملي',p:80,c:['#f7ecd4','#1d1912']},
+ {id:'pg2',k:'bg',n:'نعناعي',p:80,c:['#e6f5ec','#111d17']},
+ {id:'pg3',k:'bg',n:'سماوي',p:100,c:['#e5f1fb','#101924']},
+ {id:'pg4',k:'bg',n:'وردي هادئ',p:100,c:['#fbe9ee','#1f1418']},
+ {id:'pg5',k:'bg',n:'ليلكي',p:120,c:['#efe9fa','#17142a']},
+ {id:'pg6',k:'bg',n:'ورق قديم',p:150,c:['#f1e3c2','#221c10'],tex:1}];
+const item=id=>ITEMS.find(x=>x.id==id);
+const W=S=>{S.w=S.w||{};const w=S.w;w.d=w.d||{};w.sb=w.sb||{};w.own=w.own||{};w.eq=w.eq||{};return w};
+const day=(S,t)=>{const d=W(S).d;return d[t]||(d[t]={})};
+const active=x=>!!(x&&(x.g||x.f||x.h||x.n||x.r));
+/* الدخول: مرة في اليوم */
+function touch(S){const x=day(S,today());if(x.l)return false;x.l=1;return true}
+/* بعد كل آية يقيّمها في المصحف. due: كانت مستحقة المراجعة، near: قريبة (b ≤ 3)، c: عدد آيات السورة */
+function onGrade(S,o){const t=today(),x=day(S,t),ay=S.ay||{};x.g=(x.g||0)+1;
+  if(S.doneDay===t&&(S.doneCount||0)>=(S.goal||5))x.h=1;
+  if(o.due){let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t&&((y.b<=3)==!!o.near))left++}if(!left)x[o.near?'n':'r']=1}
+  if(o.c&&!W(S).sb[o.s]){let all=true;for(let i=1;i<=o.c;i++){const y=ay[o.s+':'+i];if(!(y&&y.mem&&!y.prior)){all=false;break}}if(all)S.w.sb[o.s]=t}}
+function onQuiz(S){day(S,today()).f=1}
+/* الحساب كله من السجل */
+function calc(S,counts){const w=W(S),t=today(),days=Object.keys(w.d).map(Number).filter(n=>n>0&&n<=t).sort((a,b)=>a-b);
+  let earned=0,streak=0,frozen=false,lastRest=-99,hist=[];
+  const mult=s=>{for(const [n,m] of CFG.mult)if(s>=n)return m;return 1};
+  if(days.length){for(let d=days[0];d<=t;d++){const x=w.d[d];
+    if(active(x)){streak++;if(streak>=CFG.unfreeze)frozen=false}
+    else if(d<t){const rest=(CFG.restDay||w.rest)&&streak>0&&d-lastRest>=7;
+      if(rest)lastRest=d;else{if(streak>0)frozen=true;streak=0}}
+    if(x){const m=active(x)?mult(streak):1,base=(x.l?CFG.login:0)+CFG.task*((x.h?1:0)+(x.n?1:0)+(x.r?1:0)+(x.f?1:0)),pts=Math.round(base*m);
+      earned+=pts;hist.push({d,pts,m,x})}}}
+  let bonus=0;const sb=[];for(const s in w.sb){const c=(counts&&counts[s])||0;const p=CFG.surah+c;bonus+=p;sb.push({s:+s,d:w.sb[s],p});if(w.sb[s]){const h=hist.find(y=>y.d==w.sb[s]);if(h)h.sur=(h.sur||0)+p}}
+  let spent=0;for(const id in w.own){const it=item(id);if(it)spent+=it.p}
+  const tx=w.d[t],act=active(tx),run=act?streak:streak+1;  // run: سلسلته إن عمل اليوم
+  const need=frozen?Math.max(0,CFG.unfreeze-streak):0;
+  return{earned:earned+bonus,spent,bal:Math.max(0,earned+bonus-spent),frozen,need,streak,actToday:act,mult:mult(run),nextMult:CFG.mult.slice().reverse().find(([n])=>n>run),
+    todayPts:(hist.find(y=>y.d==t)||{pts:0}).pts+((hist.find(y=>y.d==t)||{}).sur||0),hist:hist.slice(-14),sb}}
+function buy(S,id,counts){const it=item(id),w=W(S);if(!it)return 'no';if(w.own[id])return 'own';const c=calc(S,counts);
+  if(c.frozen)return 'frozen';if(c.bal<it.p)return 'poor';w.own[id]=today();return 'ok'}
+/* دمج جهازين: اتحاد الأيام والمشتريات، والأحدث محلياً لما يلبسه */
+function merge(L,R){if(!L&&!R)return undefined;L=L||{};R=R||{};const d={},ld=L.d||{},rd=R.d||{};
+  for(const k of new Set([...Object.keys(ld),...Object.keys(rd)])){const a=ld[k]||{},b=rd[k]||{},o={};
+    for(const f of ['l','h','n','r','f'])if(a[f]||b[f])o[f]=1;const g=Math.max(+a.g||0,+b.g||0);if(g)o.g=g;d[k]=o}
+  const un=(a,b)=>{const o=Object.assign({},b||{});for(const k in a||{})o[k]=o[k]?Math.min(o[k],a[k]):a[k];return o};
+  const M={d,sb:un(L.sb,R.sb),own:un(L.own,R.own),eq:Object.assign({},R.eq||{},L.eq||{})};if(L.rest||R.rest)M.rest=1;return M}
+/* لون صفحة المصحف: [فاتح، ليلي] */
+function bg(S){const id=(S&&S.w&&S.w.eq&&S.w.eq.bg)||'';const it=item(id);return it&&S.w.own[id]?it:null}
+return{CFG,ITEMS,item,today,touch,onGrade,onQuiz,calc,buy,merge,bg,W}})();
+</script>
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const f=[.9,1,1.12,1.25,1.4][+(localStorage.getItem("fs")??1)];if(f)document.documentElement.style.setProperty("--fs",f)}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet"></head><body><style>
 /* VOICE everyday learning, warm and calm; louder in kids mode
@@ -454,6 +525,7 @@ function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
   if('pts'in L||'pts'in R)M.pts=Math.max(+L.pts||0,+R.pts||0);
   if('last'in L||'last'in R){const ll=+L.last||0,rl=+R.last||0;if(rl>ll){M.last=rl;M.streak=R.streak||0}else if(rl==ll)M.streak=Math.max(+L.streak||0,+R.streak||0)}
   if('doneDay'in L||'doneDay'in R){const ld=+L.doneDay||0,rd=+R.doneDay||0;if(rd>ld){M.doneDay=rd;M.doneCount=R.doneCount||0}else if(rd==ld)M.doneCount=Math.max(+L.doneCount||0,+R.doneCount||0)}
+  if((L.w||R.w)&&window.QAW)M.w=QAW.merge(L.w,R.w);  // نقاطي: اتحاد الأيام والمشتريات
   for(const k of Object.keys(M))if(M[k]===undefined)delete M[k];
   return M}
 
@@ -742,17 +814,28 @@ $('#resume').onclick=()=>{if(!paused)return;if(typeof paused=='string')$('#audio
 
 // ---------- grading ----------
 function grade(s,a,q){ // q: 2 good, 1 hesitant, 0 forgot
-  const x=A(K(s,a)),t=today();
+  const x=A(K(s,a)),t=today(),wDue=!!(x.b&&x.due<=t),wNear=x.b<=3,wBefore=WAL.on?WAL.bal():0;
   if(q==2)x.b=Math.min(6,x.b+1);else if(q==1)x.b=Math.max(1,x.b);else{x.b=1;x.err++}
   x.due=t+IV[x.b];
-  if(q==2&&!x.mem){x.mem=1;if(S.doneDay!==t){S.doneDay=t;S.doneCount=0}S.doneCount++S.wd=S.wd||{};S.wd[t]=S.doneCount;for(const d in S.wd)if(+d<t-30)delete S.wd[d]}
+  if(q==2&&!x.mem){x.mem=1;if(S.doneDay!==t){S.doneDay=t;S.doneCount=0}S.doneCount++;S.wd=S.wd||{};S.wd[t]=S.doneCount;for(const d in S.wd)if(+d<t-30)delete S.wd[d]}
   S.pts+=[1,5,10][q];
   if(S.last!==t){S.streak=S.last===t-1?S.streak+1:1;S.last=t}
+  if(WAL.on){QAW.onGrade(S,{s,due:wDue,near:wNear,c:(MI[s]||[])[2]});WAL.gain(wBefore)}
   checkBadges();save();stats();
 }
+/* نقاطي (wallet.js): للمسجّلين باسم أو حساب فقط. الرصيد يظهر في مربع «نقطة» بدل النقاط القديمة */
+const WAL={on:!!(window.QAW&&((PROF&&PROF.id)||(window.QA_CLOUD&&QA_CLOUD.hasSession()))),
+  counts:null,cnt(){if(!this.counts){this.counts={};META.forEach(m=>this.counts[m[0]]=m[2])}return this.counts},
+  bal(){return QAW.calc(S,this.cnt()).bal},
+  gain(b){const c=QAW.calc(S,this.cnt()),d=c.bal-b;if(d>0)setTimeout(()=>toast(`+${AR(d)} ${d>10?'نقطة':'نقاط'}`+(c.frozen?' (مجمّدة حتى تواظب)':'')),700)}};
+if(WAL.on&&QAW.touch(S))save();
+/* لون صفحة المصحف الذي اختاره من المتجر */
+(()=>{const it=window.QAW&&QAW.bg(S);if(!it)return;const st=document.createElement('style');
+  st.textContent=`:root:root,:root[data-theme]{--page:light-dark(${it.c[0]},${it.c[1]})}@supports not (color:light-dark(#000,#fff)){:root{--page:${it.c[0]}}:root[data-theme=dark]{--page:${it.c[1]}}}`+(it.tex?`.mushaf .in{background-image:radial-gradient(circle at 20% 10%,rgba(160,120,50,.10),transparent 40%),radial-gradient(circle at 80% 90%,rgba(160,120,50,.12),transparent 45%)}`:'');
+  document.head.appendChild(st)})();
 function stats(){
   const t=today(),v=Object.values(S.ay);
-  $('#sPts').textContent=AR(S.pts);$('#sStreak').textContent=AR(S.last>=t-1?S.streak:0);
+  $('#sPts').textContent=AR(WAL.on?WAL.bal():S.pts);$('#sStreak').textContent=AR(S.last>=t-1?S.streak:0);
   $('#sMem').textContent=AR(v.filter(x=>x.mem).length);$('#sDue').textContent=AR(dueKeys().length);
   $('#statsBox').hidden=!(S.pts||v.length);
 }
@@ -946,8 +1029,8 @@ function renderQ(){
   const q=quiz.qs[quiz.i];
   if(!q){
     const all=quiz.score===quiz.qs.length;S.quiz=S.quiz||{};S.quiz[quiz.s]=Math.max(S.quiz[quiz.s]||0,quiz.score/quiz.qs.length);
-    if(all)S.pts+=20;checkBadges();save();stats();
-    $('#quiz').innerHTML=`<div class="reward" style="padding:6px">${all?STAR:''}<p class="score">${AR(quiz.score)} / ${AR(quiz.qs.length)}</p><p style="margin:4px 0 10px">${all?'فهمت السورة، أحسنت! (+20 نقطة)':'راجع البطاقة ثم حاول مرة أخرى.'}</p><div class="row" style="justify-content:center"><button class="btn pri" id="qAgain">أعد الأسئلة</button><button class="btn" id="qMem">احفظ السورة</button></div></div>`;
+    const wB=WAL.on?WAL.bal():0;if(all)S.pts+=20;if(WAL.on&&all){QAW.onQuiz(S);WAL.gain(wB)}checkBadges();save();stats();
+    $('#quiz').innerHTML=`<div class="reward" style="padding:6px">${all?STAR:''}<p class="score">${AR(quiz.score)} / ${AR(quiz.qs.length)}</p><p style="margin:4px 0 10px">${all?'فهمت السورة، أحسنت!':'راجع البطاقة ثم حاول مرة أخرى.'}</p><div class="row" style="justify-content:center"><button class="btn pri" id="qAgain">أعد الأسئلة</button><button class="btn" id="qMem">احفظ السورة</button></div></div>`;
     $('#qAgain').onclick=startQuiz;$('#qMem').onclick=()=>tab('learn');return;
   }
   const opts=shuffle(q[1].map((o,k)=>({o,k})));quiz.tries=0;
@@ -1114,10 +1197,23 @@ function girl([c,bg,,si,dec,gl]){
   if(dec=="trim")o+=`<path d="M22 52c0-24 13-36 28-36s28 12 28 36" fill="none" stroke="${c=="#f4f4f4"?"#7cc2ec":"#f2c94c"}" stroke-width="2.2"/>`;
   if(dec=="pearl")o+=[[30,66],[36,74],[44,78],[50,79],[56,78],[64,74],[70,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fffbea" stroke="#d8c98f" stroke-width=".5"/>`).join("");
   return o+face(s,50,1,gl)}
+/* صور المتجر (2026-12-14): تُشترى بالنقاط. الرمز bs1…bs4 وgs1…gs4: الشخصية نفسها في مشهد مع إضافة */
+const SCN={
+ night:`<rect width="100" height="100" fill="#1f3354"/><circle cx="79" cy="20" r="9" fill="#f5d76e"/><circle cx="83" cy="17" r="8" fill="#1f3354"/>`+[[18,16],[30,8],[60,10],[90,38],[12,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="#fff6c2"/>`).join(""),
+ arch:`<rect width="100" height="100" fill="#e6f4ea"/><path d="M14 100V44a36 34 0 0 1 72 0V100" fill="#cfe9d8" stroke="#8fcaa5" stroke-width="2"/><path d="M50 6l2 4-2 4-2-4z" fill="#e0b44c"/>`,
+ palm:`<rect width="100" height="100" fill="#fdf1d8"/><circle cx="80" cy="18" r="8" fill="#ffd27a"/>`+[[9,1],[91,-1]].map(([x,s])=>`<g transform="translate(${x} 0) scale(${s} 1)"><path d="M0 100c1-20 3-38 6-52" stroke="#9a6b3a" stroke-width="3.4" fill="none"/>${[-60,-25,10,40,75].map(a=>`<path d="M6 48q${(14*Math.cos(a*Math.PI/180)).toFixed(1)} ${(-10+10*Math.sin(a*Math.PI/180)).toFixed(1)} ${(20*Math.cos(a*Math.PI/180)).toFixed(1)} ${(4+14*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#3f8f4f" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")}</g>`).join("")};
+const ACC={
+ bisht:`<path d="M12 100c2-18 16-27 32-27l-4 27z" fill="#3b2a1e"/><path d="M88 100c-2-18-16-27-32-27l4 27z" fill="#3b2a1e"/><path d="M44 73l-4 27M56 73l4 27" stroke="#e0b44c" stroke-width="2.4"/>`,
+ mushaf:`<g transform="translate(50 91)"><rect x="-14" y="-9" width="28" height="17" rx="2" fill="#0b6b50" stroke="#e0b44c" stroke-width="1.4"/><path d="M0-9v17" stroke="#e0b44c" stroke-width="1"/><circle cx="-7" r="3" fill="none" stroke="#e0b44c" stroke-width="1"/><circle cx="7" r="3" fill="none" stroke="#e0b44c" stroke-width="1"/></g>`,
+ lantern:`<g transform="translate(15 66)"><circle r="12" fill="#ffd970" opacity=".25"/><path d="M0-17v5" stroke="#c9a24a" stroke-width="1.4"/><path d="M-5-12h10l2 4h-14z" fill="#c9a24a"/><path d="M-7-8h14l-2 16h-10z" fill="#ffe28a" stroke="#c9a24a" stroke-width="1.2"/><path d="M-5 8h10v3h-10z" fill="#c9a24a"/><circle r="3" fill="#fffbe0"/></g>`,
+ stars:[[24,88],[76,88],[50,95]].map(([x,y])=>`<path d="M${x} ${y-3}l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#ffd24d"/>`).join("")};
+const SHOP={bs1:["b",["emirati","",0,"none"],"night","bisht"],bs2:["b",["omani","",2,"none"],"arch","mushaf"],bs3:["b",["saudi","",1,"none"],"palm",""],bs4:["b",["syrian","",0,"none"],"night","lantern"],
+ gs1:["g",["#c9a24a","none","",0,"trim"],"night","stars"],gs2:["g",["#2f8f5b","none","",2,"pearl"],"arch","mushaf"],gs3:["g",["#b79ad9","none","",1,"flower"],"palm",""],gs4:["g",["#7cc2ec","none","",3,"star"],"night","lantern"]};
+function shop(code){const s=SHOP[code];if(!s)return null;return SCN[s[2]]+(s[0]=="b"?boy(s[1]):girl(s[1]))+(ACC[s[3]]||"")}
 const LIST={b:BOYS.map((x,i)=>["b"+(i+1),x[1]]),g:GIRLS.map((x,i)=>["g"+(i+1),x[2]])};
 /* صورة رفعها صاحبها من جهازه (2026-12-12): تُصغَّر إلى 160×160 وتُحفظ نصاً (data URL) مع الملف */
 const isPhoto=v=>typeof v=="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
-function inner(code){if(isPhoto(code))return `<image href="${code}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`;const m=/^([bg])(\d+)$/.exec(code||"");if(!m)return null;const d=(m[1]=="b"?BOYS:GIRLS)[m[2]-1];return d?(m[1]=="b"?boy(d):girl(d)):null}
+function inner(code){if(isPhoto(code))return `<image href="${code}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`;if(SHOP[code])return shop(code);const m=/^([bg])(\d+)$/.exec(code||"");if(!m)return null;const d=(m[1]=="b"?BOYS:GIRLS)[m[2]-1];return d?(m[1]=="b"?boy(d):girl(d)):null}
 function svg(code,size){const i=inner(code);return i?`<svg class="avs" viewBox="0 0 100 100" width="${size||"1.6em"}" height="${size||"1.6em"}" aria-hidden="true" style="border-radius:50%;overflow:hidden;vertical-align:middle;flex:none">${i}</svg>`:null}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* يُرجع HTML: رسماً للرمز الجديد، أو الإيموجي القديم كما هو */
