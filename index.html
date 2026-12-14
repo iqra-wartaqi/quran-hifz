@@ -773,7 +773,7 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
     <div class="acts"><button class="btn" type="button" id="whoStart" data-who>سجّل وابدأ الحفظ</button><a class="btn" href="hifz.html#learn" id="startBtn" hidden>ابدأ الحفظ الآن</a><a class="plink" href="account.html#parent">لوليّ الأمر</a></div>
     <p class="hello" id="hello"></p>
   </div>
-  <a class="pic mini" id="heroPic" href="#progress" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
+  <a class="pic mini" id="heroPic" href="#progress" aria-label="نخلتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">نخلتي كاملة</span></a>
   <div class="facts">
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن كاملاً بالرسم العثماني<small>وشرح جزء عمّ، وتتوالى الأجزاء</small></span></div>
@@ -787,7 +787,7 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
     <div class="shead">
       <span class="eyebrow"><b>☀</b>يومك</span>
       <h2>حفظ جديد، ومراجعة قريبة وبعيدة</h2>
-      <p class="lead">خمس دقائق تكفي: آيات جديدة تُنضج ثمار شجرتك، ومراجعة تحفظ ما حفظت من النسيان.</p>
+      <p class="lead">خمس دقائق تكفي: آيات جديدة تُعلي نخلتك، ومراجعة تحفظ ما حفظت من النسيان.</p>
     </div>
     <div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div>
     <p id="streakTxt"></p>
@@ -878,9 +878,9 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
 </div>
 
 <div class="view" data-v="progress" hidden>
-<nav class="pjump band" aria-label="أجزاء تقدّمي"><div class="in"><h1>تقدّمي</h1><div><a class="chip" href="#hifz">شجرتي وخطتي</a><a class="chip" href="#review">المراجعة والمواظبة</a><a class="chip" href="#journal">دفتري</a><a class="chip" href="hifz.html#progress">خريطة حفظي</a></div></div></nav>
+<nav class="pjump band" aria-label="أجزاء تقدّمي"><div class="in"><h1>تقدّمي</h1><div><a class="chip" href="#hifz">نخلتي وخطتي</a><a class="chip" href="#review">المراجعة والمواظبة</a><a class="chip" href="#journal">دفتري</a><a class="chip" href="hifz.html#progress">خريطة حفظي</a></div></div></nav>
 <section class="band vhead" id="hifz"><div class="in">
-  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>شجرتك وخطتك</h2><p class="lead">كل آية تحفظها تُنبت شجرتك، وكل سورة تتقنها من جزء عمّ تُنضج فيها ثمرة.</p></div>
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>نخلتك وخطتك</h2><p class="lead">كل آية تحفظها تُعلي نخلتك، وكل يوم تُتمّ فيه وردك تخضرّ سعفته، وكل سورة تتمّها يتدلّى منها عذق تمر.</p></div>
   <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
   <div class="go"><a class="btn" href="hifz.html#learn">احفظ في المصحف</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
 </div></section>
@@ -1475,44 +1475,73 @@ $$("[data-age]").forEach(b=>b.onclick=()=>setAge(b.dataset.age));
 /* ===== ربط الرئيسية بالمصحف وبالتقدّم المحفوظ على الجهاز ===== */
 let P0=QA.prog(QA.J('qa-profile',null)?.id||'');   // تقدّم من يحفظ الآن على هذا الجهاز
 const SES=QA.session();
-/* مراحل نموّ الشجرة بعدد الآيات المحفوظة */
-const STAGES=[[0,"بذرة"],[1,"نبتة صغيرة"],[20,"شجيرة"],[100,"شجرة"],[300,"شجرة مثمرة"]];
+/* مراحل نموّ النخلة بعدد الآيات المحفوظة */
+const STAGES=[[0,"نواة"],[1,"فسيلة"],[20,"نخلة صغيرة"],[100,"نخلة"],[300,"نخلة باسقة"]];
 const stageOf=m=>STAGES.filter(s=>m>=s[0]).pop();
-/* الشجرة: 37 ثمرة بعدد سور جزء عمّ، تنضج الثمرة حين تُتقن سورتها */
+/* نخلة الحفظ: الجذع بالآيات، سعفة لكل يوم من الأسبوع، عذق لكل سورة مكتملة */
+const PALM={
+ rr:v=>Math.round(v*10)/10,
+ frond(x0,y0,deg,L,droop,G){const r=PALM.rr,a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+  const P1=[x0+c*L*.55,y0+s*L*.55-L*.3*(1-droop*.5)],P2=[x0+c*L,y0+s*L*(1-droop)+droop*L*.75];
+  const col=G?['#2e8b4a','#46a862','#257a3e']:['#c9a560','#b08945','#d8bb7a'];
+  let o=`<path d="M${r(x0)} ${r(y0)}Q${r(P1[0])} ${r(P1[1])} ${r(P2[0])} ${r(P2[1])}" stroke="${G?'#6b8a34':'#9a7a45'}" stroke-width="${G?2:1.6}" fill="none" stroke-linecap="round"/>`;
+  const N=Math.max(8,Math.round(L/3.3));
+  for(let k=1;k<=N;k++){const t=.1+.88*k/N,u=1-t,px=u*u*x0+2*u*t*P1[0]+t*t*P2[0],py=u*u*y0+2*u*t*P1[1]+t*t*P2[1];
+   let tx=2*u*(P1[0]-x0)+2*t*(P2[0]-P1[0]),ty=2*u*(P1[1]-y0)+2*t*(P2[1]-P1[1]);const m=Math.hypot(tx,ty)||1;tx/=m;ty/=m;
+   const ll=L*.27*(1-.55*t)*(G?1:.85)*(t<.2?.7+t*1.5:1);
+   for(const sd of [1,-1]){let dx=tx*.55-sd*ty*.84,dy=ty*.55+sd*tx*.84+(G?.45:.95);const mm=Math.hypot(dx,dy);dx/=mm;dy/=mm;
+    o+=`<path d="M${r(px)} ${r(py)}Q${r(px+dx*ll*.5)} ${r(py+dy*ll*.5-ll*.12)} ${r(px+dx*ll)} ${r(py+dy*ll)}" stroke="${col[(k+(sd>0?0:1))%3]}" stroke-width="${G?1.7:1.3}" fill="none" stroke-linecap="round"/>`}}
+  return o},
+ spear(x,y,deg,L){const r=PALM.rr,a=deg*Math.PI/180;return `<path d="M${r(x)} ${r(y)}L${r(x+Math.cos(a)*L)} ${r(y+Math.sin(a)*L)}" stroke="#9fcf7f" stroke-width="2.4" stroke-linecap="round"/><path d="M${r(x)} ${r(y)}L${r(x+Math.cos(a)*L*.8)} ${r(y+Math.sin(a)*L*.8)}" stroke="#c4e4a8" stroke-width="1" stroke-linecap="round"/>`},
+ bunch(tx,ty,k,sc){const r=PALM.rr,side=k%2?1:-1,lv=Math.floor(k/2),ex=tx+side*(11+lv*5)*sc,ey=ty+(14+lv*6)*sc;
+  let o=`<path d="M${r(tx+side*2)} ${r(ty+2)}Q${r(tx+side*12*sc)} ${r(ty+2)} ${r(ex)} ${r(ey)}" stroke="#d6922e" stroke-width="${r(1.8*sc)}" fill="none" stroke-linecap="round"/>`;
+  [2,3,3,3,2,2,1].forEach((n,ri)=>{for(let j=0;j<n;j++)o+=`<ellipse cx="${r(ex+(j-(n-1)/2)*3.7*sc+side*ri*.5*sc)}" cy="${r(ey+2.5*sc+ri*4.2*sc)}" rx="${r(1.9*sc)}" ry="${r(2.7*sc)}" fill="${["#b4541b","#cf7a24","#9a4313"][(j+ri)%3]}"/>`});
+  return o},
+ /* o: {mem: الآيات المحفوظة, d: [7] لكل يوم من الأحد 1 أتمّ، 0 فاته، null لم يأتِ, n: عدد السور المكتملة} */
+ svg(o){const mem=o.mem,f=Math.min(1,Math.sqrt(mem/300)),sc=.55+.45*f,H=4+132*Math.min(1,Math.pow(Math.max(0,mem-1)/400,.4)),base=236,lean=Math.min(6,mem*.25);
+  const tx=120+lean,ty=base-H,L=64*sc,wb=Math.min(9*sc+3,5+H*.09),wt=Math.min(5.5*sc+1.5,3.5+H*.05),young=mem<8;
+  let g="";
+  g+=`<ellipse cx="120" cy="${base+6}" rx="78" ry="12" fill="color-mix(in srgb,#e3cc93 70%,var(--bg))"/><ellipse cx="120" cy="${base+4}" rx="40" ry="6" fill="color-mix(in srgb,#d2b677 70%,var(--bg))"/>`;
+  if(mem>0){g+=`<path d="M${120-wb-3} ${base+2}Q${120-wb} ${base-H*.5} ${tx-wt} ${ty+2}L${tx+wt} ${ty+2}Q${120+wb} ${base-H*.5} ${120+wb+3} ${base+2}Z" fill="#8a6337"/><path d="M${120-wb*.2} ${base}Q${120-wb*.1} ${base-H*.5} ${tx-wt*.1} ${ty+3}L${tx+wt*.45} ${ty+3}Q${120+wb*.5} ${base-H*.5} ${120+wb*.6} ${base}Z" fill="#a57c4c" opacity=".7"/>`;
+   const n=Math.max(2,Math.round(H/6.5));for(let i=0;i<n;i++){const q=(i+.5)/n,y=base-4-q*(H-8),cx=120+lean*q*q,w=(wb+(wt-wb)*q)*.95;g+=`<path d="M${PALM.rr(cx-w)} ${PALM.rr(y)}l${PALM.rr(w)} 3.4l${PALM.rr(w)} -3.4" stroke="#3e2712" stroke-width="1" fill="none" opacity=".6"/>`}}
+  else{g+=`<ellipse cx="120" cy="${base}" rx="6" ry="4" fill="#7a5530"/>`}
+  const AN=[-178,-2,-150,-30,-125,-55,-92],dry=[],green=[],fut=[];
+  for(let i=0;i<7;i++){const v=o.d[i];(v===1?green:v===0?dry:fut).push(i)}
+  if(mem>0){dry.forEach(i=>g+=PALM.frond(tx,ty,AN[i],L*.95,1,0));
+   for(let k=0;k<Math.min(o.n,8);k++)g+=PALM.bunch(tx,ty+3,k,sc);
+   green.forEach(i=>g+=PALM.frond(tx,ty,young?(AN[i]*.6-36):AN[i],L*1.05,i==6?.12:(young?.3:.62),1));}
+  fut.forEach((i,j)=>g+=PALM.spear(tx,ty,-90+(j-(fut.length-1)/2)*8,L*(.3-j*.02)));
+  if(!fut.length)g+=PALM.spear(tx,ty,-90,L*.3);
+  return {g,top:Math.max(0,Math.floor(ty-L*1.15-8))}},
+ /* أيام هذا الأسبوع لملف: الورد مكتمل إن بلغت الآيات الجديدة هدف اليوم، أو كان يوم راحة في الخطة،
+    أو قرأ فيه قبل أن يُسجَّل عدد آيات اليوم */
+ week(P){const t=QA.today(),dow=new Date().getDay(),S=P.S||{},wd=S.wd||{},goal=Math.max(1,P.goal||5),pid=(QA.J('qa-profile',null)||{}).id||'';
+  let act={};try{act=JSON.parse(localStorage.getItem('qa-days'+(pid?':'+pid:'')))||{}}catch(e){}
+  if(P.streak)for(let d=P.last-P.streak+1;d<=P.last;d++)act[d]=1;
+  let rest=[0,0,0,0,0,0,0];try{const h=QA.planOf(pid).days.h;if(S.plan&&h)rest=h.map(x=>x?0:1)}catch(e){}
+  return [0,1,2,3,4,5,6].map(i=>{const d=t-dow+i;if(d>t)return null;
+   if((wd[d]||0)>=goal)return 1;if(d==t)return null;if(rest[i])return 1;if(!(d in wd)&&act[d])return 1;return 0})}
+};
 function drawTree(P){
-  const juz=P.surahs.filter(s=>s.n>=78),W=QA.who();let st,ex=false;
-  /* عنوان الشجرة: باسم صاحبها ومرحلة نموّها */
+  const W=QA.who(),sv=$("#treeSvg");let ex=false,o;
+  /* عنوان النخلة: باسم صاحبها ومرحلة نموّها */
   const H=$("#treeH");
   if(W||P.any){const sg=stageOf(P.mem),nx=STAGES[STAGES.indexOf(sg)+1];
-    H.innerHTML=`<b>${W?`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span>شجرة ${QA.esc(W.name)}`:"شجرتك"}</b><small>${sg[1]}${!P.mem?" · تنبت حين تحفظ أول آية":nx?` · تكبر حين تحفظ ${QA.count(nx[0]-P.mem,["آية واحدة","آيتين","آيات","آية"])} أخرى`:" · ما شاء الله"}</small>`;H.hidden=false}
+    H.innerHTML=`<b>${W?`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span>نخلة ${QA.esc(W.name)}`:"نخلتك"}</b><small>${sg[1]}${!P.mem?" · تنبت حين تحفظ أول آية":nx?` · تعلو حين تحفظ ${QA.count(nx[0]-P.mem,["آية واحدة","آيتين","آيات","آية"])} أخرى`:" · ما شاء الله"}</small>`;H.hidden=false}
   else H.hidden=true;
-  /* صاحب اسم لم يحفظ بعد: بذرة تنتظر أول آية */
-  if(W&&!P.mem&&!P.any){drawSeed(W);return}
-  if(P.any)st=juz.map(s=>s.m===s.c?"r":s.m>0?"g":"u");
-  else{ex=true;st=juz.map((_,i)=>i<9?"r":i<12?"g":"u")}   // زائر جديد: مثال توضيحي
-  const nR=st.filter(x=>x=="r").length,nG=st.filter(x=>x=="g").length,nU=st.length-nR-nG;
-  let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;const sv=$("#treeSvg");
-  const k=ex?1:Math.min(1,.5+.5*Math.sqrt(P.mem/600));
-  let g=`<ellipse cx="260" cy="420" rx="230" ry="26" fill="color-mix(in srgb,var(--p) 25%,var(--bg))"/><g transform="translate(260 420) scale(${k.toFixed(3)}) translate(-260 -420)"><path d="M246 420c4-60 2-110-18-150l22-6c10 30 14 60 14 80 6-30 20-60 44-84l16 12c-30 30-42 80-40 148z" fill="#8a5a33"/><path d="M256 420c2-50 4-90 8-110" stroke="#6d4425" stroke-width="5" fill="none"/>`;
-  const blobs=[[260,190,170,130],[150,230,95,80],[370,230,95,80],[260,110,115,85]];
-  g+=blobs.map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="var(--p)"/>`).join("")+blobs.map(([x,y,rx,ry])=>`<ellipse cx="${x-rx*.25}" cy="${y-ry*.3}" rx="${rx*.55}" ry="${ry*.45}" fill="#fff" opacity=".10"/>`).join("");
-  const pts=[];let tries=0;while(pts.length<37&&tries<5000){tries++;const x=95+R()*330,y=50+R()*270;const inB=blobs.some(([bx,by,rx,ry])=>((x-bx)/(rx-14))**2+((y-by)/(ry-14))**2<1);if(inB&&pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>36))pts.push([x,y])}
-  pts.sort((a,b)=>b[1]-a[1]);
-  // الثمار الناضجة أولاً في أسفل الشجرة، ثم ما يُحفظ الآن، ثم ما لم يبدأ
-  const order=[...st.keys()].sort((a,b)=>"rgu".indexOf(st[a])-"rgu".indexOf(st[b]));
-  g+=pts.map(([x,y],i)=>{const k=order[i];if(k==null)return"";const S=st[k],sr=juz[k];const f=S=="r"?"var(--p2)":S=="g"?"var(--acc)":"color-mix(in srgb,var(--p) 30%,var(--bg))";const r=S=="u"?11:15;
-    return `<a href="hifz.html?s=${sr.n}#learn"><title>${QA.esc(sr.name)}${ex?"":`: ${QA.num(sr.m)} من ${QA.num(sr.c)} آية`}</title><path d="M${x} ${y-r}q4-8 10-8" stroke="#3d6b2c" stroke-width="2.5" fill="none"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${S=="u"?'stroke="color-mix(in srgb,var(--p) 60%,var(--bg))" stroke-width="1.5"':''}/>${S!="u"?`<circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.28}" fill="#fff" opacity=".55"/>`:""}</a>`}).join("");
-  sv.innerHTML=g+"</g>";
-  const top=Math.max(0,Math.round(420-405*k-10));sv.setAttribute("viewBox",`0 ${top} 520 ${450-top}`);
-  sv.setAttribute("aria-label",(ex?"مثال لشجرة الحفظ: ":"شجرة حفظك: ")+QA.num(nR)+" ثمرة ناضجة من 37");
-  $("#treeKey").innerHTML=`<span><i style="background:var(--p2)"></i>${ex?"حُفظت":"حفظتها"}: ${QA.num(nR)}</span><span><i style="background:var(--acc)"></i>${ex?"تُحفظ الآن":"أحفظها الآن"}: ${QA.num(nG)}</span><span><i style="background:color-mix(in srgb,var(--p) 30%,var(--bg))"></i>لم تبدأ: ${QA.num(nU)}</span>`+(ex?`<span style="flex-basis:100%;text-align:center">مثال توضيحي. <button class="lnk" data-who>ابدأ باسمك</button> فتصير لك شجرة تنمو مع كل آية تحفظها</span>`:"");
+  if(P.any||W)o={mem:P.mem,d:PALM.week(P),n:P.full.length};
+  else{ex=true;o={mem:160,d:[1,1,0,1,1,null,null],n:3}}   // زائر جديد: مثال توضيحي
+  const {g,top}=PALM.svg(o);sv.innerHTML=g;sv.setAttribute("viewBox",`0 ${top} 240 ${262-top}`);
+  const nG=o.d.filter(x=>x===1).length,nD=o.d.filter(x=>x===0).length,cur=P.started&&P.started.slice().sort((a,b)=>b.m/b.c-a.m/a.c)[0];
+  sv.setAttribute("aria-label",(ex?"مثال لنخلة الحفظ: ":"نخلة حفظك: ")+QA.count(o.mem,["آية واحدة","آيتان","آيات","آية"])+"، و"+QA.num(nG)+" سعفة خضراء هذا الأسبوع، و"+QA.num(o.n)+" عذق");
+  const full=ex?["الفاتحة","الناس","الفلق"]:P.full.map(s=>s.name);
+  $("#treeKey").innerHTML=`<span><i style="background:#2e8b4a"></i>سعفة خضراء: يوم أتممت وردك (${QA.num(nG)})</span><span><i style="background:#c9a560"></i>سعفة يابسة: يوم فاتك (${QA.num(nD)})</span><span><i style="background:#b4541b"></i>عذق تمر: سورة أتممتها (${QA.num(o.n)})</span>`
+   +(o.n&&o.n<=6?`<span style="flex-basis:100%;text-align:center">${full.map(QA.esc).join(" · ")}</span>`:"")
+   +(ex?`<span style="flex-basis:100%;text-align:center">مثال توضيحي. <button class="lnk" data-who>ابدأ باسمك</button> فتصير لك نخلة تعلو مع كل آية تحفظها</span>`
+     :!P.mem?`<span style="flex-basis:100%;text-align:center">احفظ أول آية فتنبت نخلتك، وتخضرّ سعفة كل يوم تُتمّ فيه وردك، ويتدلّى عذق لكل سورة تتمّها.</span><a class="btn" href="hifz.html?s=${(P.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||{n:114}).n}#learn">احفظ أول آية</a>`
+     :cur?`<span style="flex-basis:100%;text-align:center"><a class="lnk" href="hifz.html?s=${cur.n}#learn">أكمل سورة ${QA.esc(cur.name)}</a>: بقي ${QA.count(cur.c-cur.m,["آية واحدة","آيتان","آيات","آية"])} ليتدلّى عذقها</span>`:"");
 }
-function drawSeed(W){
-  $("#treeSvg").setAttribute("viewBox","0 180 520 270");
-  $("#treeSvg").innerHTML=`<ellipse cx="260" cy="420" rx="230" ry="26" fill="color-mix(in srgb,var(--p) 25%,var(--bg))"/><ellipse cx="260" cy="408" rx="60" ry="16" fill="#8a5a33" opacity=".8"/><path d="M260 404c0-30 2-50 6-66" stroke="#3d6b2c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M264 352c-30-4-48-20-50-44 26 0 46 16 50 44z" fill="var(--p)"/><path d="M266 340c10-26 34-38 58-34-4 26-28 38-58 34z" fill="var(--p2)"/>${QAV.inner(W.av)?`<clipPath id="avClip"><circle cx="260" cy="246" r="30"/></clipPath><g clip-path="url(#avClip)"><svg x="230" y="216" width="60" height="60" viewBox="0 0 100 100">${QAV.inner(W.av)}</svg></g>`:`<text x="260" y="262" text-anchor="middle" font-size="52">${QA.esc(W.av)}</text>`}`;
-  $("#treeSvg").setAttribute("aria-label",`بذرة ${W.name}: تنبت حين تحفظ أول آية`);
-  $("#treeKey").innerHTML=`<span style="flex-basis:100%;text-align:center">احفظ أول آية فتنبت شجرتك، وتنضج فيها ثمرة لكل سورة تتقنها من جزء عمّ.</span><a class="btn" href="hifz.html?s=${(P0.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||{n:114}).n}#learn">احفظ أول آية</a>`;
-}
+function drawSeed(){drawTree(P0)}
 /* ===== التسجيل باسمك (بلا بريد): الاسم والجنس، ثم العمر والبلد، ثم ما تحفظه، ثم صورتك، ثم خطة مقترحة =====
    يُحفظ على هذا الجهاز فوراً، ويُنقل إلى حساب بالبريد لاحقاً بالدمج. */
 const WD=$("#whoDlg");
@@ -1534,7 +1563,7 @@ function whoList(){
   /* لا أسماء على هذا الجهاز ولا حساب: تسجيل جديد أو دخول بالبريد */
   if(!tiles.length)return `<div class="whi"><span class="av">🔑</span><h2>أهلاً بك في اقرأ وارتقِ</h2><p>أول مرة هنا؟ سجّل. ولك حساب؟ ادخل.</p></div>
   <div class="wbig"><button class="btn" type="button" data-step="reg">تسجيل جديد</button><button class="btn o" type="button" data-step="login">دخول</button></div>`;
-  return `<h2>${W?"تبديل الاسم أو الخروج":"من سيحفظ اليوم؟"}</h2><p class="wsub">${W?"اختر اسمك، فتظهر شجرتك ويُحفظ تقدّمك باسمك.":"اضغط اسمك، ثم اكتب رمزك السري."}</p>
+  return `<h2>${W?"تبديل الاسم أو الخروج":"من سيحفظ اليوم؟"}</h2><p class="wsub">${W?"اختر اسمك، فتظهر نخلتك ويُحفظ تقدّمك باسمك.":"اضغط اسمك، ثم اكتب رمزك السري."}</p>
   <div class="wtiles">${tiles.map(x=>{if(x.uname)return `<button class="wt" data-upick="${QA.esc(x.uname)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${QA.esc(x.note)}</small></button>`;const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${x.local&&QAPIN.has(x.pid)?"🔒 ":""}${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
   <button class="wt add" data-step="name"><span class="av">＋</span><b>تسجيل جديد</b><small>لك أو لأخ أو أخت</small></button></div>
   ${W?`<div class="wacts">${W.acct?`<button class="btn o" type="button" data-chav>غيّر صورتي</button>`:""}${W.local?`<button class="btn o" type="button" data-chav>غيّر صورتي</button><button class="btn o" type="button" data-pinset>${QAPIN.has(W.pid)?"غيّر رمزي":"اختر رمزاً سرياً"}</button>`:""}<button class="btn o" type="button" data-logout>خروج${W.acct?" من الحساب":` (${QA.esc(W.name)})`}</button></div>`:""}
@@ -1565,7 +1594,7 @@ function stAbout(){const ages=[5,6,7,8,9,10,11,12,13,14,15,16,17,18];return `${d
   <label class="wlab">من أي بلد؟<select id="wCountry"><option value="">اختر البلد</option>${COUNTRIES.map(c=>`<option ${R.country==c?"selected":""}>${c}</option>`).join("")}</select></label>
   <p class="werr" id="wErr" role="alert"></p>
   <div class="wacts"><button class="btn" type="submit">التالي</button><button class="btn o" type="button" data-step="name">رجوع</button></div></form>`}
-function stPrior(){const p=R.prior||{k:"none"};return `${R.priorFor!=null?"":dots(3)}<h2>${G("ماذا تحفظ من القرآن؟","ماذا تحفظين من القرآن؟")}</h2><p class="wsub">نضعه في شجرتك ومراجعتك، ونبدأ الحفظ الجديد بعده.</p>
+function stPrior(){const p=R.prior||{k:"none"};return `${R.priorFor!=null?"":dots(3)}<h2>${G("ماذا تحفظ من القرآن؟","ماذا تحفظين من القرآن؟")}</h2><p class="wsub">نضعه في نخلتك ومراجعتك، ونبدأ الحفظ الجديد بعده.</p>
   <form id="wF"><div class="wopts">${[["none","لم أبدأ بعد"],["surahs","سوراً متفرقة"],["juz","عدداً من الأجزاء"],["all","القرآن كاملاً، ما شاء الله"]].map(([k,n])=>`<button type="button" data-pk="${k}" aria-pressed="${p.k==k}">${n}</button>`).join("")}</div>
   <div id="wPx"></div><p class="werr" id="wErr" role="alert"></p>
   <div class="wacts"><button class="btn" type="submit">${R.priorFor!=null?"احفظ":"التالي"}</button>${R.priorFor!=null?"":`<button class="btn o" type="button" data-step="about">رجوع</button>`}</div></form>`}
@@ -1935,7 +1964,7 @@ function homeRefresh(){
   /* الشجرة المصغّرة في الرئيسية */
   $("#miniTree").innerHTML=$("#treeSvg").outerHTML.replace('id="treeSvg"','');$("#miniH").innerHTML=$("#treeH").hidden?"":$("#treeH").innerHTML;
   $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
-  document.body.classList.toggle("known",!!W);{const ml=$("#heroPic .mlink");if(ml)ml.textContent=W?"شجرتي كاملة":"هكذا تنمو شجرتك"}
+  document.body.classList.toggle("known",!!W);{const ml=$("#heroPic .mlink");if(ml)ml.textContent=W?"نخلتي كاملة":"هكذا تنمو نخلتك"}
   drawSetup(W);
   const h=$("#hello");h.className="hello";h.hidden=!W;
   if(W)h.innerHTML=`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}`;
@@ -2078,7 +2107,7 @@ if(/^#(ulogin|act=.+)$/.test(location.hash)&&window.QA_CLOUD&&QA_CLOUD.on){const
 
 /* «أكمل حسابك» (الدفعة 3، المرحلة 4): التسجيل 4 شاشات، والباقي هنا اختياري حتى يكتمل */
 function setupTodo(W){if(!W||!W.local)return[];const P=QA.prog(W.pid),S=P.S||{},out=[];
-  if(!(S.prof&&S.prof.prior)&&!P.mem)out.push({k:"prior",t:G2(W,"ماذا تحفظ من القرآن؟","ماذا تحفظين من القرآن؟"),s:"نضعه في شجرتك ومراجعتك"});
+  if(!(S.prof&&S.prof.prior)&&!P.mem)out.push({k:"prior",t:G2(W,"ماذا تحفظ من القرآن؟","ماذا تحفظين من القرآن؟"),s:"نضعه في نخلتك ومراجعتك"});
   if(!QAPIN.hasSec(W.pid)||!QAPIN.hasRc(W.pid))out.push({k:"sec",t:G2(W,"احمِ اسمك إن نسيت رمزك","احمي اسمكِ إن نسيتِ رمزكِ"),s:G2(W,"سؤال أمان ورمز استرداد تحفظه مع وليّ أمرك","سؤال أمان ورمز استرداد تحفظينه مع وليّ أمركِ")});
   if(window.QA_CLOUD&&QA_CLOUD.on)out.push({k:"act",t:"الدخول من أي جهاز",s:"اسم مستخدم ورمز من 6 أرقام، ولا يضيع شيء مما حفظت"});
   return out}
