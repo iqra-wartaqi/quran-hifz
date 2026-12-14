@@ -759,31 +759,55 @@ const A=k=>S.ay[k]||(S.ay[k]={b:0,due:0,err:0,mem:0});
 // ---------- text helpers ----------
 const words=t=>t.split(/\s+/).filter(Boolean);
 function norm(t){
-  t=t.replace(/ٱ/g,'ا').replace(/ٰ/g,'ا').normalize('NFKD').replace(/[ً-ٟۖ-ۭـࣰ-ࣲ]/g,'');
-  return t.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^ء-ي\s]/g,'').trim();
+  t=t.replace(/[ؤئ]/g,'ء').replace(/[يوى]([ً-ْ]*)[ٕٔ]/g,'ء$1').replace(/(?<!ء[ً-ٟ]*)ا[ْ۟]/g,'').replace(/ٱ/g,'ا').replace(/[ىو]ٰ(?=[ً-ٟۖ-ۭ]*[ء-ي])/g,'ا').replace(/ىٰ/g,'ى').replace(/ٰ/g,'ا').normalize('NFKD').replace(/[ً-ٟۖ-ۭـࣰ-ࣲ]/g,'');
+  return t.replace(/[أإآٲٳ]/g,'ا').replace(/[ىیۍې]/g,'ي').replace(/ة/g,'ه').replace(/[ؤئء]/g,'').replace(/ک/g,'ك').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
 }
-const key=t=>norm(t).replace(/[اوي\s]/g,'');
-function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]}
-const sim=(a,b)=>{a=key(a);b=key(b);if(!a&&!b)return 1;return 1-lev(a,b)/Math.max(a.length,b.length)};
+/* هيكل الكلمة: الحرف المكرّر حرف واحد (الليل = اليل، وما فيه شدّة) */
+const KC=new Map();
+const key=t=>{let k=KC.get(t);if(k==null){k=norm(t).replace(/\s/g,'').replace(/(.)\1+/g,'$1').replace(/وا$/,'و').replace(/[اي]$/,'ى');KC.set(t,k)}return k};
+/* كلفة الفروق: حروف المدّ (ا و ي) يختلف رسمها بين المصحف والإملاء فكلفتها ربع خطأ،
+   والحروف التي يخلط بينها التعرّف الصوتي كثيراً نصف خطأ تقريباً، وغير ذلك خطأ كامل */
+const NEAR={};['سصث','زذظ','ضدظ','تط','كق','هح','غخ'].forEach(g=>{for(const a of g)for(const b of g)if(a!==b)NEAR[a+b]=.4});NEAR['عا']=NEAR['اع']=.55;
+'اويى'.split('').forEach(a=>'اويى'.split('').forEach(b=>{if(a!==b)NEAR[a+b]=.25}));
+/* في الكلمات القصيرة (حرفان غير المدّ أو أقل) كل حرف يفرّق بين كلمتين (ما/وما، لا/إلا، يوم/ما)، فلا تسامح إلا في الألف الوسطى والحروف المتقاربة */
+function lev(a,b,st){const D=(c,k)=>c==='ا'?(st&&k===0?1:.25):c==='و'||c==='ي'||c==='ى'?(st?1:.25):c==='ع'||c==='ه'?.6:1,S=(x,y)=>x===y?0:st&&(x+y).replace(/[ويى]/g,'').length<2?1:NEAR[x+y]||1;
+  const m=a.length,n=b.length;let p=[0];for(let j=1;j<=n;j++)p[j]=p[j-1]+D(b[j-1],j-1);
+  for(let i=1;i<=m;i++){const x=a[i-1],dx=D(x,i-1),c=[p[0]+dx];for(let j=1;j<=n;j++){const y=b[j-1];
+    c[j]=Math.min(p[j]+dx,c[j-1]+D(y,j-1),p[j-1]+S(x,y))}p=c}return p[n]}
+const cons=k=>k.replace(/[اويى]/g,'').length;
+const SC=new Map();
+function simK(x,y){if(x===y)return 1;const cx=cons(x),cy=cons(y),L=Math.max(cx,cy);
+  if(L>2&&Math.abs(cx-cy)*.6>.3*L)return 0;
+  const ck=x+'|'+y;let r=SC.get(ck);if(r!=null)return r;
+  const c=lev(x,y,L<=2);r=L<=2?(c<=.5?1:0):1-c/L;
+  if(SC.size>200000)SC.clear();SC.set(ck,r);return r}
+const sim=(a,b)=>simK(key(a),key(b));
+/* كلمتان في المصحف كتبهما التعرّف كلمة واحدة: لا تُقبل إلا مطابقة شبه تامة */
+const raw=t=>norm(t).replace(/\s/g,'');
+function merged(x,y,ka,kb,ks){if(y.length<x.length-1||y.length>x.length+1||simK(ka,ks)>=.7||simK(kb,ks)>=.7)return false;return lev0(x,y)<=1}
+function lev0(a,b){const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]}
 function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296}
 
-// align target words to spoken words, return array of booleans
+/* محاذاة كلمات الآيات بما سُمع (برمجة ديناميكية). للمقاطع الطويلة نحصر البحث في شريط حول القطر */
 function align(T,Sp){
-  const n=T.length,m=Sp.length,G=-1;
-  const D=Array.from({length:n+1},()=>new Array(m+1).fill(-1e9)),P=Array.from({length:n+1},()=>new Array(m+1));
-  D[0][0]=0;
-  for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
-    const v=D[i][j];if(v<-1e8)continue;
-    const up=(a,b,s,t)=>{if(a<=n&&b<=m&&v+s>D[a][b]){D[a][b]=v+s;P[a][b]=[i,j,t]}};
-    if(i<n&&j<m){const s=sim(T[i],Sp[j]);up(i+1,j+1,s>=.7?2:-1.2,s>=.7?1:2)}
-    if(i<n&&j+1<m){const s=sim(T[i],Sp[j]+Sp[j+1]);if(s>=.75)up(i+1,j+2,2,1)}
-    if(i<n)up(i+1,j,G,0);
-    if(j<m)up(i,j+1,-.3,-1);
-  }
-  let bj=0;for(let j=0;j<=m;j++)if(D[n][j]>D[n][bj])bj=j;
-  // trailing words never heard stay unmarked when partial
-  const ok=new Array(n).fill(false),said=new Array(n).fill('');let i=n,j=m;
-  while(i>0||j>0){const p=P[i][j];if(!p)break;if(p[2]===1)ok[i-1]=true;else if(p[2]===2)said[i-1]=Sp[j-1];[i,j]=p}
+  const n=T.length,m=Sp.length,W=m+1,NEG=-1e9;
+  const D=new Float64Array((n+1)*W).fill(NEG),P=new Int32Array((n+1)*W).fill(-1),Ty=new Int8Array((n+1)*W);
+  const rT=T.map(raw),rS=Sp.map(raw),kT=T.map(key),kS=Sp.map(key),kS2=Sp.map((w,j)=>j+1<m?key(w+Sp[j+1]):''),kS3=Sp.map((w,j)=>j+2<m?key(w+Sp[j+1]+Sp[j+2]):'');
+  const B=n*m>30000?Math.max(60,Math.abs(m-n)+40):1e9;
+  D[0]=0;
+  for(let i=0;i<=n;i++){const lo=Math.max(0,i-B),hi=Math.min(m,i+B);
+   for(let j=lo;j<=hi;j++){
+    const at=i*W+j,v=D[at];if(v<-1e8)continue;
+    const up=(a,b,s,t)=>{const q=a*W+b;if(v+s>D[q]){D[q]=v+s;P[q]=at;Ty[q]=t}};
+    if(i<n&&j<m){const s=simK(kT[i],kS[j]);if(s>=.7)up(i+1,j+1,2,1);else{up(i+1,j+1,-1.2,2);
+      if(j+1<m&&simK(kT[i],kS2[j])>=.75)up(i+1,j+2,2,1);
+      if(j+2<m&&simK(kT[i],kS3[j])>=.92)up(i+1,j+3,2,1);
+      if(i+1<n&&merged(rT[i]+rT[i+1],rS[j],kT[i],kT[i+1],kS[j]))up(i+2,j+1,4,3)}}
+    if(i<n)up(i+1,j,-1,0);
+    if(j<m)up(i,j+1,-.3,4);
+  }}
+  const ok=new Array(n).fill(false),said=new Array(n).fill('');let q=n*W+m;
+  while(q>0&&P[q]>=0){const i=Math.floor(q/W),j=q%W,t=Ty[q];if(t===1)ok[i-1]=true;else if(t===3){ok[i-1]=ok[i-2]=true}else if(t===2)said[i-1]=Sp[j-1];q=P[q]}
   return {ok,said};
 }
 
@@ -949,6 +973,10 @@ function renderTest(){
 }
 // voice
 let dict=null,rec=null,listening=false,heard='',partial='';
+/* التعرّف في المتصفح يتوقف وحده بعد سكتة (وفي أندرويد وآيفون بعد كل جملة تقريباً)، فنعيد تشغيله ما دام القارئ لم يضغط «توقف».
+   ما سُمع في الجلسات السابقة يُحفظ في vDone، ونصّ الجلسة الحالية يُبنى من كل نتائجها في كل مرة،
+   وفي أندرويد تأتي النتيجة الجديدة أحياناً حاملةً ما قبلها، فنأخذ الأطول ولا نكرّر. */
+let vDone='',vWant=false,vRestarts=0;
 if(window.claude&&claude.use)claude.use('dictation').then(d=>{if(!d)return;dict=d;
   d.onPartial(({text})=>{partial=text;if($('#live'))liveUpdate()});
   d.onFinal(({text})=>{heard+=' '+text;partial='';if($('#live'))liveUpdate()});
@@ -958,7 +986,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function voiceAvailable(){return !!(dict||SR)}
 function vFlat(){const T=[],M=[];tState.list.forEach((c,k)=>c.w.forEach((w,i)=>{T.push(w);M.push(k)}));return {T,M}}
 function renderVoice(){
-  heard='';partial='';tState.peekAy=new Set();
+  stopVoice();heard=vDone='';partial='';tState.peekAy=new Set();
   const L=tState.list,many=L.length>1;let g=0;
   $('#tBody').innerHTML=`<div class="qt" id="vt">${L.map(c=>c.w.map(w=>`<span class="w hid" data-g="${g++}">${esc(w)}</span>`).join(' ')+` <span class="num">﴿${AR(c.a)}﴾</span>`).join(' ')}</div><div class="live" id="live">ما تقرؤه سيظهر هنا…</div>`;
   $('#tSide').innerHTML=`<div class="box"><p class="muted" style="margin:0">${many?`الآيات ${AR(L[0].a)} إلى ${AR(L[L.length-1].a)}`:`الآية ${AR(L[0].a)}`} من سورة ${esc(nameOf(L[0].s))}</p><h3 style="margin-top:8px">${many?'اقرأ المقطع كله من حفظك':'اقرأ الآية من حفظك'}</h3>
@@ -969,14 +997,16 @@ function renderVoice(){
   $('#mic').onclick=toggleVoice;$('#vDone').onclick=()=>scoreVoice();
   $('#peek').onclick=()=>{const h=document.querySelector('#vt .w.hid');if(h){h.classList.remove('hid');h.classList.add('hint');tState.peekAy.add(vFlat().M[+h.dataset.g])}};
 }
-let luPending=false;
+let luPending=false,luLast=0;
 function liveUpdate(){
-  if(luPending)return;luPending=true;
-  requestAnimationFrame(()=>{luPending=false;if(!$('#live'))return;
+  if(luPending||!$('#live'))return;luPending=true;
+  /* المطابقة كلها تُعاد مع كل كلمة؛ نؤجلها قليلاً كي لا تُثقل الهواتف في المقاطع الطويلة */
+  const run=()=>requestAnimationFrame(()=>{luPending=false;luLast=Date.now();if(!$('#live'))return;
     const txt=(heard+' '+partial).trim();$('#live').textContent=txt||'…';
     const {T}=vFlat(),r=align(T,words(norm(txt)));
     $$('#vt .w').forEach((el,i)=>{if(r.ok[i]){el.classList.remove('hid','hint');el.classList.add('ok')}});
   });
+  const wait=250-(Date.now()-luLast);if(wait>0)setTimeout(run,wait);else run();
 }
 function scoreVoice(){
   stopVoice();setMic(false);
@@ -995,6 +1025,28 @@ function scoreVoice(){
   $('#vRetry').onclick=()=>renderTest();
 }
 function setMic(on){listening=on;const m=$('#mic');if(m)m.textContent=on?'■ توقف':'🎙 ابدأ القراءة';const d=$('#vDone');if(d)d.disabled=!(on||heard)}
+function vWords(t){return words(norm(t))}
+function vStrip(prev,t){/* إن بدأ t بنصّ prev كاملاً (تكرار أندرويد) نُبقي الزيادة فقط */const a=vWords(prev),b=vWords(t);if(a.length&&b.length>=a.length&&a.every((w,i)=>w===b[i]))return b.slice(a.length).join(' ');return t}
+function srSession(){
+  const r=new SR();r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+  let fin='';
+  r.onresult=e=>{if(r!==rec)return;vRestarts=0;
+    const f=[];let p='';
+    for(let i=0;i<e.results.length;i++){const x=e.results[i],t=(x[0]&&x[0].transcript||'').trim();if(!t)continue;
+      if(x.isFinal){const last=f[f.length-1];if(last&&vStrip(last,t)!==t)f[f.length-1]=t;else f.push(t)}else p+=' '+t}
+    fin=f.join(' ');p=vStrip(fin,p.trim());
+    heard=(vDone+' '+fin).trim();partial=p;liveUpdate()};
+  r.onerror=e=>{if(r!==rec)return;
+    if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)){vWant=false;
+      $('#vMsg').textContent=e.error==='audio-capture'?'لم يُعثر على ميكروفون. يمكنك «التسميع الذاتي».':e.error==='language-not-supported'?'هذا المتصفح لا يدعم التعرّف على العربية. جرّب Chrome، أو «التسميع الذاتي».':'لم يُسمح بالميكروفون. اسمح به من إعدادات المتصفح، أو اختر «التسميع الذاتي».'}
+    else if(e.error==='network'&&++vRestarts>3){vWant=false;$('#vMsg').textContent='التعرّف الصوتي يحتاج إلى اتصال بالإنترنت. تحقق من الاتصال ثم أعد المحاولة.'}};
+  r.onend=()=>{if(r!==rec)return;
+    /* ما بقي جزئياً دون نتيجة نهائية (يحدث في آيفون) نحفظه أيضاً */
+    vDone=(vDone+' '+fin+' '+partial).trim();heard=vDone;partial='';fin='';liveUpdate();
+    if(vWant&&vRestarts++<40){setTimeout(()=>{if(!vWant||r!==rec)return;rec=srSession();try{rec.start()}catch(e){vWant=false;rec=null;setMic(false)}},120)}
+    else{rec=null;vWant=false;setMic(false);if($('#vDone'))$('#vDone').disabled=!heard}};
+  return r;
+}
 function toggleVoice(){
   if(listening){stopVoice();setMic(false);if($('#vDone'))$('#vDone').disabled=false;return}
   if(dict){
@@ -1002,13 +1054,13 @@ function toggleVoice(){
     setMic(true);return;
   }
   if(SR){
-    rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;
-    rec.onresult=e=>{partial='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)heard+=' '+r[0].transcript;else partial+=' '+r[0].transcript}liveUpdate()};
-    rec.onend=()=>setMic(false);rec.onerror=e=>{$('#vMsg').textContent='تعذّر الاستماع: '+e.error};
-    try{rec.start();setMic(true)}catch(e){}
+    vWant=true;vRestarts=0;rec=srSession();
+    try{rec.start();setMic(true)}catch(e){vWant=false;rec=null}
   }
 }
-function stopVoice(){if(dict&&listening)dict.stop().catch(()=>{});if(rec){try{rec.stop()}catch(e){}rec=null}listening=false}
+function stopVoice(){vWant=false;if(dict&&listening)dict.stop().catch(()=>{});
+  if(rec){const r=rec;rec=null;try{r.stop()}catch(e){}}
+  heard=vDone=(heard+' '+partial).trim();partial='';listening=false}
 // order
 function shuffle(a,seed){a=a.slice();let s=seed||Date.now()%2147483647||7;for(let i=a.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function renderOrder(c,pos){
