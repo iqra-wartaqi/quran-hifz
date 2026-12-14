@@ -440,6 +440,7 @@ function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
   if('pts'in L||'pts'in R)M.pts=Math.max(+L.pts||0,+R.pts||0);
   if('last'in L||'last'in R){const ll=+L.last||0,rl=+R.last||0;if(rl>ll){M.last=rl;M.streak=R.streak||0}else if(rl==ll)M.streak=Math.max(+L.streak||0,+R.streak||0)}
   if('doneDay'in L||'doneDay'in R){const ld=+L.doneDay||0,rd=+R.doneDay||0;if(rd>ld){M.doneDay=rd;M.doneCount=R.doneCount||0}else if(rd==ld)M.doneCount=Math.max(+L.doneCount||0,+R.doneCount||0)}
+  if(L.nt||R.nt){const n={},a=L.nt||{},b=R.nt||{};for(const k of new Set([...Object.keys(a),...Object.keys(b)]))n[k]=!a[k]?b[k]:!b[k]?a[k]:((+a[k].at||0)>=(+b[k].at||0)?a[k]:b[k]);M.nt=n}  // علاماتي: الأحدث لكل آية
   if((L.w||R.w)&&window.QAW)M.w=QAW.merge(L.w,R.w);  // نقاطي: اتحاد الأيام والمشتريات
   for(const k of Object.keys(M))if(M[k]===undefined)delete M[k];
   return M}
