@@ -651,6 +651,14 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
 .tasks .lock .ck{border-color:var(--line)}
 .tasks .lock .pts{display:none}
 .tasks .lock>a>div{color:var(--soft)}
+/* بطاقات «خطة اليوم» الأربع في سطر واحد مثل «كيف تتعلّم» */
+.today .in,body[data-dir=b] .today .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "tasks" "tree"}
+.today .tasks{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.today .tasks li{align-items:flex-start;padding:16px}
+.today .tasks a{flex-direction:column;align-items:flex-start;gap:10px;height:100%}
+.today .tasks .pts{margin-inline-start:0;margin-top:auto}
+@media(max-width:980px){.today .tasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:440px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.steps .step{padding:14px 12px}.steps .step p{font-size:var(--fs-sm)}}
 /* مواقيت الصلاة مختصرة */
 .pcomp #pTimes,.pcomp .pnote,.pcomp #pLoc,.pcomp #pSet,.pcomp #pSetBox{display:none!important}
 .pcomp .pnext{margin:6px 0 0}
