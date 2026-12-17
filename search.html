@@ -215,7 +215,7 @@ body[data-dir=b] .seg2 span{border-radius:6px}
 
 <main class="band"><div class="in">
   <h1>ابحث عن كلمة في القرآن</h1>
-  <p class="muted" style="margin:0">اكتب الكلمة بلا تشكيل، ويجدها البحث في القرآن كله أيّاً كان رسمها، فلا فرق بين «أ» و«ا» ولا بين «ة» و«ه».</p>
+  <p class="muted" style="margin:0">اكتب الكلمة بلا تشكيل. لا يهمّ أن تكتب «أ» أو «ا»، ولا «ة» أو «ه».</p>
   <form class="sbox" id="f" role="search">
     <div class="srow">
       <input id="q" type="search" autocomplete="off" placeholder="مثلاً: الصبر" aria-label="الكلمة التي تبحث عنها" enterkeyhint="search">
@@ -223,8 +223,8 @@ body[data-dir=b] .seg2 span{border-radius:6px}
     </div>
     <div class="opts">
       <div class="seg2" role="radiogroup" aria-label="طريقة المطابقة">
-        <label><input type="radio" name="m" value="p" checked><span>ضمن الكلمة</span></label>
-        <label><input type="radio" name="m" value="w"><span>الكلمة كاملة</span></label>
+        <label><input type="radio" name="m" value="p" checked><span>جزء من كلمة</span></label>
+        <label><input type="radio" name="m" value="w"><span>كلمة كاملة</span></label>
       </div>
       <label>في <select id="sur" aria-label="السورة"><option value="0">القرآن كله</option></select></label>
     </div>
@@ -561,7 +561,7 @@ const UERR={bad_username:'اسم المستخدم من 3 إلى 20 حرفاً: �
   weak_pin:'اختر رمزاً أصعب: 6 أرقام ليست متتالية ولا مكرّرة.',has_username:'لهذا الحساب اسم مستخدم من قبل.',signed_in:'اخرج من الحساب الحالي أولاً.',
   not_signed_in:'تعذّر الاتصال بالخادم. أعد المحاولة.',no_username:'ليس لهذا الحساب اسم مستخدم.'};
 function uerr(e){const m=String(e&&e.message||e||'');for(const k in UERR)if(m.includes(k))return new Error(UERR[k]);
-  if(/anonymous.*disabled|Anonymous sign-ins are disabled/i.test(m))return new Error('الدخول باسم المستخدم لم يُفعَّل على الخادم بعد.');
+  if(/anonymous.*disabled|Anonymous sign-ins are disabled/i.test(m))return new Error('الدخول باسم المستخدم غير متاح الآن.');
   if(/rate|too many|security purposes/i.test(m))return new Error('محاولات كثيرة من هذا الجهاز. انتظر قليلاً ثم حاول.');
   if(/fetch|network|Failed|الاتصال/i.test(m))return new Error('تعذّر الاتصال بالخادم. تحقّق من الإنترنت ثم أعد المحاولة.');
   return new Error('حدث خطأ، أعد المحاولة. ('+m.slice(0,80)+')')}
@@ -832,7 +832,7 @@ function render(more){
   const o=$("#out"),{q,hits,total}=last;
   const list=filt?hits.filter(h=>h.x.s==filt):hits;
   if(!more){
-    if(!hits.length){o.innerHTML=`<div class="sum">لم نجد «${esc(q)}». جرّب جزءاً أقصر من الكلمة، أو اختر «ضمن الكلمة».</div>`;return}
+    if(!hits.length){o.innerHTML=`<div class="sum">لم نجد «${esc(q)}». جرّب كلمة أقصر، أو اختر «جزء من كلمة».</div>`;return}
     const per={};hits.forEach(h=>per[h.x.s]=(per[h.x.s]||0)+1);
     const ss=Object.keys(per).map(Number);
     const C=(n,f)=>"<b>"+QA.count(n,f)+"</b>";
@@ -843,7 +843,7 @@ function render(more){
   }
   const part=list.slice(shown,shown+PAGE);shown+=part.length;
   $("#res").insertAdjacentHTML("beforeend",part.map(h=>`<li><div class="hd"><b>${esc(DATA[h.x.s-1][0])}</b><span class="muted">الآية ${h.x.a}</span>`+
-    (HAS.has(h.x.s)?`<a class="go" href="hifz.html?s=${h.x.s}&a=${h.x.a}#learn">افتحها في المصحف ←</a>`:`<span class="soon">ستُضاف هذه السورة إلى المصحف قريباً</span>`)+
+    (HAS.has(h.x.s)?`<a class="go" href="hifz.html?s=${h.x.s}&a=${h.x.a}#learn">افتحها في المصحف ←</a>`:"")+
     `</div><p class="ay">${ayahHTML(h)}</p></li>`).join(""));
   $("#more").parentNode.hidden=shown>=list.length;
   if(shown>PAGE)$("#more").textContent=`عرض المزيد (بقي ${list.length-shown})`;
@@ -858,7 +858,7 @@ function go(push){
   if(q.replace(/ /g,"").length<2){o.innerHTML=raw.trim()?`<div class="sum">اكتب حرفين على الأقل.</div>`:"";return}
   const p=new URLSearchParams({q:raw.trim()});if(mode=="w")p.set("m","w");if(sur)p.set("s",sur);
   try{history[push?"pushState":"replaceState"](null,"","?"+p)}catch(e){}
-  o.innerHTML=`<p class="load">نحمّل نص القرآن (مرة واحدة)…</p>`;
+  o.innerHTML=`<p class="load">نحمّل نص القرآن… (مرة واحدة فقط)</p>`;
   load().then(()=>{filt=0;last={q:raw.trim(),...search(q,mode,+$("#sur").value)};render()})
     .catch(()=>{o.innerHTML=`<div class="sum">تعذّر تحميل نص القرآن. تأكد من الاتصال ثم أعد المحاولة.</div>`});
 }
@@ -901,7 +901,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!pop.hidden){open(fa
   <div class="about"><a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33c-4.5-2.6-10-3.2-16-2V14.5c6-1.4 11.5-.6 16 2.2z" class="bk" fill="#0b6b50"/><path d="M20 33c4.5-2.6 10-3.2 16-2V14.5c-6-1.4-11.5-.6-16 2.2z" class="bk" fill="#0b6b50"/><path d="M20 16.7V33" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M7.5 19.5c3.5-.6 6.8-.2 9.5 1M7.5 23.5c3.5-.6 6.8-.2 9.5 1M32.5 19.5c-3.5-.6-6.8-.2-9.5 1M32.5 23.5c-3.5-.6-6.8-.2-9.5 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5" fill="none"/><path d="M20 16.5V9" stroke="#3fb08c" stroke-width="1.8" stroke-linecap="round"/><path d="M20 11.5c-1-3.6-4-5.6-7.6-5.2.6 3.6 3.8 5.8 7.6 5.2z" fill="#3fb08c"/><path d="M20 9.5c.8-3.6 3.6-5.8 7.2-5.6-.4 3.6-3.4 6-7.2 5.6z" fill="#3fb08c"/></svg><span>اقرأ وارتقِ</span></a><p>«اقرأ وارتقِ ورتّل كما كنت ترتّل في الدنيا، فإنّ منزلتك عند آخر آية تقرؤها».</p></div>
   <div><h4>تعلّم</h4><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#understand">افهم</a><a href="hifz.html#review">راجع</a></div>
   <div><h4>للعائلة</h4><a href="./#family">لوليّ الأمر</a><a href="account.html">حسابي</a><a href="./#daily">اختبر حفظك</a></div>
-  <div><h4>عن الموقع</h4><a href="./#share">شارك الموقع</a><a href="search.html">ابحث في القرآن</a><a href="./#ideas">اقترح أو أبلغ عن خطأ</a></div>
+  <div><h4>عن الموقع</h4><a href="./#share">شارك الموقع</a><a href="search.html">ابحث في القرآن</a><a href="./#ideas">اقترح فكرة أو أبلغ عن خطأ</a></div>
   <div class="legal">النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد.</div>
 </div></footer>
 <style>
