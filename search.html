@@ -633,8 +633,24 @@ async function sendIdea(d){if(!on)return false;
     body:JSON.stringify({kind:String(d.kind||'').slice(0,30),body:String(d.text||'').slice(0,3000),name:String(d.name||'').slice(0,80)||null,email:String(d.email||'').slice(0,120)||null,site:String(d.site||'').slice(0,60)})});
   return r.ok}
 
+/* عدّاد الزوّار: كل جهاز يُعدّ مرة واحدة برقم عشوائي يُحفظ عنده (لا بيانات شخصية).
+   visits() تسجّل الجهاز أول مرة وتعيد العدد، والعدد الأخير يُحفظ ليظهر فوراً. */
+const VID='qa-visitor',VOK='qa-visitor-ok',VN='qa-visitors';
+function uuid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}
+  return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)})}
+let _v=null;
+function visits(){if(!on)return Promise.resolve(null);
+  return _v||(_v=(async()=>{let id=ls.get(VID);if(!id){id=uuid();ls.set(VID,id)}
+    const reg=!ls.get(VOK);
+    try{const r=await fetch(CFG.url+'/rest/v1/rpc/visitor_count',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(reg?{p_id:id}:{})});
+      if(!r.ok)return null;const n=+(await r.json());if(!isFinite(n))return null;
+      if(reg)ls.set(VOK,'1');ls.set(VN,String(n));return n}catch(e){return null}})())}
+const visitsCached=()=>{const n=+ls.get(VN);return n>0?n:null};
+/* الصفحات غير الرئيسية: تسجيل صامت أول مرة فقط */
+if(on&&typeof document!='undefined'&&!ls.get(VOK))setTimeout(visits,1500);
+
 if(on&&typeof addEventListener=='function'){addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush()})}
-return{on,CFG,client,hasSession,refresh,cache,sync,push,flush,merge,canon,sendIdea,lastSync:()=>+(ls.get(SYNCED)||0),
+return{on,CFG,client,hasSession,refresh,cache,sync,push,flush,merge,canon,sendIdea,visits,visitsCached,lastSync:()=>+(ls.get(SYNCED)||0),
   weakPin,uAvailable,uRegister,uLogin,uReset,uChange,uLogout,unames,remember,forget,isUname,stashGuest,digits};
 })();
 
