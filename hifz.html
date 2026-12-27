@@ -1185,7 +1185,7 @@ function finishTest(){
   const r=tState.results,n=v=>r.filter(x=>x==v).length,tr=!!TRAIN[mode],hard=tState.hard.slice(),rev=tState.rev;
   $('#revBar').hidden=true;
   $('#tBody').innerHTML=tr?`<div class="reward"><p class="score">${AR(r.length)}</p><p>${r.length>10?'آية':'آيات'} تدرّبت عليها. التدريب يهيّئك للحفظ ولا يُحسب حفظاً. سمّعها الآن من ذاكرتك.</p></div>`
-    :`<div class="reward">${n(2)==r.length?STAR:''}<p class="score">${AR(n(2))} / ${AR(r.length)}</p><p>${n(2)==r.length?'سمّعتها كلها من حفظك. نعود إليها في موعدها ليثبت الحفظ.':'سمّعتها بلا خطأ.'}</p>
+    :`<div class="reward">${n(2)==r.length?STAR:''}<p class="score">${AR(n(2))} من ${AR(r.length)}</p><p>${n(2)==r.length?'سمّعتها كلها من حفظك. نعود إليها في موعدها ليثبت الحفظ.':'سمّعتها بلا خطأ.'}</p>
      ${n(1)||n(0)?`<p class="muted">${n(1)?`بتردد أو تلميح: ${AR(n(1))}. `:''}${n(0)?`تحتاج إلى إعادة حفظ: ${AR(n(0))}.`:''} نعيدها عليك قريباً.</p>`:''}</div>`;
   $('#tSide').innerHTML=(tr?'<button class="btn pri" id="toReal">سمّعها من ذاكرتك</button>':hard.length?`<button class="btn pri" id="hardAgain">تدرّب على ما تعثّرت فيه (${AR(hard.length)})</button>`:'')+`<button class="btn" id="again">أعد التسميع</button><button class="btn" id="goRev">إلى المراجعة</button>`;
   const L=tState.list;
@@ -1256,9 +1256,11 @@ function liveUpdate(){
 function scoreVoice(){
   stopVoice();setMic(false);
   const u=tState.u,L=u.L,{T,M}=vFlat(),r=analyze(T,(heard+' '+partial).trim());
+  /* في الإعادة يبدأ القارئ أحياناً من الآية السابقة، فكلماتها ليست زيادة */
+  const near=u.pass==2?u.all.flatMap(c=>c.w):[],ctx=w=>near.some(x=>sim(x,w)>=.7);
   let any=false;
   L.forEach((c,k)=>{const idx=M.map((m,i)=>m===k?i:-1).filter(i=>i>=0),key=K(c.s,c.a),old=u.per[key];
-    const p={c,n:idx.length,bad:{},dbt:{},extra:r.extra.filter(e=>M[Math.min(e.at,T.length-1)]===k).map(e=>e.w),hint:u.peek.has(key),self:false};
+    const p={c,n:idx.length,bad:{},dbt:{},extra:r.extra.filter(e=>M[Math.min(e.at,T.length-1)]===k&&!ctx(e.w)).map(e=>e.w),hint:u.peek.has(key),self:false};
     idx.forEach((i,j)=>{if(!r.ok[i])p.bad[j]=r.said[i]||'';else if(r.doubt[i])p.dbt[j]=[r.doubt[i],r.doubtSaid[i]]});
     p.fail=Object.keys(p.bad).length>0||p.extra.length>0;
     /* في الإعادة: ما أصلحه يُحسب تصحيحاً ذاتياً، وما بقي خطأً يُسجَّل */
@@ -1292,7 +1294,7 @@ function showVoice(u){
       for(const j in p.dbt)li.push(`<li>${p.dbt[j][0]=='letter'?'حرف قريب':'كلمة قريبة'}: سمعنا «${esc(p.dbt[j][1])}» والآية «<span class="q1">${esc(p.c.w[j])}</span>». <button class="lnk2" data-okd="${k}|${j}">قرأتها كما في الآية</button> <button class="lnk2" data-nod="${k}|${j}">أخطأت فيها</button></li>`);
       return li.length||p.fixed?`<div class="vrow"><b>الآية ${AR(p.c.a)}</b>${p.fixed?' <span class="pill">صحّحتها بنفسك</span>':''} <button class="btn sm" data-play="${k}">🔊 اسمعها</button>${li.length?`<ul>${li.join('')}</ul>`:''}</div>`:''};
     const rows=P.map(row).join('');
-    $('#tSide').innerHTML=`<div class="box"><p class="score">${AR(tot-bad)} / ${AR(tot)}</p><p style="margin:6px 0">كلمة سمعناها مطابقة للمصحف${P.some(p=>p.hint)?'، مع تلميحات':''}.</p>
+    $('#tSide').innerHTML=`<div class="box"><p class="score">${AR(tot-bad)} من ${AR(tot)}</p><p style="margin:6px 0">كلمة سمعناها مطابقة للمصحف${P.some(p=>p.hint)?'، مع تلميحات':''}.</p>
      ${none?'<p style="margin:6px 0">لم نسمع قراءتك. قرّب الجهاز منك وأعد المحاولة، أو اختر «تسميع ذاتي».</p>':rows||'<p style="margin:6px 0;color:var(--green);font-weight:700">لم نرصد كلمات ساقطة ولا زائدة.</p>'}
      ${db&&!none?`<p class="muted" style="margin:6px 0 0">الكلمات المظلّلة بالأصفر تحتاج أن تؤكدها، وما لم تؤكده يُحسب «بتردد».</p>`:''}
      <p class="muted" style="margin:8px 0 0">نقارن الكلمات فقط، ولا نتحقق من التشكيل ولا التجويد ولا مخارج الحروف. اعرض قراءتك على معلّم.</p></div>
@@ -1307,7 +1309,7 @@ function showVoice(u){
     if(d.nod){const [p,j]=get(d.nod);p.bad[j]=p.dbt[j][1];delete p.dbt[j]}
     paint()};
   const save1=()=>{$('#tSide').onclick=null;let all=true;
-    P.forEach(p=>{const q=vQ(p),src=p.fixed?p.first:p,errs=[...new Set([...Object.keys(p.bad),...Object.keys(src.bad)])].map(Number),whole=errs.length===p.n;
+    P.forEach(p=>{const q=vQ(p),src=p.first||p,errs=[...new Set([...Object.keys(p.bad),...Object.keys(src.bad)])].map(Number),whole=errs.length===p.n;
       const log=whole?[]:errs.slice(0,8).map(j=>[j,(p.bad[j]||src.bad[j])?'s':'m',String(p.bad[j]||src.bad[j]||'').slice(0,20)]).concat(p.extra.slice(0,3).map(w=>[-1,'x',w.slice(0,20)]));
       if(q<2)all=false;note(p.c,q,grade(p.c.s,p.c.a,q,{mode:p.self?'self':'voice',errs:whole?[]:errs,log}))});
     if(all)toast(S.kids?'ممتاز! ⭐':'أحسنت');
@@ -1511,7 +1513,7 @@ function renderQ(){
   if(!q){
     const all=quiz.score===quiz.qs.length;S.quiz=S.quiz||{};S.quiz[quiz.s]=Math.max(S.quiz[quiz.s]||0,quiz.score/quiz.qs.length);
     const wB=WAL.on?WAL.bal():0;if(all)S.pts+=20;if(WAL.on&&all){QAW.onQuiz(S);WAL.gain(wB)}checkBadges();save();stats();
-    $('#quiz').innerHTML=`<div class="reward" style="padding:6px">${all?STAR:''}<p class="score">${AR(quiz.score)} / ${AR(quiz.qs.length)}</p><p style="margin:4px 0 10px">${all?'فهمت السورة، أحسنت!':'اقرأ الشرح مرة أخرى ثم حاول.'}</p><div class="row" style="justify-content:center"><button class="btn pri" id="qAgain">أعد الأسئلة</button><button class="btn" id="qMem">احفظ السورة</button></div></div>`;
+    $('#quiz').innerHTML=`<div class="reward" style="padding:6px">${all?STAR:''}<p class="score">${AR(quiz.score)} من ${AR(quiz.qs.length)}</p><p style="margin:4px 0 10px">${all?'فهمت السورة، أحسنت!':'اقرأ الشرح مرة أخرى ثم حاول.'}</p><div class="row" style="justify-content:center"><button class="btn pri" id="qAgain">أعد الأسئلة</button><button class="btn" id="qMem">احفظ السورة</button></div></div>`;
     $('#qAgain').onclick=startQuiz;$('#qMem').onclick=()=>tab('learn');return;
   }
   const opts=shuffle(q[1].map((o,k)=>({o,k})));quiz.tries=0;
