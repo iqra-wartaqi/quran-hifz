@@ -85,6 +85,18 @@ open(SITE + 'admin.html', 'w').write(page(adm))
 # صفحة 404 عربية (GitHub Pages يعرضها لأي رابط غير موجود، فالروابط نسبية إلى <base>)
 e404 = open('404_tpl.html').read().replace('/*BASECSS*/', base).replace('/*COMMON*/', common)
 open(SITE + '404.html', 'w').write(chrome.inject_footer(chrome.inject(page(e404))).replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="/quran-hifz/">', 1))
+# الخصوصية (privacy.html) والحلقة (halaqa.html): بهيكل صفحة 404 نفسه، ومحتوى من ملف مستقل
+def shell(body, js='', cur=''):
+    t = open('404_tpl.html').read()
+    i, j = t.index('<main'), t.index('</main>') + 7
+    t = t[:i] + '<main class="band"><div class="in pg">' + body + '</div></main>' + t[j:]
+    t = t.replace('main .in{max-width:640px;text-align:center}', '').replace('main.band{padding-block:clamp(40px,8vw,96px)}', 'main.band{padding-block:clamp(24px,4vw,48px)}')
+    k = t.index('/* الروابط القديمة بلا امتداد'); e = t.index('\n}\n</script>', k)
+    t = t[:k] + js + t[e:]
+    t = t.replace('/*BASECSS*/', base).replace('/*COMMON*/', common)
+    return chrome.inject_footer(chrome.inject(page(t), cur))
+open(SITE + 'privacy.html', 'w').write(shell(open('privacy_body.html').read()))
+open(SITE + 'halaqa.html', 'w').write(shell(open('halaqa_body.html').read(), open('halaqa.js').read(), 'family'))
 import shutil; shutil.copyfile('quran_search.json', SITE + 'quran.json')
 import shutil
 os.makedirs(SITE + 'q', exist_ok=True)
@@ -94,7 +106,7 @@ print('site:', {f: os.path.getsize(SITE + f) for f in ['index.html', 'hifz.html'
 
 # ---- وصف الصفحات للمشاركة ومحركات البحث، وأيقونة الموقع (التدقيق 2026-12-12)
 SITE_URL = 'https://iqra-wartaqi.github.io/quran-hifz/'
-DESC = 'احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه: مصحف ملوّن بالتجويد، وتسميع ومراجعة، وشرح للصغار والكبار. مجاني لوجه الله.'
+DESC = 'احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه: مصحف ملوّن بالتجويد، وتسميع ومراجعة، والتفسير الميسّر، وصفحة لمعلّم القرآن. مجاني لوجه الله.'
 PAGES = {'index.html': ('اقرأ وارتقِ: احفظ القرآن وافهمه', DESC, ''),
          'hifz.html': ('المصحف: اقرأ وارتقِ', 'المصحف كاملاً بالرسم العثماني وألوان التجويد: احفظ آية آية، وسمّع بصوتك، وراجع ما حفظت.', ''),
          'search.html': ('البحث في القرآن: اقرأ وارتقِ', 'ابحث عن كلمة في القرآن الكريم، وافتح الآية في المصحف.', ''),
@@ -102,6 +114,8 @@ PAGES = {'index.html': ('اقرأ وارتقِ: احفظ القرآن وافهم
          'record.html': ('استوديو التسجيل: اقرأ وارتقِ', DESC, ''),  # noindex في record_tpl.html نفسه
          'volunteer.html': ('تطوّع بصوتك: اقرأ وارتقِ', 'هل أنت قارئ متقن؟ تطوّع لوجه الله بتسجيل السور بصوتك ليحفظ بها الصغار والكبار في «اقرأ وارتقِ».', ''),
          'admin.html': ('طلبات القرّاء: إدارة', DESC, 'noindex,nofollow'),
+         'privacy.html': ('الخصوصية وبيانات الأطفال: اقرأ وارتقِ', 'ما الذي يحفظه موقع «اقرأ وارتقِ» من البيانات، وأين، ولماذا، وكيف تُحمى بيانات الأطفال وتُحذف.', ''),
+         'halaqa.html': ('حلقتي: اقرأ وارتقِ', 'صفحة لمعلّم القرآن: الطلاب، والحضور، والتسميع كلمة كلمة، والواجب، والتقرير. كل شيء يبقى على جهاز المعلّم.', ''),
          '404.html': ('الصفحة غير موجودة: اقرأ وارتقِ', DESC, 'noindex')}
 for f, (ti, de, rb) in PAGES.items():
     s = open(SITE + f).read()
@@ -114,15 +128,15 @@ for f, (ti, de, rb) in PAGES.items():
             f'<meta property="og:image" content="{SITE_URL}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta name="twitter:card" content="summary_large_image">')
     s = s.replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1">' + head, 1)
-    if f in ('account.html', 'search.html', 'record.html', '404.html', 'volunteer.html', 'admin.html'):
+    if f in ('account.html', 'search.html', 'record.html', '404.html', 'privacy.html', 'halaqa.html', 'volunteer.html', 'admin.html'):
         s = re.sub(r'<title>[^<]*</title>', f'<title>{ti}</title>', s, count=1)
     open(SITE + f, 'w').write(s)
-for a in os.listdir('assets'): shutil.copyfile('assets/' + a, SITE + a)
+shutil.copytree('assets', SITE, dirs_exist_ok=True)
 print('meta + icons')
 
 # ---- الأرقام: أرقام غربية (0-9) في الموقع كله، بطلب صاحب الموقع (2026-11-26)
 WEST = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
-for f in [SITE + x for x in ['index.html', 'hifz.html', 'account.html', 'record.html', 'search.html', '404.html', 'volunteer.html', 'admin.html']] + ['hifz.html', 'hifz-standalone.html', 'record.html']:
+for f in [SITE + x for x in ['index.html', 'hifz.html', 'account.html', 'record.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html']] + ['hifz.html', 'hifz-standalone.html', 'record.html']:
     s = open(f).read(); open(f, 'w').write(s.translate(WEST))
 print('digits: western')
 
@@ -138,13 +152,13 @@ print('open tanwin: unicode')
 
 # ---- نظام الخطوط (الدفعة 3، المرحلة 5): 3 خطوط و10 أحجام ثابتة متغيراتٍ في :root
 import fonts
-for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html']:
+for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html']:
     fonts.apply(SITE + f)
 print('fonts:', fonts.stats)
 
 # ---- الألوان (بقية بنود التدقيق، 2026-12-13): ألوان أعمق، وبديل light-dark() للمتصفحات الأقدم، ولون الشعار ليلاً
 import theme
-for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html']:
+for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html']:
     theme.apply(SITE + f)
 print('theme:', theme.stats)
 
@@ -155,3 +169,6 @@ brand_b.apply(SITE)
 # ---- نخلة الحفظ (اعتُمدت 2026-12-14): تحلّ محل شجرة جزء عمّ
 import palm_patch
 palm_patch.patch_index(SITE + "index.html")
+
+import finish
+finish.apply(SITE, CL.get('url', ''))

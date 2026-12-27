@@ -49,7 +49,9 @@ const PALM={
   let act={};try{act=JSON.parse(localStorage.getItem('qa-days'+(pid?':'+pid:'')))||{}}catch(e){}
   if(P.streak)for(let d=P.last-P.streak+1;d<=P.last;d++)act[d]=1;
   let rest=[0,0,0,0,0,0,0];try{const h=QA.planOf(pid).days.h;if(S.plan&&h)rest=h.map(x=>x?0:1)}catch(e){}
-  return [0,1,2,3,4,5,6].map(i=>{const d=t-dow+i;if(d>t)return null;
+  /* ما قبل أول يوم عمل فيه المتعلّم ليس يوماً فائتاً */
+  const all=[...Object.keys(wd),...Object.keys(act),...Object.keys(S.dy||{})].map(Number).filter(d=>d>0),first=all.length?Math.min(...all):t+1;
+  return [0,1,2,3,4,5,6].map(i=>{const d=t-dow+i;if(d>t||d<first)return null;
    if((wd[d]||0)>=goal)return 1;if(d==t)return null;if(rest[i])return 1;if(!(d in wd)&&act[d])return 1;return 0})}
 };
 function drawTree(P){
@@ -68,7 +70,7 @@ function drawTree(P){
   $("#treeKey").innerHTML=`<span><i style="background:#2e8b4a"></i>سعفة خضراء: يوم أتممت وردك (${QA.num(nG)})</span><span><i style="background:#c9a560"></i>سعفة يابسة: يوم فاتك (${QA.num(nD)})</span><span><i style="background:#b4541b"></i>عذق تمر: سورة أتممتها (${QA.num(o.n)})</span>`
    +(o.n&&o.n<=6?`<span style="flex-basis:100%;text-align:center">${full.map(QA.esc).join(" · ")}</span>`:"")
    +(ex?`<span style="flex-basis:100%;text-align:center">هذا مثال. <button class="lnk" data-who>ابدأ باسمك</button> لتكون لك نخلة تكبر مع كل آية تحفظها.</span>`
-     :!P.mem?`<span style="flex-basis:100%;text-align:center">احفظ أول آية لتنبت نخلتك.</span><a class="btn" href="hifz.html?s=${(P.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||{n:114}).n}#learn">احفظ أول آية</a>`
+     :!P.mem?`<span style="flex-basis:100%;text-align:center">احفظ أول آية لتنبت نخلتك.</span><a class="btn" href="hifz.html?s=${(QA.nextSurah(W?W.pid:"")||{n:1}).n}#learn">احفظ أول آية</a>`
      :cur?`<span style="flex-basis:100%;text-align:center"><a class="lnk" href="hifz.html?s=${cur.n}#learn">أكمل سورة ${QA.esc(cur.name)}</a>: بقيت ${QA.count(cur.c-cur.m,["آية واحدة","آيتان","آيات","آية"])} ليظهر عذقها</span>`:"");
 }
 function drawSeed(){drawTree(P0)}

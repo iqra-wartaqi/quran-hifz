@@ -194,6 +194,7 @@ details.tf summary{cursor:pointer;font-weight:700;color:var(--green);font-size:1
 .opts button.wrongc{background:var(--red2);border-color:var(--red);color:var(--red)}
 .draft{font-size:13px;color:var(--mute);margin:0;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
 body.kids .idea{font-size:22px}
+body.kid #mutBox,body.kid #rTracks,body.kid #rHow,body.kid #modes [data-m=blank],body.kid #repPrint{display:none!important}
 #toast{position:fixed;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:9}
 #toast div{background:var(--green);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .reward{text-align:center;padding:18px}
@@ -420,6 +421,8 @@ let PROF=null;try{PROF=JSON.parse(localStorage.getItem('qa-profile')||'null')}ca
 const SKEY='hifz-proto-v1'+(PROF&&PROF.id?':'+PROF.id:'');
 try{Object.assign(S,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){}
 if(S.age==null){let a=null;try{a=localStorage.getItem('age')}catch(e){}if(PROF&&PROF.age)a=PROF.age<10?'k':PROF.age<16?'t':'a';if(a in{k:1,t:1,a:1})S.age={k:0,t:1,a:2}[a]}
+/* صاحب الاسم دون العاشرة: وضع الصغار من أول مرة، وصفحة أبسط (body.kid). له أن يغيّره من الإعدادات */
+const KID=!!(PROF&&PROF.age&&PROF.age<10);if(KID&&!S.kidSet){S.kids=1;S.kidSet=1}
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}if(window.QA_CLOUD)QA_CLOUD.push(PROF&&PROF.id||'')};
 /* بعد الدخول: نجلب التقدّم من الحساب، وإن أضاف شيئاً نعيد فتح الصفحة به مرة واحدة */
 if(window.QA_CLOUD&&QA_CLOUD.hasSession())QA_CLOUD.sync().then(ch=>{let t=0;try{t=+sessionStorage.getItem('qa-sync-reload')||0}catch(e){}
@@ -1026,11 +1029,26 @@ $('#from').onchange=$('#to').onchange=()=>{const [f,t]=range();$('#from').value=
 $('#kids').onchange=()=>{S.kids=+$('#kids').value;document.body.classList.toggle('kids',!!S.kids);save();refresh()};
 $('#goalSel').onchange=()=>{S.goal=+$('#goalSel').value;save();drawRing()};
 function refresh(){if(curTab()==='test')tState={};tab(curTab())}
-document.body.classList.toggle('kids',!!S.kids);
+document.body.classList.toggle('kids',!!S.kids);document.body.classList.toggle('kid',KID);
 /* ?s=رقم السورة و &a=رقم الآية (روابط البحث وغيره) */
+/* نتيجة من صفحة المعلّم (halaqa.html): تُعرض أولاً، ولا تُضاف إلى السجل إلا بموافقة صاحبه، ومرة واحدة */
+const TEACH=(()=>{const h=location.hash;if(!h.startsWith('#teacher='))return null;history.replaceState(null,'',location.pathname+location.search);
+  try{const o=JSON.parse(atob(h.slice(9).replace(/-/g,'+').replace(/_/g,'/'))),c=(MI[o.s]||[])[2],int=x=>Number.isInteger(x);
+    if(o.v!==1||!c||!int(o.a)||!int(o.b)||o.a<1||o.b<o.a||o.b>c||o.b-o.a>59||!int(o.d)||!/^\w{1,24}$/.test(o.i)||!Array.isArray(o.e)||!Array.isArray(o.f))return{bad:1};
+    o.e=o.e.filter(x=>Array.isArray(x)&&int(x[0])&&int(x[1])&&x[1]>=0&&x[1]<200&&x[0]>=o.a&&x[0]<=o.b&&LK[x[2]]);o.f=o.f.filter(x=>int(x)&&x>=o.a&&x<=o.b);return o}catch(e){return{bad:1}}})();
+if(TEACH){const o=TEACH,b=document.createElement('div');b.className='box';b.id='teachBox';b.style.cssText='max-width:720px;margin:16px auto;border:2px solid var(--green)';
+  const done=(S.tr||[]).includes(o.i),old=!o.bad&&(o.d<today()-14||o.d>today()+1),c=k=>o.e.filter(x=>x[2]==k).length;let who='';try{who=(JSON.parse(localStorage.getItem('qa-profile'))||{}).name||''}catch(e){}
+  b.innerHTML=o.bad?'<h3>رابط غير صالح</h3><p style="margin:0">اطلب من معلّمك أن يرسل الرابط مرة أخرى.</p>':`<h3>نتيجة تسميع من معلّمك</h3><p style="margin:0">سورة ${esc(nameOf(o.s))}، ${o.a==o.b?`الآية ${AR(o.a)}`:`الآيات ${AR(o.a)} إلى ${AR(o.b)}`}. أخطاء الحفظ ${AR(c('m'))}، والتشكيل ${AR(c('h'))}، وملاحظات التجويد ${AR(c('j'))}${o.f.length?`، وآيات لم تُحفظ: ${o.f.map(AR).join('، ')}`:''}.</p><p class="muted">${done?'أُضيفت هذه النتيجة من قبل.':old?'مضى على هذا الرابط أكثر من أسبوعين، فلا يُضاف. سمّع على معلّمك مرة أخرى.':`تُضاف إلى سجل ${who?esc(who):'هذا الجهاز'}. اقبلها إن كنت أنت من سمّع.`}</p><div class="row">${done||old?'':'<button class="btn pri" id="tcOk">أضفها إلى سجلي</button>'}<button class="btn" id="tcNo">${done||old?'إغلاق':'ليست لي'}</button></div>`;
+  document.querySelector('.homebar').after(b);const no=b.querySelector('#tcNo');if(no)no.onclick=()=>b.remove();
+  const ok=b.querySelector('#tcOk');if(ok)ok.onclick=async()=>{ok.disabled=true;try{await ensure(o.s)}catch(e){ok.disabled=false;toast('تعذّر تحميل السورة. تحقّق من الإنترنت.');return}
+    for(let a=o.a;a<=o.b;a++){const n=words(QD[o.s].v[a-1]).length,e=o.e.filter(x=>x[0]==a&&x[1]<n),h=[...new Set(e.filter(x=>x[2]!='j').map(x=>x[1]))],q=o.f.includes(a)?0:!h.length?2:h.length/n>.4?0:1;
+      grade(o.s,a,q,{mode:'listener',errs:o.f.includes(a)?[]:h,log:e.map(x=>[x[1],x[2],'']),teacher:true})}
+    S.tr=[...(S.tr||[]),o.i].slice(-60);save();b.remove();toast('أُضيفت نتيجة معلّمك');try{renderReview()}catch(e){}}}
 const QS=new URLSearchParams(location.search),qS=+QS.get('s'),qA=+QS.get('a')||0;
 if(qS&&MI[qS]){S.surah=qS;save()}
 if(!MI[S.surah])S.surah=114;
+/* رابط إلى وضع آخر والصفحة مفتوحة (من التذييل أو القائمة) */
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['learn','test','understand','review','progress'].includes(h))tab(h);else if(h.startsWith('teacher='))location.reload()});
 {const h=location.hash.slice(1),t0=['understand','test','review','progress'].includes(h)?h:'learn';
  stats();
  if(QD[S.surah]){fillSel();if(qA)setAyah(qA);tab(t0);if(qA&&t0==='learn')flashAyah(qA)}

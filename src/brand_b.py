@@ -11,7 +11,7 @@ def apply(SITE):
     def rad(m):
         v = float(m.group(1))
         return m.group(0) if v < 10 or v >= 40 else 'border-radius:8px'
-    for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html']:
+    for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html']:
         s = open(SITE + f).read()
         for a, b in MAP.items():
             s = re.sub(re.escape(a), b, s, flags=re.I)

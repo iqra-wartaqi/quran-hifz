@@ -74,7 +74,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
 const CFG={url:"/*SB_URL*/",key:"/*SB_KEY*/"},B="reader-videos",KEEP_DAYS=30;
-const LIB="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js",ZIP="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+const LIB="supabase.js",ZIP="jszip.min.js";
 const load=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("تعذّر تحميل مكتبة. تحقّق من الإنترنت."));document.head.append(s)});
 const MEM={all:"القرآن كاملاً","15+":"أكثر من 15 جزءاً","5-15":"من 5 إلى 15 جزءاً","<5":"أقل من 5 أجزاء"};
 const ST={new:"جديد",review:"قيد المراجعة",accepted:"مقبول",rejected:"مرفوض"};

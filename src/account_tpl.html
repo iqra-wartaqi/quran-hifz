@@ -156,6 +156,7 @@ const API={
   async updateMe(d){const db=load(),u=db.users[this.me().id];Object.assign(u,d);store(db);return u},
   /* ملف طفل ليس له بريد، يملكه وليّ الأمر. Supabase: insert into children(parent_id,name,age) */
   async addKid(name,age){const db=load(),me=this.me(),k={id:rid("k"),parent:me.id,name:name.trim(),age:+age||null,created:Date.now()};db.kids[k.id]=k;store(db);return k},
+  async deleteMe(){const db=load(),id=this.me().id;for(const k in db.kids)if(db.kids[k].parent==id){ls.del(QA.progKey(k));delete db.kids[k]}for(const l in db.links)if(db.links[l].parent==id||db.links[l].child==id)delete db.links[l];delete db.users[id];store(db);return{ok:true}},
   async removeKid(id){const db=load();if(db.kids[id]?.parent==this.me().id){delete db.kids[id];store(db)}ls.del(QA.progKey(id))},
   /* طلب ربط حساب ابن مسجّل. Supabase: Edge Function «request-link» تُنشئ صفاً في
      parent_links(status='pending', token) وترسل بريد الموافقة إلى الابن عبر Resend. */
@@ -192,7 +193,7 @@ const API={
    الدخول برابط إلى البريد، والربط بموافقة الابن من داخل حسابه.
    =================================================================== */
 const CLOUD=QA_CLOUD.on;
-const ERR={not_parent:"طلب الربط متاح لحساب وليّ الأمر فقط.",self:"هذا بريدك أنت. اكتب بريد ابنك أو ابنتك.",is_parent:"هذا البريد مسجّل لوليّ أمر، لا لمتعلّم.",already_linked:"هذا الحساب مربوط بك من قبل.",already_pending:"أرسلت طلباً إلى هذا البريد، وهو ينتظر موافقته.",too_many:"أرسلت طلبات كثيرة اليوم. حاول غداً.",not_found:"لم نجد هذا الطلب. ربما أُلغي.",answered:"أُجيب عن هذا الطلب من قبل.",expired:"انتهت صلاحية الطلب. اطلب من وليّ أمرك إرساله من جديد."};
+const ERR={needs_guardian:"من هو دون 13 سنة لا يُنشأ له حساب وحده. يضيفه وليّ أمره ملفاً داخل حساب العائلة.",consent_required:"ضع علامة الموافقة أولاً.",use_email_login:"هذا حساب بريد. ادخل برابط البريد من هذا الجهاز، ثم احذف الحساب.",not_parent:"طلب الربط متاح لحساب وليّ الأمر فقط.",self:"هذا بريدك أنت. اكتب بريد ابنك أو ابنتك.",is_parent:"هذا البريد مسجّل لوليّ أمر، لا لمتعلّم.",already_linked:"هذا الحساب مربوط بك من قبل.",already_pending:"أرسلت طلباً إلى هذا البريد، وهو ينتظر موافقته.",too_many:"أرسلت طلبات كثيرة اليوم. حاول غداً.",not_found:"لم نجد هذا الطلب. ربما أُلغي.",answered:"أُجيب عن هذا الطلب من قبل.",expired:"انتهت صلاحية الطلب. اطلب من وليّ أمرك إرساله من جديد."};
 const cerr=e=>{const m=String(e&&e.message||e||"");if(/[\u0600-\u06FF]/.test(m))return new Error(m);for(const k in ERR)if(m.includes(k))return new Error(ERR[k]);
   if(/rate|security purposes|too many/i.test(m))return new Error("طلبت روابط كثيرة في وقت قصير. انتظر دقيقة ثم حاول.");
   if(/fetch|network|Failed/i.test(m))return new Error("تعذّر الاتصال بالخادم. تحقّق من الإنترنت ثم أعد المحاولة.");return new Error("حدث خطأ، أعد المحاولة. ("+m.slice(0,80)+")")};
@@ -209,8 +210,13 @@ if(CLOUD)Object.assign(API,{
   async logout(){if(QA_CLOUD.isUname()){try{await QA_CLOUD.uLogout()}catch(e){}return}try{const sb=await QA_CLOUD.client();QA_CLOUD.flush();await sb.auth.signOut()}catch(e){}ls.del("qa-cache");ls.del("qa-profile")},
   async updateMe(d){const sb=await QA_CLOUD.client(),me=this.me(),x={name:d.name.trim(),country:d.country};if("age"in d)x.age=d.age;
     const {error}=await sb.from("profiles").update(x).eq("id",me.id);if(error)throw cerr(error);await QA_CLOUD.refresh();return this.me()},
-  async addKid(name,age){const sb=await QA_CLOUD.client();const {data,error}=await sb.from("children").insert({name:name.trim(),age:+age||null}).select().single();
+  async addKid(name,age){const sb=await QA_CLOUD.client(),row={name:name.trim(),age:+age||null};let {data,error}=await sb.from("children").insert({...row,consent_version:QA.CFG.consentVersion}).select().single();
+    if(error&&/PGRST204|consent_version/.test(error.code+error.message)&&!/consent_required/.test(error.message))({data,error}=await sb.from("children").insert(row).select().single());   // الخادم قبل تشغيل child-consent-and-delete.sql
     if(error)throw cerr(error);await QA_CLOUD.refresh();return data},
+  /* حذف الحساب وكل بياناته: child-consent-and-delete.sql */
+  async deleteMe(pin){const sb=await QA_CLOUD.client(),{data,error}=await sb.rpc("delete_my_account",{pin:pin||null});
+    if(error){if(/PGRST202|Could not find the function/.test(error.code+error.message))throw new Error("الحذف من هنا لم يُفعّل على الخادم بعد. اطلب حذف حسابك من «شاركنا فكرتك أو ملاحظتك» في صفحة المشاركة، واذكر بريدك أو اسم المستخدم دون الرمز السري.");throw cerr(error)}
+    return data},
   async removeKid(id){const sb=await QA_CLOUD.client();const {error}=await sb.from("children").delete().eq("id",id);if(error)throw cerr(error);ls.del(QA.progKey(id));await QA_CLOUD.refresh()},
   async requestLink(childEmail){const sb=await QA_CLOUD.client(),email=normEmail(childEmail);
     if(email==this.me().email||email==String(this.me().username||"").toLowerCase())throw new Error(ERR.self);
@@ -232,21 +238,31 @@ const ICON_MAIL=`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy=
 const ICON_OK=`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--tint)"/><path d="M22 37l9 9 19-20" stroke="var(--p)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const activeProfile=()=>J("qa-profile",null);
 function setProfile(p){if(p&&p.id)ls.set("qa-profile",JSON.stringify(p));else ls.del("qa-profile")}
-function progLine(P){return P.any?`${count(P.mem,["آية واحدة محفوظة","آيتان محفوظتان","آيات محفوظة","آية محفوظة"])}، و${count(P.full.length,["سورة واحدة متقنة","سورتان متقنتان","سور متقنة","سورة متقنة"])}`+(P.due?`، و${num(P.due)} للمراجعة`:""):"لم يبدأ الحفظ بعد"}
-function statsBox(P){return `<div class="stats"><div><b>${num(P.mem)}</b><span>آية محفوظة</span></div><div><b>${num(P.full.length)}</b><span>سورة متقنة</span></div><div><b>${num(P.due)}</b><span>للمراجعة اليوم</span></div><div><b>${num(P.streak)}</b><span>أيام متتالية</span></div></div>`}
+function progLine(P){return P.any?`${count(P.mem,["آية واحدة محفوظة","آيتان محفوظتان","آيات محفوظة","آية محفوظة"])}، و${count(P.full.length,["سورة كاملة","سورتان كاملتان","سور كاملة","سورة كاملة"])}`+(P.due?`، و${num(P.due)} للمراجعة`:""):"لم يبدأ الحفظ بعد"}
+function statsBox(P){return `<div class="stats"><div><b>${num(P.mem)}</b><span>آية محفوظة</span></div><div><b>${num(P.full.length)}</b><span>سورة كاملة</span></div><div><b>${num(P.due)}</b><span>للمراجعة اليوم</span></div><div><b>${num(P.streak)}</b><span>أيام متتالية</span></div></div>`}
 /* الأسماء على هذا الجهاز («ابدأ باسمك» في الرئيسية): بلا بريد، ويمكن لصاحبها أن يضيف بريده فيُنقل تقدّمه إلى حساب */
 function namesCard(u){const L=QA.locals(),ap=activeProfile();
   if(!L.length)return u?"":`<div class="card" id="names"><h3>ابدأ باسمك دون بريد</h3><p class="muted" style="margin:0">اختر اسماً وصورة من الصفحة الرئيسية، ويُحفظ تقدّمك باسمك على هذا الجهاز. وإن أضفت بريدك لاحقاً نُقل تقدّمك كله إلى حسابك.</p><div class="acts"><a class="btn o" href="./#who">ابدأ باسمك</a></div></div>`;
   return `<div class="card" id="names"><h3>الأسماء على هذا الجهاز</h3>
   <p class="muted" style="margin:0">${u?"كل اسم ملف مستقل محفوظ على هذا الجهاز. يمكنك أن تنقل تقدّم أي اسم منها إلى حسابك، فيُدمج معه ولا يضيع منه شيء.":"كل اسم ملف مستقل محفوظ على هذا الجهاز. أضف بريداً لأي اسم، فيُنقل تقدّمه كاملاً إلى حساب يحفظه ويكمل منه على أي جهاز."}</p>
   <div class="kids">${L.map(p=>{const P=QA.prog(p.id),on=ap&&ap.id==p.id;return `<div class="kid ${on?"on":""}"><div><b><span style="font-size:1.4rem">${QAV.html(p.av)}</span> ${QA.hafiz(p)?QA.hafiz(p)+" ":""}${esc(p.name)}</b><div class="st">${progLine(P)}</div></div>${on?'<span class="pill">يحفظ الآن</span>':""}
-    <div class="ka"><button class="btn s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:""):`${CLOUD?`<a class="btn s" href="./#act=${p.id}">🌐 فعّل الدخول من أي جهاز</a>`:""}<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></div>`}).join("")}</div>
+    <div class="ka"><button class="btn s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:`<button class="btn o s" data-tokid="${p.id}">أضفه إلى أبنائي</button>`):`${CLOUD?`<a class="btn s" href="./#act=${p.id}">🌐 فعّل الدخول من أي جهاز</a>`:""}<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></div>`}).join("")}</div>
+  <form class="f" id="fToKid" hidden novalidate><p style="margin:0"><b id="tkName"></b></p><p class="muted" style="margin:0">يصير له ملف في حسابك، ويُنقل إليه تقدّمه كله، فيكمل من أي جهاز تدخل منه.</p><label class="chk"><input type="checkbox" name="consent"><span>أنا وليّ أمر هذا الطفل، وأوافق على حفظ اسمه وعمره وتقدّمه في الحفظ داخل حسابي. قرأت <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وأستطيع حذف الملف في أي وقت.</span></label>
+    <div class="err" id="errK" role="alert"></div><div class="acts" style="margin:0"><button class="btn s" type="submit">أضفه وانقل تقدّمه</button><button class="btn o s" type="button" id="tkNo">إلغاء</button></div></form>
   <div class="acts"><a class="btn o s" href="./#who">أضف اسماً</a></div></div>`}
 function wireNames(){
   const locked=id=>window.QAPIN&&QAPIN.has(id)&&(QA.active()||{}).id!=id;
   const askPin=async id=>{const p=QA.locals().find(x=>x.id==id),v=prompt(`اكتب الرمز السري لـ ${p?p.name:""}`);if(v==null)return false;const r=await QAPIN.check(id,v.trim());if(!r.ok)alert(r.wait?`أخطأت عدة مرات. انتظر ${r.wait} ثانية.`:"الرمز غير صحيح.");return r.ok};
   $$("[data-loc]").forEach(b=>b.onclick=()=>{if(locked(b.dataset.loc)){location.href="./#who";return}const p=QA.locals().find(x=>x.id==b.dataset.loc);if(p)QA.use({id:p.id,name:p.name,av:p.av,g:p.g,local:1});location.href="hifz.html#learn"});
   $$("[data-ldel]").forEach(b=>b.onclick=async()=>{if(locked(b.dataset.ldel)&&!b.dataset.ok){if(!await askPin(b.dataset.ldel))return;b.dataset.ok=1}if(b.dataset.c){QA.delLocal(b.dataset.ldel);flash="حُذف الاسم وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
+  $$("[data-tokid]").forEach(b=>b.onclick=async()=>{const id=b.dataset.tokid,p=QA.locals().find(x=>x.id==id);if(!p)return;if(locked(id)&&!b.dataset.ok){if(!await askPin(id))return;b.dataset.ok=1}
+    const f=$("#fToKid");f.hidden=false;f.dataset.id=id;$("#tkName").textContent=`إضافة ${p.name} إلى أبنائك`;f.consent.checked=false;$("#errK").textContent="";f.scrollIntoView({block:"center"})});
+  if($("#tkNo"))$("#tkNo").onclick=()=>{$("#fToKid").hidden=true};
+  if($("#fToKid"))$("#fToKid").onsubmit=async e=>{e.preventDefault();const f=e.target,id=f.dataset.id,p=QA.locals().find(x=>x.id==id),bt=f.querySelector("[type=submit]");
+    if(!f.consent.checked){$("#errK").textContent="ضع علامة الموافقة أولاً.";return}bt.disabled=true;
+    try{const k=await API.addKid(p.name,p.age),st=ls.get(QA.progKey(id));if(st){ls.set(QA.progKey(k.id),st);ls.set(QA.progKey(id)+"-moved",st);ls.set(QA.progKey(id)+"-moved-merged","1")}
+      QA.delLocal(id);setProfile({id:k.id,name:k.name,age:k.age});if(CLOUD)QA_CLOUD.sync().catch(()=>{});flash=`أُضيف ${esc(k.name)} إلى أبنائك، ونُقل تقدّمه إلى حسابك.`;render()}
+    catch(x){$("#errK").textContent=x.message;bt.disabled=false}};
   $$("[data-move]").forEach(b=>b.onclick=async()=>{if(locked(b.dataset.move)&&!b.dataset.ok){if(!await askPin(b.dataset.move))return;b.dataset.ok=1}if(!b.dataset.c){b.dataset.c=1;b.textContent="يُدمج مع تقدّمك ويُزال الاسم. اضغط للتأكيد";return}
     QA.claim(b.dataset.move);b.disabled=true;
     try{if(CLOUD)await QA_CLOUD.sync();else localMove(b.dataset.move);flash="نُقل التقدّم إلى حسابك ودُمج معه.";}catch(x){flash=esc(x.message||"تعذّر النقل الآن، وسيتمّ عند المزامنة القادمة.")}render()});
@@ -261,17 +277,17 @@ const V={
 home(){const P=QA.prog("");return `
 <div class="card">
   <h2>الحساب اختياري</h2>
-  <p class="muted">كل ما في الموقع متاح دون تسجيل: الحفظ والتسميع والمراجعة وبطاقات «افهم». وتقدّمك محفوظ على هذا الجهاز.</p>
+  <p class="muted">كل ما في الموقع متاح دون تسجيل: الحفظ والتسميع والمراجعة والتفسير. وتقدّمك محفوظ على هذا الجهاز.</p>
   <div class="grid3">
     <div class="why"><b>انقل تقدّمك</b><span>يُحفظ في حسابك فتكمل من أي جهاز.</span></div>
     <div class="why"><b>تابع أبناءك</b><span>حساب واحد للعائلة وملف لكل طفل.</span></div>
-    <div class="why"><b>شارك في التحديات</b><span>تحدّيات فردية وعائلية، بلا لوحات ترتيب عامة.</span></div>
+    <div class="why"><b>لا تفقد حفظك</b><span>إن ضاع الجهاز أو مُسح المتصفح بقي تقدّمك.</span></div>
   </div>
   <p class="muted" style="margin:0">لا كلمة مرور: ندخلك برابط يصل إلى بريدك.${CLOUD?" أو بلا بريد: اسم مستخدم ورمز سري من 6 أرقام، تدخل بهما من أي جهاز.":""}</p>
   <div class="acts"><a class="btn" href="#signup">أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب</a>${CLOUD?`<a class="btn o" href="./#ulogin">الدخول باسم المستخدم</a>`:""}</div>
 </div>
 ${QA.locals().length&&!P.any?"":`<div class="card"><h3>تقدّمك على هذا الجهاز</h3><p class="muted" style="margin:0">${progLine(P)}</p>${P.any?statsBox(P):`<div class="acts"><a class="btn o" href="hifz.html#learn">ابدأ الحفظ دون حساب</a></div>`}</div>`}
-${namesCard(null)}`},
+${namesCard(null)}${P.any||QA.locals().length?V.mydata(null):""}`},
 claim(id){const p=QA.locals().find(x=>x.id==id);if(!p)return V.home();const P=QA.prog(id);return `
 <div class="card">
   <h2><span style="font-size:1.6rem">${QAV.html(p.av)}</span> احفظ تقدّم ${esc(p.name)} في حساب</h2>
@@ -291,10 +307,10 @@ signup(role){const cp=role=="claim"&&QA.locals().find(x=>x.id==(QA.J("qa-claim",
       <label><span>الاسم</span><input type="text" name="name" autocomplete="name" required maxlength="60" value="${cp?esc(cp.name):""}"></label>
       <label><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" dir="ltr" required></label>
       <label><span>البلد</span><select name="country" required><option value="">اختر البلد</option>${COUNTRIES.map(c=>`<option>${c}</option>`).join("")}</select></label>
-      <label id="ageWrap"><span>العمر</span><input type="number" name="age" min="4" max="120" inputmode="numeric"><div class="hint">نختار به مستوى الشرح المناسب.</div></label>
+      <label id="ageWrap"><span>العمر</span><input type="number" name="age" min="13" max="120" inputmode="numeric"><div class="hint">الحساب لمن بلغ 13 سنة. والأصغر يضيفه وليّ أمره.</div></label>
     </div>
-    <div class="ok" id="kidNote" hidden>إن كنت دون السادسة عشرة فيمكن لوليّ أمرك أن يربط حسابه بحسابك لاحقاً، ولا يُربط إلا بعد موافقتك من بريدك.</div>
-    <p class="muted" style="margin:0;font-size:.9rem">نستعمل هذه البيانات لحفظ تقدّمك ومتابعة وليّ الأمر فقط، ولا نشاركها مع أحد.</p>
+    <div class="ok" id="kidNote" hidden></div>
+    <p class="muted" style="margin:0;font-size:.9rem">نستعمل هذه البيانات لحفظ تقدّمك ومتابعة وليّ الأمر، ولا نبيعها ولا نعرض بها إعلانات. التفصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
     <div class="err" id="err" role="alert"></div>
     <button class="btn" type="submit">أرسل رابط التأكيد</button>
   </form>
@@ -347,6 +363,15 @@ ucard(u){return u.username?`
 urc(u,rc){return `<div class="card" id="upin"><h3>رمز الاسترداد</h3><p class="muted" style="margin:0">صار اسم مستخدمك <b dir="auto">${esc(u)}</b>. إن نسيت رمزك السري يوماً فتحت حسابك بهذا الرمز. اكتبه في ورقة واحتفظ به، فلن يظهر مرة أخرى.</p>
   <div dir="ltr" style="margin:14px auto;max-width:380px;padding:14px;border:2.5px dashed var(--p);border-radius:16px;text-align:center;font:800 1.7rem 'IBM Plex Sans Arabic',monospace;letter-spacing:3px;color:var(--p)">${String(rc).replace(/(\d{4})(?=\d)/g,"$1 ")}</div>
   <div class="acts"><button class="btn" id="rcOk">كتبته وحفظته</button></div></div>`},
+/* بياناتي: نسخة منها، وحذف الحساب */
+mydata(u){return `<div class="card" id="mydata"><h3>بياناتي</h3>
+  <p class="muted" style="margin:0">${u?"نزّل نسخة من بيانات حسابك وتقدّمك، أو احذف الحساب كله.":"تقدّمك محفوظ على هذا الجهاز وحده. نزّل نسخة منه تحتفظ بها، أو استرجع نسخة نزّلتها من قبل."} ما نحفظه ولماذا في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+  <div class="acts"><button class="btn o s" type="button" id="dlData">نزّل نسخة من بياناتي</button><label class="btn o s" style="cursor:pointer">استرجع نسخة<input type="file" id="upData" accept="application/json,.json" hidden></label>${u?`<button class="btn o s d" type="button" id="delAcc">احذف حسابي</button>`:""}</div>
+  <div class="err" id="errD" role="alert"></div>
+  ${u?`<form class="f" id="fDel" hidden novalidate><div class="err" style="display:block"><b>يُحذف حسابك نهائياً، ولا يمكن استرجاعه.</b> يُحذف الاسم والبريد أو اسم المستخدم، والتقدّم المحفوظ على الخادم${u.role=="parent"?"، وملفات أبنائك وتقدّمها":""}، وروابط العائلة. نزّل نسخة أولاً إن أردت.</div>
+    ${u.email?"":`<label><span>رمزك السري (6 أرقام)</span><input type="password" name="pin" inputmode="numeric" maxlength="12" dir="ltr" autocomplete="current-password"></label>`}
+    <label><span>اكتب كلمة «حذف» للتأكيد</span><input type="text" name="w" autocomplete="off"></label>
+    <div class="acts" style="margin:0"><button class="btn s d" type="submit">احذف حسابي نهائياً</button><button class="btn o s" type="button" id="delNo">تراجع</button></div></form>`:""}</div>`},
 error(msg){return `<div class="card"><h2>تعذّر ذلك</h2><p class="muted">${esc(msg)}</p><div class="acts"><a class="btn" href="#login">اطلب رابطاً جديداً</a><a class="btn o" href="./">الرئيسية</a></div></div>`},
 approve(token){const x=API.peekLink(token);
   if(!x)return V.error("لم نجد هذا الطلب. ربما أُلغي.");
@@ -357,7 +382,7 @@ approve(token){const x=API.peekLink(token);
   <h2>طلب ربط من وليّ أمرك</h2>
   <p>السلام عليكم ${esc(child.name)}، يطلب <b>${esc(parent.name)}</b> <span class="muted" dir="ltr">(${esc(parent.email)})</span> ربط حسابه بحسابك بصفته وليّ أمرك.</p>
   <div class="grid2" style="margin:14px 0">
-    <div class="why"><b>إذا وافقت يرى</b><span>ما حفظته، وما تحتاج مراجعته، وبطاقات «افهم» التي أتممتها، وأيامك المتتالية.</span></div>
+    <div class="why"><b>إذا وافقت يرى</b><span>ما حفظته، وما تحتاج مراجعته، وأيامك المتتالية.</span></div>
     <div class="why"><b>ولا يستطيع</b><span>أن يغيّر بريدك أو يدخل حسابك. ويمكنك إلغاء الربط في أي وقت.</span></div>
   </div>
   <p class="muted">وافق فقط إن كان وليّ أمرك فعلاً. وإن لم تعرفه فاختر «لا أوافق».</p>
@@ -380,7 +405,7 @@ dash(){const u=API.me(),links=API.links(),ap=activeProfile();
     <div class="acts" style="margin:0"><button class="btn s" type="submit">حفظ</button><button class="btn o s" type="button" id="cancelEdit">إلغاء</button></div>
   </form>
 </div>
-<div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar-u-nu-latn",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>${CLOUD&&!u.pendingProfile?V.ucard(u):""}${V.backups()}`;
+<div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar-u-nu-latn",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>${CLOUD&&!u.pendingProfile?V.ucard(u):""}${V.backups()}${V.mydata(u)}`;
   if(u.role=="learner"){const P=QA.prog(""),mine=links.filter(l=>l.child==u.id);
     return head+`
 ${namesCard(u)}
@@ -406,6 +431,7 @@ ${namesCard(u)}
   <form class="f" id="fKid" novalidate>
     <p class="muted" style="margin:0">ملف داخل حسابك، لا يحتاج بريداً. يناسب الصغار.</p>
     <div class="grid2"><label><span>الاسم</span><input type="text" name="name" required maxlength="40"></label><label><span>العمر</span><input type="number" name="age" min="3" max="25" required></label></div>
+    <label class="chk"><input type="checkbox" name="consent"><span>أنا وليّ أمر هذا الطفل، وأوافق على حفظ اسمه وعمره وتقدّمه في الحفظ داخل حسابي. قرأت <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وأستطيع حذف الملف في أي وقت.</span></label>
     <div class="err" id="err3" role="alert"></div><button class="btn" type="submit">أضف الملف</button>
   </form>
   <form class="f" id="fLink" hidden novalidate>
@@ -430,15 +456,34 @@ function render(){
   if(k=="signup"){el.innerHTML=V.signup(v);wireSign();return}
   if(k=="login"){el.innerHTML=V.login();wireLogin();return}
   if(k=="parent"){el.innerHTML=V.signup("parent");wireSign();return}
-  el.innerHTML=(flash?`<div class="card"><div class="ok">${flash}</div></div>`:"")+V.home();flash="";wireNames();if(k=="names")$("#names")?.scrollIntoView({block:"start"});
+  el.innerHTML=(flash?`<div class="card"><div class="ok">${flash}</div></div>`:"")+V.home();flash="";wireNames();wireData();if(k=="names")$("#names")?.scrollIntoView({block:"start"});
 }
-function wireSign(){const f=$("#fSign"),age=()=>{const r=f.role.value;$("#ageWrap").hidden=r!="learner";const a=+f.age.value;$("#kidNote").hidden=!(r=="learner"&&a&&a<16)};
+function wireSign(){const f=$("#fSign"),age=()=>{const r=f.role.value;$("#ageWrap").hidden=r!="learner";const a=+f.age.value;const kid=r=="learner"&&a>0&&a<QA.CFG.childAge;$("#kidNote").hidden=!kid;f.querySelector("[type=submit]").disabled=kid;if(kid)$("#kidNote").innerHTML=`<b>من هو دون 13 سنة يحفظ من غير حساب.</b> <a href="./#new">ابدأ باسمك على هذا الجهاز</a>، أو اطلب من وليّ أمرك أن ينشئ حساب العائلة ويضيفك إليه.`};
   f.onchange=f.oninput=age;age();
   f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));let m="";
-    if(!d.name.trim())m="اكتب الاسم.";else if(!okEmail(normEmail(d.email)))m="اكتب بريداً صحيحاً، مثل name@example.com";else if(!d.country)m="اختر البلد.";else if(d.role=="learner"&&!(+d.age>=4&&+d.age<=120))m="اكتب العمر بالأرقام.";
+    if(!d.name.trim())m="اكتب الاسم.";else if(!okEmail(normEmail(d.email)))m="اكتب بريداً صحيحاً، مثل name@example.com";else if(!d.country)m="اختر البلد.";else if(d.role=="learner"&&!(+d.age>=4&&+d.age<=120))m="اكتب العمر بالأرقام.";else if(d.role=="learner"&&+d.age<QA.CFG.childAge)m=ERR.needs_guardian;
     $("#err").textContent=m;if(m)return;if(d.role=="parent")QA.claim(null);const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.signUp(d);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
 function wireLogin(){const f=$("#fLogin");{let em="";try{em=sessionStorage.getItem("qa-login-email")||"";sessionStorage.removeItem("qa-login-email")}catch(_){}if(em){f.email.value=em;setTimeout(()=>f.requestSubmit(),0)}}f.onsubmit=async e=>{e.preventDefault();const em=normEmail(f.email.value);if(!okEmail(em)){$("#err").textContent="اكتب بريداً صحيحاً.";return}const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.requestLogin(em);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
-function wireDash(){
+/* النسخة: كل ملفات التقدّم والدفتر على هذا الجهاز. لا يدخل فيها رمز سري ولا جلسة دخول */
+const DKEY=/^(hifz-proto-v1(:[\w-]+)?|qa-journal(:[\w-]+)?|qa-days(:[\w-]+)?|qa-locals|qa-halaqa)$/;
+function exportData(){const o={app:"iqra-wartaqi",v:1,at:new Date().toISOString(),data:{}},u=API.me();if(u)o.account={name:u.name,email:u.email||null,username:u.username||null,country:u.country||null,age:u.age||null,role:u.role,children:QA.kids().map(k=>({id:k.id,name:k.name,age:k.age}))};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(DKEY.test(k))o.data[k]=J(k,null)}return o}
+function importData(o){if(!o||o.app!="iqra-wartaqi"||!o.data||typeof o.data!="object")throw new Error("هذا الملف ليس نسخة من «اقرأ وارتقِ».");let n=0;
+  for(const k in o.data){const v=o.data[k];if(!DKEY.test(k)||v==null||typeof v!="object")continue;const cur=J(k,null);
+    if(/^hifz-proto/.test(k))ls.set(k,JSON.stringify(QA_CLOUD.merge(cur||{},v)));      // دمج: لا يُستبدل الأحدث
+    else if(k=="qa-locals"){const a=Array.isArray(cur)?cur:[];(Array.isArray(v)?v:[]).forEach(p=>{if(p&&typeof p.id=="string"&&typeof p.name=="string"&&!a.some(x=>x.id==p.id))a.push(p)});ls.set(k,JSON.stringify(a))}
+    else if(cur==null)ls.set(k,JSON.stringify(v));n++}
+  return n}
+function wireData(){const dl=$("#dlData");if(!dl)return;
+  dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(exportData(),null,1)],{type:"application/json"}));a.download="iqra-wartaqi-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+  $("#upData").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=importData(JSON.parse(await f.text()));if(CLOUD&&API.me())QA_CLOUD.sync().catch(()=>{});flash=n?"استُرجعت النسخة ودُمجت مع تقدّمك.":"لا تقدّم في هذا الملف.";render()}catch(x){$("#errD").textContent=/[\u0600-\u06FF]/.test(x.message)?x.message:"تعذّرت قراءة الملف."}};
+  const f=$("#fDel");if(!f)return;$("#delAcc").onclick=()=>{f.hidden=false;f.scrollIntoView({block:"center"})};$("#delNo").onclick=()=>{f.hidden=true;$("#errD").textContent=""};
+  f.onsubmit=async e=>{e.preventDefault();const er=$("#errD"),bt=f.querySelector("[type=submit]");if(f.w.value.trim()!="حذف"){er.textContent="اكتب كلمة «حذف» للتأكيد.";return}if(f.pin&&!f.pin.value.trim()){er.textContent="اكتب رمزك السري.";return}
+    bt.disabled=true;er.textContent="";
+    try{const kids=QA.kids().map(k=>k.id),r=await API.deleteMe(f.pin?QA_CLOUD.digits(f.pin.value):null);
+      if(r&&r.ok){QA_CLOUD.forgetAccount(kids);if(!CLOUD)ls.del(SES_KEY);flash="حُذف حسابك وبياناته من الخادم ومن هذا الجهاز.";history.replaceState(null,"","#");render();return}
+      er.textContent=r&&r.err=="locked"?`أخطأت عدة مرات. حاول بعد ${Math.ceil((r.wait||60)/60)} دقيقة.`:"الرمز السري غير صحيح."}catch(x){er.textContent=x.message}bt.disabled=false}}
+function wireDash(){wireData();
   $("#out").onclick=async()=>{$("#out").disabled=true;await API.logout();flash="";go("")};
   $$("[data-bk]").forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent="يُضاف إلى تقدّمك. اضغط للتأكيد";return}b.disabled=true;
     const k=b.dataset.bk,src=J(k,null);if(src){ls.set(QA.progKey(""),JSON.stringify(QA_CLOUD.merge(J(QA.progKey(""),{}),src)));ls.set(k+"-merged","1")}
@@ -462,7 +507,7 @@ function wireDash(){
   $$("[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.c){try{await API.removeKid(b.dataset.del)}catch(x){flash=esc(x.message);render();return}if(activeProfile()?.id==b.dataset.del)setProfile(null);flash=CLOUD?"حُذف الملف وتقدّمه.":"حُذف الملف وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
   const tb=$(".tabs2");if(!tb)return;
   tb.onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;$$(".tabs2 button").forEach(x=>x.setAttribute("aria-selected",x==b));$("#fKid").hidden=b.dataset.t!="new";$("#fLink").hidden=b.dataset.t!="link"};
-  $("#fKid").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){$("#err3").textContent="اكتب اسم الطفل.";return}if(!(+f.age.value>=3)){$("#err3").textContent="اكتب العمر بالأرقام.";return}let k;try{k=await API.addKid(f.name.value,f.age.value)}catch(x){$("#err3").textContent=x.message;return}flash=`أُضيف ملف ${esc(k.name)}. اضغط «ابدأ الحفظ باسمه» قبل أن يبدأ الحفظ.`;render()};
+  $("#fKid").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){$("#err3").textContent="اكتب اسم الطفل.";return}if(!(+f.age.value>=3)){$("#err3").textContent="اكتب العمر بالأرقام.";return}if(!f.consent.checked){$("#err3").textContent="ضع علامة الموافقة أولاً.";return}let k;try{k=await API.addKid(f.name.value,f.age.value)}catch(x){$("#err3").textContent=x.message;return}flash=`أُضيف ملف ${esc(k.name)}. اضغط «ابدأ الحفظ باسمه» قبل أن يبدأ الحفظ.`;render()};
   $("#fLink").onsubmit=async e=>{e.preventDefault();const em=normEmail(e.target.email.value);if(!okEmail(em)&&!(CLOUD&&em.length>=3&&!em.includes("@"))){$("#err4").textContent=CLOUD?"اكتب بريداً صحيحاً أو اسم المستخدم.":"اكتب بريداً صحيحاً.";return}
     try{const r=await API.requestLink(em);flash=r.msg?r.msg:r.pending?`أرسلنا طلب الموافقة إلى بريد ${esc(r.pending)}، وسيصلك تأكيد حين يوافق.`:`لا يوجد حساب بهذا البريد، فأرسلنا إليه دعوة للتسجيل. بعد تسجيله أرسل طلب الربط مرة أخرى.`;mailUI(true);render()}catch(x){$("#err4").textContent=x.message}};
 }

@@ -4,7 +4,7 @@
 window.QA_CLOUD=(()=>{
 const CFG={url:'/*SB_URL*/',key:'/*SB_KEY*/'};
 const on=!!(CFG.url&&!CFG.url.startsWith('/*')&&CFG.key&&!CFG.key.startsWith('/*'));
-const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js';
+const LIB='supabase.js';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const J=(k,d)=>{try{const v=JSON.parse(ls.get(k));return v??d}catch(e){return d}};
 const CACHE='qa-cache',SYNCED='qa-synced';
@@ -32,6 +32,7 @@ function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
   if('doneDay'in L||'doneDay'in R){const ld=+L.doneDay||0,rd=+R.doneDay||0;if(rd>ld){M.doneDay=rd;M.doneCount=R.doneCount||0}else if(rd==ld)M.doneCount=Math.max(+L.doneCount||0,+R.doneCount||0)}
   if(L.nt||R.nt){const n={},a=L.nt||{},b=R.nt||{};for(const k of new Set([...Object.keys(a),...Object.keys(b)]))n[k]=!a[k]?b[k]:!b[k]?a[k]:((+a[k].at||0)>=(+b[k].at||0)?a[k]:b[k]);M.nt=n}  // علاماتي: الأحدث لكل آية
   if((L.w||R.w)&&window.QAW)M.w=QAW.merge(L.w,R.w);  // نقاطي: اتحاد الأيام والمشتريات
+  if(L.tr||R.tr)M.tr=[...new Set([...(R.tr||[]),...(L.tr||[])])].slice(-60);   // نتائج المعلّم المضافة
   if(L.el||R.el)M.el=QH.mergeLog(L.el,R.el);   // سجل الأخطاء: اتحاد
   for(const f of ['dy','wd','rt'])if(L[f]||R[f]){const a=L[f]||{},b=R[f]||{},o={};for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const x=a[k],y=b[k];
     if(typeof x=='object'||typeof y=='object'){o[k]={};for(const g of new Set([...Object.keys(x||{}),...Object.keys(y||{})]))o[k][g]=Math.max(+(x||{})[g]||0,+(y||{})[g]||0)}else o[k]=Math.max(+x||0,+y||0)}M[f]=o}
@@ -104,7 +105,7 @@ const digits=s=>String(s??'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x66
 const cleanU=u=>digits(u).trim();
 /* رمز ضعيف (كما في الخادم): أقل من 6 أرقام، أو رقم مكرّر، أو أرقام متتالية */
 function weakPin(p){p=digits(p);return!/^\d{6,12}$/.test(p)||/^(.)\1+$/.test(p)||'01234567890123456789'.includes(p)||'98765432109876543210'.includes(p)}
-const UERR={bad_username:'اسم المستخدم من 3 إلى 20 حرفاً: حروف عربية أو إنجليزية وأرقام و _ أو نقطة، بلا مسافات.',username_taken:'هذا الاسم مأخوذ، فاختر اسماً آخر.',
+const UERR={needs_guardian:'من هو دون 13 سنة لا يُنشأ له حساب وحده. يحفظ على هذا الجهاز، أو يضيفه وليّ أمره إلى حساب العائلة.',bad_username:'اسم المستخدم من 3 إلى 20 حرفاً: حروف عربية أو إنجليزية وأرقام و _ أو نقطة، بلا مسافات.',username_taken:'هذا الاسم مأخوذ، فاختر اسماً آخر.',
   weak_pin:'اختر رمزاً أصعب: 6 أرقام ليست متتالية ولا مكرّرة.',has_username:'لهذا الحساب اسم مستخدم من قبل.',signed_in:'اخرج من الحساب الحالي أولاً.',
   not_signed_in:'تعذّر الاتصال بالخادم. أعد المحاولة.',no_username:'ليس لهذا الحساب اسم مستخدم.'};
 function uerr(e){const m=String(e&&e.message||e||'');for(const k in UERR)if(m.includes(k))return new Error(UERR[k]);
@@ -125,6 +126,7 @@ function stashGuest(){const v=ls.get(progKey(''));if(v){ls.set(progKey('')+'-gue
 /* إنشاء حساب باسم مستخدم (أو إضافته لحساب بالبريد). d: {u,pin,name,country,age,role}. يُرجع رمز الاسترداد */
 async function uRegister(d){
   if(weakPin(d.pin))throw new Error(UERR.weak_pin);
+  if(!cache()&&(d.role||'learner')!='parent'&&!(+d.age>=QA.CFG.childAge))throw new Error(UERR.needs_guardian);
   const {sb}=await deviceSession();
   const {data,error}=await sb.rpc('pin_register',{u:cleanU(d.u),pin:digits(d.pin),p_name:d.name||null,p_country:d.country||null,p_age:+d.age||null,p_role:d.role||'learner'});
   if(error)throw uerr(error);
@@ -174,6 +176,13 @@ async function uLogout(){
   if(pushed){ls.del(progKey(''));if(c)for(const k of c.kids)ls.del(progKey(k.id))}
   return pushed}
 
+/* بعد حذف الحساب على الخادم: يُزال أثره من هذا الجهاز (الأسماء المحلية الأخرى لا تُمسّ) */
+function forgetAccount(kids){const c=J(CACHE,null),u=c&&c.user;for(const p in pushT){clearTimeout(pushT[p]);delete pushT[p]}
+  if(u&&u.username)forget(u.username);
+  try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))ls.del(k)}}catch(e){}
+  for(const k of ['',...(kids||[])])for(const x of [progKey(k),'qa-journal'+(k?':'+k:''),'qa-days'+(k?':'+k:'')])ls.del(x);
+  for(const k of [CACHE,SYNCED,'qa-acct-av','qa-acct-g','qa-claim'])ls.del(k);
+  const ap=J('qa-profile',null);if(!ap||!J('qa-locals',[]).some(p=>p&&p.id==ap.id))ls.del('qa-profile');_c=null}
 /* نموذج «شاركنا فكرتك» */
 async function sendIdea(d){if(!on)return false;
   const r=await fetch(CFG.url+'/rest/v1/ideas',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -198,5 +207,5 @@ if(on&&typeof document!='undefined'&&!ls.get(VOK))setTimeout(visits,1500);
 
 if(on&&typeof addEventListener=='function'){addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush()})}
 return{on,CFG,client,hasSession,refresh,cache,sync,push,flush,merge,canon,sendIdea,visits,visitsCached,lastSync:()=>+(ls.get(SYNCED)||0),
-  weakPin,uAvailable,uRegister,uLogin,uReset,uChange,uLogout,unames,remember,forget,isUname,stashGuest,digits};
+  weakPin,uAvailable,uRegister,uLogin,uReset,uChange,uLogout,forgetAccount,unames,remember,forget,isUname,stashGuest,digits};
 })();

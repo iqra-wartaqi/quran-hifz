@@ -85,10 +85,10 @@ function stName(){return `${dots(1)}<h2>ما اسمك؟</h2><p class="wsub">اك
   <div class="wg" role="radiogroup" aria-label="ولد أم بنت"><button type="button" data-g="b" aria-pressed="${R.g=="b"}">ولد</button><button type="button" data-g="g" aria-pressed="${R.g=="g"}">بنت</button></div>
   <p class="werr" id="wErr" role="alert"></p>
   <div class="wacts"><button class="btn" type="submit">التالي</button><button class="btn o" type="button" data-step="reg">رجوع</button></div></form>
-  <p class="wfoot">${window.QA_CLOUD&&QA_CLOUD.on?"لا نطلب بريداً. وبعد قليل تختار: الدخول من هذا الجهاز فقط، أو من أي جهاز.":"لا نطلب بريداً. يُحفظ كل شيء على هذا الجهاز."}</p>`}
+  <p class="wfoot">لا نطلب بريداً. يُحفظ كل شيء على هذا الجهاز، ولا يُرسل اسمك إلى أي مكان.</p>`}
 function stAbout(){const ages=[5,6,7,8,9,10,11,12,13,14,15,16,17,18];return `${dots(2)}<h2>كم عمرك يا ${QA.esc(R.name)}؟</h2><p class="wsub">لنختار لك الشرح وخطة الحفظ المناسبين.</p>
   <form id="wF"><div class="wages" role="radiogroup" aria-label="العمر">${ages.map(a=>`<button type="button" data-age2="${a}" aria-pressed="${R.age==a}">${a==18?"18+":a}</button>`).join("")}</div>
-  <label class="wlab">من أي بلد؟<select id="wCountry"><option value="">اختر البلد</option>${COUNTRIES.map(c=>`<option ${R.country==c?"selected":""}>${c}</option>`).join("")}</select></label>
+  <label class="wlab">من أي بلد؟ (اختياري)<select id="wCountry"><option value="">لا أريد أن أذكره</option>${COUNTRIES.map(c=>`<option ${R.country==c?"selected":""}>${c}</option>`).join("")}</select></label>
   <p class="werr" id="wErr" role="alert"></p>
   <div class="wacts"><button class="btn" type="submit">التالي</button><button class="btn o" type="button" data-step="name">رجوع</button></div></form>`}
 function stPrior(){const p=R.prior||{k:"none"};return `${R.priorFor!=null?"":dots(3)}<h2>${G("ماذا تحفظ من القرآن؟","ماذا تحفظين من القرآن؟")}</h2><p class="wsub">نضيفه إلى نخلتك ومراجعتك، ونبدأ الحفظ الجديد بعده.</p>
@@ -126,18 +126,22 @@ function planCalc(W,P,D){const Z=QA.juzStats(W.pid),done=Z.slice(1).filter(z=>z.
   const left=nx?SUR_LEFT(P,nx.n):0,jl=nx?Z[QA.surJuz(nx.n)]:null;
   return{Z,done,full,start,nx,hd,rate,goal,need,left,jLeft:jl?jl.t-jl.m:0,rev:QA.planRev(P.mem,D),wd:new Date(QA.today()*864e5).getUTCDay()}}
 const SUR_LEFT=(P,n)=>{const s=P.surahs.find(x=>x.n==n);return s?s.c-s.m:0};
+let PMO=false;   // هل تفاصيل الخطة مفتوحة؟ (تبقى كذلك عند إعادة الرسم)
 function planHtml(W,P,D,first){const h=QA.hafiz(W),C=planCalc(W,P,D),gg=W.g=="g";
   const opt=(v,l,on)=>`<option value="${v}"${on?" selected":""}>${l}</option>`;
   const cb=(k,i)=>`<td><label class="pcb"><input type="checkbox" data-pd="${k}" data-i="${i}"${D.days[k][i]?" checked":""}><span aria-hidden="true"></span><i class="sr">${WDN[i]}</i></label></td>`;
   const wd=C.wd,tH=D.days.h[wd],tT=D.days.t[wd],tR=D.days.r[wd];
-  const fahmOk=C.nx&&(C.nx.n==1||C.nx.n>=78);
+  const fahmOk=!!C.nx;
   const todayL=[];
   if(!C.full&&tH&&C.nx&&D.new)todayL.push(`📖 احفظ ${QA.count(Math.min(D.new,C.left),["آية واحدة","آيتين","آيات","آية"])} من سورة ${C.nx.name} (${QA.num(C.nx.from)}${D.new>1&&C.left>1?"-"+QA.num(Math.min(C.nx.c,C.nx.from+D.new-1)):""})`);
   if(tT&&P.mem+(tH?1:0)>0)todayL.push(tH?"🎙️ سمّع حفظ اليوم بصوتك":"🎙️ سمّع بصوتك ما حفظته هذا الأسبوع");
   if(tR&&P.mem)todayL.push(`🔁 راجع ${QA.count(C.rev,["آية واحدة","آيتين","آيات","آية"])} من محفوظك${P.due?`، أوّلها ${QA.count(P.due,["آية","آيتان","آيات","آية"])} حان موعدها`:""}`);
-  if(D.fahm&&fahmOk&&tH)todayL.push(`💡 اقرأ بطاقة «افهم» لسورة ${C.nx.name}`);
+  if(D.fahm&&fahmOk&&tH)todayL.push(`💡 اقرأ تفسير سورة ${C.nx.name}`);
   return `${first?`<div class="whi"><span class="av">${QAV.html(W.av)}</span><h2>${h?`مرحباً ب${h} ${QA.esc(W.name)}`:`مرحباً يا ${QA.esc(W.name)}`}</h2><p>${gg?"وفّقكِ الله لحفظ كتابه. هذه خطة مقترحة لكِ، ويمكنكِ تعديلها.":"وفّقك الله لحفظ كتابه. هذه خطة مقترحة لك، ويمكنك تعديلها."}</p></div>`:`<h3>خطتي</h3>`}
   <div class="pnow">📚 ${P.mem?`محفوظك الآن: <b>${QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"])}</b>${C.done?`، منها <b>${jzT(C.done)}</b> كاملة`:""}`:"لم تبدأ الحفظ بعد. نبدأ معك من أول آية."}</div>
+  <div class="ptoday"><b>📋 هكذا يبدو يومك (${WDN[wd]}${D.time?"، "+TIMES[D.time]:""}):</b>${todayL.length?todayL.map(x=>`<div>${x}</div>`).join(""):`<div>🌿 اليوم راحة في خطتك. ${P.mem?"وإن شئت فراجع ما تيسّر.":""}</div>`}</div>
+  ${C.full?"":`<div class="peta">${!C.hd||!D.new?"اختر يوماً واحداً على الأقل للحفظ.":`🌱 بهذه الخطة ${C.nx?`تُتمّ سورة ${C.nx.name} بعد نحو <b>${durT(C.left/C.rate)}</b>`:""}${C.need?`، و${C.goal>=30?"القرآن كاملاً":"هدفك ("+jzT(C.goal)+")"} بعد نحو <b>${durT(C.need/C.rate)}</b>`:""} بإذن الله.`}<small>يتغيّر الموعد أمامك كلما غيّرت الأرقام أو الأيام.</small></div>`}
+  <details class="pmore"${PMO?" open":""}><summary>عدّل الخطة: الهدف والمقدار والأيام</summary>
   ${C.full?`<div class="psec"><p class="psub">${gg?"أتممتِ حفظ القرآن، فخطتكِ":"أتممتَ حفظ القرآن، فخطتك"} مراجعة وتثبيت.</p></div>`:`
   <div class="psec"><h4><span class="pnum">1</span> هدفك</h4>
     <select class="psel" data-pk="goal" aria-label="هدفك">${Array.from({length:30-C.done},(_,k)=>C.done+1+k).map(n=>opt(n,n>=30?"أن أحفظ القرآن كاملاً":"أن أحفظ "+jzT(n),n==C.goal)).join("")}</select></div>
@@ -149,16 +153,16 @@ function planHtml(W,P,D,first){const h=QA.hafiz(W),C=planCalc(W,P,D),gg=W.g=="g"
   <div class="psec"><h4><span class="pnum">${C.full?1:4}</span> متى تحفظ؟ ومتى تسمّع؟ ومتى تراجع؟</h4>
     <table class="pwk"><thead><tr><td></td>${C.full?"":`<th>📖 أحفظ</th>`}<th>🎙️ أسمّع</th><th>🔁 أراجع</th></tr></thead><tbody>
     ${WDO.map(i=>`<tr${i==wd?' class="now"':""}><th>${WDN[i]}${i==wd?" <small>(اليوم)</small>":""}</th>${C.full?"":cb("h",i)}${cb("t",i)}${cb("r",i)}</tr>`).join("")}</tbody></table>
-    <div class="plegend">${C.full?"":`<b>أحفظ:</b> آيات جديدة.<br>`}<b>أسمّع:</b> أقرأ غيباً بصوتي، والموقع يستمع ويصحّح. وفي يوم التسميع بلا حفظ أسمّع حفظ الأسبوع كله.<br><b>أراجع:</b> أعيد قراءة محفوظي القديم كي لا يُنسى.</div></div>
+    <div class="plegend">${C.full?"":`<b>أحفظ:</b> آيات جديدة.<br>`}<b>أسمّع:</b> أقرأ غيباً بصوتي أمام معلّمي أو وليّ أمري، أو يستمع إليّ الموقع. وفي يوم التسميع بلا حفظ أسمّع حفظ الأسبوع كله.<br><b>أراجع:</b> أعيد قراءة محفوظي القديم كي لا يُنسى.</div></div>
   <div class="psec"><h4><span class="pnum">${C.full?2:5}</span> مراجعة محفوظك</h4>
     <div class="prow"><span>أراجع محفوظي كله مرة كل</span><select class="psel sm" data-pk="cycle" aria-label="دورة المراجعة">${QA.CYCLES.map(c=>opt(c,CYC[c],c==D.cycle)).join("")}</select></div>
     <p class="psub">${P.mem?`فتراجع <b>${QA.count(C.rev,["آية واحدة","آيتين","آيات","آية"])}</b> في كل يوم مراجعة. ونضيف إليها في يومها الآيات التي بدأت تُنسى.`:"تبدأ المراجعة بعد أول آية تحفظها."}</p></div>
   <div class="psec"><h4><span class="pnum">${C.full?3:6}</span> إضافات تختارها</h4>
-    <label class="pchk"><input type="checkbox" data-pk="fahm"${D.fahm?" checked":""}><span aria-hidden="true"></span>اقرأ بطاقة «افهم» لما حفظت، حيث وُجدت.</label>
+    <label class="pchk"><input type="checkbox" data-pk="fahm"${D.fahm?" checked":""}><span aria-hidden="true"></span>اقرأ تفسير ما تحفظ.</label>
     <label class="pchk"><input type="checkbox" data-pk="remind"${D.remind?" checked":""}><span aria-hidden="true"></span>ذكّرني بخطة يومي حين أفتح الموقع.</label>
+    <div class="prow"><span>🔔 ذكّرني من تقويم هاتفي</span><button class="btn o" type="button" data-ics>نزّل التذكير</button></div>
     <div class="prow"><span>⏰ وقتي المفضّل للحفظ</span><select class="psel sm" data-pk="time" aria-label="الوقت المفضّل">${Object.keys(TIMES).map(k=>opt(k,TIMES[k],k==D.time)).join("")}</select></div></div>
-  <div class="ptoday"><b>📋 هكذا يبدو يومك (${WDN[wd]}${D.time?"، "+TIMES[D.time]:""}):</b>${todayL.length?todayL.map(x=>`<div>${x}</div>`).join(""):`<div>🌿 اليوم راحة في خطتك. ${P.mem?"وإن شئت فراجع ما تيسّر.":""}</div>`}</div>
-  ${C.full?"":`<div class="peta">${!C.hd||!D.new?"اختر يوماً واحداً على الأقل للحفظ.":`🌱 بهذه الخطة ${C.nx?`تُتمّ سورة ${C.nx.name} بعد نحو <b>${durT(C.left/C.rate)}</b>`:""}${C.need?`، و${C.goal>=30?"القرآن كاملاً":"هدفك ("+jzT(C.goal)+")"} بعد نحو <b>${durT(C.need/C.rate)}</b>`:""} بإذن الله.`}<small>يتغيّر الموعد أمامك كلما غيّرت الأرقام أو الأيام.</small></div>`}
+  </details>
   <div class="wacts"${first?' style="justify-content:center"':""}><button class="btn" type="button" data-plan-ok>${first?"اعتمد خطتي وابدأ":"احفظ خطتي"}</button>${first?`<button class="btn o" type="button" data-close>لاحقاً</button>`:`<button class="lnk" type="button" data-plan-reset>اقترح لي خطة تناسب عمري</button>`}</div><p class="werr pMsg" role="status"></p>`}
 const NEWS=[1,2,3,4,5,7,10,15,20];
 function stepIn(arr,v,d){let i=arr.indexOf(v);if(i<0)i=arr.findIndex(x=>x>=v);if(i<0)i=arr.length-1;return arr[Math.max(0,Math.min(arr.length-1,i+d))]}
@@ -166,15 +170,23 @@ function wirePlan(box,first){const W=QA.who();if(!W)return;let D=QA.planOf(W.pid
   const draw=msg=>{const y=box.closest("dialog")?null:window.scrollY;box.innerHTML=planHtml(W,QA.prog(W.pid),D,first);if(y!=null)window.scrollTo(0,y);if(msg){const m=box.querySelector(".pMsg");if(m)m.textContent=msg}};
   box.onclick=e=>{
     const a=e.target.closest("[data-pn]");if(a){D.new=stepIn(NEWS,D.new,+a.dataset.pn);return draw()}
+    if(e.target.closest("[data-ics]")){const n=planIcs(D),m=box.querySelector(".pMsg");if(m)m.textContent=n?"نُزّل ملف التذكير. افتحه ليُضاف إلى تقويمك، واحذفه من التقويم متى شئت.":"اختر يوماً واحداً على الأقل.";return}
     if(e.target.closest("[data-plan-reset]")){const P=QA.prog(W.pid),age=+((P.S.prof||{}).age)||W.age||12;D=Object.assign(QA.planOf(W.pid),proposePlan(age,P.mem),{start:0,goal:0,days:{h:[1,1,1,1,1,1,1],t:[1,1,1,1,1,1,1],r:[1,1,1,1,1,1,1]}});return draw("هذه خطة مقترحة. اضغط «احفظ خطتي» لاعتمادها.")}
     if(e.target.closest("[data-plan-ok]")){if(!D.days.h.some(Boolean)&&QA.prog(W.pid).mem<6236){const m=box.querySelector(".pMsg");if(m)m.textContent="ضع ✓ «أحفظ» في يوم واحد على الأقل.";return}
       const C=planCalc(W,QA.prog(W.pid),D);D.start=D.start||C.start;D.goal=D.goal||C.goal;QA.savePlan(W.pid,D);if(window.QA_CLOUD)QA_CLOUD.push(W.pid);
       if(first){const nx=QA.nextSurah(W.pid);location.href=`hifz.html?s=${nx?nx.n:114}#${nx?"learn":"review"}`}
       else{homeRefresh();const m=$("#planCard .pMsg");if(m)m.textContent="✓ حُفظت خطتك."}}};
+  box.addEventListener("toggle",e=>{if(e.target.matches("details.pmore"))PMO=e.target.open},true);
   box.onchange=e=>{const t=e.target;
     if(t.dataset.pd){D.days[t.dataset.pd][+t.dataset.i]=t.checked?1:0;return draw()}
     const k=t.dataset.pk;if(!k)return;
     if(k=="fahm"||k=="remind")D[k]=t.checked?1:0;else if(k=="time")D.time=t.value;else D[k]=+t.value;draw()}}
+/* تذكير في تقويم الجهاز (ملف .ics): موعد متكرر في أيام الخطة، بلا خادم ولا إشعارات من الموقع */
+const TIMEH={"":17,fajr:6,duha:9,asr:16,maghrib:19,isha:20};
+function planIcs(D){const on=[0,1,2,3,4,5,6].filter(i=>D.days.h[i]||D.days.t[i]||D.days.r[i]);if(!on.length)return 0;
+  const DN=["SU","MO","TU","WE","TH","FR","SA"],d=new Date();while(!on.includes(d.getDay()))d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,"0"),day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,h=p(TIMEH[D.time]??17);
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//iqra-wartaqi//plan//AR","BEGIN:VEVENT",`UID:qh-plan@iqra-wartaqi`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,"")}`,`DTSTART:${day}T${h}0000`,"DURATION:PT20M",`RRULE:FREQ=WEEKLY;BYDAY=${on.map(i=>DN[i]).join(",")}`,"SUMMARY:ورد القرآن: حفظ ومراجعة",`DESCRIPTION:${QA.CFG.siteUrl}`,`URL:${QA.CFG.siteUrl}`,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:حان وقت وردك","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"];
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}));a.download="wird.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return on.length}
 /* تذكير بخطة اليوم مرة في اليوم، لمن اختاره */
 function planRemind(){const W=QA.who();if(!W||document.querySelector(".premind"))return;const D=QA.planOf(W.pid);if(!D.remind)return;const k="qa-remind-"+(W.pid||"me"),t=QA.today();if(+QA.ls.get(k)==t)return;
   const P=QA.prog(W.pid),C=planCalc(W,P,D),wd=C.wd,L=[];
@@ -239,6 +251,7 @@ async function pinFinish(){if(R.secOnly){const id=R.secOnly;await QAPIN.setSec(i
   await saveSecrets(R.setpin);const id=R.setpin,lg=R.login;R={};if(lg)return pinLogin(id);whoShow("list");homeRefresh()}
 async function pinDone(){const v=R.pv,m=R.pm,err=t=>{$("#wErr").textContent=t};
   if(m=="new"&&R.srv&&QA_CLOUD.weakPin(v)){R.pv="";pinPaint();err("هذا الرمز سهل التخمين. اختر 6 أرقام ليست متتالية ولا مكرّرة.");return}
+  if(m=="new"&&!R.srv&&(/^(.)\1+$/.test(v)||"01234567890".includes(v)||"09876543210".includes(v))){R.pv="";pinPaint();err("هذا الرمز سهل التخمين. اختر 4 أرقام ليست متتالية ولا مكرّرة.");return}
   if(m=="new"){R.p1=v;R.pm="confirm";return whoShow("pin")}
   if(m=="confirm"&&R.srv){if(v!==R.p1){R.pm="new";whoShow("pin");err("الرمزان مختلفان. اختر الرمز مرة أخرى.");return}return srvFinish()}
   if(m=="confirm"){if(v!==R.p1){R.pm="new";whoShow("pin");err("الرمزان مختلفان. اختر الرمز مرة أخرى.");return}
@@ -265,6 +278,15 @@ const pad6=()=>`<div class="ppad" dir="ltr">${[1,2,3,4,5,6,7,8,9].map(d=>`<butto
 const fmtRc=c=>String(c||"").replace(/(\d{4})(?=\d)/g,"$1 ");
 const waitTx=w=>w>5400?Math.ceil(w/3600)+" ساعة":w>90?Math.ceil(w/60)+" دقيقة":w+" ثانية";
 /* أين تحفظ تقدّمك؟ (في التسجيل) */
+const isKid=a=>!!a&&a<QA.CFG.childAge;
+/* الصغير دون 13: على هذا الجهاز، أو ملف داخل حساب وليّ الأمر */
+function stGuard(){const act=!!R.act;return `${act?"":dots(5)}<h2>${act?"الدخول من جهاز آخر":`أين نحفظ تقدّمك يا ${QA.esc(R.name)}؟`}</h2>
+  <div class="wopt2">${act?"":`<button type="button" data-store="local"><b>📱 على هذا الجهاز</b><small>${G("تختار رمزاً من 4 أرقام، وتبدأ الآن. لا نرسل اسمك ولا عمرك إلى أي مكان.","تختارين رمزاً من 4 أرقام، وتبدئين الآن. لا نرسل اسمكِ ولا عمركِ إلى أي مكان.")}</small></button>`}
+  <a class="wopt" href="account.html#parent"><b>👪 في حساب وليّ أمري</b><small>${G("نادِ أباك أو أمك. ينشئ وليّ أمرك حساباً ببريده، ويضيفك إليه من «أضفه إلى أبنائي»، فتكمل من أي جهاز.","نادي أباكِ أو أمكِ. ينشئ وليّ أمركِ حساباً ببريده، ويضيفكِ إليه من «أضفه إلى أبنائي»، فتكملين من أي جهاز.")}</small></a></div>
+  <p class="wfoot">الحساب المستقل لمن بلغ 13 سنة. <a href="privacy.html">كيف نحمي بيانات الأطفال</a></p>
+  <div class="wacts"><button class="btn o" type="button" data-step="${act?"list":"av"}">رجوع</button></div>`}
+/* اسم قديم على الجهاز بلا عمر: نسأل عنه قبل إنشاء حساب على الخادم */
+function stAge(){return `<h2>كم عمرك يا ${QA.esc(R.name)}؟</h2><p class="wsub">نسأل قبل حفظ أي شيء على الخادم.</p><div class="wages">${[5,6,7,8,9,10,11,12,13,14,15,16,17,18].map(a=>`<button type="button" data-actage="${a}">${a==18?"18+":a}</button>`).join("")}</div><div class="wacts"><button class="btn o" type="button" data-step="list">رجوع</button></div>`}
 function stStore(){return `${dots(5)}<h2>كيف تدخل باسمك يا ${QA.esc(R.name)}؟</h2><p class="wsub">اختر ما يناسبك، ويمكنك أن تغيّره لاحقاً.</p>
   <div class="wopt2"><button type="button" data-store="srv"><b>🌐 من أي جهاز</b><small>تختار اسم مستخدم ورمزاً من 6 أرقام، فيُحفظ تقدّمك على الخادم، وتدخل به من الهاتف أو الحاسوب أو جهاز المدرسة.</small></button>
   <button type="button" data-store="local"><b>📱 على هذا الجهاز فقط</b><small>رمز من 4 أرقام، ويبقى تقدّمك على هذا الجهاز. تستطيع تفعيل الدخول من أي جهاز لاحقاً.</small></button></div>
@@ -362,12 +384,14 @@ async function srvFinish(){const err=m=>{$("#wErr").textContent=m};$$("[data-pd]
     if(/مأخوذ|اسم المستخدم/.test(m)){R.pm="new";whoShow("uname");$("#wErr").textContent=m;return}
     R.pm="new";whoShow("pin");$("#wErr").textContent=m}}
 function whoShow(step){
-  const b=$("#whoBody");step=step||"list";R.step=step;
+  const b=$("#whoBody");step=step||"list";
+  if((step=="store"||step=="uname")&&!R.ureset){const l=R.act?QA.locals().find(x=>x.id==R.act):null,a=R.act?l&&l.age:R.age;if(isKid(a))step="guard";else if(R.act&&!a)step="age"}R.step=step;
   if(step=="login")step=window.QA_CLOUD&&QA_CLOUD.on?"ulogin":"elogin";
   if(/^(store|uname|ulogin|ureset|urc)$/.test(step)&&!(window.QA_CLOUD&&QA_CLOUD.on))step="list";
-  b.innerHTML=step=="list"?whoList():step=="about"?stAbout():step=="prior"?stPrior():step=="av"?stAv():step=="pin"?stPin():step=="sec"?stSec():step=="rc"?stRc():step=="forgot"?stForgot():step=="store"?stStore():step=="uname"?stUname():step=="ulogin"?stULogin():step=="reg"?stReg():step=="elogin"?stELogin():step=="ureset"?stUReset():step=="urc"?stURc():step=="plan"?"":stName();
+  b.innerHTML=step=="list"?whoList():step=="about"?stAbout():step=="prior"?stPrior():step=="av"?stAv():step=="pin"?stPin():step=="sec"?stSec():step=="rc"?stRc():step=="forgot"?stForgot():step=="store"?stStore():step=="guard"?stGuard():step=="age"?stAge():step=="uname"?stUname():step=="ulogin"?stULogin():step=="reg"?stReg():step=="elogin"?stELogin():step=="ureset"?stUReset():step=="urc"?stURc():step=="plan"?"":stName();
   if(step=="plan"){const W=QA.who(),P=QA.prog(W.pid);b.innerHTML=planHtml(W,P,QA.planOf(W.pid),true);wirePlan(b,true)}
   const err=m=>{$("#wErr").textContent=m};
+  $$("[data-actage]").forEach(x=>x.onclick=()=>{QA.editLocal(R.act,{age:+x.dataset.actage});whoShow("uname")});
   if(step=="elogin"){const i=$("#eIn");setTimeout(()=>{if(i.isConnected)i.focus()},50);
     $("#wF").onsubmit=e=>{e.preventDefault();const v=i.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err("اكتب بريداً صحيحاً، مثل name@example.com");i.focus();return}
       try{sessionStorage.setItem("qa-login-email",v)}catch(_){}location.href="account.html#login"}}
@@ -377,7 +401,7 @@ function whoShow(step){
   if(step=="about"){
     $$("[data-age2]").forEach(x=>x.onclick=()=>{R.age=+x.dataset.age2;$$("[data-age2]").forEach(y=>y.setAttribute("aria-pressed",y==x));err("")});
     $("#wCountry").onchange=e=>{R.country=e.target.value;err("")};
-    $("#wF").onsubmit=e=>{e.preventDefault();R.country=$("#wCountry").value;if(!R.age){err("اختر عمرك.");return}if(!R.country){err("اختر بلدك.");return}whoShow("av")}}
+    $("#wF").onsubmit=e=>{e.preventDefault();R.country=$("#wCountry").value;if(!R.age){err("اختر عمرك.");return}whoShow("av")}}
   if(step=="prior"){R.prior=R.prior||{k:"none"};priorExtra();
     $("#wF").onclick=e=>{const p=R.prior;
       const k=e.target.closest("[data-pk]");if(k){R.prior={k:k.dataset.pk,n:p.n||1,d:p.d||"end",s:p.s||[]};$$("[data-pk]").forEach(y=>y.setAttribute("aria-pressed",y==k));priorExtra();err("");return}
@@ -462,8 +486,10 @@ function homeRefresh(){
   try{drawMarks(W)}catch(_){}
   /* الشجرة المصغّرة في الرئيسية */
   $("#miniTree").innerHTML=$("#treeSvg").outerHTML.replace('id="treeSvg"','');$("#miniH").innerHTML=$("#treeH").hidden?"":$("#treeH").innerHTML;
-  $("#whoStart").hidden=!!W;$("#startBtn").hidden=!W;$("#startBtn").textContent=P0.any?"واصل الحفظ":"ابدأ الحفظ الآن";
-  document.body.classList.toggle("known",!!W);{const ml=$("#heroPic .mlink");if(ml)ml.textContent=W?"شجرتي كاملة":"هكذا تنمو شجرتك"}
+  const known=!!W||P0.any,nx0=QA.nextSurah(W?W.pid:"");
+  $("#whoStart").hidden=!!W;$("#whoStart").textContent=P0.any?"احفظ تقدّمك باسمك":"سجّل باسمك";$("#startBtn").textContent=P0.any?"واصل الحفظ":W?"ابدأ الحفظ الآن":"جرّب الآن دون تسجيل";
+  $("#startBtn").href=`hifz.html${nx0?"?s="+nx0.n:""}#${nx0?"learn":"review"}`;
+  document.body.classList.toggle("known",known);document.body.classList.toggle("kid",!!(W&&W.age&&W.age<10));{const ml=$("#heroPic .mlink");if(ml)ml.textContent=W?"شجرتي كاملة":"هكذا تنمو شجرتك"}
   drawSetup(W);
   const h=$("#hello");h.className="hello";h.hidden=!W;
   if(W)h.innerHTML=`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}`;
@@ -474,7 +500,7 @@ function homeRefresh(){
   if(W){pc.innerHTML=planHtml(W,P0,QA.planOf(W.pid),false);wirePlan(pc,false)}
   else pc.innerHTML=`<h3>خطتي</h3><p class="dsub">سجّل باسمك، فنقترح لك خطة حفظ ومراجعة تناسب عمرك وما تحفظه.</p><button class="btn" type="button" data-who>سجّل وابدأ</button>`;
   /* المراجعة اليوم */
-  const t=QA.today(),ay=P0.S.ay||{};let near=0,far=0;for(const k in ay){const x=ay[k];if(x.b&&x.due<=t){if(x.b<=3)near++;else far++}}
+  const t=QA.today(),ay=P0.S.ay||{};let near=0,far=0;for(const k in ay){const x=ay[k];if(x.b&&x.due<=t){if(QH.track(x)!="far")near++;else far++}}
   const pl=W?QA.planOf(W.pid):{rev:0};
   $("#revCard").innerHTML=`<h3>مراجعة اليوم</h3>${P0.mem?`<p class="rev-n">${near+far}</p><p class="dsub">آية حان موعد مراجعتها: ${QA.num(near)} قريبة و${QA.num(far)} بعيدة.${pl.rev?` وخطتك ${QA.num(pl.rev)} آية كل يوم.`:""}</p>`:`<p class="dsub">تبدأ المراجعة بعد أول آية تحفظها، وتأتيك كل آية في وقتها.</p>`}<p class="dsub" style="margin:0">من محفوظك ${QA.count(P0.mem,["آية واحدة","آيتان","آيات","آية"])}.</p>`;
   if(W&&W.age&&typeof setAge=="function")try{setAge(W.age<10?"k":W.age<16?"t":"a")}catch(_){}
@@ -488,25 +514,24 @@ function drawToday(P){
   for(let d=t-6;d<=t;d++){const wd=new Date(d*864e5).getUTCDay();const on=P.streak&&d>=startOn&&d<=end;h+=`<span class="${on?"on":d==t?"now":""}" title="${DAYS[wd]}">${DS[wd]}</span>`}
   $("#streak").innerHTML=h;
   $("#streakTxt").textContent=P.streak?(QA.count(P.streak,["يوم واحد","يومان متتاليان","أيام متتالية","يوماً متتالياً"])+(dToday?". أحسنت، واصل غداً!":". احفظ اليوم ولو آية، حتى لا تنقطع مواظبتك.")):"ابدأ اليوم ولو بآية واحدة.";
-  const sr=P.surahs.find(s=>s.n==P.surah)||P.surahs.find(s=>s.n==114);
-  const next=P.surahs.slice().reverse().find(s=>s.m<s.c&&s.n>=78)||sr;   // أقرب سورة لم تكتمل من آخر المصحف
+  const W2=QA.who(),nx=QA.nextSurah(W2?W2.pid:""),sr=P.surahs.find(s=>s.n==(nx?nx.n:P.surah))||P.surahs[0];   // السورة التي تقترحها الخطة
   /* خطة اليوم: حفظ جديد، ومراجعة قريبة (ما حُفظ حديثاً)، ومراجعة بعيدة (المحفوظ القديم)، وفهم */
   const ay=P.S.ay||{};let near=0,far=0;const nearS=new Set(),farS=new Set();
-  for(const k in ay){const x=ay[k];if(x.b&&x.due<=t){const n=+k.split(":")[0];if(x.b<=3){near++;nearS.add(n)}else{far++;farS.add(n)}}}
+  for(const k in ay){const x=ay[k];if(x.b&&x.due<=t){const n=+k.split(":")[0];if(QH.track(x)!="far"){near++;nearS.add(n)}else{far++;farS.add(n)}}}
   const sn=set=>{const a=[...set].map(n=>(P.surahs.find(s=>s.n==n)||{}).name).filter(Boolean);return a.length?(a.length>3?a.slice(0,3).join("، ")+" وغيرها":a.join("، ")):""};
   const tag=(c,x)=>`<span class="tag ${c}">${x}</span><br>`;
-  const W2=QA.who(),PL=W2?QA.planOf(W2.pid):null,offH=PL&&P.mem<6236&&!PL.days.h[new Date(t*864e5).getUTCDay()];
+  const PL=W2?QA.planOf(W2.pid):null,offH=PL&&P.mem<6236&&!PL.days.h[new Date(t*864e5).getUTCDay()];
   const tasks=[
-    offH?{done:true,t:tag("","حفظ جديد")+"لا حفظ جديد اليوم في خطتك",s:"سمّع وراجع ما حفظت",pts:"✓",href:"hifz.html#review"}:{done:P.doneToday>=P.goal,t:tag("","حفظ جديد")+`احفظ ${QA.count(P.goal,["آية جديدة","آيتين جديدتين","آيات جديدة","آية جديدة"])}`,s:P.any?`سورة ${sr.name}، أتقنت اليوم ${QA.num(Math.min(P.doneToday,P.goal))} من ${QA.num(P.goal)}`:`ابدأ بسورة ${next.name}`,pts:`${QA.num(Math.min(P.doneToday,P.goal))}/${QA.num(P.goal)}`,href:`hifz.html?s=${(P.any?sr:next).n}#learn`},
+    offH?{done:true,t:tag("","حفظ جديد")+"لا حفظ جديد اليوم في خطتك",s:"سمّع وراجع ما حفظت",pts:"✓",href:"hifz.html#review"}:{done:P.doneToday>=P.goal,t:tag("","حفظ جديد")+`احفظ ${QA.count(P.goal,["آية جديدة","آيتين جديدتين","آيات جديدة","آية جديدة"])}`,s:P.doneToday?`سورة ${sr.name}، حفظت اليوم ${QA.num(Math.min(P.doneToday,P.goal))} من ${QA.num(P.goal)}`:`سورة ${sr.name}${nx?`، من الآية ${QA.num(nx.from)}`:""}`,pts:`${QA.num(Math.min(P.doneToday,P.goal))}/${QA.num(P.goal)}`,href:`hifz.html?s=${sr.n}&a=${nx?nx.from:1}#learn`},
     {done:P.mem>0&&!near,t:tag("near","مراجعة قريبة")+(near?`راجع ${QA.count(near,["آية واحدة","آيتين","آيات","آية"])} حفظتها حديثاً`:P.mem?"لا مراجعة قريبة اليوم":"تبدأ بعد أول حفظ"),s:near?sn(nearS):"ما حفظته في الأيام الأخيرة",pts:near?QA.num(near):"✓",href:"hifz.html#review",lock:!P.mem},
     {done:P.mem>0&&!far,t:tag("far","مراجعة بعيدة")+(far?`راجع ${QA.count(far,["آية واحدة","آيتين","آيات","آية"])} من محفوظك القديم`:P.mem?"لا مراجعة بعيدة اليوم":"تبدأ بعد أسابيع من حفظك"),s:far?sn(farS):"ما حفظته منذ أسابيع، حتى لا يُنسى",pts:far?QA.num(far):"✓",href:"hifz.html#review",lock:!P.mem},
-    {done:(P.S.quiz||{})[sr.n]>=1,t:tag("und","افهم")+`افهم سورة ${sr.name}`,s:"اقرأ الشرح وأجب عن الأسئلة",pts:"افهم",href:`hifz.html?s=${sr.n}#understand`}
+    {done:(P.S.quiz||{})[sr.n]>=1,t:tag("und","افهم")+`اقرأ تفسير سورة ${sr.name}`,s:"التفسير الميسّر",pts:"اقرأ",href:`hifz.html?s=${sr.n}#understand`}
   ];
   $("#tasks").innerHTML=tasks.map(x=>`<li class="${x.lock?"lock":x.done?"done":""}"><a href="${x.href}"><span class="ck">${x.done?"✓":""}</span><div>${x.t}<small>${x.s}</small></div><span class="pts">${x.pts}</span></a></li>`).join("");
 }
 /* تقرير وليّ الأمر: حقيقي إذا دخل وليّ أمر له أبناء، وإلا يبقى المثال */
 function drawReport(){
-  const ks=QA.kids();if(!ks.length)return;
+  const ks=QA.kids();$("#rep").hidden=!ks.length;$("#repNone").hidden=!!ks.length;if(!ks.length)return;
   let cur=QA.ls.get("repKid");if(!ks.some(k=>k.id==cur))cur=ks[0].id;
   const sel=$("#kidsel");sel.hidden=ks.length<2;
   sel.innerHTML=ks.map(k=>`<button class="chip" data-k="${k.id}" aria-pressed="${k.id==cur}">${QA.esc(k.name)}</button>`).join("");
@@ -519,8 +544,8 @@ function drawReport(){
   $("#repBody").innerHTML=P.any?
     bar("الحفظ",P.full.length/tot,`${QA.num(P.full.length)} من ${QA.num(tot)} سورة`)+
     bar("المراجعة",P.mem?1-P.due/P.mem:0,P.due?`${QA.num(P.due)} تنتظر المراجعة`:"كلها في وقتها")+
-    bar("الفهم",P.quiz/tot,QA.count(P.quiz,["بطاقة واحدة","بطاقتان","بطاقات","بطاقة"]))+
-    `<div class="sum"><div><b>${QA.num(P.streak)}</b><span>أيام متتالية</span></div><div><b>${QA.num(P.mem)}</b><span>آية محفوظة</span></div><div><b>${QA.esc(lastFull)}</b><span>سورة أتقنها</span></div></div>`
+    (()=>{const A=Object.values(P.S.ay||{}).filter(x=>x.mem),n4=A.filter(x=>QH.level(x)==4).length,tc=A.filter(x=>x.tc).length;return bar("الإتقان",A.length?n4/A.length:0,`${QA.num(n4)} من ${QA.num(A.length)} آية`)+`<p class="dsub" style="margin:6px 0 10px">الإتقان: سمّعها سليمة في 3 أيام مختلفة خلال أسبوع أو أكثر. اعتمد المعلّم منها ${QA.num(tc)}.</p>`})()+
+    `<div class="sum"><div><b>${QA.num(P.streak)}</b><span>أيام متتالية</span></div><div><b>${QA.num(P.mem)}</b><span>آية محفوظة</span></div><div><b>${QA.esc(lastFull)}</b><span>آخر سورة أكملها</span></div></div>`
     :`<p class="empty">لم يبدأ ${QA.esc(k.name)} الحفظ على هذا الجهاز بعد. اختر ملفه من «حسابي» ثم افتح المصحف.</p><a class="btn o" href="account.html#profiles">اختيار الملف</a>`;
 }
 /* المشاركة */
