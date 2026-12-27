@@ -1,0 +1,195 @@
+<title>البحث في القرآن</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const f=[.9,1,1.12,1.25,1.4][+(localStorage.getItem("fs")??1)];if(f)document.documentElement.style.setProperty("--fs",f)}catch(e){}</script>
+<style>
+/*BASECSS*/
+/* ===== صفحة البحث ===== */
+[hidden]{display:none!important}
+main.band{padding-block:clamp(24px,4vw,48px)}
+main .in{max-width:900px}
+h1{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);margin-bottom:6px}
+.muted{color:var(--soft)}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,26px);box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent);margin:16px 0 20px}
+.srow{display:flex;gap:10px}
+.srow input{flex:1;min-width:0;font:1.2rem "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;min-height:54px}
+.srow input:focus{outline:2px solid var(--p);border-color:var(--p)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.seg2{display:flex;flex-wrap:wrap;gap:8px}
+.seg2 input{position:absolute;opacity:0;pointer-events:none}
+.seg2 span{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:2px solid var(--line);border-radius:999px;cursor:pointer;font-weight:700;font-size:.95rem}
+.seg2 input:checked+span{border-color:var(--p);background:var(--p);color:var(--onp)}
+.seg2 input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+body[data-dir=b] .seg2 span{border-radius:6px}
+.opts select{font:1rem "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;min-height:44px;max-width:100%}
+.ex{margin-top:14px;font-size:.95rem}
+.ex button{background:var(--field);border:0;border-radius:999px;padding:6px 14px;margin:4px 2px;font:inherit;color:var(--ink);cursor:pointer;min-height:38px}
+.ex button:hover{background:var(--tint)}
+.sum{background:var(--field2);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.sum b{color:var(--p)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font:.9rem "IBM Plex Sans Arabic",sans-serif;color:var(--ink);cursor:pointer;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:var(--onp)}
+.chips button i{font-style:normal;color:var(--soft);margin-inline-start:4px}
+.chips button[aria-pressed=true] i{color:inherit;opacity:.85}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.res li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.res .hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.95rem}
+.res .hd b{font-family:var(--dfont);color:var(--p);font-size:1.05rem}
+.res .hd .go{margin-inline-start:auto;font-weight:700;color:var(--p);text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.res .hd .go:hover{text-decoration:underline}
+.res .hd .soon{margin-inline-start:auto;font-size:.85rem;color:var(--soft)}
+.ay{font-family:"Amiri Quran",serif;font-size:calc(1.55rem * var(--fs,1));line-height:2.2;margin:6px 0 0;word-spacing:.08em}
+.ay mark{background:color-mix(in srgb,var(--p2) 55%,transparent);color:inherit;border-radius:6px;padding:0 2px}
+.ay .n{color:var(--p);font-size:.85em;white-space:nowrap}
+.more{display:flex;justify-content:center;margin-top:16px}
+.note{font-size:.85rem;color:var(--soft);margin-top:28px;line-height:1.8}
+.load{display:flex;align-items:center;gap:10px;color:var(--soft)}
+.load::before{content:"";width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--p);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.load::before{animation:none}}
+@media(max-width:760px){.site .links{display:none}.site .tools{margin-inline-start:auto}}
+@media(max-width:640px){.site .btn{display:none}.logo{font-size:1.3rem}.srow{flex-direction:column}.srow .btn{width:100%}}
+</style>
+
+<nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
+  <a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33c-4.5-2.6-10-3.2-16-2V14.5c6-1.4 11.5-.6 16 2.2z" class="bk" fill="#177a41"/><path d="M20 33c4.5-2.6 10-3.2 16-2V14.5c-6-1.4-11.5-.6-16 2.2z" class="bk" fill="#177a41"/><path d="M20 16.7V33" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M7.5 19.5c3.5-.6 6.8-.2 9.5 1M7.5 23.5c3.5-.6 6.8-.2 9.5 1M32.5 19.5c-3.5-.6-6.8-.2-9.5 1M32.5 23.5c-3.5-.6-6.8-.2-9.5 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5" fill="none"/><path d="M20 16.5V9" stroke="#3fae6a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 11.5c-1-3.6-4-5.6-7.6-5.2.6 3.6 3.8 5.8 7.6 5.2z" fill="#3fae6a"/><path d="M20 9.5c.8-3.6 3.6-5.8 7.2-5.6-.4 3.6-3.4 6-7.2 5.6z" fill="#3fae6a"/></svg><span class="nm"></span></a>
+  <div class="links"><a href="./">الرئيسية</a><a href="hifz.html">المصحف</a><a href="search.html" aria-current="page">البحث</a></div>
+  <div class="tools">
+    <span class="tgrp" role="group" aria-label="حجم الخط"><button class="tool" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="tool" id="fsUp" aria-label="تكبير الخط">أ+</button></span>
+    <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <a class="btn" href="hifz.html">افتح المصحف</a>
+</div></nav>
+
+<main class="band"><div class="in">
+  <h1>ابحث عن كلمة في القرآن</h1>
+  <p class="muted" style="margin:0">اكتب الكلمة بلا تشكيل. لا يهمّ أن تكتب «أ» أو «ا»، ولا «ة» أو «ه».</p>
+  <form class="sbox" id="f" role="search">
+    <div class="srow">
+      <input id="q" type="search" autocomplete="off" placeholder="مثلاً: الصبر" aria-label="الكلمة التي تبحث عنها" enterkeyhint="search">
+      <button class="btn" type="submit">ابحث</button>
+    </div>
+    <div class="opts">
+      <div class="seg2" role="radiogroup" aria-label="طريقة المطابقة">
+        <label><input type="radio" name="m" value="p" checked><span>جزء من كلمة</span></label>
+        <label><input type="radio" name="m" value="w"><span>كلمة كاملة</span></label>
+      </div>
+      <label>في <select id="sur" aria-label="السورة"><option value="0">القرآن كله</option></select></label>
+    </div>
+    <div class="ex muted">جرّب: <button type="button">الصبر</button><button type="button">الجنة</button><button type="button">رحمة</button><button type="button">موسى</button><button type="button">يا أيها الذين آمنوا</button></div>
+  </form>
+  <div id="out" aria-live="polite"></div>
+  <p class="note">النص القرآني في النتائج بالرسم العثماني كما في المصحف (رواية حفص عن عاصم). والبحث يجري على النص بالرسم الإملائي، لذا تكتب «الصلاة» فتجد «ٱلصَّلَوٰةَ».</p>
+</div></main>
+
+<script>
+/*COMMON*/
+</script>
+<script>
+{
+document.documentElement.dir="rtl";document.documentElement.lang="ar";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {esc,ls}=QA;
+const root=document.documentElement;
+const N=QA.name();$$(".nm").forEach(e=>e.textContent=N[0]);document.title="البحث في القرآن: "+N[0];
+document.body.dataset.dir=ls.get("dir")||"a";
+function setTheme(t){root.dataset.theme=t;ls.set("theme",t);const b=$("#theme");b.setAttribute("aria-pressed",t=="dark");b.setAttribute("aria-label",t=="dark"?"الوضع النهاري":"الوضع الليلي");b.title=b.getAttribute("aria-label")}
+$("#theme").onclick=()=>setTheme(root.dataset.theme=="dark"?"light":"dark");setTheme(root.dataset.theme=="dark"?"dark":"light");
+const FS=[.9,1,1.12,1.25,1.4];let fs=+(ls.get("fs")??1);if(!(fs in FS))fs=1;
+function setFs(i){fs=Math.max(0,Math.min(FS.length-1,i));root.style.setProperty("--fs",FS[fs]);ls.set("fs",fs);$("#fsDown").disabled=fs==0;$("#fsUp").disabled=fs==FS.length-1}
+$("#fsDown").onclick=()=>setFs(fs-1);$("#fsUp").onclick=()=>setFs(fs+1);setFs(fs);
+
+/* ===== توحيد الحروف: حذف التشكيل والتطويل، وتوحيد الألف والهمزات والتاء المربوطة والألف المقصورة ===== */
+const norm=s=>s.replace(/[ً-ٰٟـۖ-ࣰۭ-ࣲ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
+const cleanQ=s=>norm(s).replace(/[^ء-ي ]/g," ").replace(/\s+/g," ").trim();
+
+/* البيانات: [[اسم السورة, [[النص العثماني, النص الإملائي]...]]...]
+   في النص الإملائي كلمات مفصولة بمسافة بعدد كلمات العثماني: «_» تجمع كلمتين إملائيتين في كلمة عثمانية واحدة (يا_أيها)،
+   و«~» تعني أن الكلمة العثمانية تتمة لما قبلها (بعد ما = بعدما). */
+let DATA=null,IDX=null;
+const HAS=new Set(QA.SUR.map(s=>s[0]));   // السور الموجودة في المصحف الآن
+function load(){
+  if(DATA)return Promise.resolve();
+  return fetch("quran.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    DATA=d;IDX=[];
+    d.forEach(([name,ays],si)=>ays.forEach(([u,g],ai)=>{
+      const toks=g.split(" ");let t="",st=[],wi=[];
+      toks.forEach((w,k)=>{if(w=="~")return;if(t)t+=" ";st.push(t.length);wi.push(k);t+=norm(w.replace(/_/g," "))});
+      IDX.push({s:si+1,a:ai+1,t,st,wi,n:toks.length,tl:toks});
+    }));
+    const sel=$("#sur");sel.insertAdjacentHTML("beforeend",d.map(([n],i)=>`<option value="${i+1}">${i+1}. ${esc(n)}</option>`).join(""));
+    if(want.s)sel.value=want.s;
+  });
+}
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+let last=null,shown=0,filt=0;
+function search(q,mode,sur){
+  const re=new RegExp(mode=="w"?"(?:^| )("+reEsc(q)+")(?= |$)":"("+reEsc(q)+")","g");
+  const hits=[];let total=0;
+  for(const x of IDX){
+    if(sur&&x.s!=sur)continue;
+    re.lastIndex=0;let m,words=new Set();
+    while((m=re.exec(x.t))){
+      const a=m.index+m[0].length-m[1].length,b=a+m[1].length;total++;
+      for(let k=0;k<x.st.length;k++){const e=k+1<x.st.length?x.st[k+1]-1:x.t.length;if(x.st[k]<b&&e>a)words.add(x.wi[k])}
+      if(m[0].length==0)re.lastIndex++;
+    }
+    if(words.size){for(const k of [...words])for(let j=k+1;j<x.n&&x.tl[j]=="~";j++)words.add(j);hits.push({x,words})}
+  }
+  return{hits,total};
+}
+function ayahHTML(h){
+  const u=DATA[h.x.s-1][1][h.x.a-1][0].split(" ");
+  return u.map((w,k)=>h.words.has(k)?`<mark>${esc(w)}</mark>`:esc(w)).join(" ")+` <span class="n">﴿${h.x.a}﴾</span>`;
+}
+const PAGE=50;
+function render(more){
+  const o=$("#out"),{q,hits,total}=last;
+  const list=filt?hits.filter(h=>h.x.s==filt):hits;
+  if(!more){
+    if(!hits.length){o.innerHTML=`<div class="sum">لم نجد «${esc(q)}». جرّب كلمة أقصر، أو اختر «جزء من كلمة».</div>`;return}
+    const per={};hits.forEach(h=>per[h.x.s]=(per[h.x.s]||0)+1);
+    const ss=Object.keys(per).map(Number);
+    const C=(n,f)=>"<b>"+QA.count(n,f)+"</b>";
+    o.innerHTML=`<div class="sum">وردت «<b>${esc(q)}</b>» ${C(total,["مرة واحدة","مرتين","مرات","مرة"])} في ${C(hits.length,["آية واحدة","آيتين","آيات","آية"])}${ss.length>1?` من ${C(ss.length,["سورة واحدة","سورتين","سور","سورة"])}`:""}.`+
+      (ss.length>1?`<div class="chips" role="group" aria-label="تصفية حسب السورة"><button type="button" data-s="0" aria-pressed="${!filt}">الكل <i>${hits.length}</i></button>${ss.map(s=>`<button type="button" data-s="${s}" aria-pressed="${filt==s}">${esc(DATA[s-1][0])} <i>${per[s]}</i></button>`).join("")}</div>`:"")+
+      `</div><ol class="res" id="res"></ol><div class="more"><button class="btn o" id="more" type="button">عرض المزيد</button></div>`;
+    shown=0;
+  }
+  const part=list.slice(shown,shown+PAGE);shown+=part.length;
+  $("#res").insertAdjacentHTML("beforeend",part.map(h=>`<li><div class="hd"><b>${esc(DATA[h.x.s-1][0])}</b><span class="muted">الآية ${h.x.a}</span>`+
+    (HAS.has(h.x.s)?`<a class="go" href="hifz.html?s=${h.x.s}&a=${h.x.a}#learn">افتحها في المصحف ←</a>`:"")+
+    `</div><p class="ay">${ayahHTML(h)}</p></li>`).join(""));
+  $("#more").parentNode.hidden=shown>=list.length;
+  if(shown>PAGE)$("#more").textContent=`عرض المزيد (بقي ${list.length-shown})`;
+}
+$("#out").addEventListener("click",e=>{
+  const c=e.target.closest(".chips button");if(c){filt=+c.dataset.s;render();return}
+  if(e.target.id=="more")render(true);
+});
+function go(push){
+  const raw=$("#q").value,q=cleanQ(raw),mode=$("input[name=m]:checked").value,sur=DATA?+$("#sur").value:+(want.s||0);
+  const o=$("#out");
+  if(q.replace(/ /g,"").length<2){o.innerHTML=raw.trim()?`<div class="sum">اكتب حرفين على الأقل.</div>`:"";return}
+  const p=new URLSearchParams({q:raw.trim()});if(mode=="w")p.set("m","w");if(sur)p.set("s",sur);
+  try{history[push?"pushState":"replaceState"](null,"","?"+p)}catch(e){}
+  o.innerHTML=`<p class="load">نحمّل نص القرآن… (مرة واحدة فقط)</p>`;
+  load().then(()=>{filt=0;last={q:raw.trim(),...search(q,mode,+$("#sur").value)};render()})
+    .catch(()=>{o.innerHTML=`<div class="sum">تعذّر تحميل نص القرآن. تأكد من الاتصال ثم أعد المحاولة.</div>`});
+}
+$("#f").onsubmit=e=>{e.preventDefault();$("#q").blur();go(true)};
+$$("input[name=m]").forEach(r=>r.onchange=()=>{if(last)go()});
+$("#sur").onchange=()=>{if(last||$("#q").value.trim())go()};
+$(".ex").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#q").value=b.textContent;go(true)};
+const want={};
+function fromUrl(){const p=new URLSearchParams(location.search);want.s=p.get("s");$("#q").value=p.get("q")||"";
+  $$("input[name=m]").forEach(r=>r.checked=r.value==(p.get("m")=="w"?"w":"p"));
+  if(want.s&&DATA)$("#sur").value=want.s;
+  if($("#q").value)go();else{$("#out").innerHTML="";load().catch(()=>{})}}
+addEventListener("popstate",fromUrl);
+fromUrl();
+if(!$("#q").value)$("#q").focus({preventScroll:true});
+}
+</script>
