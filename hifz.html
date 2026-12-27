@@ -424,6 +424,7 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
 .qpts:hover{background:color-mix(in srgb,#e0b44c 22%,var(--bg,#fff))}
 .qpts.fz{border-color:#9cc3e4;background:color-mix(in srgb,#dcecf9 60%,var(--bg,#fff));color:#2f6fa3}
 @media(max-width:760px){.qpts{height:40px;padding:0 10px;font-size:var(--fs-sm)}}
+@media(min-width:761px) and (max-width:1000px){.qnav a{padding:0 11px}.qnav a .qi{display:none}}
 .qpop .qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 var(--fs-sm) "IBM Plex Sans Arabic",sans-serif}
 .qpop .qrow>span:last-child{display:inline-flex;gap:6px}
 .qpop button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);font:700 var(--fs-sm) "IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:inline-grid;place-items:center;padding:0 10px}
@@ -1207,8 +1208,11 @@ function finishTest(){
   $('#tBody').innerHTML=tr?`<div class="reward"><p class="score">${AR(r.length)}</p><p>${r.length>10?'آية':'آيات'} تدرّبت عليها. التدريب يهيّئك للحفظ ولا يُحسب حفظاً. سمّعها الآن من ذاكرتك.</p></div>`
     :`<div class="reward">${n(2)==r.length?STAR:''}<p class="score">${AR(n(2))} من ${AR(r.length)}</p><p>${n(2)==r.length?'سمّعتها كلها من حفظك. نعود إليها في موعدها ليثبت الحفظ.':'سمّعتها بلا خطأ.'}</p>
      ${n(1)||n(0)?`<p class="muted">${n(1)?`بتردد أو تلميح: ${AR(n(1))}. `:''}${n(0)?`تحتاج إلى إعادة حفظ: ${AR(n(0))}.`:''} نعيدها عليك قريباً.</p>`:''}</div>`;
-  $('#tSide').innerHTML=(tr?'<button class="btn pri" id="toReal">سمّعها من ذاكرتك</button>':hard.length?`<button class="btn pri" id="hardAgain">تدرّب على ما تعثّرت فيه (${AR(hard.length)})</button>`:'')+`<button class="btn" id="again">أعد التسميع</button><button class="btn" id="goRev">إلى المراجعة</button>`;
+  /* المقطع التالي يُقترح بعد تسميع سليم فقط، وبالمقدار نفسه */
+  const z=tState.list[tState.list.length-1],len=tState.list.length,cz=cntOf(z.s),nf=z.a+1,nt=Math.min(cz,z.a+len),nxt=!tr&&!rev&&!hard.length&&z.s===S.surah&&nf<=cz;
+  $('#tSide').innerHTML=(nxt?`<button class="btn pri" id="nextR">${nf===nt?`احفظ الآية ${AR(nf)}`:`احفظ الآيات ${AR(nf)} إلى ${AR(nt)}`}</button>`:'')+(tr?'<button class="btn pri" id="toReal">سمّعها من ذاكرتك</button>':hard.length?`<button class="btn pri" id="hardAgain">تدرّب على ما تعثّرت فيه (${AR(hard.length)})</button>`:'')+`<button class="btn" id="again">أعد التسميع</button><button class="btn" id="goRev">إلى المراجعة</button>`;
   const L=tState.list;
+  if(nxt)$('#nextR').onclick=()=>goSurah(z.s,'learn',nf,nt);
   if($('#toReal'))$('#toReal').onclick=()=>startTest(L,{rev,mode:voiceAvailable()?'voice':'self'});
   if($('#hardAgain'))$('#hardAgain').onclick=()=>startTest(hard,{rev:'ما تعثّرت فيه',mode:'order'});
   $('#again').onclick=()=>startTest(L,{rev});$('#goRev').onclick=()=>{tState={};tab('review')};
@@ -1256,6 +1260,7 @@ function renderVoice(){
   $('#tBody').innerHTML=`<div class="qt" id="vt">${L.map(c=>c.w.map(w=>`<span class="w hid" data-g="${g++}">${esc(w)}</span>`).join(' ')+` <span class="num">﴿${AR(c.a)}﴾</span>`).join(' ')}</div><div class="live" id="live">ما تقرؤه سيظهر هنا…</div>`;
   $('#tSide').innerHTML=`<div class="box"><p class="muted" style="margin:0">${u.pass==2?'الآيات التي فيها خطأ: ':many?`الآيات ${AR(L[0].a)} إلى ${AR(L[L.length-1].a)}`:`الآية ${AR(L[0].a)}`}${u.pass==2?L.map(c=>AR(c.a)).join('، '):''} من سورة ${esc(nameOf(L[0].s))}</p><h3 style="margin-top:8px">${u.pass==2?'أعد قراءتها من حفظك':many?'اقرأ المقطع كله من حفظك':'اقرأ الآية من حفظك'}</h3>
    <div class="row"><button class="btn rec" id="mic">🎙 ابدأ القراءة</button><button class="btn" id="vDone" disabled>انتهيت، صحّح</button></div>
+   <p class="muted" style="font-size:13px;margin:8px 0 0">قد يرسل متصفحك صوتك إلى شركته لتحويله إلى نص. موقعنا لا يحفظه. <a href="privacy.html">الخصوصية</a></p>
    <p class="muted" id="vMsg" style="margin:8px 0 0">${voiceAvailable()?'تتلوّن الكلمة بالأخضر حين نسمعها. وبعد القراءة نخبرك بعدد المواضع المختلفة لتصحّحها بنفسك أولاً.':'التسميع الصوتي غير متاح في هذا المتصفح. جرّب Chrome، أو اختر «تسميع ذاتي» أو «أمام معلّم».'}</p></div>
    <div class="box"><h3>تلميح</h3><button class="btn" id="peek">أظهر الكلمة التالية</button><p class="muted" style="margin:6px 0 0">الآية التي تستعمل فيها التلميح تُحسب «بتردد».</p></div>`;
   $('#mic').disabled=!voiceAvailable();
