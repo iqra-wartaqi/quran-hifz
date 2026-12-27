@@ -22,3 +22,9 @@ test('ألوان التجويد مرتبطة بكل كلمة في مكانها',
 test('أسماء السور',()=>{const N=Object.fromEntries(META.map(m=>[m[0],m[1]]));assert.equal(N[14],'إبراهيم');assert.equal(N[76],'الإنسان');assert.equal(N[82],'الانفطار');assert.equal(N[84],'الانشقاق');
   for(const f of ['index.html','hifz.html','account.html','search.html','quran.json'])assert.ok(!/"(ابراهيم|الإنفطار|الإنشقاق|الانسان)"/.test(fs.readFileSync(path.join(R,f),'utf8')),f)});
 test('المتشابهات تشير إلى آيات موجودة',()=>{const C=Object.fromEntries(META.map(m=>[m[0],m[2]])),M=J('q/mut.json');for(const k in M)for(const o of [k,...M[k]]){const [s,a]=o.split(':').map(Number);assert.ok(a>=1&&a<=C[s],o)}});
+
+test('صفحات مصحف المدينة: 604 صفحة متتابعة تطابق أول صفحة في فهرس السور، والأجزاء 30',()=>{
+  const M=J('src/q/meta.json'),P=M.pages;assert.equal(P.length,604);assert.equal(M.juz.length,30);assert.deepEqual(P[0],[1,1]);
+  for(let i=1;i<604;i++)assert(P[i][0]>P[i-1][0]||(P[i][0]===P[i-1][0]&&P[i][1]>P[i-1][1]),'صفحة '+(i+1));
+  for(const s of M.surahs){assert.equal(P.filter(x=>x[0]<s[0]||(x[0]===s[0]&&x[1]===1)).length,s[5],s[1]);for(const x of P)if(x[0]===s[0])assert(x[1]<=s[2])}
+});

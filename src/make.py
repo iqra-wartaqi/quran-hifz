@@ -14,7 +14,7 @@ assert t.count('/*CLOUD*/') == 1
 # القرآن كاملاً: فهرس السور وبدايات الأجزاء يُضمَّنان، ونص كل سورة في q/NNN.json (يبنيه qbuild.py)
 QM = json.load(open('q/meta.json'))
 assert t.count('/*META*/[]') == 1 and t.count('/*JUZ*/[]') == 1
-t = t.replace('/*META*/[]', J(QM['surahs'])).replace('/*JUZ*/[]', J(QM['juz']))
+t = t.replace('/*META*/[]', J(QM['surahs'])).replace('/*JUZ*/[]', J(QM['juz'])).replace('/*PAGES*/[]', J(QM['pages']))
 t = t.replace('/*CLOUD*/', CLOUD).replace('/*CORE*/', open('core.js').read()).replace('/*REVIEWS*/{}', J(json.load(open('reviews.json'))))
 t = t.replace('/*DATA*/', J(D)).replace('/*AUDIO*/{}', J(AUD)).replace('/*TJ*/{}', J(TJ))
 open('hifz.html', 'w').write(t)

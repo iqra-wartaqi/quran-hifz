@@ -12,6 +12,7 @@
    LAYOUT laptop: top bar, tabs, card wide with control column; phone: stacked, card first */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14231d,#e8efe9);--mute:light-dark(#5b6b64,#9fb0a8);--green:light-dark(#177a41,#4cc47c);--green2:light-dark(#e2f4e8,#1c3024);--gold:light-dark(#b8860b,#e7b84a);--gold2:light-dark(#fbf1d6,#3a3016);--red:light-dark(#c62828,#ff7a70);--red2:light-dark(#fde8e6,#3d1d1b);--line:light-dark(#d9e4de,#2a3a33);--panel:light-dark(#f6faf8,#15201b);--page:light-dark(#fffdf6,#121c18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--on:light-dark(#ffffff,#0c1a14)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{direction:rtl}
@@ -36,13 +37,14 @@ select,input[type=number]{font:16px inherit;font-family:inherit;padding:8px 10px
 input[type=number]{width:5.2em}
 .btn{font:500 15px inherit;font-family:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 16px;min-height:44px;cursor:pointer}
 .btn:hover{border-color:var(--green)}
-.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.pri{background:var(--green);border-color:var(--green);color:var(--on)}
 .btn.gold{background:var(--gold2);border-color:var(--gold);color:var(--ink)}
-.btn.rec{background:var(--red);border-color:var(--red);color:#fff}
+.btn.rec{background:var(--red);border-color:var(--red);color:var(--on)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.jmp{margin:-6px 0 14px;font-size:14px}.jmp summary{cursor:pointer;color:var(--mute);padding:6px 0;width:fit-content}.jmp .row{align-items:end;margin-top:6px}.jmpn{margin:8px 0 0}.jmpn button{margin-inline-start:6px}body.kid .jmp{display:none}
 .mushaf{background:var(--page);border:2px solid var(--gold);border-radius:18px;padding:6px;box-shadow:0 0 0 6px var(--gold2)}
 .mushaf .in{border:1px solid var(--gold);border-radius:13px;padding:18px clamp(12px,3vw,30px) 24px}
 .sname{display:flex;justify-content:center;margin-bottom:6px}
@@ -81,7 +83,7 @@ input[type=number]{width:5.2em}
 .npop textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:15px/1.6 inherit;font-family:inherit;background:var(--panel);color:var(--ink)}
 .npop .nact{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}
 .npop .nact button{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px inherit;font-family:inherit;cursor:pointer}
-.npop .nact .nsave{background:var(--green);border-color:var(--green);color:#fff}
+.npop .nact .nsave{background:var(--green);border-color:var(--green);color:var(--on)}
 .npop .nact .ndel{color:var(--red);border-color:transparent;background:none;padding:0 6px}
 .npop .ncnt{font-size:12px;color:var(--mute)}
 @media(max-width:600px){.npop{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;box-shadow:0 -8px 40px rgba(0,0,0,.25)}}
@@ -92,13 +94,13 @@ input[type=number]{width:5.2em}
 .box h3{margin:0 0 8px;font-size:16px}
 .stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .stages button{font:700 15px inherit;font-family:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:44px;cursor:pointer}
-.stages button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.stages button[aria-pressed=true]{background:var(--green);color:var(--on);border-color:var(--green)}
 .muted{color:var(--mute);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;background:var(--gold2);color:var(--ink)}
 .note{background:var(--gold2);border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:14px}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.modes .btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.modes .btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
 .chip{font-family:"Amiri Quran",serif;font-size:24px;line-height:1.9;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 14px;cursor:pointer;min-height:48px}
 .chip.wrong{animation:shake .35s;border-color:var(--red);color:var(--red)}
@@ -117,7 +119,7 @@ input[type=number]{width:5.2em}
 .cell[data-l="3"]{background:color-mix(in srgb,var(--green) 64%,var(--bg))}
 .cell[data-l="4"]{background:var(--green)}
 .lv{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.lv1{border-color:var(--red);color:var(--red)}.lv2{background:color-mix(in srgb,var(--green) 14%,var(--bg))}.lv3{background:color-mix(in srgb,var(--green) 30%,var(--bg))}.lv4{background:var(--green);border-color:var(--green);color:#fff}
+.lv1{border-color:var(--red);color:var(--red)}.lv2{background:color-mix(in srgb,var(--green) 14%,var(--bg))}.lv3{background:color-mix(in srgb,var(--green) 30%,var(--bg))}.lv4{background:var(--green);border-color:var(--green);color:var(--on)}
 .lvl{margin:0;padding-inline-start:20px;font-size:14px;display:grid;gap:8px}
 .btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
 .lnk2{background:none;border:0;padding:4px 2px;font:600 14px inherit;font-family:inherit;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
@@ -161,7 +163,7 @@ input[type=number]{width:5.2em}
 .goal{display:flex;align-items:center;gap:12px}
 .ring{width:64px;height:64px;flex:none}
 .ucard{background:var(--page);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.uhead{background:var(--green);color:#fff;padding:18px 22px}
+.uhead{background:var(--green);color:var(--on);padding:18px 22px}
 .uhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .rdbtn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
 .rdbtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1b1b1b;font-weight:700}
@@ -187,7 +189,7 @@ details.tf summary{cursor:pointer;font-weight:700;color:var(--green);font-size:1
 .tfrow b{color:var(--gold);font-weight:700;white-space:nowrap}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .seg button{font:500 14px inherit;font-family:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:44px;cursor:pointer;padding:4px}
-.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on)}
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .opts button{text-align:start;font:16px inherit;font-family:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer}
 .opts button.right{background:var(--green2);border-color:var(--green);color:var(--green);font-weight:700}
@@ -196,7 +198,7 @@ details.tf summary{cursor:pointer;font-weight:700;color:var(--green);font-size:1
 body.kids .idea{font-size:22px}
 body.kid #mutBox,body.kid #rTracks,body.kid #rHow,body.kid #modes [data-m=blank],body.kid #repPrint{display:none!important}
 #toast{position:fixed;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:9}
-#toast div{background:var(--green);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#toast div{background:var(--green);color:var(--on);border-radius:999px;padding:10px 22px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .reward{text-align:center;padding:18px}
 .reward svg{width:120px;height:120px}
 body.kids .qt{font-size:clamp(30px,4.4vw,42px)}
@@ -230,7 +232,7 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
 .bar nav.tabs{display:flex;gap:2px;margin:0;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--bg);overflow-x:auto;scrollbar-width:none}
 .bar nav.tabs::-webkit-scrollbar{display:none}
 .bar nav.tabs button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;font:700 15px "IBM Plex Sans Arabic",sans-serif;color:var(--mute);opacity:1;background:none}
-.bar nav.tabs button[aria-selected=true]{background:var(--green);color:#fff}
+.bar nav.tabs button[aria-selected=true]{background:var(--green);color:var(--on)}
 .bar nav.tabs button .qi{width:20px;height:20px}
 .bar nav.tabs .tmap{margin-inline-start:6px;border-inline-start:1px solid var(--line);border-radius:0 999px 999px 0}
 .bar nav.tabs .tmap[aria-selected=true]{border-radius:999px}
@@ -288,8 +290,15 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
       <button role="tab" data-tab="review" aria-selected="false"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>راجع</button>
       <button role="tab" data-tab="progress" aria-selected="false" class="tmap" title="خريطة حفظي"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/></svg><span>خريطة حفظي</span></button>
     </nav>
-    <button class="btn setb" type="button" id="setBtn" aria-expanded="false" aria-controls="setPanel"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>الإعدادات</span></button>
+    <button class="btn setb" type="button" id="setBtn" aria-label="الإعدادات" aria-expanded="false" aria-controls="setPanel"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>الإعدادات</span></button>
   </div>
+  <details class="jmp" id="jmp"><summary id="jmpS">صفحة أو جزء</summary><form class="row" id="jmpF">
+    <button class="btn" type="button" data-jp="-1">الصفحة السابقة</button>
+    <label class="f">الصفحة<input type="number" id="jmpP" min="1" max="604" inputmode="numeric"></label>
+    <button class="btn pri" type="submit">افتح</button>
+    <button class="btn" type="button" data-jp="1">الصفحة التالية</button>
+    <label class="f">الجزء<select id="jmpJ"></select></label></form>
+    <p class="jmpn" id="jmpN" hidden></p></details>
   <div class="setp" id="setPanel" hidden>
     <label class="f">القارئ<select id="reciter">
       <option value="Alafasy_128kbps">مشاري العفاسي</option>
@@ -399,7 +408,7 @@ const AUDIO=/*AUDIO*/{};
 const TJ=/*TJ*/{};
 /* القرآن كاملاً: META فهرس السور (رقم، اسم، عدد الآيات، النوع، جزء أولها، صفحة أولها)، JUZ بدايات الأجزاء.
    جزء عمّ والفاتحة مضمّنة في DATA (مع بطاقات افهم)، وباقي السور تُحمَّل عند الطلب من q/NNN.json */
-const META=/*META*/[],JUZ=/*JUZ*/[];
+const META=/*META*/[],JUZ=/*JUZ*/[],PAGES=/*PAGES*/[];
 const QD={};DATA.forEach(d=>QD[d.n]=d);
 const MI={};META.forEach(m=>MI[m[0]]=m);
 const nameOf=n=>(MI[n]||[0,''])[1];
@@ -1010,6 +1019,7 @@ function tab(n,quiet){
   try{history.replaceState(null,'',location.pathname+location.search+'#'+n)}catch(e){}
   if(n!=='test'){stopVoice();dropRec()}
   if(n==='learn')renderLearn();if(n==='understand')renderUnderstand();if(n==='test'&&!quiet){if(inReview())renderTest();else startTest()}if(n==='review')renderReview();if(n==='progress')renderProgress();
+  $('#jmp').hidden=n==='progress'||n==='review';jumpInfo();
 }
 $('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)};
 $('#toTest').onclick=()=>{tState={};tab('test')};
@@ -1018,13 +1028,24 @@ function curTab(){return $$('nav.tabs button').find(b=>b.getAttribute('aria-sele
 /* الانتقال إلى سورة: تُحمَّل أولاً إن لم تكن محمّلة، ثم تُعرض. a = آية يُفتح عندها النطاق وتُبرز */
 let goSeq=0;
 function loadMsg(t){let m=$('#loadMsg');if(!t){if(m)m.parentNode.removeChild(m);return}if(!m){m=document.createElement('p');m.id='loadMsg';$('main.wrap .bar').after(m)}m.textContent=t}
-function goSurah(n,tb,a){const my=++goSeq;
+function goSurah(n,tb,a,to){const my=++goSeq;
   if(!QD[n]){$('#surah').disabled=true;loadMsg('جارٍ تحميل سورة '+nameOf(n)+'…')}
-  ensure(n).then(()=>{if(my!==goSeq)return;loadMsg('');$('#surah').disabled=false;S.surah=n;save();fillSel();if(a)setAyah(a);if(!inReview()||(tb||curTab())==='test')tState={};tab(tb||curTab());if(a&&(tb||curTab())==='learn')flashAyah(a)})
+  ensure(n).then(()=>{if(my!==goSeq)return;loadMsg('');$('#surah').disabled=false;S.surah=n;save();fillSel();if(to){$('#from').value=a;$('#to').value=to}else if(a)setAyah(a);if(!inReview()||(tb||curTab())==='test')tState={};tab(tb||curTab());if(a&&(tb||curTab())==='learn')flashAyah(a)})
    .catch(()=>{if(my!==goSeq)return;$('#surah').disabled=false;$('#surah').value=S.surah;loadMsg('تعذّر تحميل سورة '+nameOf(n)+'. تأكّد من الاتصال بالإنترنت ثم اخترها مرة أخرى.')})}
 function setAyah(a){const c=sur().v.length;a=Math.max(1,Math.min(+a||1,c));const span=S.kids?2:7,f=Math.max(1,a-Math.floor((span-1)/2));$('#from').value=f;$('#to').value=Math.min(c,f+span-1)}
 function flashAyah(a){setTimeout(()=>{const el=document.querySelector(`#lText .ay[data-a="${a}"]`);if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)},60)}
 $('#surah').onchange=()=>goSurah(+$('#surah').value);
+/* الانتقال بصفحات مصحف المدينة (604) وبالأجزاء. الصفحة التي فيها أكثر من سورة تُفتح سورةً سورة */
+const cntOf=n=>(META.find(m=>m[0]===n)||[])[2],before=(x,s,a)=>x[0]<s||(x[0]===s&&x[1]<=a);
+const placeIn=(L,s,a)=>L.reduce((n,x)=>n+(before(x,s,a)?1:0),0);
+function pageParts(p){const [s0,a0]=PAGES[p-1],nx=PAGES[p]||[115,1],L=[];for(let s=s0;s<=nx[0]&&s<=114;s++){const f=s===s0?a0:1,t=s===nx[0]?nx[1]-1:cntOf(s);if(t>=f)L.push([s,f,t])}return L}
+function jumpInfo(){const [f]=range(),p=placeIn(PAGES,S.surah,f),j=placeIn(JUZ,S.surah,f);$('#jmpS').textContent=`الصفحة ${AR(p)}، الجزء ${AR(j)}`;$('#jmpP').value=p;$('#jmpJ').value=j;
+  const o=pageParts(p).filter(x=>x[0]!==S.surah),n=$('#jmpN');n.hidden=!o.length;n.innerHTML=o.length?'في هذه الصفحة أيضاً: '+o.map(x=>`<button class="btn" type="button" data-jr="${x.join()}">سورة ${esc(nameOf(x[0]))}</button>`).join(''):''}
+function goPage(p){p=Math.max(1,Math.min(PAGES.length,Math.round(+p)||1));goSurah(pageParts(p)[0][0],'learn',...pageParts(p)[0].slice(1))}
+$('#jmpJ').innerHTML=JUZ.map((x,i)=>`<option value="${i+1}">${AR(i+1)}</option>`).join('');
+$('#jmpF').onsubmit=e=>{e.preventDefault();goPage($('#jmpP').value)};
+$('#jmpJ').onchange=()=>{const [z,a]=JUZ[$('#jmpJ').value-1];goSurah(z,'learn',a,pageParts(placeIn(PAGES,z,a)).find(x=>x[0]===z)[2])};
+$('#jmp').onclick=e=>{const b=e.target.closest('[data-jp],[data-jr]');if(!b)return;if(b.dataset.jr){const [s,f,t]=b.dataset.jr.split(',').map(Number);return goSurah(s,'learn',f,t)}goPage(placeIn(PAGES,S.surah,range()[0])+ +b.dataset.jp)};
 $('#from').onchange=$('#to').onchange=()=>{const [f,t]=range();$('#from').value=f;$('#to').value=t;refresh()};
 $('#kids').onchange=()=>{S.kids=+$('#kids').value;document.body.classList.toggle('kids',!!S.kids);save();refresh()};
 $('#goalSel').onchange=()=>{S.goal=+$('#goalSel').value;save();drawRing()};
