@@ -422,7 +422,7 @@ dash(){const u=API.me(),links=API.links(),ap=activeProfile();
     <div class="grid2">
       <label><span>الاسم</span><input type="text" name="name" value="${esc(u.name)}" required maxlength="60"></label>
       <label><span>البلد</span><select name="country">${COUNTRIES.map(c=>`<option ${c==u.country?"selected":""}>${c}</option>`).join("")}</select></label>
-      ${u.role=="learner"?`<label><span>العمر</span><input type="number" name="age" min="4" max="120" value="${u.age||""}"></label>`:""}
+      ${u.role=="learner"?`<label><span>العمر</span><input type="number" name="age" min="13" max="120" inputmode="numeric" value="${u.age||""}"></label>`:""}
     </div>
     <div class="err" id="err2" role="alert"></div>
     <div class="acts" style="margin:0"><button class="btn s" type="submit">حفظ</button><button class="btn o s" type="button" id="cancelEdit">إلغاء</button></div>
@@ -523,7 +523,7 @@ function wireDash(){wireData();
     catch(x){er.textContent=x.message;bt.disabled=false}};
   $("#edit").onclick=()=>{$("#fEdit").hidden=false;$("#edit").hidden=true};
   $("#cancelEdit").onclick=()=>{$("#fEdit").hidden=true;$("#edit").hidden=false};
-  $("#fEdit").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!d.name.trim()){$("#err2").textContent="اكتب الاسم.";return}if("age"in d)d.age=+d.age||null;try{await API.updateMe(d);flash="حُفظت بياناتك.";render()}catch(x){$("#err2").textContent=x.message}};
+  $("#fEdit").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!d.name.trim()){$("#err2").textContent="اكتب الاسم.";return}if("age"in d){d.age=+d.age||null;if(d.age!==(API.me().age||null)&&!(d.age>=QA.CFG.childAge&&d.age<=120)){$("#err2").textContent="اكتب العمر بالأرقام، من 13 فأكثر. ومن هو أصغر يضيفه وليّ أمره إلى حساب العائلة.";return}}try{await API.updateMe(d);flash="حُفظت بياناتك.";render()}catch(x){$("#err2").textContent=x.message}};
   $$("[data-unlink]").forEach(b=>b.onclick=async()=>{if(b.dataset.c){try{await API.unlink(b.dataset.unlink)}catch(x){flash=esc(x.message);render();return}const ap=activeProfile();if(ap&&!QA.kids().some(k=>k.id==ap.id))setProfile(null);flash="أُلغي الربط.";render()}else{b.dataset.c=1;b.textContent="اضغط مرة أخرى للتأكيد"}});
   $$("[data-ans]").forEach(b=>b.onclick=async()=>{try{const s=await API.answerById(b.dataset.ans,!!b.dataset.yes);flash=s=="approved"?"تمّ الربط. صار وليّ أمرك يرى تقدّمك، ويمكنك إلغاء الربط في أي وقت.":"لم يُربط شيء.";render()}catch(x){flash=esc(x.message);render()}});
   $$("[data-use]").forEach(b=>b.onclick=()=>{const id=b.dataset.use,k=QA.kids().find(k=>k.id==id);setProfile(k?{id:k.id,name:k.name,age:k.age}:null);location.href="hifz.html#learn"});

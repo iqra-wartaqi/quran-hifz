@@ -11,7 +11,7 @@ function drawFamily(){
   b.innerHTML=`<h3>تحدّي العائلة هذا الأسبوع</h3><p style="margin:0">${ok?`أتممتم هدف الأسبوع معاً: ${QA.count(sum,["يوم واحد","يومان","أيام","يوماً"])} مع القرآن. بارك الله في بيتكم.`:sum?`جمعتم ${QA.count(sum,["يوماً واحداً","يومين","أيام","يوماً"])} من ${QA.count(tot,dn)} مع القرآن.`:`هدفكم ${QA.count(tot,["يوم واحد","يومان","أيام","يوماً"])} مع القرآن. ابدؤوا اليوم.`}</p>
   <div class="fbar" role="img" aria-label="${QA.num(sum)} من ${QA.num(tot)}">${M.map(m=>m.d?`<i style="width:${100*m.d/Math.max(tot,sum)}%;background:${m.c}"></i>`:"").join("")}</div>
   <ul class="fmem">${M.map(m=>`<li><i style="background:${m.c}"></i><b>${QA.esc(m.name)}</b><span class="dsub" style="margin:0">${m.d?"شارك هذا الأسبوع":"لم يبدأ هذا الأسبوع، شجّعوه"}</span></li>`).join("")}</ul>
-  <p class="dsub">${ok?"اختموا الأسبوع بجلسة: يقرأ كل واحد ما حفظه على الآخرين.":"اقتراح اليوم: ليستمع أحدكم إلى الآخر من «سمّع»، ثم «يستمع إليّ شخص»."}</p>
+  <p class="dsub">${ok?"اختموا الأسبوع بجلسة: يقرأ كل واحد ما حفظه على الآخرين.":"اقتراح اليوم: ليستمع أحدكم إلى الآخر من «سمّع»، ثم «أمام معلّم أو وليّ أمر»."}</p>
   <label class="dsub">أيام كل فرد في الأسبوع <select id="famPer">${[2,3,4,5,6].map(n=>`<option${n==per?" selected":""}>${n}</option>`).join("")}</select></label>`;
   $("#famPer").onchange=e=>{QA.ls.set("qa-family-goal",e.target.value);drawFamily()}}
 

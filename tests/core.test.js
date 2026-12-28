@@ -30,6 +30,12 @@ test('سجل الأخطاء يُدمج بلا تكرار',()=>{const e=[1,'2:5',
 test('ترتيب المراجعة: المنسي ثم المتأخر',()=>{const f={b:1,due:100,fg:1},l={b:1,due:90,mem:1,cd:[89]},n={b:5,due:100,mem:1,cd:[80,85,90]};assert.ok(H.priority(f,100)>H.priority(l,100)&&H.priority(l,100)>H.priority(n,100))});
 test('النصيحة قواعد صريحة',()=>{assert.equal(H.advice({ay:{}},1)[0].k,'start');assert.equal(H.advice({ay:{'1:1':{fg:1,b:1,due:1}}},1)[0].k,'forgot')});
 
+test('تردّد في محفوظه ثم إعادته سليماً في اليوم نفسه: لا يصير اليوم يوم إتقان',()=>{const x={};for(const t of [100,101])G(x,2,t);G(x,1,107);G(x,2,107);assert.deepEqual(x.cd,[100,101]);assert.equal(H.level(x),3);G(x,2,108);assert.equal(H.level(x),4);
+  const n={};G(n,1,100);G(n,2,100);assert.deepEqual(n.cd,[100],'الحفظ الجديد في يومه يُحتسب')});
+test('محفوظ سابق تردّد فيه صار مختبَراً',()=>{const x={mem:1,b:4,due:100,prior:1};G(x,1,100);assert.ok(!H.untested(x));assert.equal(H.level(x),2)});
+test('بعد مسح التقدم لا يعود القديم من جهاز آخر، ويبقى ما سُمّع بعده',()=>{const D=864e5,rs=20000*D+36e5*9,S={pts:50,streak:4,last:19999,badges:{first:1},ay:{'1:1':{mem:1,at:rs-9},'1:2':{mem:1,at:rs+9},'1:3':{mem:1,prior:1}},al:[[rs-9,'1:1',2,'v'],[rs+9,'1:2',2,'v']],el:[],dy:{19990:{r:1},20001:{r:2}}};
+  const M=H.afterReset(S,rs);assert.deepEqual(Object.keys(M.ay),['1:2']);assert.equal(M.al.length,1);assert.deepEqual(Object.keys(M.dy),['20001']);assert.equal(M.pts,0);assert.equal(M.streak,0);assert.equal(S.pts,50,'الأصل لا يتغيّر');assert.equal(H.afterReset(M,rs),M);assert.equal(H.afterReset(S,0),S)});
+
 // ---- المطابقة
 const an=(s,a,h)=>{const t=T(s,a),r=H.analyze(t,h);return{...r,n:t.length,okn:r.ok.filter(Boolean).length,d:r.doubt.map((x,i)=>x&&t[i]).filter(Boolean)}};
 test('كل آيات المصحف: القراءة الصحيحة بالرسم الإملائي لا يُرصد فيها خطأ',{timeout:120000},()=>{const bad=[];let n=0;Q.forEach(([,V],s)=>V.forEach((_,a)=>{n++;const r=an(s+1,a+1,E(s+1,a+1));if(r.okn!==r.n||r.extra.length)bad.push(`${s+1}:${a+1}`)}));assert.equal(n,6236);assert.deepEqual(bad,[])});

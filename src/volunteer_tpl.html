@@ -79,7 +79,7 @@ legend{font-weight:800;font-size:1.15rem;color:var(--p);padding:0 0 10px}
         <label class="f"><span>البريد الإلكتروني</span><input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
         <label class="f"><span>البلد</span><select name="country" required><option value="">اختر البلد</option></select></label>
         <label class="f"><span>رقم واتساب أو هاتف <i>(اختياري)</i></span><input name="phone" type="tel" maxlength="30" autocomplete="tel" dir="ltr" placeholder="+971 50 000 0000"></label>
-        <label class="f"><span>العمر</span><input name="age" type="number" inputmode="numeric" min="10" max="100" required></label>
+        <label class="f"><span>العمر</span><input name="age" type="number" inputmode="numeric" min="13" max="100" required></label>
         <div class="f"><span>أنت</span><div class="seg2" role="radiogroup" aria-label="الجنس">
           <label><input type="radio" name="gender" value="m" required><span>قارئ</span></label>
           <label><input type="radio" name="gender" value="f"><span>قارئة</span></label></div></div>
@@ -218,7 +218,7 @@ $("#pick").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return
   el.onerror=()=>showMedia({blob:f,type:t,secs:0})};
 
 /* ----- الإرسال ----- */
-const ERR={daily_full:"اكتمل عدد الطلبات المسموح به اليوم. أعد المحاولة غداً إن شاء الله.",too_many:"وصلنا منك طلب قبل قليل. سنراجعه ونراسلك، فلا حاجة لإعادة الإرسال.",guardian:"لمن عمره دون 18: أكّد أن وليّ أمرك موافق."};
+const ERR={daily_full:"اكتمل عدد الطلبات المسموح به اليوم. أعد المحاولة غداً إن شاء الله.",too_many:"وصلنا منك طلب قبل قليل. سنراجعه ونراسلك، فلا حاجة لإعادة الإرسال.",guardian:"لمن عمره دون 18: أكّد أن وليّ أمرك موافق.",min_age:"التطوّع لمن بلغ 13 سنة فأكثر."};
 let key=null;
 async function rpc(fn,body){const r=await fetch(C.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:C.key,Authorization:"Bearer "+C.key,"Content-Type":"application/json"},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>null);if(!r.ok){const m=String(j&&(j.message||j.hint)||r.status);for(const k in ERR)if(m.includes(k))throw new Error(ERR[k]);throw new Error("تعذّر إرسال الطلب ("+esc(m).slice(0,80)+"). أعد المحاولة بعد قليل.")}return j}

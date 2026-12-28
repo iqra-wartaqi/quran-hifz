@@ -10,6 +10,14 @@ const b=document.createElement("div");b.className="netoff";b.setAttribute("role"
 const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script>'''
 NET_CSS = '<style>.netoff{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:620px;margin-inline:auto;background:#3b2f14;color:#fff;border-radius:8px;padding:10px 16px;font:500 .95rem/1.7 "IBM Plex Sans Arabic",sans-serif;text-align:center}.netoff[hidden]{display:none}@media(max-width:760px){.netoff{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}</style>'
 
+# محتوى تبنيه الشيفرة: يبقى مكانه محفوظاً أو مخفياً حتى يكتمل، فلا تقفز الصفحة تحت إصبع القارئ على شبكة بطيئة. ويظهر بعد 4 ثوانٍ في كل حال
+HOLD = {'hifz.html': 'main.wrap', 'index.html': '#views>:not(header)'}
+def steady(f, s):
+    if f == 'account.html': return s.replace('</head>', '<style>main{min-height:calc(100vh - 56px)}</style></head>', 1)
+    if f not in HOLD: return s
+    s = s.replace('</head>', '<style>html:not(.rdy) ' + HOLD[f] + '{visibility:hidden;animation:rdy 0s 4s forwards}@keyframes rdy{to{visibility:visible}}</style></head>', 1)
+    k = s.rindex('</body>'); return s[:k] + '<script>document.documentElement.classList.add("rdy")</script>' + s[k:]
+
 def apply(SITE, sb):
     csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; "
            f"media-src 'self' data: blob: https://everyayah.com {sb}; connect-src 'self' {sb} {sb.replace('https://', 'wss://')}; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'")
@@ -22,6 +30,7 @@ def apply(SITE, sb):
         s = s.replace('</head>', '<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css">' + NET_CSS + '</head>', 1)
         s = s.replace('<div class="legal">', '<div class="legal"><a href="privacy.html" style="display:inline;text-decoration:underline">الخصوصية وبيانات الأطفال</a> · ', 1)
         k = s.rindex('</body>'); s = s[:k] + NET_JS + s[k:]
+        s = steady(f, s)
         open(SITE + f, 'w').write(s)
     fonts = ['fonts/' + x for x in sorted(os.listdir(SITE + 'fonts')) if '-arabic-' in x and '-extra-' not in x]
     core = CORE + fonts

@@ -23,7 +23,8 @@ function client(){
 /* ===== دمج تقدّمين: لا يضيع حفظ من أي جهاز ===== */
 function canon(o){if(Array.isArray(o))return'['+o.map(canon).join(',')+']';if(o&&typeof o=='object')return'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}';return JSON.stringify(o)}
 const better=(a,b)=>QH.betterAyah(a,b);   // core.js: الأحدث تسميعاً لكل آية
-function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
+function merge(L,R){L=L||{};R=R||{};const rs=Math.max(+L.rs||0,+R.rs||0);if(rs){L=QH.afterReset(L,rs);R=QH.afterReset(R,rs)}
+  const M=Object.assign({},R,L);
   const ay={},A=L.ay||{},B=R.ay||{};for(const k of new Set([...Object.keys(A),...Object.keys(B)]))ay[k]=better(A[k],B[k]);M.ay=ay;
   const q={},qa=L.quiz||{},qb=R.quiz||{};for(const k of new Set([...Object.keys(qa),...Object.keys(qb)]))q[k]=Math.max(+qa[k]||0,+qb[k]||0);if(L.quiz||R.quiz)M.quiz=q;
   if(L.badges||R.badges)M.badges=Object.assign({},R.badges||{},L.badges||{});
@@ -61,7 +62,9 @@ const pushT={};
 async function pushNow(pid){
   const c=cache();if(!c)return;const sb=await client();
   const st=J(progKey(pid),null);if(!st)return;
-  const {error}=await sb.from('progress').upsert({owner_id:c.user.id,profile:pid||'',state:st,updated_at:new Date().toISOString()});
+  /* ندمج مع ما في الحساب قبل الرفع: صفحة قديمة مفتوحة على جهاز لا تمحو ما حُفظ من جهاز آخر */
+  const {data:row,error:e1}=await sb.from('progress').select('state').eq('owner_id',c.user.id).eq('profile',pid||'').maybeSingle();if(e1)throw e1;
+  const {error}=await sb.from('progress').upsert({owner_id:c.user.id,profile:pid||'',state:row&&row.state?merge(st,row.state):st,updated_at:new Date().toISOString()});
   if(error)throw error;ls.set(SYNCED,String(Date.now()))}
 /* يُستدعى بعد كل حفظ في المصحف: يرفع بعد ثوانٍ قليلة من آخر تغيير */
 function push(pid){if(!hasSession())return;pid=pid||'';

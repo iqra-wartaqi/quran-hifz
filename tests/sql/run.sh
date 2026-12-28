@@ -10,6 +10,6 @@ $AS "$BIN/pg_ctl" -D "$W/db" -o "-p $PORT -k $W -c listen_addresses=''" -l "$W/l
 trap '$AS "$BIN/pg_ctl" -D "$W/db" -m immediate stop >/dev/null' EXIT
 P="$BIN/psql -h $W -p $PORT -U postgres -v ON_ERROR_STOP=1 -q"
 $P -f tests/sql/stub.sql
-for f in schema username-login fix-progress-read child-consent-and-delete child-consent-and-delete reader-volunteers; do $P -f "supabase/$f.sql" >/dev/null 2>"$W/err" || { cat "$W/err"; exit 1; }; done
+for f in schema username-login fix-progress-read child-consent-and-delete child-consent-and-delete reader-volunteers child-consent-and-delete; do $P -f "supabase/$f.sql" >/dev/null 2>"$W/err" || { cat "$W/err"; exit 1; }; done
 $P -f tests/sql/child-consent.test.sql 2>&1 >/dev/null | sed 's/^psql:[^ ]* NOTICE:  //'
 echo "SQL: كل الفحوص نجحت"

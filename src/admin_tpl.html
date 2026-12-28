@@ -95,7 +95,7 @@ async function start(){
   $("#panel").hidden=false;await refresh();cleanup();
 }
 $("#lf").onsubmit=async e=>{e.preventDefault();msg("#lmsg","نرسل الرابط…");
-  const {error}=await sb.auth.signInWithOtp({email:$("#em").value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
+  const {error}=await sb.auth.signInWithOtp({email:$("#em").value.trim(),options:{emailRedirectTo:location.origin+location.pathname,data:{role:"parent"}}});
   msg("#lmsg",error?"تعذّر الإرسال: "+error.message:"أرسلنا رابط الدخول إلى بريدك. افتحه على هذا الجهاز نفسه.",error?"err":"ok")};
 
 async function refresh(){

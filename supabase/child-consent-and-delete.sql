@@ -19,7 +19,7 @@ language plpgsql security definer set search_path = '' as $$
 declare m jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
 begin
   if new.email is not null and coalesce(m->>'role', 'learner') <> 'parent'
-     and (m->>'age') ~ '^\d{1,3}$' and (m->>'age')::int < public.child_age_limit() then
+     and (coalesce(m->>'age', '') !~ '^\d{1,3}$' or (m->>'age')::int < public.child_age_limit()) then
     raise exception 'needs_guardian';
   end if;
   return new;
@@ -29,12 +29,12 @@ drop trigger if exists refuse_child_signup on auth.users;
 create trigger refuse_child_signup before insert on auth.users
   for each row execute function public.refuse_child_signup();
 
--- حساب اسم المستخدم: ملف جديد لمتعلّم يجب أن يُذكر عمره وأن يكون 13 فأكثر.
--- (حساب البريد القائم يضيف اسم مستخدم بلا إنشاء ملف جديد، فلا يمسّه هذا)
+-- كل ملف جديد لمتعلّم، ببريد أو باسم مستخدم، يجب أن يُذكر عمره وأن يكون 13 فأكثر.
+-- (الحسابات القائمة لا يمسّها هذا، ولا إضافة اسم مستخدم إلى حساب بريد)
 create or replace function public.guard_new_profile() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  if new.email is null and new.role = 'learner'
+  if new.role = 'learner'
      and (new.age is null or new.age < public.child_age_limit()) then
     raise exception 'needs_guardian';
   end if;
@@ -44,6 +44,29 @@ revoke execute on function public.guard_new_profile() from public, anon, authent
 drop trigger if exists guard_new_profile on public.profiles;
 create trigger guard_new_profile before insert on public.profiles
   for each row execute function public.guard_new_profile();
+
+-- ولا يُغيَّر العمر بعد التسجيل إلى ما دون 13، ولا يُمحى. (من كان عمره المسجّل دون 13 من قبل يعدّل اسمه وبلده كما كان)
+create or replace function public.guard_profile_age() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.role = 'learner' and new.age is distinct from old.age
+     and (new.age is null or new.age < public.child_age_limit()) then
+    raise exception 'needs_guardian';
+  end if;
+  return new;
+end $$;
+revoke execute on function public.guard_profile_age() from public, anon, authenticated;
+drop trigger if exists guard_profile_age on public.profiles;
+create trigger guard_profile_age before update on public.profiles
+  for each row execute function public.guard_profile_age();
+
+-- طلب التطوّع بالصوت فيه اسم وبريد وهاتف وفيديو، فلا يرسله من هو دون 13 بنفسه. (لا يمسّ الطلبات القائمة)
+do $$ begin
+  if to_regclass('public.reader_applications') is not null then
+    alter table public.reader_applications drop constraint if exists reader_applications_min_age;
+    alter table public.reader_applications add constraint reader_applications_min_age check (age >= 13) not valid;
+  end if;
+end $$;
 
 -- ========== 2) موافقة وليّ الأمر على ملف الطفل ==========
 -- علامة في مربع لا تكفي. يشترط الخادم اجتماع ما يلي قبل أن يُخزَّن أي شيء عن الطفل:
@@ -118,7 +141,9 @@ begin
     raise exception 'use_email_login';          -- حساب بريد مفتوح باسم المستخدم من جهاز آخر
   end if;
   select coalesce(array_agg(device_id), '{}') into devs from public.device_links where account_id = me;
-  update public.ideas set user_id = null where user_id = me or user_id = any(devs);
+  -- الفكرة تبقى بلا صاحب: يُمحى الاسم والبريد المكتوبان معها
+  update public.ideas set user_id = null, name = null, email = null where user_id = me or user_id = any(devs)
+    or (em is not null and lower(email) = lower(em));
   delete from public.progress where owner_id = me;
   delete from public.children where parent_id = me;
   delete from public.login_fails where device_id = me or device_id = any(devs);
@@ -139,6 +164,6 @@ end $$;
 alter table public.progress drop constraint if exists progress_state_size;
 alter table public.progress add constraint progress_state_size check (octet_length(state::text) < 2500000);
 
--- فحص بعد التشغيل (لا يكتب شيئاً): يجب أن تظهر 4 أسطر
-select tgname as installed from pg_trigger where tgname in ('refuse_child_signup', 'guard_new_profile', 'require_child_consent') and not tgisinternal
+-- فحص بعد التشغيل (لا يكتب شيئاً): يجب أن تظهر 5 أسطر
+select tgname as installed from pg_trigger where tgname in ('refuse_child_signup', 'guard_new_profile', 'guard_profile_age', 'require_child_consent') and not tgisinternal
 union all select proname from pg_proc where proname = 'delete_my_account';

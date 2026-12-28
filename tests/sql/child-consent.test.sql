@@ -28,6 +28,8 @@ select pg_temp.ok(public.acct() = (select id from t where k='d1'), 'الجهاز
 
 -- 2) البريد
 select pg_temp.fails($$insert into auth.users(email, raw_user_meta_data) values ('a@example.test','{"name":"x","role":"learner","age":10}')$$, 'needs_guardian');
+select pg_temp.fails($$insert into auth.users(email, raw_user_meta_data) values ('b@example.test','{"name":"x","role":"learner"}')$$, 'needs_guardian');
+select pg_temp.fails($$insert into auth.users(email) values ('c@example.test')$$, 'needs_guardian');
 insert into auth.users(email, raw_user_meta_data, email_confirmed_at) values ('p@example.test','{"name":"وليّ أمر تجربة","role":"parent"}', now()),
   ('l@example.test','{"name":"متعلّم تجربة","role":"learner","age":20}', now());
 insert into t select 'parent', id from auth.users where email='p@example.test';
@@ -91,6 +93,16 @@ select pg_temp.ok(not exists(select 1 from public.children) and not exists(selec
 select pg_temp.be(null);
 select pg_temp.fails($$select public.delete_my_account()$$, 'not_signed_in');
 do $$ begin if has_function_privilege('anon','public.delete_my_account(text)','execute') then raise exception 'anon يستطيع الحذف'; end if; raise notice 'ok   الزائر لا يستدعي دالة الحذف'; end $$;
+
+-- 5ب) العمر لا يُنزَّل بعد التسجيل، والفكرة المرسلة بالبريد نفسه تُمحى هويتها عند الحذف، والتطوّع من 13
+select pg_temp.be((select id from t where k='learner'));
+set role authenticated;
+select pg_temp.fails($$update public.profiles set age = 9$$, 'needs_guardian');
+select pg_temp.fails($$update public.profiles set age = null$$, 'needs_guardian');
+update public.profiles set name = 'اسم جديد', age = 20;
+reset role;
+select pg_temp.ok((select age from public.profiles where id=(select id from t where k='learner')) = 20, 'تعديل صحيح للعمر والاسم يعمل');
+do $$ begin insert into public.reader_applications(name,email,country,gender,age,guardian_ok,memorized,consent_publish,consent_contact,consent_data) values ('طفل تجربة','k@example.test','الإمارات','m',11,true,'all',true,true,true); raise exception 'should have failed'; exception when check_violation then raise notice 'ok   طلب تطوّع من هو دون 13 مرفوض'; end $$;
 
 -- 6) فصل الأدوار: المتعلّم لا يرقّي نفسه إلى إدارة الطلبات، ولا يقرأ قائمة المديرين
 select pg_temp.be((select id from t where k='learner'));

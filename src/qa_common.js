@@ -76,7 +76,7 @@ function setPrior(pid,pr){
   if(pr.k=='all')all.forEach(x=>keys.push(x));
   else if(pr.k=='surahs'){const set=new Set(pr.s||[]);all.forEach(x=>{if(set.has(x[0]))keys.push(x)})}
   else if(pr.k=='juz'){const n=Math.max(1,Math.min(30,+pr.n||1)),ok=j=>pr.d=='start'?j<=n:j>30-n;all.forEach((x,k)=>{if(ok(jz[k]))keys.push(x)})}
-  keys.forEach(([n,i],k)=>{const key=n+':'+i;if(!ay[key]||!ay[key].mem)ay[key]={mem:1,b:4,due:t+1+(n%14),prior:1}});
+  keys.forEach(([n,i],k)=>{const key=n+':'+i;/* ما سُمّع هنا أو نُسي يبقى سجله: الدليل أولى من القول */const x=ay[key];if(!x||!(x.mem||x.lg||x.fg||x.b))ay[key]={mem:1,b:4,due:t+1+(n%14),prior:1}});
   S.prof=Object.assign(S.prof||{},{prior:{k:pr.k,n:pr.n,d:pr.d,s:pr.s}});
   ls.set(progKey(pid),JSON.stringify(S));return Object.values(ay).filter(x=>x.mem).length}
 /* خطة الحفظ والمراجعة: حفظ جديد (يستعمله المصحف goal) ومراجعة يومية */
