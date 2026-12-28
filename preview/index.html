@@ -3,7 +3,7 @@
 Object.defineProperty(window,"localStorage",{value:{getItem:k=>L.getItem(P+k),setItem:(k,v)=>L.setItem(P+k,v),removeItem:k=>L.removeItem(P+k),key:i=>K()[i]??null,get length(){return K().length},clear(){K().forEach(k=>L.removeItem(P+k))}}})}</script><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه: مصحف ملوّن بالتجويد، وتسميع ومراجعة، والتفسير الميسّر، وصفحة لمعلّم القرآن. مجاني لوجه الله."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#176b50"><meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="اقرأ وارتقِ: احفظ القرآن وافهمه"><meta property="og:description" content="احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه: مصحف ملوّن بالتجويد، وتسميع ومراجعة، والتفسير الميسّر، وصفحة لمعلّم القرآن. مجاني لوجه الله."><meta property="og:url" content="https://iqra-wartaqi.github.io/quran-hifz/"><meta property="og:image" content="https://iqra-wartaqi.github.io/quran-hifz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>اقرأ وارتقِ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css"><style>.netoff{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:620px;margin-inline:auto;background:#3b2f14;color:#fff;border-radius:8px;padding:10px 16px;font:500 .95rem/1.7 "IBM Plex Sans Arabic",sans-serif;text-align:center}.netoff[hidden]{display:none}@media(max-width:760px){.netoff{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}</style></head><body><p style="margin:0;padding:8px 14px;background:#7a4b00;color:#fff;font:14px/1.6 sans-serif;text-align:center">نسخة للتجربة. تقدّمك فيها منفصل عن الموقع، ولا تُنشأ فيها حسابات حقيقية. <a href="../" style="color:#fff">الموقع الحالي</a></p><style>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css"><style>.netoff{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:620px;margin-inline:auto;background:#3b2f14;color:#fff;border-radius:8px;padding:10px 16px;font:500 .95rem/1.7 "IBM Plex Sans Arabic",sans-serif;text-align:center}.netoff[hidden]{display:none}@media(max-width:760px){.netoff{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}</style><style>html:not(.rdy) #views>:not(header){visibility:hidden;animation:rdy 0s 4s forwards}@keyframes rdy{to{visibility:visible}}</style></head><body><p style="margin:0;padding:8px 14px;background:#7a4b00;color:#fff;font:14px/1.6 sans-serif;text-align:center">نسخة للتجربة. تقدّمك فيها منفصل عن الموقع، ولا تُنشأ فيها حسابات حقيقية. <a href="../" style="color:#fff">الموقع الحالي</a></p><style>
 /* ===== الألوان: غيّر القيم هنا فقط بعد اعتماد الاسم =====
    كل لون له قيمتان: (الوضع النهاري، الوضع الليلي)
    --p اللون الرئيسي · --p2 الثانوي · --acc لون التنبيه والميكروفون
@@ -1029,7 +1029,7 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
    سجل الآية S.ay["س:آ"]:
      b مرحلة المراجعة 0-6 · due يوم المراجعة القادمة · err عدد مرات النسيان · mem محفوظة الآن · prior
      lg آخر يوم سُمِّعت فيه · at وقت آخر تسميع (للدمج بين الأجهزة) · cd أيام التسميع السليم (آخر 8)
-     fg نُسيت ولم تُستعد بعد · we {رقم الكلمة:[عدد الأخطاء، آخر يوم]} · tc آخر يوم اعتمدها فيه مستمع · ev نوع آخر تسميع */
+     no آخر يوم نُسيت فيه · hs يوم تردّد فيه وهي محفوظة · fg نُسيت ولم تُستعد بعد · we {رقم الكلمة:[عدد الأخطاء، آخر يوم]} · tc آخر يوم اعتمدها فيه مستمع · ev نوع آخر تسميع */
 (function(root,f){const m=f();if(typeof module=='object'&&module.exports)module.exports=m;else root.QH=m})(typeof window!='undefined'?window:globalThis,()=>{
 const IV=[0,1,2,4,7,15,30];
 const MASTER_DAYS=3,MASTER_SPAN=7;
@@ -1044,7 +1044,7 @@ function level(x){
   if(cd.length>=MASTER_DAYS&&cd[cd.length-1]-cd[0]>=MASTER_SPAN)return 4;
   return cd.length>=2?3:2;
 }
-const untested=x=>!!(x&&x.mem&&x.prior&&!(x.cd||[]).length);
+const untested=x=>!!(x&&x.mem&&x.prior&&!(x.cd||[]).length&&!x.lg);
 /* الفاصل يقصر للآية التي يتكرر الخطأ فيها */
 function interval(b,x){const n=weakWords(x).reduce((s,w)=>s+w.n,0),f=n>=4?.5:n>=2?.75:1;return Math.max(b?1:0,Math.round(IV[Math.max(0,Math.min(6,b))]*f))}
 /* الكلمات التي تكرر الخطأ فيها ولم تُصحَّح بعد، الأكثر أولاً */
@@ -1065,12 +1065,12 @@ function grade(x,q,o){
     if(x.we&&!Object.keys(x.we).length)delete x.we;
     if(!x.mem){x.mem=1;newMem=true}
     delete x.fg;
-    const cd=x.cd||[];if(!x.no||x.no!==t){if(cd[cd.length-1]!==t)cd.push(t)}x.cd=cd.length>8?[cd[0],...cd.slice(-7)]:cd;
+    const cd=x.cd||[];if(x.no!==t&&x.hs!==t){if(cd[cd.length-1]!==t)cd.push(t)}x.cd=cd.length>8?[cd[0],...cd.slice(-7)]:cd;
     if(same){why='same-day';if(!x.b){x.b=1;x.due=t+1}}
     else if(!b0||due){x.b=Math.min(6,b0+1);x.due=t+interval(x.b,x);why='advanced'}
     else{x.due=Math.max(x.due||0,t+interval(b0,x));why='early'}   // راجعها قبل موعدها: يوم جديد في الإتقان دون قفز في المرحلة
   }else if(q===1){
-    x.b=Math.max(1,b0);
+    x.b=Math.max(1,b0);if(hadMem)x.hs=t;   // تردّد في محفوظه: إعادته سليماً بعد قليل لا تجعل اليوم يوم إتقان
     const nd=t+Math.max(1,interval(Math.max(1,x.b-1),x));
     x.due=same&&x.due>t?Math.min(x.due,nd):nd;
     if(from===4)x.cd=x.cd.slice(-2);
@@ -1102,6 +1102,12 @@ function betterAyah(a,b){if(!a)return b;if(!b)return a;
     return M}
   if(!!a.mem!=!!b.mem)return a.mem?a:b;if((a.due||0)!=(b.due||0))return(a.due||0)>(b.due||0)?a:b;
   if((a.b||0)!=(b.b||0))return(a.b||0)>(b.b||0)?a:b;return(a.err||0)<=(b.err||0)?a:b}
+/* بعد «مسح التقدم» (S.rs وقت المسح): ما سبق المسح من سجل جهاز آخر لا يعود، وما جاء بعده يبقى */
+function afterReset(S,rs){if(!S||!rs||(S.rs||0)>=rs)return S;const M=Object.assign({},S),d0=Math.floor((rs-new Date(rs).getTimezoneOffset()*60000)/864e5),
+    pick=(o,f)=>{const r={};for(const k in o||{})if(f(o[k],k))r[k]=o[k];return r};
+  M.rs=rs;M.ay=pick(S.ay,x=>(x.at||0)>rs);M.dy=pick(S.dy,(_,d)=>+d>d0);M.wd=pick(S.wd,(_,d)=>+d>d0);
+  M.el=(S.el||[]).filter(e=>e[0]>rs);M.al=(S.al||[]).filter(e=>e[0]>rs);M.badges={};M.pts=0;
+  if(!((S.last||0)>d0)){M.last=0;M.streak=0}if(!((S.doneDay||0)>d0)){M.doneDay=0;M.doneCount=0}return M}
 /* سجل الأخطاء S.el: [وقت، "س:آ"، رقم الكلمة أو -1، نوع، ما سُمع] */
 const LOGMAX=300;
 /* سجل المحاولات S.al: [وقت، "س:آ"، النتيجة 2/1/0، الطريقة]. يُدمج كسجل الأخطاء */
@@ -1197,8 +1203,8 @@ function analyze(T,heard){
       extra.push({at,w})}
     a=b+1}
   return{ok:r.ok,said:r.said,doubt:dt,doubtSaid:ds,extra,repeat}}
-/* حكم الآية بعد تسميع صوتي. e: {n كلماتها، ok الصحيحة، extra، doubts لم يؤكدها القارئ، hint، fixed صحّح نفسه} */
-function verdict(e){const p=e.n?e.ok/e.n:0;if(p===1&&!e.extra&&!e.doubts&&!e.hint&&!e.fixed)return 2;return p>=.6?1:0}
+/* حكم الآية بعد تسميع صوتي. e: {n كلماتها، ok الصحيحة، extra، doubts لم يؤكدها القارئ، hint، fixed صحّح نفسه، seen أعادها بعد أن ظهر له الصواب} */
+function verdict(e){const p=e.n?e.ok/e.n:0;if(p===1&&!e.extra&&!e.doubts&&!e.hint&&!e.fixed&&!e.seen)return 2;return p>=.6?1:0}
 
 /* ===== المتشابهات: مواضع تتشابه لفظاً، تُحسب من نص المصحف نفسه ===== */
 /* نصيحة اليوم: قواعد صريحة على سجل القارئ، بلا نموذج لغوي */
@@ -1216,13 +1222,13 @@ function advice(S,t,name){const ay=S.ay||{},out=[];let due=0,fg=0,weak=[],near=0
 /* ===== البستان والأهداف: كلها تُحسب من السجل ===== */
 /* نبتة السورة: تكبر بمستوى أضعف آية فيها، لا بعدد مرات الدخول ولا بالنقاط.
    0 بذرة (لم تكتمل)، 1 نبتة (حفظ أولي)، 2 شجيرة (تثبيت)، 3 مزهرة (إتقان)، 4 مثمرة (إتقان واعتمدها معلّم)
-   dry: فيها آية حان موعدها أو نُسيت، فتحتاج إلى مراجعة */
+   وما قال صاحبها إنه يحفظه ولم يسمّعه هنا بعد (un) لا يُنبتها. dry: فيها آية حان موعدها أو نُسيت، فتحتاج إلى مراجعة */
 const PLANT=['بذرة','نبتة','شجيرة','شجرة مزهرة','شجرة مثمرة'];
 function plant(ay,s,c,t){let started=0,mem=0,min=4,tc=0,due=0,fg=0,ut=0;
   for(let a=1;a<=c;a++){const x=ay[s+':'+a];if(!x)continue;const l=level(x);if(l)started++;if(x.mem){mem++;min=Math.min(min,l);if(x.tc)tc++;if(untested(x))ut++}if(x.fg)fg++;if(x.b&&x.due<=t)due++}
   if(!started)return null;
-  const st=mem<c?0:min<=2?1:min===3?2:tc===c?4:3;
-  return{s,st,mem,c,due,fg,dry:due>0||fg>0,ut:ut===c}}
+  const st=mem<c||ut?0:min<=2?1:min===3?2:tc===c?4:3;
+  return{s,st,mem,c,due,fg,dry:due>0||fg>0,un:ut,ut:ut===c}}
 /* أهداف الأسبوع (من الأحد): أيام حفظ أو مراجعة، وآيات جديدة، ومراجعة في وقتها. والشهر: ما بلغ الإتقان فيه.
    plan: {goal, days أيام الحفظ في الخطة} */
 function goals(S,t,plan){const dy=S.dy||{},p=plan||{},dow=((t+4)%7+7)%7,w0=t-dow,sum=(a,b,k)=>{let n=0;for(let d=a;d<=b;d++)n+=(dy[d]||{})[k]||0;return n};
@@ -1235,7 +1241,7 @@ function goals(S,t,plan){const dy=S.dy||{},p=plan||{},dow=((t+4)%7+7)%7,w0=t-dow
 function stability(S,t,n){n=n||28;const dy=S.dy||{},part=(a,b)=>{let r=0,c=0,f=0;for(let d=a;d<=b;d++){const x=dy[d]||{};r+=x.r||0;c+=x.c||0;f+=x.f||0}return{r,c,f,p:r?Math.round(100*c/r):null}};
   const now=part(t-n/2+1,t),old=part(t-n+1,t-n/2),all=part(t-n+1,t);
   return{all,now,old,trend:now.r>=10&&old.r>=10?(now.p-old.p>=5?1:old.p-now.p>=5?-1:0):null}}
-return{IV,LV,MASTER_DAYS,MASTER_SPAN,EVIDENCE,level,untested,interval,weakWords,grade,track,priority,betterAyah,mergeLog,LOGMAX,
+return{IV,LV,MASTER_DAYS,MASTER_SPAN,EVIDENCE,level,untested,interval,weakWords,grade,track,priority,betterAyah,afterReset,mergeLog,LOGMAX,
   words,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,PLANT,plant,goals,stability};
 });
 
@@ -1486,7 +1492,8 @@ function client(){
 /* ===== دمج تقدّمين: لا يضيع حفظ من أي جهاز ===== */
 function canon(o){if(Array.isArray(o))return'['+o.map(canon).join(',')+']';if(o&&typeof o=='object')return'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}';return JSON.stringify(o)}
 const better=(a,b)=>QH.betterAyah(a,b);   // core.js: الأحدث تسميعاً لكل آية
-function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
+function merge(L,R){L=L||{};R=R||{};const rs=Math.max(+L.rs||0,+R.rs||0);if(rs){L=QH.afterReset(L,rs);R=QH.afterReset(R,rs)}
+  const M=Object.assign({},R,L);
   const ay={},A=L.ay||{},B=R.ay||{};for(const k of new Set([...Object.keys(A),...Object.keys(B)]))ay[k]=better(A[k],B[k]);M.ay=ay;
   const q={},qa=L.quiz||{},qb=R.quiz||{};for(const k of new Set([...Object.keys(qa),...Object.keys(qb)]))q[k]=Math.max(+qa[k]||0,+qb[k]||0);if(L.quiz||R.quiz)M.quiz=q;
   if(L.badges||R.badges)M.badges=Object.assign({},R.badges||{},L.badges||{});
@@ -1524,7 +1531,9 @@ const pushT={};
 async function pushNow(pid){
   const c=cache();if(!c)return;const sb=await client();
   const st=J(progKey(pid),null);if(!st)return;
-  const {error}=await sb.from('progress').upsert({owner_id:c.user.id,profile:pid||'',state:st,updated_at:new Date().toISOString()});
+  /* ندمج مع ما في الحساب قبل الرفع: صفحة قديمة مفتوحة على جهاز لا تمحو ما حُفظ من جهاز آخر */
+  const {data:row,error:e1}=await sb.from('progress').select('state').eq('owner_id',c.user.id).eq('profile',pid||'').maybeSingle();if(e1)throw e1;
+  const {error}=await sb.from('progress').upsert({owner_id:c.user.id,profile:pid||'',state:row&&row.state?merge(st,row.state):st,updated_at:new Date().toISOString()});
   if(error)throw error;ls.set(SYNCED,String(Date.now()))}
 /* يُستدعى بعد كل حفظ في المصحف: يرفع بعد ثوانٍ قليلة من آخر تغيير */
 function push(pid){if(!hasSession())return;pid=pid||'';
@@ -1752,7 +1761,7 @@ function setPrior(pid,pr){
   if(pr.k=='all')all.forEach(x=>keys.push(x));
   else if(pr.k=='surahs'){const set=new Set(pr.s||[]);all.forEach(x=>{if(set.has(x[0]))keys.push(x)})}
   else if(pr.k=='juz'){const n=Math.max(1,Math.min(30,+pr.n||1)),ok=j=>pr.d=='start'?j<=n:j>30-n;all.forEach((x,k)=>{if(ok(jz[k]))keys.push(x)})}
-  keys.forEach(([n,i],k)=>{const key=n+':'+i;if(!ay[key]||!ay[key].mem)ay[key]={mem:1,b:4,due:t+1+(n%14),prior:1}});
+  keys.forEach(([n,i],k)=>{const key=n+':'+i;/* ما سُمّع هنا أو نُسي يبقى سجله: الدليل أولى من القول */const x=ay[key];if(!x||!(x.mem||x.lg||x.fg||x.b))ay[key]={mem:1,b:4,due:t+1+(n%14),prior:1}});
   S.prof=Object.assign(S.prof||{},{prior:{k:pr.k,n:pr.n,d:pr.d,s:pr.s}});
   ls.set(progKey(pid),JSON.stringify(S));return Object.values(ay).filter(x=>x.mem).length}
 /* خطة الحفظ والمراجعة: حفظ جديد (يستعمله المصحف goal) ومراجعة يومية */
@@ -2629,7 +2638,7 @@ const PLANTS=(()=>{
     trunk+crown+fr(27,38)+fr(53,38)+fr(40,24)+fr(40,46)+fr(49,29)+fr(31,28)];
   return{svg:(st,dry,cls)=>`<svg viewBox="0 0 80 90" aria-hidden="true"${dry?' style="--gp-g:#8b8a55;--gp-g2:#a5a06a"':""}>${soil}<g class="${cls||""}">${S[st]}</g>${dry?drop:""}</svg>`}})();
 const plantsOf=S=>{const ay=S.ay||{},t=QA.today(),on=new Set(Object.keys(ay).map(k=>+k.split(":")[0]));return QA.SUR.filter(x=>on.has(x[0])).map(([n,nm,c])=>{const p=QH.plant(ay,n,c,t);return p&&Object.assign(p,{nm})}).filter(Boolean)};
-const plantText=p=>p.fg?`نُسي منها ${QA.num(p.fg)}، أعد حفظها`:p.due?`عطشى: راجع ${QA.count(p.due,["آية","آيتين","آيات","آية"])}`:p.ut?"من محفوظك السابق، سمّعها":p.st==0?`${QA.num(p.mem)} من ${QA.num(p.c)}`:QH.PLANT[p.st];
+const plantText=p=>p.fg?`نُسي منها ${QA.num(p.fg)}، أعد حفظها`:p.due?`عطشى: راجع ${QA.count(p.due,["آية","آيتين","آيات","آية"])}`:p.ut?"من محفوظك السابق، سمّعها":p.un&&p.mem==p.c?`بقي ${QA.count(p.un,["آية","آيتان","آيات","آية"])} لم تسمّعها`:p.st==0?`${QA.num(p.mem)} من ${QA.num(p.c)}`:QH.PLANT[p.st];
 const plantLink=p=>`<a class="gp${p.dry?" dry":""}" href="hifz.html${p.dry?"#review":`?s=${p.s}#${p.st==0?"learn":"test"}`}" aria-label="سورة ${p.nm}: ${QH.PLANT[p.st]}، ${plantText(p)}">${PLANTS.svg(p.st,p.dry)}<b>${p.nm}</b><small>${plantText(p)}</small></a>`;
 /* صور الأفعال الأربعة في «يومك»: احفظ، سمّع، افهم، راجع */
 const PIC={learn:`<svg viewBox="0 0 112 104" aria-hidden="true"><path d="M56 88C44 79 29 77 12 80V37c17-3 32-1 44 8z" fill="#176b50"/><path d="M56 88c12-9 27-11 44-8V37c-17-3-32-1-44 8z" fill="#1f7c5e"/><path d="M56 45v43" stroke="#f8f5eb" stroke-width="2.5"/><path d="M21 48c10-1 19 0 27 4M21 58c10-1 19 0 27 4M21 68c10-1 19 0 27 4M91 48c-10-1-19 0-27 4M91 58c-10-1-19 0-27 4M91 68c-10-1-19 0-27 4" stroke="#f8f5eb" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/><g class="sway"><path d="M56 45V20" stroke="#82966a" stroke-width="4.5" stroke-linecap="round"/><path d="M56 37C53 26 44 20 31 21c2 12 12 18 25 16z" fill="#82966a"/><path d="M56 30c3-12 12-18 25-17-2 12-12 19-25 17z" fill="#9db083"/></g></svg>`,
@@ -2663,7 +2672,7 @@ function drawFamily(){
   b.innerHTML=`<h3>تحدّي العائلة هذا الأسبوع</h3><p style="margin:0">${ok?`أتممتم هدف الأسبوع معاً: ${QA.count(sum,["يوم واحد","يومان","أيام","يوماً"])} مع القرآن. بارك الله في بيتكم.`:sum?`جمعتم ${QA.count(sum,["يوماً واحداً","يومين","أيام","يوماً"])} من ${QA.count(tot,dn)} مع القرآن.`:`هدفكم ${QA.count(tot,["يوم واحد","يومان","أيام","يوماً"])} مع القرآن. ابدؤوا اليوم.`}</p>
   <div class="fbar" role="img" aria-label="${QA.num(sum)} من ${QA.num(tot)}">${M.map(m=>m.d?`<i style="width:${100*m.d/Math.max(tot,sum)}%;background:${m.c}"></i>`:"").join("")}</div>
   <ul class="fmem">${M.map(m=>`<li><i style="background:${m.c}"></i><b>${QA.esc(m.name)}</b><span class="dsub" style="margin:0">${m.d?"شارك هذا الأسبوع":"لم يبدأ هذا الأسبوع، شجّعوه"}</span></li>`).join("")}</ul>
-  <p class="dsub">${ok?"اختموا الأسبوع بجلسة: يقرأ كل واحد ما حفظه على الآخرين.":"اقتراح اليوم: ليستمع أحدكم إلى الآخر من «سمّع»، ثم «يستمع إليّ شخص»."}</p>
+  <p class="dsub">${ok?"اختموا الأسبوع بجلسة: يقرأ كل واحد ما حفظه على الآخرين.":"اقتراح اليوم: ليستمع أحدكم إلى الآخر من «سمّع»، ثم «أمام معلّم أو وليّ أمر»."}</p>
   <label class="dsub">أيام كل فرد في الأسبوع <select id="famPer">${[2,3,4,5,6].map(n=>`<option${n==per?" selected":""}>${n}</option>`).join("")}</select></label>`;
   $("#famPer").onchange=e=>{QA.ls.set("qa-family-goal",e.target.value);drawFamily()}}
 
@@ -3473,4 +3482,4 @@ body.named .hero .in{align-items:stretch}body.named .hero .in>div:first-child{al
 #repWeek{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#repWeek h3{margin:0 0 6px;font-size:1.15rem}#repWeek ul{margin:0 0 8px;padding-inline-start:1.2em;line-height:1.9}#repWeek p{margin:0 0 10px}
 i[class^=ic-]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}.ic-mic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'/%3E%3C/svg%3E")}.ic-book{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.6 3.5 5v13.5c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5zM12 6.5V20'/%3E%3C/svg%3E")}.ic-loop{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5M20 4.5v5h-5M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5M4 19.5v-5h5'/%3E%3C/svg%3E")}.ic-bulb{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17.5h6M10 21h4M12 3a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.2v.7h6v-.7c0-.8.3-1.6 1-2.2A6.5 6.5 0 0 0 12 3z'/%3E%3C/svg%3E")}.ic-list{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'/%3E%3C/svg%3E")}.ic-leaf{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C4 9 10 4 20 4c0 10-5 16-13 14M5 21c1-5 4-9 9-11'/%3E%3C/svg%3E")}.ic-sprout{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21v-9M12 12c0-4-3-6.5-8-6.5C4 10 7 12.5 12 12zM12 14.5c0-3.5 2.5-6 8-6 0 4.5-3 6.5-8 6z'/%3E%3C/svg%3E")}.ic-bell{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4'/%3E%3C/svg%3E")}.ic-clock{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2'/%3E%3C/svg%3E")}.ic-warn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4L2.8 19.5h18.4zM12 10v4.5M12 17h.01'/%3E%3C/svg%3E")}.ic-phone{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2'/%3E%3C/svg%3E")}.ic-family{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16.5 12.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM2.5 19.5c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5M15.5 15.5c3.4-.6 6 1.2 6 4'/%3E%3C/svg%3E")}.ic-globe{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17'/%3E%3C/svg%3E")}.ic-key{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.9 12.1L19.5 3.5M16 7l3 3'/%3E%3C/svg%3E")}.ic-lock{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'/%3E%3C/svg%3E")}.ic-cam{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/%3E%3C/svg%3E")}.ic-heart{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20C5 15.5 3.5 12 3.5 9a4.3 4.3 0 0 1 8.5-1.5A4.3 4.3 0 0 1 20.5 9c0 3-1.5 6.5-8.5 11z'/%3E%3C/svg%3E")}</style><script>(()=>{if(false&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const b=document.createElement("div");b.className="netoff";b.setAttribute("role","status");b.hidden=true;b.textContent="لا إنترنت الآن. القراءة والمراجعة تعملان، ويُحفظ تقدّمك على الجهاز. الاستماع والتسميع الآلي يحتاجان إلى الإنترنت.";document.body.append(b);
-const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script></body></html>
+const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script><script>document.documentElement.classList.add("rdy")</script></body></html>
