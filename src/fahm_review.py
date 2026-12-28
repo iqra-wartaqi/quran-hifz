@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA, REV = os.path.join(HERE, 'data-full.json'), os.path.join(HERE, 'reviews.json')
 OK, FIX, DEL = 'معتمد', 'معتمد بعد التعديل', 'يُحذف'
 KINDS = ['المعنى', 'التفسير', 'الفائدة التربوية', 'الحكم الشرعي', 'سؤال']
-LV = {'k': 'الصغار', 't': 'اليافعون', 'a': 'الكبار'}
+LV = {'k': 'مبسّط', 't': 'متوسط', 'a': 'موسّع'}
 MUY = 'صيغ من التفسير الميسّر'
 NONE = 'لا مصدر محدد: كُتب بمساعدة الذكاء الاصطناعي'
 strip = lambda s: re.sub('[\u064b-\u0652\u0670]', '', s)
@@ -22,16 +22,16 @@ def items(x):
     """(معرّف، عنصر، مستوى، آية، نص، نوع، مصدر)"""
     n, c = x['n'], x['c']
     yield f'{n}-theme', 'الفكرة العامة', 'الكل', '', c['theme'], 'التفسير', NONE
-    yield f'{n}-kids', 'الفكرة للصغار', 'الصغار', '', c['kids'], 'التفسير', NONE
+    yield f'{n}-kids', 'الفكرة المبسّطة', 'مبسّط', '', c['kids'], 'التفسير', NONE
     verse = lambda a, i: x['v'][a - 1].split()[i]
     for j, (a, i, m) in enumerate(c['words']):
         yield f'{n}-w{j}', f'معنى كلمة: {verse(a, i)}', 'الكل', a, m, 'المعنى', NONE
     for j, l in enumerate(c['lessons']): yield f'{n}-l{j}', 'هداية', 'الكل', '', l, None, NONE
-    if c.get('teen_extra'): yield f'{n}-x', 'زيادة', 'اليافعون والكبار', '', c['teen_extra'], None, NONE
-    for j, l in enumerate(c.get('adult') or []): yield f'{n}-a{j}', 'هداية', 'الكبار', '', l, None, NONE
+    if c.get('teen_extra'): yield f'{n}-x', 'زيادة', 'متوسط وموسّع', '', c['teen_extra'], None, NONE
+    for j, l in enumerate(c.get('adult') or []): yield f'{n}-a{j}', 'هداية', 'موسّع', '', l, None, NONE
     for k, pair in enumerate(c['simple']):
         f, t = x['t'][k][0], x['t'][k][1]
-        for lv, name in ((0, 'الصغار'), (1, 'اليافعون')):
+        for lv, name in ((0, 'مبسّط'), (1, 'متوسط')):
             yield f'{n}-s{k}-{lv}', 'معنى الآيات', name, f if f == t else f'{f}-{t}', pair[lv], 'التفسير', MUY
     for j, (q, opts, lv) in enumerate(c['quiz']):
         yield f'{n}-q{j}', 'سؤال (الجواب الصحيح أولاً)', LV[lv], '', ' | '.join([q] + opts), 'سؤال', NONE

@@ -29,20 +29,20 @@ for s in D:
     if not c: continue
     n, nm = s['n'], s['name']
     add = lambda i, g, x: items.append({'id': f'{n}-{i}', 's': nm, 'n': n, 'g': g, 't': x.strip()})
-    add('kids', 'الفكرة العامة للصغار', c['kids'])
-    add('theme', 'الفكرة العامة للناشئة والكبار', c['theme'])
+    add('kids', 'الفكرة العامة (مبسّط)', c['kids'])
+    add('theme', 'الفكرة العامة (متوسط وموسّع)', c['theme'])
     for j, (a, i, m) in enumerate(c['words']):
-        add(f'w{j}', f'معنى كلمة «{s["v"][a-1].split()[i]}»' + (' (تظهر للصغار أيضاً)' if j < 3 else ''), m)
+        add(f'w{j}', f'معنى كلمة «{s["v"][a-1].split()[i]}»' + (' (تظهر في المبسّط أيضاً)' if j < 3 else ''), m)
     for j, x in enumerate(c['lessons']):
-        add(f'l{j}', f'هداية {AR(j+1)}' + (' (تظهر للصغار أيضاً)' if j < 2 else ''), x)
+        add(f'l{j}', f'هداية {AR(j+1)}' + (' (تظهر في المبسّط أيضاً)' if j < 2 else ''), x)
     for j, x in enumerate(c.get('adult') or []):
-        add(f'a{j}', f'هداية للكبار {AR(j+1)}', x)
-    if c.get('teen_extra'): add('x', 'فائدة إضافية للناشئة والكبار', c['teen_extra'])
+        add(f'a{j}', f'هداية (موسّع) {AR(j+1)}', x)
+    if c.get('teen_extra'): add('x', 'فائدة إضافية (متوسط وموسّع)', c['teen_extra'])
     for k, g in enumerate(s["t"]):
         f, to = g[0], g[1]
         lab = f'آية {AR(f)}' if f == to else f'الآيات {AR(f)}–{AR(to)}'
-        add(f's{k}-0', f'معنى {lab} للصغار', c['simple'][k][0])
-        add(f's{k}-1', f'معنى {lab} للناشئة', c['simple'][k][1])
+        add(f's{k}-0', f'معنى {lab} (مبسّط)', c['simple'][k][0])
+        add(f's{k}-1', f'معنى {lab} (متوسط)', c['simple'][k][1])
 r = open('record_tpl.html').read()
 json.dump(items, open('items_ref.json','w'), ensure_ascii=False)
 open('record.html', 'w').write(r)
@@ -50,17 +50,16 @@ print('items', len(items), 'index', len(t.encode()), 'record', len(r.encode()))
 
 # ---- الموقع: الرئيسية + المصحف + الحساب + التسجيل (site/)
 import re
-HOME = open('homepage.html').read()
 def page(t):
     i = t.index('<style>')
     return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + t[:i].rstrip('\n') + '\n</head><body>' + t[i:] + '</body></html>'
-names = re.search(r'const NAMES=(\[.*?\]);\n', HOME).group(1)
+names = open('names.json').read()
 SUR = [[m[0], m[1], m[2]] for m in QM['surahs']]  # 114 سورة
 common = open('core.js').read() + '\n' + open('pin.js').read() + '\n' + open('avatars.js').read() + '\n' + open('wallet.js').read() + '\n' + CLOUD + '\n' + open('qa_common.js').read().replace('/*NAMES*/[]', names).replace('/*SURAHS*/[]', J(SUR)).replace('/*JUZ*/[]', J(QM['juz']))
-base = HOME[HOME.index('/* ===== الألوان'):HOME.index('/* ===== شريط المعاينة')] + HOME[HOME.index('/* ===== شريط التنقل'):HOME.index('/* ===== الواجهة')]
+base = open('base.css').read()  # الألوان والتنقل والأزرار المشتركة بين الصفحات
 home = open('home_tpl.html').read()
 assert home.count('/*HOMEJS*/') == 1 and home.count('/*TREE*/') == 1
-home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
+home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('help.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
 assert 'window.QA=' in home
 acc = open('account_tpl.html').read().replace('/*BASECSS*/', base).replace('/*COMMON*/', common)
 SITE = os.environ.get('SITE_DIR', '../')  # جذر المستودع هو ما ينشره GitHub Pages
@@ -70,7 +69,7 @@ home = home.replace('/*NAV*/', '<style>' + chrome.NAV_CSS + '</style>' + chrome.
 open(SITE + 'index.html', 'w').write(page(home))
 _h = open('hifz-standalone.html').read()
 assert _h.count('/*REG*/') == 1 and _h.count('/*TABBAR*/') == 1
-_h = _h.replace('<script>try{const t=localStorage.getItem("theme")', '<script>' + open('pin.js').read() + '</script>\n<script>' + open('wallet.js').read() + '</script>\n<script>try{const t=localStorage.getItem("theme")', 1).replace('/*REG*/', chrome.REG).replace('/*TABBAR*/', '').replace('/*NAV*/', chrome.nav('mushaf')).replace('</style>', chrome.CSS + chrome.NAV_CSS + '</style>', 1).replace('</body>', '<script>' + open('avatars.js').read() + '</script>' + chrome.REG_JS + chrome.NAV_JS + '</body>', 1)
+_h = _h.replace('<script>try{const t=localStorage.getItem("theme")', '<script>' + open('pin.js').read() + '</script>\n<script>' + open('wallet.js').read() + '</script>\n<script>' + open('help.js').read() + '</script>\n<script>try{const t=localStorage.getItem("theme")', 1).replace('/*REG*/', chrome.REG).replace('/*TABBAR*/', '').replace('/*NAV*/', chrome.nav('mushaf')).replace('</style>', chrome.CSS + chrome.NAV_CSS + '</style>', 1).replace('</body>', '<script>' + open('avatars.js').read() + '</script>' + chrome.REG_JS + chrome.NAV_JS + '</body>', 1)
 open(SITE + 'hifz.html', 'w').write(_h)
 open(SITE + 'account.html', 'w').write(chrome.inject_footer(chrome.inject(page(acc))))
 open(SITE + 'record.html', 'w').write(r)
@@ -162,7 +161,7 @@ for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 
     theme.apply(SITE + f)
 print('theme:', theme.stats)
 
-# ---- هوية «بستان القرآن» (2026-12-28): الألوان والشعار والنقش والواجهات العمرية فوق ما سبق
+# ---- هوية «بستان القرآن» (2026-12-28): الألوان والشعار والنقش فوق ما سبق
 import bustan
 bustan.apply(SITE)
 

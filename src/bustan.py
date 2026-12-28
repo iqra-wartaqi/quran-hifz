@@ -1,6 +1,5 @@
 """هوية «بستان القرآن» (بتكليف صاحب الموقع 2026-12-28)، آخر طبقة شكلية في make.py بدل brand_b.py:
-زمردي #176B50، زيتوني #82966A، عاجي #F8F5EB، ذهبي #C6A45C، ترابي #78634C. والعناوين بخط Noto Naskh Arabic كما اعتُمد من قبل.
-وتضع على <html> وسم الواجهة العمرية (data-tier) قبل الرسم، فلا تتبدّل الصفحة أمام القارئ."""
+زمردي #176B50، زيتوني #82966A، عاجي #F8F5EB، ذهبي #C6A45C، ترابي #78634C. والعناوين بخط Noto Naskh Arabic كما اعتُمد من قبل."""
 import re, urllib.parse
 import theme
 
@@ -31,9 +30,6 @@ ART = {
     'HILL3': uri('0 0 1440 210', '<path d="M0 200c240-40 420-44 700-24s520-20 740-14v48H0Z"/>'),
     'CORNER': uri('0 0 40 40', '<path d="M38 38C24 38 10 34 4 20c12 0 22 5 28 13C27 23 27 12 34 2c5 11 6 24 4 36z"/>'),
 }
-TIER = ('<script>/* الواجهة العمرية: دون 8، و8 إلى 14، و15 فأكثر أو زائر. القاعدة نفسها في core.js (tier) */\n'
-        '(()=>{let t="adult";try{const J=k=>JSON.parse(localStorage.getItem(k)||"null"),p=J("qa-profile"),S=J("hifz-proto-v1"+(p&&p.id?":"+p.id:""))||{},a=+((p&&p.age)||(S.prof||{}).age)||0;'
-        't=["kid","teen","adult"].includes(S.ui)?S.ui:!a||a>=15?"adult":a<8?"kid":"teen"}catch(e){}document.documentElement.dataset.tier=t})()</script>')
 
 def css(sys_dark):
     c = open('bustan.css').read()
@@ -88,7 +84,6 @@ def apply(SITE):
         s = s.replace('"Baloo Bhaijaan 2"', f'"{HF}"').replace('"Reem Kufi"', f'"{HF}"')
         s = re.sub(r'family=Baloo\+Bhaijaan\+2:wght@[0-9;]+&', '', s)
         s = re.sub(r'border-radius:(\d+(?:\.\d+)?)px', rad, s)
-        s = s.replace('</head>', TIER + '</head>', 1)
         st = f'<style>h1,h2,h3,.logo,.nm{{font-family:"{HF}","IBM Plex Sans Arabic",sans-serif!important;font-weight:700!important}}\n' + css(sd) + icons_css(s) + '</style>'
         # بعد آخر <style> في الصفحة وقبل محتواها قدر الإمكان، فلا يظهر الشكل القديم لحظة
         k = s.rfind('</body>'); s = s[:k] + st + s[k:]

@@ -86,8 +86,6 @@ body[data-dir=b] .tgrp,body[data-dir=b] .tool.one{border-radius:6px}
 .hero .tag{font-size:clamp(1.15rem,1rem + .6vw,1.4rem);font-weight:700;margin:14px 0 8px;max-width:26em}
 .hero .sub{color:var(--soft);max-width:32em}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 22px}
-.ages{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:500;padding-top:18px;border-top:1px dashed var(--line)}
-.ages>span{margin-inline-end:4px}
 .chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 1rem;min-height:44px;font:600 .95rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{border-color:var(--p);background:var(--p);color:var(--onp)}
 body[data-dir=b] .chip{border-radius:6px}
@@ -143,22 +141,10 @@ ul.ticks li::before{content:"✓";color:var(--p);font-weight:700}
 .lvls span{color:var(--soft);font-size:.92rem}
 .lvls i{font-style:normal;flex:none;display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:var(--tint);color:var(--p);font-weight:700;font-size:.85rem}
 .lvl{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,30px);border:1px solid var(--line);box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent)}
-.lvl .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.lvl h3{color:var(--p);margin-bottom:4px}
-.lvl .ay{font-family:"Amiri Quran",serif;font-size:1.5rem;line-height:2;color:var(--p);margin-bottom:8px}
-.lvl .body{font-size:1.12rem;line-height:1.95}
-.lvl .src{font-size:.88rem;color:var(--soft);margin-top:12px}
-.qz{margin-top:16px;display:grid;gap:8px;padding:14px;background:var(--field2);border-radius:14px}
-.qz button{text-align:start;font:500 1rem "IBM Plex Sans Arabic",sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer}
-.qz button.right{border-color:var(--p);background:color-mix(in srgb,var(--p) 12%,var(--card))}
-.qz button.wrong{border-color:var(--acc)}
 
 /* ===== ٣ تحدّي اليوم ===== */
-.today .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.today .in{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .today .shead{margin-bottom:0}
-body[data-dir=b] .today .in{grid-template-areas:"main tree" "tasks tree"}
-body[data-dir=b] .today .tmain{grid-area:main}body[data-dir=b] .today .tasks{grid-area:tasks}body[data-dir=b] #slotToday{grid-area:tree;align-self:center}
-#slotToday:empty{display:none}
 .streak{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
 .streak span{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--card);border:2px solid var(--line);color:var(--soft)}
 .streak span.on{background:var(--p2);border-color:var(--p2);color:#3a2a00}
@@ -166,13 +152,6 @@ body[data-dir=b] .today .tmain{grid-area:main}body[data-dir=b] .today .tasks{gri
 body[data-dir=b] .streak span{border-radius:6px}
 body[data-dir=b] .streak span.on{background:var(--p);border-color:var(--p);color:var(--onp)}
 .streak+p{color:var(--soft);font-size:.95rem}
-.tasks{display:grid;gap:10px;list-style:none;margin:0;padding:0}
-.tasks li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.tasks .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--p);flex:none;display:grid;place-items:center;color:var(--onp)}
-.tasks .done .ck{background:var(--p)}
-.tasks .done>div{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent)}
-.tasks small{display:block;color:var(--soft);font-size:.88rem;text-decoration:none}
-.tasks .pts{margin-inline-start:auto;font-weight:700;color:var(--p);white-space:nowrap;background:var(--tint);border-radius:999px;padding:2px 10px}
 
 /* ===== ٤ وليّ الأمر ===== */
 .par .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
@@ -274,11 +253,6 @@ body[data-dir=b] .iform .rchip{border-radius:6px}
 body[data-dir=b] .qopts button,body[data-dir=b] .ayd,body[data-dir=b] .qq{border-radius:6px}
 
 /* ===== خطة اليوم + خريطة المواظبة ===== */
-.tasks .tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 9px;margin-bottom:3px;background:var(--tint);color:var(--p)}
-.tasks .tag.near{background:color-mix(in srgb,var(--p2) 30%,var(--card));color:light-dark(#6b4d00,#f3d27a)}
-.tasks .tag.far{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)}
-.tasks .tag.und{background:var(--field2);color:var(--soft)}
-.tasks .done .tag{opacity:.7}
 .heat{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .heat h3{font-size:1.05rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
 .heat h3 small{font:500 .85rem "IBM Plex Sans Arabic",sans-serif;color:var(--soft)}
@@ -354,8 +328,6 @@ footer .about p{color:var(--soft)}
 /* ===== روابط إلى المصحف ===== */
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3vw,28px)}
 .go .btn{min-height:2.8rem}
-.tasks a{color:inherit;text-decoration:none;display:flex;gap:12px;align-items:center;flex:1}
-.tasks li:has(a):hover{border-color:var(--p)}
 .pv small{color:#bbb}
 html:not(.preview) .pv,html:not(.preview) #dom{display:none!important}
 .pv .x{margin-inline-start:auto;background:none;border:1px solid #555;color:#ddd;border-radius:999px;min-height:32px;padding:0 12px;cursor:pointer;font:500 13px "IBM Plex Sans Arabic",sans-serif}
@@ -488,7 +460,6 @@ details.more[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .dm #slotHifz{display:flex;justify-content:center}
 .dm:has(#slotHifz:empty){display:none}
 .demos:has(#slotHifz:empty){grid-template-columns:minmax(0,1fr)}
-.dm .lvl{box-shadow:none}
 .jw{max-width:var(--max,1240px);margin:0 auto}
 details.big{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px)}
 details.big>summary{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;color:var(--ink)}
@@ -544,7 +515,6 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 .card h3{margin:0 0 8px;color:var(--p);font-size:1.25rem}
 .sub3{font-size:1.2rem;margin:8px 0 12px}
 .testw{display:flex;justify-content:center}
-.fahmw{max-width:760px}
 .view[hidden]{display:none!important}
 .wbig{display:grid;gap:10px;margin-top:8px}.wbig .btn{min-height:54px;font-size:1.1rem}
 .wdots{display:flex;gap:6px;margin-bottom:10px}.wdots i{width:28px;height:6px;border-radius:3px;background:var(--line)}.wdots i.on{background:var(--p)}
@@ -604,8 +574,7 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 /* ===== المقاسات ===== */
 @media(max-width:980px){.links{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in{grid-template-columns:repeat(3,minmax(0,1fr))}footer .about{grid-column:1/-1}}
 @media(max-width:760px){
-  .hero .in,.und .in,.par .in,.free .in,.demo,.today .in{grid-template-columns:minmax(0,1fr)}
-  body[data-dir=b] .today .in{grid-template-areas:"main" "tasks" "tree"}
+  .hero .in,.und .in,.par .in,.free .in,.demo{grid-template-columns:minmax(0,1fr)}
   .pic{min-height:0}.tools{margin-inline-start:auto}.site .btn{display:none}.share .in,.ideas .in{grid-template-columns:minmax(0,1fr)}
   .logo{font-size:1.3rem}.logo svg{width:30px;height:30px}
 }
@@ -632,21 +601,10 @@ body.known #how{display:none}
 body.known .factb,body.known .hero .sub{display:none}
 .pmore{margin:14px 0;border:1px solid var(--line);border-radius:8px;padding:0 14px}.pmore>summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--p)}.pmore[open]{padding-bottom:14px}
 #startBtn+#whoStart{background:transparent;color:var(--p);border:2px solid var(--p);box-shadow:none}
-body.kid #setupCard,body.kid .pjump a[href="#shop"],body.kid .pjump a[href="#marks"],body.kid #marks,body.kid #shop{display:none!important}
 body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(--soft)}
 .hero .hname{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:1.5rem;font-weight:800;color:var(--p);margin:0}
 .hero h1.tag{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:clamp(2.1rem,1.4rem + 2.6vw,3.25rem);line-height:1.25;font-weight:800;color:var(--ink);max-width:16em;margin:6px 0 12px}
 .hero .plink{align-self:center;font-weight:700;color:var(--p);text-decoration:underline;text-underline-offset:4px;padding:10px 6px}
-.tasks .lock .ck{border-color:var(--line)}
-.tasks .lock .pts{display:none}
-.tasks .lock>a>div{color:var(--soft)}
-/* بطاقات «خطة اليوم» الأربع في سطر واحد مثل «كيف تتعلّم» */
-.today .in,body[data-dir=b] .today .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "tasks" "tree"}
-.today .tasks{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
-.today .tasks li{align-items:flex-start;padding:16px}
-.today .tasks a{flex-direction:column;align-items:flex-start;gap:10px;height:100%}
-.today .tasks .pts{margin-inline-start:0;margin-top:auto}
-@media(max-width:980px){.today .tasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 /* مواقيت الصلاة: شريط عمودي صغير على اليسار من أعلى الرئيسية، وشريط أفقي مضغوط في أعلاها على الشاشات الضيقة */
 .view[data-v=home]>#pray{order:0;padding-top:14px!important;padding-bottom:0!important}
 #pray .pbox{padding:12px 16px}
@@ -723,7 +681,6 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 
 <main id="views">
 <div class="view" data-v="home">
-<section class="kidhome band" id="kidHome" aria-label="صفحتي"></section>
 <header class="hero band"><div class="hills" aria-hidden="true"><i></i><i></i><i></i></div><div class="in">
   <div>
     <p class="nm hname"></p>
@@ -731,6 +688,7 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
     <p class="sub">موقع يعينك أنت ومعلّمك: يستمع إلى قراءتك وينبّهك إلى الكلمة الناقصة أو المختلفة، ويذكّرك بما حان وقت مراجعته.</p>
     <div class="acts"><a class="btn" href="hifz.html?s=1#learn" id="startBtn">جرّب الآن دون تسجيل</a><button class="btn" type="button" id="whoStart" data-who>سجّل باسمك</button><a class="plink" href="account.html#parent">لوليّ الأمر</a></div>
     <p class="hello" id="hello"></p>
+    <div class="hplants" id="heroPlants"></div>
     <p class="vcount" id="vCount" hidden aria-live="polite"></p>
   </div>
   <a class="pic mini" id="heroPic" href="#progress" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
@@ -745,22 +703,17 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 </div></div>
 
 <section class="today band alt2" id="today"><div class="in">
-  <div class="tmain">
-    <div class="shead">
-      <span class="eyebrow"><b>☀</b>يومك</span>
-      <h2>احفظ شيئاً جديداً، وراجع ما حفظته</h2>
-      <p class="lead">تكفيك خمس دقائق كل يوم: تحفظ آيات جديدة فتكبر نخلتك، وتراجع ما حفظته حتى لا تنساه.</p>
-    </div>
-    <div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div>
-    <p id="streakTxt"></p>
-    <div class="goals" id="goalsBox" hidden></div>
-    <div class="wal" id="walBar" hidden></div>
-    
-    
+  <div class="shead">
+    <span class="eyebrow">يومك</span>
+    <h2>احفظ شيئاً جديداً، وراجع ما حفظته</h2>
   </div>
-  <div id="tVoice"></div>
+  <div class="helpbar" id="helpBar" hidden></div>
+  <div id="famVoice"></div>
   <ul class="tasks" id="tasks"></ul>
-  
+  <div class="tprog">
+    <div><div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div><p id="streakTxt"></p><div class="wal" id="walBar" hidden></div><div id="setupCard"></div></div>
+    <div class="goals" id="goalsBox" hidden></div>
+  </div>
 </div></section>
 
 <section class="band how" id="how"><div class="in">
@@ -824,21 +777,6 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
   <div class="shead"><span class="eyebrow"><b><i class=ic-mic></i></b>سمّع</span><h2>اقرأ من حفظك، والمصحف يستمع إليك</h2><p class="lead">تتلوّن الكلمات وأنت تقرأ: الأخضر صحيح، والأحمر فيه خطأ وتسمع صوابه، والرمادي لم تقرأه بعد.</p></div>
   <div class="testw"><div id="slotHifz"></div></div>
   <div class="go"><a class="btn" href="hifz.html#test">سمّع الآن</a></div>
-</div></section>
-</div>
-
-<div class="view" data-v="fahm" hidden>
-<section class="band vhead" id="fahm"><div class="in">
-  <div class="shead"><span class="eyebrow"><b><i class=ic-bulb></i></b>افهم</span><h2>افهم الآيات بشرح يناسب عمرك</h2><p class="lead">اختر شرحاً يناسبك: للصغار أو اليافعين أو الكبار، ثم أجب عن سؤال قصير.</p></div>
-  <div class="fahmw"><div class="lvl">
-    <div class="tabs"><button class="chip" data-age="k">الصغار</button><button class="chip" data-age="t">اليافعون</button><button class="chip" data-age="a">الكبار</button></div>
-    <h3>سورة الكوثر</h3>
-    <div class="ay">إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ</div>
-    <div class="body" id="lvlBody"></div>
-    <div class="qz" id="qz"></div>
-    <div class="src" id="lvlSrc"></div>
-    <div class="go" style="margin-top:14px"><a class="btn o" href="hifz.html?s=108#understand">شرح سورة الكوثر كاملاً</a><a class="btn o" href="hifz.html#understand">شرح كل السور</a></div>
-  </div></div>
 </div></section>
 </div>
 
@@ -1026,9 +964,6 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 {
 document.documentElement.dir="rtl";document.documentElement.lang="ar";
 const NAMES=[["اقرأ وارتقِ","iqrawartaqi","«اقرأ وارتقِ ورتّل كما كنت ترتّل في الدنيا، فإنّ منزلتك عند آخر آية تقرؤها»."],["أترجّة","otrujja","«مثلُ المؤمنِ الذي يقرأُ القرآنَ كمثلِ الأُترجّة، ريحُها طيّبٌ وطعمُها طيّب»."],["غَرْس","ghars","نغرس القرآن في القلوب صغاراً، فيكبر معنا."],["رَتِّل","rattil","﴿وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا﴾"],["سَكِينة","sakina","حفظ هادئ وفهم مطمئن، لكل الأعمار."],["مِشكاة","mishkah","نور يُهتدى به في الحفظ والفهم."],["تدبّر وحفظ","hifzwatadabbur","نحفظ لنفهم، ونفهم لنعمل."]];
-const LV={k:{h:"للصغار",b:"أَعْطَى اللهُ نَبِيَّنَا مُحَمَّدًا ﷺ خَيْرًا كَثِيرًا، وَمِنْهُ نَهْرٌ فِي الْجَنَّةِ اسْمُهُ الْكَوْثَرُ، فَنَشْكُرُ اللهَ بِالصَّلَاةِ.",q:["ما الكوثر؟",["نهر في الجنة أعطاه الله لنبينا ﷺ","جبل في مكة","بئر في المدينة"],0],s:"شرح مبسّط مع صوت المعلّم"},
-t:{h:"لليافعين",b:"<b>الكوثر:</b> الْخَيْرُ الْكَثِيرُ، وَمِنْهُ نَهْرٌ فِي الْجَنَّةِ.<br>إِخْبَارُ النَّبِيِّ ﷺ بِعَطَاءِ اللهِ لَهُ الْخَيْرَ الْكَثِيرَ، وَالْأَمْرُ بِشُكْرِهِ بِالصَّلَاةِ وَالذَّبْحِ لَهُ وَحْدَهُ. وَهِيَ أَقْصَرُ سُورَةٍ فِي الْقُرْآنِ، ثَلَاثُ آيَاتٍ.",q:["ما معنى «الأبتر»؟",["المقطوع من كل خير","كثير الأولاد","الغني"],0],s:"معاني الكلمات والهدايات"},
-a:{h:"للكبار",b:"إنا أعطيناك -أيها النبي- الخير الكثير في الدنيا والآخرة، ومن ذلك نهر الكوثر في الجنة الذي حافتاه خيام اللؤلؤ المجوَّف، وطينه المسك.",q:["بمَ أُمر النبي ﷺ شكراً على الكوثر؟",["إخلاص الصلاة والنحر لله","الصيام","الهجرة"],0],s:"التفسير الميسّر، مجمع الملك فهد لطباعة المصحف الشريف"}};
 const AY=[["إِنَّآ","أَعۡطَيۡنَٰكَ","ٱلۡكَوۡثَرَ"],["فَصَلِّ","لِرَبِّكَ","وَٱنۡحَرۡ"],["إِنَّ","شَانِئَكَ","هُوَ","ٱلۡأَبۡتَرُ"]];
 const num=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1044,10 +979,6 @@ $("#fsDown").onclick=()=>setFs(fs-1);$("#fsUp").onclick=()=>setFs(fs+1);
 /* الآيات مع حالة التسميع */
 $("#ayat").innerHTML=AY.map((a,i)=>a.map(w=>{const c=i<1?"ok":i==1?(w=="وَٱنۡحَرۡ"?"bad":"ok"):"wait";return `<span class="w ${c}">${w}</span>`}).join(" ")+` <span class="am">${num(i+1)}</span>`).join(" ");
 /*TREE*/
-/* مستويات الشرح */
-let age=store.get("age")||"k";
-function setAge(a){age=a;store.set("age",a);$$("[data-age]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.age==a));const L=LV[a];$("#lvlBody").innerHTML=L.b;$("#lvlSrc").textContent=L.s;$("#qz").innerHTML=`<b>${L.q[0]}</b>`+L.q[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join("");$$("#qz button").forEach(b=>b.onclick=()=>{b.classList.add(+b.dataset.i==L.q[2]?"right":"wrong")})}
-$$("[data-age]").forEach(b=>b.onclick=()=>setAge(b.dataset.age));
 
 /*HOMEJS*/
 function openFold(){const h=location.hash.slice(1);const d=h&&document.getElementById(h==="journal"?"jdet":h);if(d&&d.tagName==="DETAILS")d.open=true}
@@ -1131,6 +1062,6 @@ function setDir(d){document.body.dataset.dir=d;store.set("dir",d);$("#dA").setAt
 $("#pvHide").onclick=()=>{$(".pv").hidden=true;store.set("pvHide",1)};if(store.get("pvHide"))$(".pv").hidden=true;
 $("#dA").onclick=()=>setDir("a");$("#dB").onclick=()=>setDir("b");
 setTheme(store.get("theme")=="dark"?"dark":"light");setFs(fs);
-setName(0);setAge(age);setDir(store.get("dir")||"a");homeInit();
+setName(0);setDir(store.get("dir")||"a");homeInit();
 }
 </script>

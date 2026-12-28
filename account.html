@@ -1,8 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob: https://everyayah.com https://igvjhyskbejhqpdcawic.supabase.co; connect-src 'self' https://igvjhyskbejhqpdcawic.supabase.co wss://igvjhyskbejhqpdcawic.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه: مصحف ملوّن بالتجويد، وتسميع ومراجعة، والتفسير الميسّر، وصفحة لمعلّم القرآن. مجاني لوجه الله."><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#176b50"><meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="حسابي: اقرأ وارتقِ"><meta property="og:description" content="احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه: مصحف ملوّن بالتجويد، وتسميع ومراجعة، والتفسير الميسّر، وصفحة لمعلّم القرآن. مجاني لوجه الله."><meta property="og:url" content="https://iqra-wartaqi.github.io/quran-hifz/account.html"><meta property="og:image" content="https://iqra-wartaqi.github.io/quran-hifz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>حسابي: اقرأ وارتقِ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const f=[.9,1,1.12,1.25,1.4][+(localStorage.getItem("fs")??1)];if(f)document.documentElement.style.setProperty("--fs",f)}catch(e){}</script>
-<script>/* الواجهة العمرية: دون 8، و8 إلى 14، و15 فأكثر أو زائر. القاعدة نفسها في core.js (tier) */
-(()=>{let t="adult";try{const J=k=>JSON.parse(localStorage.getItem(k)||"null"),p=J("qa-profile"),S=J("hifz-proto-v1"+(p&&p.id?":"+p.id:""))||{},a=+((p&&p.age)||(S.prof||{}).age)||0;t=["kid","teen","adult"].includes(S.ui)?S.ui:!a||a>=15?"adult":a<8?"kid":"teen"}catch(e){}document.documentElement.dataset.tier=t})()</script><link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css"><style>.netoff{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:620px;margin-inline:auto;background:#3b2f14;color:#fff;border-radius:8px;padding:10px 16px;font:500 .95rem/1.7 "IBM Plex Sans Arabic",sans-serif;text-align:center}.netoff[hidden]{display:none}@media(max-width:760px){.netoff{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}</style></head><body><style>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css"><style>.netoff{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:620px;margin-inline:auto;background:#3b2f14;color:#fff;border-radius:8px;padding:10px 16px;font:500 .95rem/1.7 "IBM Plex Sans Arabic",sans-serif;text-align:center}.netoff[hidden]{display:none}@media(max-width:760px){.netoff{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}</style></head><body><style>
 /* ===== الألوان: غيّر القيم هنا فقط بعد اعتماد الاسم =====
    كل لون له قيمتان: (الوضع النهاري، الوضع الليلي)
    --p اللون الرئيسي · --p2 الثانوي · --acc لون التنبيه والميكروفون
@@ -440,9 +439,7 @@ function advice(S,t,name){const ay=S.ay||{},out=[];let due=0,fg=0,weak=[],near=0
   if(!mem&&!due)out.push({k:'start',n:0});
   if(!out.length)out.push({k:'new',n:0});
   return out}
-/* ===== الواجهة العمرية والبستان والأهداف: كلها تُحسب من السجل ===== */
-/* دون 8 صغار، ومن 8 إلى 14 يافعون، ومن 15 فأكثر أو زائر لم يذكر عمره كبار. ui اختيار صاحبها من الإعدادات */
-const tier=(age,ui)=>['kid','teen','adult'].includes(ui)?ui:!+age||+age>=15?'adult':+age<8?'kid':'teen';
+/* ===== البستان والأهداف: كلها تُحسب من السجل ===== */
 /* نبتة السورة: تكبر بمستوى أضعف آية فيها، لا بعدد مرات الدخول ولا بالنقاط.
    0 بذرة (لم تكتمل)، 1 نبتة (حفظ أولي)، 2 شجيرة (تثبيت)، 3 مزهرة (إتقان)، 4 مثمرة (إتقان واعتمدها معلّم)
    dry: فيها آية حان موعدها أو نُسيت، فتحتاج إلى مراجعة */
@@ -465,7 +462,7 @@ function stability(S,t,n){n=n||28;const dy=S.dy||{},part=(a,b)=>{let r=0,c=0,f=0
   const now=part(t-n/2+1,t),old=part(t-n+1,t-n/2),all=part(t-n+1,t);
   return{all,now,old,trend:now.r>=10&&old.r>=10?(now.p-old.p>=5?1:old.p-now.p>=5?-1:0):null}}
 return{IV,LV,MASTER_DAYS,MASTER_SPAN,EVIDENCE,level,untested,interval,weakWords,grade,track,priority,betterAyah,mergeLog,LOGMAX,
-  words,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,tier,PLANT,plant,goals,stability};
+  words,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,PLANT,plant,goals,stability};
 });
 
 /* الرمز السري للأسماء على الجهاز (2026-12-08): يمنع أخاً من الدخول باسم أخيه، بلا بريد.
@@ -1518,13 +1515,15 @@ const d=$("fsDown")||$("hbFsD"),u=$("fsUp")||$("hbFsU"),t=$("theme")||$("hbTheme
 const host=d.closest(".tools,.hb-tools");if(!host)return;
 const ic=p=>`<svg class="qi" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const w=document.createElement("span");w.className="qtools";
-w.innerHTML=`<a class="qib" href="search.html" aria-label="ابحث في القرآن" title="ابحث في القرآن">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>')}</a><button class="qib" type="button" aria-label="إعدادات العرض: حجم الخط والوضع الليلي" title="إعدادات العرض" aria-expanded="false" aria-controls="qPop">${ic('<path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-8 3.5 8M16 16.5h5"/>')}</button><div class="qpop" id="qPop" hidden><div class="qrow"><span>حجم الخط</span><span class="qfs"></span></div><div class="qrow"><span>الوضع الليلي</span><span class="qth"></span></div><div class="qrow"><span>بلا إنترنت</span><span><button type="button" class="qoff">نزّل المصحف</button></span></div></div>`;
+w.innerHTML=`<a class="qib" href="search.html" aria-label="ابحث في القرآن" title="ابحث في القرآن">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>')}</a><button class="qib" type="button" aria-label="العرض والمساعدة: حجم الخط، والوضع الليلي، والتلميحات" title="العرض والمساعدة" aria-expanded="false" aria-controls="qPop">${ic('<path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-8 3.5 8M16 16.5h5"/>')}</button><div class="qpop" id="qPop" hidden><div class="qrow"><span>حجم الخط</span><span class="qfs"></span></div><div class="qrow"><span>الوضع الليلي</span><span class="qth"></span></div><div class="qrow" id="qHelpRow" hidden><span>التلميحات</span><span><button type="button" id="qHelp"></button></span></div><div class="qrow"><span>بلا إنترنت</span><span><button type="button" class="qoff">نزّل المصحف</button></span></div></div>`;
 const b=w.querySelector("button.qib"),pop=w.querySelector(".qpop");
 w.querySelector(".qfs").append(d,u);w.querySelector(".qth").append(t);
 {const o=w.querySelector(".qoff");if(!("serviceWorker"in navigator)||window.top!==window)o.closest(".qrow").remove();
 else{if(localStorage.getItem("qa-off"))o.textContent="✓ على جهازك";o.onclick=async()=>{o.disabled=true;let n=0,bad=0;const L=Array.from({length:114},(_,i)=>"q/"+String(i+1).padStart(3,"0")+".json").concat("q/mut.json");
 await navigator.serviceWorker.ready;const run=async()=>{while(L.length){const u=L.shift();try{const r=await fetch(u);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){bad++}o.textContent=Math.round(++n/115*100)+"%"}};
 await Promise.all([run(),run(),run(),run()]);o.disabled=false;if(bad)o.textContent="لم يكتمل، أعد المحاولة";else{o.textContent="✓ على جهازك";try{localStorage.setItem("qa-off","1")}catch(e){}}}}}
+/* التلميحات: في الصفحات التي فيها مكان لها فقط */
+if(window.QAHelp&&$("helpBar")){const r=w.querySelector("#qHelpRow"),h=r.querySelector("button"),s=()=>{const o=QAHelp.on();h.textContent=o?"ظاهرة":"مخفية";h.setAttribute("aria-pressed",o)};r.hidden=false;h.setAttribute("aria-label","التلميحات");h.onclick=()=>QAHelp.set(!QAHelp.on());document.addEventListener("qa-help",s);s()}
 host.querySelectorAll('a[href="#share"],.tgrp').forEach(x=>x.remove());
 host.prepend(w);
 if(window.QAW)QAW.badge();
@@ -1548,7 +1547,6 @@ h2{font-size:var(--fs-h2);line-height:1.3}
 h3{font-size:var(--fs-h3);line-height:1.4}
 .btn{line-height:1.4}
 .qt{font-size:var(--fs-ayah)}
-body.kids .qt{font-size:calc(var(--fs-ayah) * 1.18)}
 .qopts button{font-size:var(--fs-ayahc);line-height:2}
 .qq,.ayd{font-size:var(--fs-ayahc)}
 </style><style>:root[data-theme=dark] .qa-logo .bk{fill:#3f9b7a}</style><style>h1,h2,h3,.logo,.nm{font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",sans-serif!important;font-weight:700!important}
@@ -1623,12 +1621,10 @@ body.named .hero .acts{margin:14px 0}
 /* خطوات التعلّم ومهام اليوم: لون لكل فعل */
 .step{border-top:4px solid var(--k,var(--p))}
 .step:nth-child(1),.tasks li:nth-child(1){--k:var(--p);--ks:var(--tint)}.step:nth-child(2),.tasks li:nth-child(2){--k:var(--gild);--ks:var(--gold-s)}
-.step:nth-child(3),.tasks li:nth-child(4){--k:var(--olive);--ks:var(--olive-s)}.step:nth-child(4),.tasks li:nth-child(3){--k:var(--earth);--ks:var(--earth-s)}
+.step:nth-child(3),.tasks li:nth-child(3){--k:var(--olive);--ks:var(--olive-s)}.step:nth-child(4),.tasks li:nth-child(4){--k:var(--earth);--ks:var(--earth-s)}
 .step::before{color:var(--earth);opacity:.55}
 .tasks li{border-top:4px solid var(--k)!important}
-.tasks .tag{background:var(--ks)!important;color:var(--ink)!important;border-radius:6px}
 .tasks .pts{background:var(--ks);color:var(--ink);border-radius:var(--r-s)}
-.tasks .ck{border-color:var(--k)}.tasks .done .ck{background:var(--p);border-color:var(--p)}
 .streak span{border-radius:50%!important;border-width:1.5px}
 
 .streak span.on{background:var(--olive)!important;border-color:var(--olive)!important;color:#1c2413!important}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] .streak span.on{color:#141b16!important}}@supports (color:light-dark(#000,#fff)){.streak span.on{color:light-dark(#1c2413,#141b16)!important}}
@@ -1673,57 +1669,53 @@ header.top h1{font-size:clamp(24px,3.4vw,32px)}
 .note{border-radius:var(--r-m)!important;background:var(--gold-s)!important;border-inline-start:0!important;border:1px solid color-mix(in srgb,var(--gild) 40%,transparent)}
 /* الشريط السفلي في الهاتف */
 @media(max-width:760px){.qnav{background:var(--card,var(--panel))!important;border-top:1px solid var(--line)!important;box-shadow:none!important}}
-/* ===== الواجهات الثلاث ===== */
-.kidhome,.t-teen,.t-adult{display:none}
-html[data-tier=teen] .t-teen,html[data-tier=adult] .t-adult{display:block}
-/* الكبار: هدوء. لا نقاط بارزة ولا أوسمة في الطريق */
-html[data-tier=adult] #walBar{display:none!important}
-html[data-tier=adult] .qpts{display:none}
-/* الصغار: دون الثامنة */
-html[data-tier=kid] body{font-size:1.12rem}
-html[data-tier=kid] .view[data-v=home]>:not(.kidhome){display:none!important}
-html[data-tier=kid] .view[data-v=home]:not([hidden]){display:block!important}
-html[data-tier=kid] .kidhome{display:block}
-html[data-tier=kid] :is(.qpts,#goalsBox,.mnote,.tjleg,.tjnote,.jmp){display:none!important}
-html[data-tier=kid] footer.band>.in>div:not(.legal):not(.about),html[data-tier=kid] .qfoot .in>div:not(.legal):not(.about){display:none}
-.kidhome{background:var(--field);padding-block:18px 0!important;position:relative;isolation:isolate;overflow:hidden}
-.kidhome .hi{display:flex;align-items:center;gap:14px;margin:0 0 6px}
-.kidhome .hi .av svg,.kidhome .hi .av{width:64px;height:64px;font-size:3rem;line-height:1}
-.kidhome .hi h1{font-size:1.75rem;color:var(--p);flex:1}
-.kidhome .hi h1 small{display:block;font:500 1.05rem/1.5 "IBM Plex Sans Arabic",sans-serif;color:var(--ink)}
-.saybtn{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:50%;border:2px solid var(--gild);background:var(--gold-s);color:var(--ink);cursor:pointer;flex:none}
-.saybtn svg{width:30px;height:30px}
-.kidhome .kbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0 6px}
-.kb{display:grid;grid-template-rows:auto auto auto;justify-items:center;text-align:center;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--k);border-bottom-width:7px;border-radius:24px;padding:14px 12px 16px;min-height:200px}
-.kb:active{border-bottom-width:3px;transform:translateY(4px)}
-.kb svg{width:112px;height:104px}
-.kb b{font:700 1.7rem/1.3 "Noto Naskh Arabic",serif;color:var(--k2,var(--p))}
-.kb span{font-size:1.1rem}
-.kb.a{--k:#176b50}.kb.b{--k:#c6a45c;--k2:var(--gold-t)}.kb.c{--k:#82966a;--k2:var(--olive-t)}
-.kb.rest{border-style:dashed;border-bottom-width:2px;min-height:0}
-.kscene{position:relative;margin-top:4px;display:flex;align-items:flex-end;justify-content:center;gap:0 6px;min-height:250px;padding:0 0 22px}
-.kscene>a{display:grid;justify-items:center;text-decoration:none;color:var(--ink);font-weight:700}
-.kscene .kpalm svg{width:min(270px,58vw);height:auto;max-height:290px}
-.kscene .gp svg{width:88px;height:100px}
-.kscene .gp b,.kscene .gp small{background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:8px;padding:1px 9px}
-.kidhome .hills{height:180px}
-.kvoice{display:flex;align-items:center;gap:12px;background:var(--gold-s);border:2px solid var(--gild);border-radius:20px;padding:12px 16px;margin:10px 0;font-weight:700}
-.kvoice .btn{margin-inline-start:auto}
-@media(max-width:620px){.kidhome .kbs{grid-template-columns:minmax(0,1fr);gap:12px}.kb{grid-template:"i b" auto "i s" auto/96px minmax(0,1fr);justify-items:start;text-align:start;align-items:center;min-height:112px;padding:10px 16px;gap:0 14px}.kb svg{grid-area:i;width:92px;height:86px}.kb b{grid-area:b;align-self:end}.kb span{grid-area:s;align-self:start}.kscene .gp:nth-of-type(n+4){display:none}.kidhome .hi .av svg,.kidhome .hi .av{width:54px;height:54px}.kidhome .hi h1{font-size:1.45rem}}
-/* المصحف للصغار: خطوات مصوّرة كبيرة وخيارات أقل */
-html[data-tier=kid] :is(.fnum,.setb,.tmap,#mutBox,.stats .stat:nth-child(-n+2)){display:none!important}
-html[data-tier=kid] .side .row label.f{display:none}
-html[data-tier=kid] .btn{min-height:56px;font-size:18px;font-weight:700}
-html[data-tier=kid] .btn.sm{min-height:44px;font-size:16px}
-html[data-tier=kid] .bar nav.tabs button{min-height:54px;font-size:18px}
-html[data-tier=kid] .stages button{min-height:54px;font-size:20px}
-html[data-tier=kid] #modes .tr,html[data-tier=kid] #modes .msep{display:none}
-html[data-tier=kid] main>.note{display:none}
-.kguide{display:none}
-html[data-tier=kid] .kguide{display:flex;align-items:center;gap:14px;background:var(--gold-s);border:1.5px solid var(--gild);border-radius:var(--r-l);padding:10px 16px;margin:0 0 14px;font-size:19px;font-weight:600;line-height:1.6}
-html[data-tier=kid] .kguide span{flex:1}
-@media(prefers-reduced-motion:no-preference){.kb svg .sway{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}}
-@media print{.hills,.hero::before,.kguide{display:none!important}}
+/* ===== واجهة واحدة لكل الأعمار (2026-12-28) =====
+   لا شيء هنا يتغيّر بحسب العمر. الأزرار مريحة لأصغر مستخدم، والتفاصيل مطوية لمن يطلبها. */
+.btn{min-height:48px;font-size:var(--fs-body,1rem)}.btn.sm{min-height:44px}#pAll,#pLoc,#pSet,button.lnk,#goalSel{min-height:44px!important}
+.bar nav.tabs button,.stages button{min-height:48px}
+.bar :is(select,input),.setp select,.tjbtn{min-height:48px}
+/* «يومك»: أربعة أفعال مصوّرة بأسماء أوضاع المصحف نفسها وترتيبها */
+.tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.tasks li{display:grid;background:var(--card);border:1.5px solid var(--line)}
+.tasks li:hover{border-color:var(--k)}
+.tasks li.first{border-color:var(--k);box-shadow:0 0 0 3px var(--ks)!important}
+.tasks a{display:grid;grid-template:"pic" auto "tx" 1fr "pts" auto/minmax(0,1fr);justify-items:center;text-align:center;gap:6px;padding:14px 12px 16px;color:var(--ink);text-decoration:none}
+.tasks svg{grid-area:pic;width:104px;height:96px}
+.tasks .tx{grid-area:tx}
+.tasks b{display:block;font:700 1.5rem/1.4 "Noto Naskh Arabic",serif;color:var(--p)}
+.tasks .tx span{display:block;font-weight:600}
+.tasks small{display:block;color:var(--soft);font-size:var(--fs-sm,.9rem)}
+.tasks .pts{grid-area:pts;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 14px}
+.tasks .done .pts{background:var(--p);color:var(--onp)}
+.tasks .first .pts{background:var(--k);color:var(--kt,var(--onp))}
+.tasks li:nth-child(1){--kt:var(--onp)}
+.tasks li:nth-child(4){--kt:#fffdf7}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] .tasks li:nth-child(4){--kt:#1f241c}}@supports (color:light-dark(#000,#fff)){.tasks li:nth-child(4){--kt:light-dark(#fffdf7,#1f241c)}}
+.tasks .lock svg{opacity:.55}
+.tprog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 28px;align-items:start}.tprog .goals{margin-top:0}
+.today .streak{margin-top:0}.today .setup{max-width:none}
+@media(max-width:860px){.tprog{grid-template-columns:minmax(0,1fr)}.tasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:620px){.tasks{grid-template-columns:minmax(0,1fr);gap:10px}.tasks a{grid-template:"pic tx pts" auto/84px minmax(0,1fr) auto;justify-items:start;text-align:start;align-items:center;gap:0 14px;padding:10px 14px;min-height:104px}.tasks svg{width:84px;height:78px}.tasks b{font-size:1.4rem}}
+/* النبات بجانب النخلة في رأس الرئيسية، وعلى الهاتف في «تقدّمي» وحدها */
+.hplants{display:flex;gap:6px;margin-top:auto}.hplants:empty{display:none}
+.hplants .gp svg{width:74px;height:84px}
+.hplants :is(b,small){background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:8px;padding:1px 9px}
+body.named .hero .in{align-items:stretch}body.named .hero .in>div:first-child{align-self:stretch;padding:14px 0 22px}
+/* على الهاتف: التحية والنخلة في سطر واحد، لتظهر الأفعال دون تمرير طويل */
+@media(max-width:760px){.hplants{display:none}body.named .hero{padding-top:14px!important}body.named .hero .in{grid-template-columns:minmax(0,1fr) 108px;gap:10px}body.named .hero .in>div:first-child{padding:0 0 26px}body.named .hero #miniH{display:none}body.named .hero .pic.mini{padding:0 0 12px;align-self:end}body.named .hero .pic.mini .mlink{font-size:var(--fs-cap,.8rem);padding:2px 6px}
+  body.named .hero .hello{gap:10px;font-size:1.45rem}body.named .hero .hello .av,body.named .hero .hello .av svg{width:52px;height:52px}body.named .hills{height:90px}}
+@media(max-width:480px){.streak{gap:4px}.streak span{flex:1;width:auto!important;border-radius:var(--r-m)!important;font-size:.75rem}}
+/* التلميحات الاختيارية (help.js) ورسالة الأهل */
+.helpbar,.fvoice{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;background:var(--gold-s);border:1.5px solid var(--gild);border-radius:var(--r-l);padding:8px 16px;font-weight:600;line-height:1.7}
+.helpbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;margin:0 0 14px}.helpbar[hidden]{display:none}.today .helpbar{margin:0}.helpbar small{grid-column:1/-1;order:3}
+.fvoice span{flex:1;min-width:min(100%,13em)}@media(max-width:620px){.helpbar{grid-template-columns:minmax(0,1fr) auto}.helpbar span{grid-row:1/span 2}.helpbar .saybtn{justify-self:center}.helpbar .helpx{grid-column:2}}.helpbar small:empty{display:none}.helpbar small{color:var(--earth)}
+.saybtn{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--gild);background:var(--card,var(--panel));color:var(--ink);cursor:pointer;flex:none}
+.saybtn svg{width:26px;height:26px}
+.helpx{min-height:44px;padding:0 10px;border:0;background:none;color:var(--ink);font:600 var(--fs-sm,.9rem) "IBM Plex Sans Arabic",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* المصحف: ما يحتاجه الجميع ظاهر، والبقية مطوية */
+.aopt{margin-top:8px}:is(.aopt,.tjk)>summary{cursor:pointer;color:var(--earth);font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+:is(.aopt,.tjk)>summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}:is(.aopt,.tjk)[open]>summary::before{transform:rotate(-135deg) translate(-2px)}
+@media(prefers-reduced-motion:no-preference){.tasks svg .sway{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}}
+@media print{.hills,.hero::before,.helpbar{display:none!important}}
 
 .vc{border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel,var(--card));padding:8px 12px}
 .rsbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--olive-s);border:1px solid var(--olive);border-radius:var(--r-m);padding:8px 14px;margin:0 0 14px;font-weight:600}.rsbar span{flex:1;min-width:12em}
@@ -1735,7 +1727,6 @@ html[data-tier=kid] .kguide span{flex:1}
 .fmem{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}.fmem li{display:flex;align-items:center;gap:8px}.fmem i{width:12px;height:12px;border-radius:50%}
 .vlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.vlist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.vlist li>b{flex:1;min-width:6em}
 .vf{display:grid;gap:12px}.vf label{display:grid;gap:4px;font-weight:600}.vf input,.vf select,#famPer{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-s);padding:9px 12px;min-height:44px;max-width:100%}
-html[data-tier=kid] .stat.pts,html[data-tier=adult] .stat.pts{display:none}
 .badge{opacity:1!important;filter:none!important}.badge:not(.on){background:var(--earth-s);border-style:dashed}.badge:not(.on)>*{color:var(--earth)!important}
 #repWeek{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#repWeek h3{margin:0 0 6px;font-size:1.15rem}#repWeek ul{margin:0 0 8px;padding-inline-start:1.2em;line-height:1.9}#repWeek p{margin:0 0 10px}
 i[class^=ic-]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}.ic-globe{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17'/%3E%3C/svg%3E")}.ic-mail{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6h17v12.5h-17zM3.5 7l8.5 6.5L20.5 7'/%3E%3C/svg%3E")}</style><script>(()=>{if("serviceWorker"in navigator&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

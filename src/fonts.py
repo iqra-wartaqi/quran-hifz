@@ -77,7 +77,6 @@ h2{font-size:var(--fs-h2);line-height:1.3}
 h3{font-size:var(--fs-h3);line-height:1.4}
 .btn{line-height:1.4}
 .qt{font-size:var(--fs-ayah)}
-body.kids .qt{font-size:calc(var(--fs-ayah) * 1.18)}
 .qopts button{font-size:var(--fs-ayahc);line-height:2}
 .qq,.ayd{font-size:var(--fs-ayahc)}
 """

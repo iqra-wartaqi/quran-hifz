@@ -6,8 +6,6 @@ const sura=(s,c,days,o)=>{const ay={};for(let a=1;a<=c;a++){const x=ay[s+':'+a]=
 global.window=global;global.addEventListener=()=>{};new Function(fs.readFileSync(path.join(__dirname,'../src/wallet.js'),'utf8')).call(global);
 const W=global.QAW,T=W.today();
 
-test('الواجهة بحسب العمر: دون 8، و8 إلى 14، و15 فأكثر، ومن لم يذكر عمره كبير، والاختيار اليدوي مقدَّم',()=>{
-  assert.equal(H.tier(5),'kid');assert.equal(H.tier(7),'kid');assert.equal(H.tier(8),'teen');assert.equal(H.tier(14),'teen');assert.equal(H.tier(15),'adult');assert.equal(H.tier(60),'adult');assert.equal(H.tier(null),'adult');assert.equal(H.tier(6,'adult'),'adult');assert.equal(H.tier(30,'kid'),'kid')});
 test('النبتة تكبر بالإتقان في أيام متباعدة لا بكثرة الضغط في يوم',()=>{
   assert.equal(H.plant({},112,4,100),null);
   let ay=sura(112,4,[100]);assert.equal(H.plant(ay,112,4,100).st,1);

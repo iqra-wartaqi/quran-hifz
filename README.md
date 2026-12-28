@@ -18,7 +18,9 @@
 | `src/q/` | نص القرآن والتفسير لكل سورة، و`meta.json` (السور والأجزاء والصفحات) |
 | `src/reviews.json` | بطاقات «افهم» التي اعتمدها مراجع |
 | `src/bustan.py`، `src/bustan.css` | هوية «بستان القرآن»: الشعار والألوان والأيقونات ([docs/IDENTITY.md](docs/IDENTITY.md)) |
-| `src/garden.js`، `src/family.js` | البستان وأهداف الأسبوع وصفحة الصغار، وتحدّي العائلة ورسائلها |
+| `src/garden.js`، `src/family.js` | البستان وأهداف الأسبوع، وتحدّي العائلة ورسائلها |
+| `src/help.js` | التلميحات الاختيارية، وهي واحدة لكل الأعمار |
+| `src/base.css`، `src/names.json` | أنماط الرئيسية الأساسية، وأسماء السور |
 | `src/icons.py` | يولّد أيقونات الهاتف وصورة المشاركة عند تغيير الشعار |
 | `src/fahm_review.py` | ملف Excel لمراجعة «افهم»، وإدخال قرار المراجع |
 | `src/preview.py` | نسخة للتجربة معزولة بلا خادم حسابات |
@@ -38,6 +40,7 @@ cd .. && python3 -m http.server 8000
 ```
 npm test                       # قواعد الحفظ، ومطابقة نص القرآن بنص مجمع الملك فهد
 node tests/e2e.js              # رحلات كاملة في متصفح (يلزمه playwright)
+node tests/e2e.js --jobs=3     # الرحلات نفسها، ثلاث معاً (أسرع)
 node tests/e2e.js "المعلّم"    # رحلة واحدة باسمها
 python3 tests/fahm_review_test.py   # تصدير بطاقات «افهم» واعتمادها
 python3 tests/browsers.py firefox … # المسارات الأساسية في Firefox وWebKit (الشرح في أول الملف)

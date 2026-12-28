@@ -16,7 +16,7 @@ function drawWallet(W){
   drawShop(W);if(!W||!window.QAW)return;
   const S=wLoad(W);
   const c=QAW.calc(S,WCNT);
-  bar.innerHTML=`<div class="wb">${COIN}<b>${QA.num(c.bal)}</b><span>نقطة في رصيدك${c.todayPts?` · اليوم +${QA.num(c.todayPts)}`:""}</span></div>${wStatus(c)}<p class="wh">إنهاء المراجعة +${QA.num(QAW.CFG.review)}، والحفظ الجديد +${QA.num(QAW.CFG.task)}.</p><a class="btn o sm" href="#shop">المتجر</a>`;
+  bar.innerHTML=`<div class="wb">${COIN}<b>${QA.num(c.bal)}</b><span>${c.bal>=3&&c.bal<=10?"نقاط":"نقطة"} في رصيدك</span></div>${c.frozen?wStatus(c):""}<a class="btn o sm" href="#shop">نقاطي والمتجر</a>`;
   bar.classList.toggle("frozen",c.frozen);
   try{QAW.badge()}catch(_){}
 }

@@ -42,11 +42,11 @@ async function drawMsgs(){
     try{await VDB.put({id:"v"+Date.now().toString(36),to:$("#vmTo").value,tx,b:blob||null,at:Date.now(),seen:0});blob=null;$("#vmTx").value="";if(can)$("#vmRec").textContent="سجّل بصوتك";st.textContent="أُضيفت. تظهر له حين يفتح صفحته."}catch(e){st.textContent="تعذّر حفظ الرسالة على هذا الجهاز."}list()};
   list()}
 /* عند الابن: أحدث رسالة لم تُفتح، أو آخر رسالة فُتحت خلال أسبوع */
-async function kidVoice(W){["#kVoice","#tVoice"].forEach(q=>{if($(q))$(q).innerHTML=""});if(!W||!W.pid)return;
+async function famVoice(W){const box=$("#famVoice");if(!box)return;box.innerHTML="";if(!W||!W.pid)return;
   let L;try{L=await VDB.all()}catch(e){return}
   L=(L||[]).filter(m=>m.to==W.pid&&(!m.seen||Date.now()-m.seen<7*864e5)).sort((a,b)=>(!!a.seen-!!b.seen)||b.at-a.at);
-  const m=L[0],box=document.documentElement.dataset.tier=="kid"?$("#kVoice"):$("#tVoice");if(!m||!box)return;
-  box.innerHTML=`<div class="kvoice"><span>${m.tx?`من أهلك: ${QA.esc(m.tx)}`:"لك رسالة من أهلك"}</span>${m.b?`<button class="btn" type="button">استمع</button>`:""}</div>`;
+  const m=L[0];if(!m)return;
+  box.innerHTML=`<div class="fvoice"><span>${m.tx?`من أهلك: ${QA.esc(m.tx)}`:"لك رسالة من أهلك"}</span>${m.b?`<button class="btn" type="button">استمع</button>`:""}</div>`;
   const seen=()=>{if(!m.seen){m.seen=Date.now();VDB.put(m).catch(()=>{})}},bt=box.querySelector("button");if(bt)bt.onclick=()=>{playBlob(m.b);seen()};else seen()}
 
 /* تقرير الأسبوع لوليّ الأمر: من السجل وحده، ومعه خطوة واحدة مقترحة بقاعدة ثابتة (QH.advice) لا بنموذج ذكاء اصطناعي */

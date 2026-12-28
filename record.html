@@ -59,12 +59,12 @@ function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);
 let toastT;function toast(m,ms){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms||2800)}
 function build(D){const out=[];for(const s of D){const c=s.c;if(!c)continue;
   const add=(i,g,x)=>out.push({id:s.n+'-'+i,s:s.name,n:s.n,g,t:String(x).trim()});
-  add('kids','الفكرة العامة للصغار',c.kids);add('theme','الفكرة العامة للناشئة والكبار',c.theme);
-  c.words.forEach(([a,i,m],j)=>add('w'+j,'معنى كلمة «'+s.v[a-1].split(/\s+/)[i]+'»'+(j<3?' (تظهر للصغار أيضاً)':''),m));
-  c.lessons.forEach((x,j)=>add('l'+j,'هداية '+AR(j+1)+(j<2?' (تظهر للصغار أيضاً)':''),x));
-  (c.adult||[]).forEach((x,j)=>add('a'+j,'هداية للكبار '+AR(j+1),x));
-  if(c.teen_extra)add('x','فائدة إضافية للناشئة والكبار',c.teen_extra);
-  s.t.forEach((g,k)=>{const lab=g[0]===g[1]?'آية '+AR(g[0]):'الآيات '+AR(g[0])+'–'+AR(g[1]);add('s'+k+'-0','معنى '+lab+' للصغار',c.simple[k][0]);add('s'+k+'-1','معنى '+lab+' للناشئة',c.simple[k][1])})}
+  add('kids','الفكرة العامة (مبسّط)',c.kids);add('theme','الفكرة العامة (متوسط وموسّع)',c.theme);
+  c.words.forEach(([a,i,m],j)=>add('w'+j,'معنى كلمة «'+s.v[a-1].split(/\s+/)[i]+'»'+(j<3?' (تظهر في المبسّط أيضاً)':''),m));
+  c.lessons.forEach((x,j)=>add('l'+j,'هداية '+AR(j+1)+(j<2?' (تظهر في المبسّط أيضاً)':''),x));
+  (c.adult||[]).forEach((x,j)=>add('a'+j,'هداية (موسّع) '+AR(j+1),x));
+  if(c.teen_extra)add('x','فائدة إضافية (متوسط وموسّع)',c.teen_extra);
+  s.t.forEach((g,k)=>{const lab=g[0]===g[1]?'آية '+AR(g[0]):'الآيات '+AR(g[0])+'–'+AR(g[1]);add('s'+k+'-0','معنى '+lab+' (مبسّط)',c.simple[k][0]);add('s'+k+'-1','معنى '+lab+' (متوسط)',c.simple[k][1])})}
   out.forEach(it=>it.h=fnv(it.t));return out}
 async function loadSite(){const t=await (await fetch('./hifz.html',{cache:'no-store'})).text();
   const m=t.match(/const DATA=(.*);\nconst AUDIO=(.*);\n/);if(!m)throw 0;ITEMS=build(JSON.parse(m[1]));LIVE=JSON.parse(m[2])}
