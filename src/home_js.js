@@ -545,8 +545,9 @@ function drawReport(){
     bar("الحفظ",P.full.length/tot,`${QA.num(P.full.length)} من ${QA.num(tot)} سورة`)+
     bar("المراجعة",P.mem?1-P.due/P.mem:0,P.due?`${QA.num(P.due)} تنتظر المراجعة`:"كلها في وقتها")+
     (()=>{const A=Object.values(P.S.ay||{}).filter(x=>x.mem),n4=A.filter(x=>QH.level(x)==4).length,tc=A.filter(x=>x.tc).length;return bar("الإتقان",A.length?n4/A.length:0,`${QA.num(n4)} من ${QA.num(A.length)} آية`)+`<p class="dsub" style="margin:6px 0 10px">الإتقان: سمّعها سليمة في 3 أيام مختلفة خلال أسبوع أو أكثر. اعتمد المعلّم منها ${QA.num(tc)}.</p>`})()+
-    `<div class="sum"><div><b>${QA.num(P.streak)}</b><span>أيام متتالية</span></div><div><b>${QA.num(P.mem)}</b><span>آية محفوظة</span></div><div><b>${QA.esc(lastFull)}</b><span>آخر سورة أكملها</span></div></div>`
+    `<div class="sum"><div><b>${QA.num(P.streak)}</b><span>أيام متتالية</span></div><div><b>${QA.num(P.mem)}</b><span>آية محفوظة</span></div><div><b>${QA.esc(lastFull)}</b><span>آخر سورة أكملها</span></div></div><div id="repWeek"></div>`
     :`<p class="empty">لم يبدأ ${QA.esc(k.name)} الحفظ على هذا الجهاز بعد. اختر ملفه من «حسابي» ثم افتح المصحف.</p><a class="btn o" href="account.html#profiles">اختيار الملف</a>`;
+  if(P.any)drawWeek(k);
 }
 /* المشاركة */
 let shareText="",shareUrl=QA.CFG.siteUrl;

@@ -1555,11 +1555,14 @@ function renderUnderstand(){
   $$('#ageSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.age===lv));
   const tfHtml=s.t.map(([f,to,x])=>`<div class="tfrow"><b>${f===to?'آية '+AR(f):'الآيات '+AR(f)+'–'+AR(to)}</b><div class="rd">${esc(x)}</div></div>`).join('');
   let h=`<div class="uhead"><div><h2>سورة ${esc(s.name)}</h2><p>${esc(s.type||'')}، ${AR(s.v.length)} ${s.v.length>10?"آية":"آيات"}</p></div><button class="rdbtn" id="rdBtn" aria-pressed="${!!S.reader}"><i class=ic-sound></i> القارئ الآلي: ${S.reader?'يعمل':'متوقف'}</button></div>${S.reader?'<p class="rdhint">مرّر المؤشر على الكلمة أو الفقرة، أو المسها، لتُقرأ بصوت آلي. (لا يقرأ آيات القرآن، فهي بصوت القارئ في قسم «احفظ».) <button class="btn" id="rdTest" style="padding:3px 10px;font-size:13px">جرّب الصوت</button> <small id="rdVoice" class="muted">'+rdVoiceLabel()+'</small></p>':''}<div class="ubody">`;
+  /* أربعة أنواع لا تُخلط: معنى الكلمة، والتفسير، والفائدة التربوية، والحكم الشرعي (يصنّفها المراجع). والعنصر المحذوف فارغ فلا يُعرض */
+  const rl=new Set((ap&&ap.rules)||[]),rf=(ap&&ap.refs)||{},ref=id=>rf[id]?`<small class="muted"> (${esc(rf[id])})</small>`:'';
   const card=(c,lv)=>{let h='';
     h+=`<p class="idea rd" data-id="${s.n}-${lv===0?'kids':'theme'}">${esc(lv===0?c.kids:c.theme)}</p>`;
-    h+=`<div><h3>${lv===0?'كلمات جديدة':'معاني الكلمات'}</h3><div class="wgrid">${c.words.slice(0,lv===0?3:99).map(([a,i,m],j)=>`<div class="wcard"><div class="q">${esc(s.v[a-1].split(/\s+/)[i])}</div><span class="rd" data-id="${s.n}-w${j}">${esc(m)}</span><small>الآية ${AR(a)}</small></div>`).join('')}</div></div>`;
-    h+=`<div><h3>${lv===0?'ماذا أتعلّم؟':'هدايات السورة'}</h3><ul class="lessons">${(lv===0?c.lessons.slice(0,2):lv===1?c.lessons:c.lessons.concat(c.adult||[])).map((l,j)=>`<li class="rd" data-id="${s.n}-${j<c.lessons.length?'l'+j:'a'+(j-c.lessons.length)}">${esc(l)}</li>`).join('')}</ul></div>`;
-    if(lv>0&&c.teen_extra)h+=`<p class="extra rd" data-id="${s.n}-x">${esc(c.teen_extra)}</p>`;
+    h+=`<div><h3>${lv===0?'كلمات جديدة':'معاني الكلمات'}</h3><div class="wgrid">${c.words.map((w,j)=>[...w,j]).filter(w=>w[2]).slice(0,lv===0?3:99).map(([a,i,m,j])=>`<div class="wcard"><div class="q">${esc(s.v[a-1].split(/\s+/)[i])}</div><span class="rd" data-id="${s.n}-w${j}">${esc(m)}</span><small>الآية ${AR(a)}</small></div>`).join('')}</div></div>`;
+    const les=(lv===0?c.lessons.slice(0,2):lv===1?c.lessons:c.lessons.concat(c.adult||[])).map((l,j)=>[l,`${s.n}-${j<c.lessons.length?'l'+j:'a'+(j-c.lessons.length)}`]);if(lv>0&&c.teen_extra)les.push([c.teen_extra,s.n+'-x']);
+    const ul=(t,L)=>L.length?`<div><h3>${t}</h3><ul class="lessons">${L.map(([l,id])=>`<li class="rd" data-id="${id}">${esc(l)}${ref(id)}</li>`).join('')}</ul></div>`:'';
+    h+=ul(lv===0?'ماذا أتعلّم؟':'فوائد تربوية',les.filter(([l,id])=>l&&!rl.has(id)))+ul('أحكام شرعية',les.filter(([l,id])=>l&&rl.has(id)));
     return h};
   if(c){h+=`<p class="draft">راجع هذه البطاقة: ${esc(ap.by)}. المصدر: ${esc(ap.src)}. اعتُمدت في ${esc(ap.at)}.</p>`+card(c,lv);
   }else{
@@ -1567,10 +1570,10 @@ function renderUnderstand(){
   }
   const lab=([f,to])=>f===to?'آية '+AR(f):'الآيات '+AR(f)+'–'+AR(to);
   if(c&&lv<2){
-    h+=`<div><h3>${lv===0?'معنى الآيات ببساطة':'المعنى الإجمالي للآيات'}</h3>${s.t.map((g,k)=>`<div class="tfrow"><b>${lab(g)}</b><div class="rd" data-id="${s.n}-s${k}-${lv}">${esc(c.simple[k][lv])}</div></div>`).join('')}</div>`;
+    h+=`<div><h3>${lv===0?'معنى الآيات ببساطة':'المعنى الإجمالي للآيات'}</h3>${s.t.map((g,k)=>!c.simple[k][lv]?'':`<div class="tfrow"><b>${lab(g)}</b><div class="rd" data-id="${s.n}-s${k}-${lv}">${esc(c.simple[k][lv])}</div></div>`).join('')}</div>`;
     h+=`<details class="tf"><summary>نص التفسير الميسّر (المصدر)</summary>${tfHtml}</details></div>`;
   }else{
-    h+=`<details class="tf" open><summary>التفسير الميسّر للآيات</summary>${tfHtml}</details>${c0&&!c?`<details class="dbox"><summary>مسودة شرح مبسّط لم يراجعها مختص بعد</summary><p class="muted" style="margin:6px 0 0">كُتبت هذه المسودة بمساعدة الذكاء الاصطناعي، وهي للمراجعة فقط وليست للتعلّم. لا تعتمد عليها حتى يراجعها مختص ويُذكر اسمه ومصدره هنا.</p><div class="dbody">${card(c0,lv)}</div></details>`:''}</div>`;
+    h+=`<details class="tf" open><summary>التفسير الميسّر للآيات</summary>${tfHtml}</details>${c0&&!c&&/[?&]review=1/.test(location.search)?`<details class="dbox"><summary>مسودة شرح مبسّط لم يراجعها مختص بعد</summary><p class="muted" style="margin:6px 0 0">كُتبت هذه المسودة بمساعدة الذكاء الاصطناعي، وهي للمراجعة فقط وليست للتعلّم. لا تعتمد عليها حتى يراجعها مختص ويُذكر اسمه ومصدره هنا.</p><div class="dbody">${card(c0,lv)}</div></details>`:''}</div>`;
   }
   $('#uCard').innerHTML=h;
   $('#rdBtn').onclick=()=>{S.reader=!S.reader;save();if(!S.reader)rdStop();else setTimeout(()=>{if(!arVoice())toast('لم أجد صوتاً عربياً في هذا الجهاز؛ قد تكون القراءة بصوت غير عربي')},800);renderUnderstand()};
@@ -2083,6 +2086,7 @@ html[data-tier=kid] .kguide span{flex:1}
 .vf{display:grid;gap:12px}.vf label{display:grid;gap:4px;font-weight:600}.vf input,.vf select,#famPer{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-s);padding:9px 12px;min-height:44px;max-width:100%}
 html[data-tier=kid] .stat.pts,html[data-tier=adult] .stat.pts{display:none}
 .badge{opacity:1!important;filter:none!important}.badge:not(.on){background:var(--earth-s);border-style:dashed}.badge:not(.on)>*{color:var(--earth)!important}
+#repWeek{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#repWeek h3{margin:0 0 6px;font-size:1.15rem}#repWeek ul{margin:0 0 8px;padding-inline-start:1.2em;line-height:1.9}#repWeek p{margin:0 0 10px}
 i[class^=ic-]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}.ic-mic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'/%3E%3C/svg%3E")}.ic-sound{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E")}.ic-palette{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.5-2.2-.6-1.5.3-2.8 2-2.8H18c1.5 0 2.5-1 2.5-2.7C20.5 7.5 17 3.5 12 3.5zM8 11h.01M11 7.5h.01M15.5 8.5h.01'/%3E%3C/svg%3E")}</style><script>(()=>{if("serviceWorker"in navigator&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const b=document.createElement("div");b.className="netoff";b.setAttribute("role","status");b.hidden=true;b.textContent="لا إنترنت الآن. القراءة والمراجعة تعملان، ويُحفظ تقدّمك على الجهاز. الاستماع والتسميع الآلي يحتاجان إلى الإنترنت.";document.body.append(b);
 const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script></body></html>

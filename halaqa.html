@@ -202,6 +202,7 @@ main.band{padding-block:clamp(24px,4vw,48px)}
 .hq-q .n{font-size:.75em;color:var(--p);cursor:pointer;padding:0 4px;white-space:nowrap}.hq-q .n.fg{background:#f7cfc9;border-radius:6px;color:#7d1a10}
 .hq-key span{display:inline-block;padding:2px 10px;border-radius:6px;margin-inline-end:6px;font-size:var(--fs-sm)}
 .hq-t{width:100%;border-collapse:collapse}.hq-t th,.hq-t td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}.hq-t th{background:var(--field)}
+.hq-idle{background:var(--gold-s);color:var(--gold-t);border-radius:6px;padding:1px 8px;font-size:var(--fs-sm);font-weight:700}.hq-sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 12px;max-width:420px}
 .hq-msg{min-height:1.5em;font-weight:700;color:var(--p)}.hq-msg.bad{color:var(--acc)}
 .hq-note{background:var(--tint);border-radius:8px;padding:12px 16px;line-height:1.8}
 .hq-code{direction:ltr;word-break:break-all;font-size:var(--fs-sm);background:var(--field);padding:10px;border-radius:8px;max-height:90px;overflow:auto}
@@ -1023,10 +1024,12 @@ $("#fsDown").onclick=()=>setFs(fs-1);$("#fsUp").onclick=()=>setFs(fs+1);setFs(fs
 /* ===== حلقتي: سجلّ المعلّم على جهازه وحده (localStorage: qa-halaqa). لا يُرسل شيء إلى الخادم =====
    D={v,name,st:[{id,n,hw:{s,a,b,t},at:{يوم:'p'|'a'|'e'},rec:[{id,d,s,a,b,g,e:[[آية,كلمة,نوع]],f:[آيات لم تُحفظ],t:ملاحظة}]}]}
    الأنواع: m حفظ، h تشكيل، j تجويد. g: 2 أتقن، 1 حفظ مع أخطاء، 0 يعيد */
-const HK="qa-halaqa",KN={m:"حفظ",h:"تشكيل",j:"تجويد"},GN=["يعيد","حفظ مع أخطاء","أتقن"],AN={p:"حاضر",a:"غائب",e:"معذور"};
+/* أكثر من حلقة على الجهاز نفسه: qa-halaqat=[{id,n}]، والأولى تبقى في qa-halaqa كما كانت */
+let HI=QA.ls.get("qa-halaqa-cur")||"";const HL=()=>QA.J("qa-halaqat",[{id:"",n:""}]),hk=id=>"qa-halaqa"+(id?":"+id:"");if(!HL().some(h=>h.id==HI))HI="";
+const KN={m:"حفظ",h:"تشكيل",j:"تجويد"},GN=["يعيد","حفظ مع أخطاء","أتقن"],AN={p:"حاضر",a:"غائب",e:"معذور"};
 const {SUR,esc,today,num}=QA,V=$("#hqV");
-let D=QA.J(HK,null)||{v:1,name:"",st:[]},tab="day",cur=null,flash="";
-const save=()=>{try{localStorage.setItem(HK,JSON.stringify(D));return true}catch(e){msg("لم يُحفظ: امتلأت ذاكرة المتصفح. نزّل نسخة ثم احذف السجلات القديمة.",1);return false}};
+let D=QA.J(hk(HI),null)||{v:1,name:"",st:[]},tab="day",cur=null,flash="";
+const save=()=>{try{localStorage.setItem(hk(HI),JSON.stringify(D));return true}catch(e){msg("لم يُحفظ: امتلأت ذاكرة المتصفح. نزّل نسخة ثم احذف السجلات القديمة.",1);return false}};
 const msg=(t,bad)=>{const m=$("#hqMsg");m.textContent=t||"";m.className="hq-msg"+(bad?" bad":"")};
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const sn=n=>(SUR[n-1]||[])[1]||"",sc=n=>(SUR[n-1]||[])[2]||0,rng=x=>`سورة ${sn(x.s)}، ${x.a==x.b?`الآية ${num(x.a)}`:`الآيات ${num(x.a)} إلى ${num(x.b)}`}`;
@@ -1036,11 +1039,16 @@ const surOpts=s=>SUR.map(([n,m])=>`<option value="${n}"${n==s?" selected":""}>${
 /* الكلمات المتكررة الخطأ: في آخر 10 تسميعات */
 function weak(x){const m={};x.rec.slice(-10).forEach(r=>r.e.forEach(([a,w,k])=>{if(k!="j"){const y=`${r.s}:${a}:${w}`;m[y]=(m[y]||0)+1}}));return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)}
 const QC={};async function sura(n){if(QC[n])return QC[n];const r=await fetch(`q/${String(n).padStart(3,"0")}.json`);if(!r.ok)throw 0;return QC[n]=await r.json()}
+/* كلمات أخطأ فيها طالبان فأكثر في آخر 30 يوماً: يصحّحها المعلّم للجميع مرة واحدة */
+function shared(){const m={},t=T();D.st.forEach(x=>{const own=new Set();x.rec.filter(r=>r.d>t-30).forEach(r=>r.e.forEach(([a,w,k])=>{if(k!="j")own.add(`${r.s}:${a}:${w}`)}));own.forEach(k=>m[k]=(m[k]||0)+1)});return Object.entries(m).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,10)}
+/* مدة لم يسمّع فيها: تنبيه للمعلّم لا عقوبة */
+const idle=x=>{const l=x.rec[x.rec.length-1];return l?T()-l.d:null};
+const switcher=()=>{const L0=HL();return L0.length>1?`<label class="hq-sw">الحلقة<select id="hqSel">${L0.map(h=>`<option value="${h.id}"${h.id==HI?" selected":""}>${esc(h.id==HI?(D.name||h.n||"حلقة 1"):(h.n||"حلقة 1"))}</option>`).join("")}</select></label>`:""};
 /* ---- اليوم ---- */
-function vDay(){if(!D.st.length)return `<div class="hq-card"><h3 style="margin-top:0">ابدأ بإضافة طلابك</h3><p>اكتب اسماً في كل سطر. يكفي الاسم الأول أو لقب أو رقم، ولا تكتب الاسم الكامل ولا رقم هاتف.</p><textarea id="hqAdd" rows="5" aria-label="أسماء الطلاب" placeholder="طالب 1&#10;طالب 2"></textarea><div class="hq-bar"><button class="btn" data-a="add">أضف الطلاب</button></div></div>${limits()}`;
+function vDay(){if(!D.st.length)return switcher()+`<div class="hq-card"><h3 style="margin-top:0">ابدأ بإضافة طلابك</h3><p>اكتب اسماً في كل سطر. يكفي الاسم الأول أو لقب أو رقم، ولا تكتب الاسم الكامل ولا رقم هاتف.</p><textarea id="hqAdd" rows="5" aria-label="أسماء الطلاب" placeholder="طالب 1&#10;طالب 2"></textarea><div class="hq-bar"><button class="btn" data-a="add">أضف الطلاب</button></div></div>${limits()}`;
   const t=T(),n=k=>D.st.filter(x=>(x.at||{})[t]==k).length;
-  return `<div class="hq-bar"><b>${dt(t)}</b><span class="muted">حاضر ${num(n("p"))}، غائب ${num(n("a"))}، معذور ${num(n("e"))}، من ${num(D.st.length)}</span></div>
-  <ul class="hq-list">${D.st.map(x=>{const r=x.rec[x.rec.length-1],done=x.rec.some(y=>y.d==t);return `<li data-id="${x.id}"><div><b class="nm2">${esc(x.n)}</b>${done?' <span class="muted">✓ سمّع اليوم</span>':""}
+  return switcher()+`<div class="hq-bar"><b>${dt(t)}</b><span class="muted">حاضر ${num(n("p"))}، غائب ${num(n("a"))}، معذور ${num(n("e"))}، من ${num(D.st.length)}</span></div>
+  <ul class="hq-list">${D.st.map(x=>{const r=x.rec[x.rec.length-1],done=x.rec.some(y=>y.d==t);return `<li data-id="${x.id}"><div><b class="nm2">${esc(x.n)}</b>${done?' <span class="muted">✓ سمّع اليوم</span>':idle(x)>=7?` <span class="hq-idle">لم يسمّع منذ ${QA.count(idle(x),["يوم","يومين","أيام","يوماً"])}</span>`:""}
     <small>${x.hw?`الواجب: ${rng(x.hw)}${x.hw.t?` (${esc(x.hw.t)})`:""}`:"لا واجب محدّداً"}</small>${r?`<small>آخر تسميع: ${rng(r)}، ${GN[r.g]}، ${dt(r.d)}</small>`:""}</div>
     <div class="do"><span class="hq-seg" role="group" aria-label="حضور ${esc(x.n)}">${Object.entries(AN).map(([k,l])=>`<button data-at="${k}" aria-pressed="${(x.at||{})[t]==k}">${l}</button>`).join("")}</span><button class="btn s" data-a="rec">استمع إليه</button></div></li>`}).join("")}</ul>`}
 const limits=()=>`<div class="hq-note"><b>حدود هذه الصفحة</b><br>السجل على هذا الجهاز وهذا المتصفح وحدهما، ولا يصل إلى خادمنا ولا إلى أجهزة الطلاب. إن مُسحت بيانات المتصفح ضاع السجل، فنزّل نسخة كل أسبوع من «الطلاب والنسخ». ولا تُغني علامات الصفحة عن حكمك: أنت من يقرّر إتقان الطالب.</div>`;
@@ -1072,19 +1080,24 @@ function repText(x){const t=T(),R=x.rec.filter(r=>r.d>t-30),at=Object.entries(x.
 function vRep(){if(!D.st.length)return `<p class="muted">أضف طلابك أولاً من صفحة «اليوم».</p>`;const t=T();if(cur&&stu(cur))return vOne(stu(cur));
   return `<div class="hq-card hq-wrap"><h2 style="margin-top:0">${esc(D.name||"الحلقة")}: آخر 30 يوماً</h2><table class="hq-t"><thead><tr><th>الطالب</th><th>الحضور</th><th>الغياب</th><th>التسميع</th><th>أتقن</th><th>يعيد</th><th>آخر تسميع</th><th class="noprint"></th></tr></thead><tbody>${D.st.map(x=>{const R=x.rec.filter(r=>r.d>t-30),at=Object.entries(x.at||{}).filter(([d])=>+d>t-30),c=k=>at.filter(y=>y[1]==k).length,l=x.rec[x.rec.length-1];
     return `<tr data-id="${x.id}"><td><b>${esc(x.n)}</b></td><td>${num(c("p"))}</td><td>${num(c("a"))}</td><td>${num(R.length)}</td><td>${num(R.filter(r=>r.g==2).length)}</td><td>${num(R.filter(r=>r.g==0).length)}</td><td>${l?`${rng(l)}<br><span class="muted">${dt(l.d)}</span>`:"لم يسمّع بعد"}</td><td class="noprint"><button class="btn o s" data-a="one">التفصيل</button></td></tr>`}).join("")}</tbody></table></div>
-  <div class="hq-bar noprint"><button class="btn o s" data-a="print">اطبع</button><button class="btn o s" data-a="csv">نزّل جدول CSV لبرنامج Excel</button></div><p class="muted noprint">لا يرتّب التقرير الطلاب من الأفضل إلى الأضعف. قارن الطالب بنفسه لا بغيره.</p>`}
+  <div class="hq-bar noprint"><button class="btn o s" data-a="print">اطبع</button><button class="btn o s" data-a="csv">نزّل جدول CSV لبرنامج Excel</button></div>${(W=>W.length?`<div class="hq-card"><h3 style="margin-top:0">كلمات أخطأ فيها أكثر من طالب</h3><p class="muted">اقرأها على الحلقة كلها مرة، فذلك أيسر من تصحيحها لكل طالب.</p>${W.map(([k,n])=>`<span class="muted" data-wk="${k}" data-n="${n}" data-u="st"></span>`).join(" ")}</div>`:"")(shared())}${trial()}<p class="muted noprint">لا يرتّب التقرير الطلاب من الأفضل إلى الأضعف. قارن الطالب بنفسه لا بغيره.</p>`}
+/* مؤشرات تجربة الحلقة: أرقام من السجل نفسه، يُقرَّر بها التوسع أو التعديل (docs/HALAQA-PLAN.md) */
+function trial(){const t=T(),rec=D.st.flatMap(x=>x.rec.map(r=>r)),days=new Set(rec.map(r=>r.d)),R30=rec.filter(r=>r.d>t-30),W=R30.filter(r=>"w"in r);if(days.size<3)return"";
+  const act=D.st.filter(x=>x.rec.some(r=>r.d>t-14)).length,re=D.st.flatMap(x=>x.rec.filter((r,i)=>x.rec.slice(0,i).some(q=>q.s==r.s&&q.a<=r.b&&q.b>=r.a&&r.d-q.d>=5)&&r.d>t-30));
+  const row=(a,b)=>`<tr><td>${a}</td><td><b>${b}</b></td></tr>`;
+  return `<div class="hq-card hq-wrap"><h3 style="margin-top:0">مؤشرات الحلقة، آخر 30 يوماً</h3><table class="hq-t"><tbody>${row("أيام فيها تسميع",num(new Set(R30.map(r=>r.d)).size))}${row("طلاب سمّعوا في آخر أسبوعين",`${num(act)} من ${num(D.st.length)}`)}${W.length?row("سمّعوا الواجب كاملاً",`${num(W.filter(r=>r.w).length)} من ${num(W.length)}`):""}${re.length?row("ثبات ما سُمّع قبل 5 أيام أو أكثر (أتقن أو حفظ مع أخطاء)",`${num(re.filter(r=>r.g>0).length)} من ${num(re.length)}`):""}</tbody></table></div>`}
 function vOne(x){const W=weak(x);return `<div class="hq-bar noprint"><button class="btn o s" data-a="back">كل الطلاب</button><button class="btn o s" data-a="print">اطبع</button><button class="btn o s" data-a="copyrep">انسخ التقرير لوليّ الأمر</button></div>
   <div class="hq-card hq-wrap"><h2 style="margin-top:0">${esc(x.n)}</h2><p style="white-space:pre-line">${esc(repText(x).split("\n").slice(1).join("\n"))}</p>
   <h3>كلمات تكرّر فيها الخطأ</h3><div id="wk">${W.length?W.map(([k,n])=>`<span class="muted" data-wk="${k}" data-n="${n}"></span>`).join(" "):'<p class="muted">لا شيء في آخر 10 تسميعات.</p>'}</div>
   <h3>سجل التسميع</h3><table class="hq-t"><thead><tr><th>اليوم</th><th>الموضع</th><th>النتيجة</th><th>الأخطاء</th><th>ملاحظة</th><th class="noprint"></th></tr></thead><tbody>${x.rec.slice().reverse().slice(0,60).map(r=>{const c=k=>r.e.filter(y=>y[2]==k).length;return `<tr data-r="${r.id}"><td>${dt(r.d)}</td><td>${rng(r)}</td><td>${GN[r.g]}</td><td>حفظ ${num(c("m"))}، تشكيل ${num(c("h"))}، تجويد ${num(c("j"))}${r.f.length?`، لم يحفظ الآيات ${r.f.map(num).join("، ")}`:""}</td><td>${esc(r.t||"")}</td><td class="noprint"><button class="btn o s" data-a="code">رمز للطالب</button></td></tr>`}).join("")||'<tr><td colspan="6">لا تسميع بعد.</td></tr>'}</tbody></table></div><div id="hqCode"></div>`}
-async function fillWeak(){for(const e of document.querySelectorAll("[data-wk]")){const [s,a,w]=e.dataset.wk.split(":").map(Number);try{const d=await sura(s);e.className="";e.innerHTML=`<span style="display:inline-block;border:1px solid var(--line);border-radius:8px;padding:4px 12px;margin:4px"><span style="font-family:'Amiri Quran',serif;font-size:1.3rem">${esc(QH.words(d.v[a-1])[w]||"")}</span> <small class="muted">${sn(s)} ${num(a)}، ${num(+e.dataset.n)} مرات</small></span>`}catch(_){}}}
+async function fillWeak(){for(const e of document.querySelectorAll("[data-wk]")){const [s,a,w]=e.dataset.wk.split(":").map(Number);try{const d=await sura(s);e.className="";e.innerHTML=`<span style="display:inline-block;border:1px solid var(--line);border-radius:8px;padding:4px 12px;margin:4px"><span style="font-family:'Amiri Quran',serif;font-size:1.3rem">${esc(QH.words(d.v[a-1])[w]||"")}</span> <small class="muted">${sn(s)} ${num(a)}، ${e.dataset.u?QA.count(+e.dataset.n,["طالب","طالبان","طلاب","طالباً"]):QA.count(+e.dataset.n,["مرة","مرتان","مرات","مرة"])}</small></span>`}catch(_){}}}
 /* ---- الطلاب والنسخ ---- */
-function vSet(){return `<div class="hq-card"><h3 style="margin-top:0">الحلقة</h3><label style="display:grid;gap:5px;font-weight:700">اسم الحلقة (اختياري)<input type="text" id="hqName" maxlength="60" value="${esc(D.name)}"></label></div>
+function vSet(){return switcher()+`<div class="hq-card"><h3 style="margin-top:0">الحلقة</h3><label style="display:grid;gap:5px;font-weight:700">اسم الحلقة (اختياري)<input type="text" id="hqName" maxlength="60" value="${esc(D.name)}"></label><div class="hq-bar"><button class="btn o s" data-a="newh">أضف حلقة أخرى</button></div><p class="muted" style="margin:0">لكل حلقة طلابها وسجلها ونسختها الاحتياطية.</p></div>
   <div class="hq-card"><h3 style="margin-top:0">إضافة طلاب</h3><p class="muted">اسم في كل سطر. يكفي الاسم الأول أو لقب أو رقم.</p><textarea id="hqAdd" rows="3" aria-label="أسماء الطلاب"></textarea><div class="hq-bar"><button class="btn" data-a="add">أضف الطلاب</button></div></div>
   ${D.st.length?`<ul class="hq-list" style="margin-bottom:12px">${D.st.map(x=>`<li data-id="${x.id}"><input type="text" data-ren maxlength="30" value="${esc(x.n)}" aria-label="اسم الطالب"><div class="do"><button class="btn o s d" data-a="del">احذف الطالب وسجله</button></div></li>`).join("")}</ul>`:""}
   <div class="hq-card"><h3 style="margin-top:0">نسخة احتياطية</h3><p>نزّل نسخة واحفظها في مكان آمن، أو انقلها إلى جهاز آخر واسترجعها منه.</p><div class="hq-bar"><button class="btn o s" data-a="exp">نزّل نسخة</button><label class="btn o s" style="cursor:pointer">استرجع نسخة<input type="file" id="hqImp" accept=".json,application/json" hidden></label></div></div>${limits()}`}
 function draw(){document.querySelectorAll("[data-tab2]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab2==tab));
-  V.innerHTML=tab=="day"?(cur?vRec():vDay()):tab=="rep"?vRep():vSet();msg(flash);flash="";if(tab=="day"&&cur)drawQ();if(tab=="rep"&&cur)fillWeak()}
+  V.innerHTML=tab=="day"?(cur?vRec():vDay()):tab=="rep"?vRep():vSet();msg(flash);flash="";if(tab=="day"&&cur)drawQ();if(tab=="rep")fillWeak()}
 const dl=(name,txt,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 const clampR=()=>{const m=sc(L.s);L.a=Math.max(1,Math.min(m,L.a||1));L.b=Math.max(L.a,Math.min(m,L.b||L.a,L.a+59))};
 document.querySelector(".hq-tabs").onclick=e=>{const b=e.target.closest("[data-tab2]");if(b){tab=b.dataset.tab2;cur=null;L=null;draw()}};
@@ -1098,11 +1111,12 @@ V.onclick=async e=>{if(L&&$("#rQ")&&tapW(e))return;
   if(g&&L){L.g=+g.dataset.g;sum();return}
   if(!b)return;const a=b.dataset.a;
   if(a=="add"){const N=$("#hqAdd").value.split("\n").map(s=>s.trim().replace(/\s+/g," ").slice(0,30)).filter(Boolean);if(!N.length)return msg("اكتب اسماً واحداً على الأقل.",1);let k=0;N.forEach(n=>{if(D.st.length<200&&!D.st.some(y=>y.n==n)){D.st.push({id:rid(),n,at:{},rec:[]});k++}});save();flash=k?`أُضيف ${QA.count(k,["طالب واحد","طالبان","طلاب","طالباً"])}.`:"هذه الأسماء موجودة.";return draw()}
+  if(a=="newh"){const L0=HL();if(L0.length>=12)return msg("أقصى عدد 12 حلقة على الجهاز.",1);L0.forEach(h=>{if(h.id==HI)h.n=D.name||h.n||"حلقة 1"});const id=rid();L0.push({id,n:`حلقة ${L0.length+1}`});QA.ls.set("qa-halaqat",JSON.stringify(L0));openH(id);D.name=L0[L0.length-1].n;save();flash="أُضيفت الحلقة. اكتب اسمها وأضف طلابها.";return draw()}
   if(a=="rec"){cur=x.id;L=null;x.at=x.at||{};if(!x.at[T()]){x.at[T()]="p";save()}draw();scrollTo(0,0);return}
   if(a=="back"){cur=null;L=null;return draw()}
   if(a=="one"){cur=x.id;return draw()}
   if(a=="print")return print();
-  if(a=="saverec"){const y=stu(cur),s=+$("#wS").value;const r={id:rid(),d:T(),s:L.s,a:L.a,b:L.b,g:L.g??propose(),e:Object.entries(L.mk).map(([k,v])=>[...k.split("|").map(Number),v]),f:[...L.fg],t:L.t.trim()};
+  if(a=="saverec"){const y=stu(cur),s=+$("#wS").value,H=y.hw;const r={id:rid(),d:T(),s:L.s,a:L.a,b:L.b,g:L.g??propose(),e:Object.entries(L.mk).map(([k,v])=>[...k.split("|").map(Number),v]),f:[...L.fg],t:L.t.trim()};if(H)r.w=H.s==r.s&&r.a<=H.a&&r.b>=H.b?1:0;   // هل سمّع الواجب كاملاً؟
     y.rec.push(r);if(y.rec.length>400)y.rec=y.rec.slice(-400);
     if(s){const m=sc(s),wa=Math.max(1,Math.min(m,+$("#wA").value||1));y.hw={s,a:wa,b:Math.max(wa,Math.min(m,+$("#wB").value||wa)),t:$("#wT").value}}else delete y.hw;
     if(save()){flash=`حُفظت نتيجة ${y.n}.`;cur=null;L=null;draw();scrollTo(0,0)}return}
@@ -1112,7 +1126,8 @@ V.onclick=async e=>{if(L&&$("#rQ")&&tapW(e))return;
     D.st.forEach(y=>y.rec.forEach(r=>{const c=k=>r.e.filter(z=>z[2]==k).length;R.push([y.n,new Date(r.d*864e5).toISOString().slice(0,10),sn(r.s),r.a,r.b,GN[r.g],c("m"),c("h"),c("j"),r.f.join(" "),r.t])}));dl("halaqa.csv","\ufeff"+R.map(r=>r.map(q).join(",")).join("\r\n"),"text/csv;charset=utf-8");return}
   if(a=="exp"){dl("halaqa-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({app:"iqra-halaqa",data:D}),"application/json");return}
   if(a=="del"){if(!b.dataset.c){b.dataset.c=1;b.textContent="يُحذف السجل كله. اضغط للتأكيد";return}D.st=D.st.filter(y=>y!=x);save();flash="حُذف الطالب وسجله.";return draw()}};
-V.onchange=async e=>{const t=e.target;
+function openH(id){HI=id;QA.ls.set("qa-halaqa-cur",id);D=QA.J(hk(id),null)||{v:1,name:"",st:[]};cur=null;L=null}
+V.onchange=async e=>{const t=e.target;if(t.id=="hqSel"){openH(t.value);return draw()}
   if(L&&/^r[SAB]$/.test(t.id)){const o=JSON.stringify([L.s,L.a,L.b]);if(t.id=="rS"){L.s=+t.value;L.a=1;L.b=Math.min(5,sc(L.s))}else{L[t.id=="rA"?"a":"b"]=+t.value;if(t.id=="rA"&&L.b<L.a)L.b=L.a}clampR();if(o!=JSON.stringify([L.s,L.a,L.b])){for(const k in L.mk){const i=+k.split("|")[0];if(t.id=="rS"||i<L.a||i>L.b)delete L.mk[k]}L.fg=new Set([...L.fg].filter(i=>t.id!="rS"&&i>=L.a&&i<=L.b));L.g=undefined}
     $("#rA").value=L.a;$("#rB").value=L.b;$("#rA").max=$("#rB").max=sc(L.s);drawQ();return}
   if(t.id=="hqName"){D.name=t.value.trim();save();msg("حُفظ.");return}
@@ -1356,6 +1371,7 @@ html[data-tier=kid] .kguide span{flex:1}
 .vf{display:grid;gap:12px}.vf label{display:grid;gap:4px;font-weight:600}.vf input,.vf select,#famPer{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-s);padding:9px 12px;min-height:44px;max-width:100%}
 html[data-tier=kid] .stat.pts,html[data-tier=adult] .stat.pts{display:none}
 .badge{opacity:1!important;filter:none!important}.badge:not(.on){background:var(--earth-s);border-style:dashed}.badge:not(.on)>*{color:var(--earth)!important}
+#repWeek{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#repWeek h3{margin:0 0 6px;font-size:1.15rem}#repWeek ul{margin:0 0 8px;padding-inline-start:1.2em;line-height:1.9}#repWeek p{margin:0 0 10px}
 </style><script>(()=>{if("serviceWorker"in navigator&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const b=document.createElement("div");b.className="netoff";b.setAttribute("role","status");b.hidden=true;b.textContent="لا إنترنت الآن. القراءة والمراجعة تعملان، ويُحفظ تقدّمك على الجهاز. الاستماع والتسميع الآلي يحتاجان إلى الإنترنت.";document.body.append(b);
 const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script></body></html>

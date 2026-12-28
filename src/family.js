@@ -48,3 +48,14 @@ async function kidVoice(W){["#kVoice","#tVoice"].forEach(q=>{if($(q))$(q).innerH
   const m=L[0],box=document.documentElement.dataset.tier=="kid"?$("#kVoice"):$("#tVoice");if(!m||!box)return;
   box.innerHTML=`<div class="kvoice"><span>${m.tx?`من أهلك: ${QA.esc(m.tx)}`:"لك رسالة من أهلك"}</span>${m.b?`<button class="btn" type="button">استمع</button>`:""}</div>`;
   const seen=()=>{if(!m.seen){m.seen=Date.now();VDB.put(m).catch(()=>{})}},bt=box.querySelector("button");if(bt)bt.onclick=()=>{playBlob(m.b);seen()};else seen()}
+
+/* تقرير الأسبوع لوليّ الأمر: من السجل وحده، ومعه خطوة واحدة مقترحة بقاعدة ثابتة (QH.advice) لا بنموذج ذكاء اصطناعي */
+const ADV={forgot:n=>`يبدأ بإعادة حفظ ${QA.count(n,["آية نسيها","آيتين نسيهما","آيات نسيها","آية نسيها"])}.`,slow:()=>"المراجعة المتأخرة كثيرة. أوقفوا الحفظ الجديد أياماً حتى تقلّ.",near:n=>`يراجع ${QA.count(n,["آية حفظها","آيتين حفظهما","آيات حفظها","آية حفظها"])} حديثاً، قبل أي حفظ جديد.`,
+  weak:(n,a)=>{const [s]=a.split(":").map(Number);return `يتكرر خطؤه في ${QA.count(n,["آية واحدة","آيتين","آيات","آية"])}، منها في سورة ${(QA.SUR.find(x=>x[0]==s)||[])[1]}. اقرأها عليه من المصحف ثم يعيدها.`},ready:()=>"اسمع منه ما اقترب من الإتقان، فهو يحتاج إلى تسميع في يوم جديد.",prior:()=>"يسمّع محفوظه السابق حتى نعرف ما بقي ثابتاً.",start:()=>"يبدأ بآية واحدة اليوم.",new:()=>"لا متأخرات عليه، فليحفظ آيات جديدة."};
+function weekReport(k){const S=QA.J(QA.progKey(k.id),{}),t=QA.today(),G=QH.goals(S,t,{}),B=QH.stability(S,t,28),A=QH.advice(S,t)[0],L=[];
+  L.push(`أيام الحفظ والمراجعة هذا الأسبوع: ${QA.num(G.days)} (الهدف ${QA.num(G.daysGoal)}).`,`آيات جديدة: ${QA.num(G.fresh)}.`,G.tested?`التسميع: ${QA.num(G.clean)} بلا خطأ من ${QA.num(G.tested)}.`:"لم يسمّع هذا الأسبوع.");
+  if(B.all.r>=10)L.push(`الثبات في 4 أسابيع: ${QA.num(B.all.p)}%${B.trend==1?"، وهو يتحسّن":B.trend==-1?"، وهو أقل من الأسبوعين السابقين":""}.`);
+  if(G.due)L.push(`حان موعد مراجعة ${QA.count(G.due,["آية واحدة","آيتين","آيات","آية"])}.`);
+  return{L,next:ADV[A.k](A.n,A.a)}}
+function drawWeek(k){const b=$("#repWeek");if(!b)return;const R=weekReport(k);b.innerHTML=`<h3>هذا الأسبوع</h3><ul>${R.L.map(x=>`<li>${x}</li>`).join("")}</ul><p><b>الخطوة المقترحة:</b> ${R.next}</p><button class="btn o s" type="button" id="repCopy">انسخ التقرير</button>`;
+  $("#repCopy").onclick=async()=>{try{await navigator.clipboard.writeText(`تقرير ${k.name} هذا الأسبوع\n${R.L.join("\n")}\nالخطوة المقترحة: ${R.next}`);$("#repCopy").textContent="نُسخ"}catch(e){$("#repCopy").textContent="لم ينجح النسخ"}}}
