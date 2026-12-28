@@ -55,22 +55,22 @@ function whoList(){
   L.forEach(p=>tiles.push({pid:p.id,name:p.name,av:p.av,g:p.g,local:1}));
   /* حسابات باسم مستخدم دخلت من هذا الجهاز من قبل: تُفتح برمزها من الخادم */
   const CL=window.QA_CLOUD&&QA_CLOUD.on?QA_CLOUD:null,myU=SES&&SES.user.username||"";
-  if(CL)CL.unames().filter(x=>x.u.toLowerCase()!=myU.toLowerCase()).forEach(x=>tiles.push({uname:x.u,name:x.name,av:x.av||({b:"b1",g:"g1"})[x.g]||"⭐",g:x.g,note:"🌐 "+x.u}));
+  if(CL)CL.unames().filter(x=>x.u.toLowerCase()!=myU.toLowerCase()).forEach(x=>tiles.push({uname:x.u,name:x.name,av:x.av||({b:"b1",g:"g1"})[x.g]||"⭐",g:x.g,note:"<i class=ic-globe></i> "+x.u}));
   const cur=W?W.pid:null;
   /* لا أسماء على هذا الجهاز ولا حساب: تسجيل جديد أو دخول بالبريد */
-  if(!tiles.length)return `<div class="whi"><span class="av">🔑</span><h2>أهلاً بك في اقرأ وارتقِ</h2><p>أول مرة هنا؟ سجّل. لديك حساب؟ ادخل.</p></div>
+  if(!tiles.length)return `<div class="whi"><span class="av"><i class=ic-key></i></span><h2>أهلاً بك في اقرأ وارتقِ</h2><p>أول مرة هنا؟ سجّل. لديك حساب؟ ادخل.</p></div>
   <div class="wbig"><button class="btn" type="button" data-step="reg">تسجيل جديد</button><button class="btn o" type="button" data-step="login">دخول</button></div>`;
   return `<h2>${W?"تبديل الاسم أو الخروج":"من سيحفظ اليوم؟"}</h2><p class="wsub">${W?"اختر اسمك لتظهر نخلتك ويُحفظ تقدّمك.":"اضغط اسمك، ثم اكتب رمزك السري."}</p>
-  <div class="wtiles">${tiles.map(x=>{if(x.uname)return `<button class="wt" data-upick="${QA.esc(x.uname)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${QA.esc(x.note)}</small></button>`;const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${x.local&&QAPIN.has(x.pid)?"🔒 ":""}${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
+  <div class="wtiles">${tiles.map(x=>{if(x.uname)return `<button class="wt" data-upick="${QA.esc(x.uname)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${QA.esc(x.note)}</small></button>`;const P=QA.prog(x.pid);return `<button class="wt${x.pid===cur?" on":""}" data-pick="${QA.esc(x.pid)}"><span class="av">${QAV.html(x.av)}</span><b>${QA.esc(x.name)}</b><small>${x.local&&QAPIN.has(x.pid)?"<i class=ic-lock></i> ":""}${x.g?QA.hafiz(x)+" · ":""}${x.note||(P.mem?QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"]):"لم يبدأ بعد")}</small></button>`}).join("")}
   <button class="wt add" data-step="name"><span class="av">＋</span><b>تسجيل جديد</b><small>لك أو لأخ أو أخت</small></button></div>
   ${W?`<div class="wacts">${W.acct?`<button class="btn o" type="button" data-chav>غيّر صورتي</button>`:""}${W.local?`<button class="btn o" type="button" data-chav>غيّر صورتي</button><button class="btn o" type="button" data-pinset>${QAPIN.has(W.pid)?"غيّر رمزي":"اختر رمزاً سرياً"}</button>`:""}<button class="btn o" type="button" data-logout>خروج${W.acct?" من الحساب":` (${QA.esc(W.name)})`}</button></div>`:""}
   ${W&&W.local?setupHtml(W,true).replace(/<button type="button" class="seti" data-setup="act">[\s\S]*?<\/button>/,""):""}
-  ${W&&W.local&&CL&&!(SES&&!myU)?`<div class="wnote" style="background:var(--tint,#eef7f0);color:inherit"><b>🌐 تريد أن تكمل من جهاز آخر؟</b> اختر اسم مستخدم ورمزاً من 6 أرقام، فيُحفظ تقدّمك على الخادم وتدخل به من أي جهاز. لا يضيع شيء مما حفظت.<div class="wacts" style="margin-top:8px"><button class="btn" type="button" data-act>فعّل الدخول من أي جهاز</button></div></div>`:""}
+  ${W&&W.local&&CL&&!(SES&&!myU)?`<div class="wnote" style="background:var(--tint,#eef7f0);color:inherit"><b><i class=ic-globe></i> تريد أن تكمل من جهاز آخر؟</b> اختر اسم مستخدم ورمزاً من 6 أرقام، فيُحفظ تقدّمك على الخادم وتدخل به من أي جهاز. لا يضيع شيء مما حفظت.<div class="wacts" style="margin-top:8px"><button class="btn" type="button" data-act>فعّل الدخول من أي جهاز</button></div></div>`:""}
   <p class="wfoot">${SES?"":`لك حساب آخر؟ <button class="lnk" type="button" data-step="login">دخول</button> · `}<a href="account.html#names">إدارة الأسماء وإضافة البريد</a></p>`}
 /* تسجيل جديد: من يسجّل؟ */
 function stReg(){return `<h2>من يسجّل؟</h2><p class="wsub">اختر ما يناسبك.</p>
-  <div class="wopt2"><button type="button" data-step="name"><b>🌱 أنا أتعلّم</b><small>أحفظ القرآن وأراجعه. تكتب اسمك وعمرك وتختار صورتك، ولا نطلب بريداً.</small></button>
-  <a class="wopt" href="account.html#parent"><b>👪 أنا وليّ أمر</b><small>تسجّل ببريدك، ثم تضيف أبناءك وتتابع حفظهم.</small></a></div>
+  <div class="wopt2"><button type="button" data-step="name"><b><i class=ic-sprout></i> أنا أتعلّم</b><small>أحفظ القرآن وأراجعه. تكتب اسمك وعمرك وتختار صورتك، ولا نطلب بريداً.</small></button>
+  <a class="wopt" href="account.html#parent"><b><i class=ic-family></i> أنا وليّ أمر</b><small>تسجّل ببريدك، ثم تضيف أبناءك وتتابع حفظهم.</small></a></div>
   <div class="wacts"><button class="btn o" type="button" data-step="list">رجوع</button></div>
   <p class="wfoot">لك حساب؟ <button class="lnk" type="button" data-step="login">دخول</button></p>`}
 /* الدخول: تبويبان، باسم المستخدم والرمز (الافتراضي) أو بالبريد */
@@ -102,7 +102,7 @@ function priorExtra(){const p=R.prior||{k:"none"},x=$("#wPx");if(!x)return;
   else x.innerHTML=""}
 function stAv(){return `${dots(3)}<h2>${G("اختر صورتك","اختاري صورتكِ")} يا ${QA.esc(R.name)}</h2><p class="wsub">${R.g=="g"?"اختاري الصورة الأقرب إليكِ.":R.g=="b"?"اختر الصورة الأقرب إليك.":"اضغط الصورة التي تحبها."}</p>
   <div class="wavs">${QAV.list(R.g).map(([e,n])=>`<button data-av="${e}" aria-label="${n}" title="${n}"${R.av==e?' aria-pressed="true"':""}><span>${QAV.svg(e)}</span><small>${n}</small></button>`).join("")}
-  <label class="wphoto"${QAV.isPhoto(R.av)?' aria-pressed="true"':""}><input type="file" accept="image/*" id="avFile" hidden><span>${QAV.isPhoto(R.av)?QAV.svg(R.av,"64px"):"📷"}</span><small>${G("صورة من جهازك","صورة من جهازكِ")}</small></label></div>
+  <label class="wphoto"${QAV.isPhoto(R.av)?' aria-pressed="true"':""}><input type="file" accept="image/*" id="avFile" hidden><span>${QAV.isPhoto(R.av)?QAV.svg(R.av,"64px"):"<i class=ic-cam></i>"}</span><small>${G("صورة من جهازك","صورة من جهازكِ")}</small></label></div>
   <p class="werr" id="wErr" role="alert"></p>
   <p class="wfoot">${G("الصورة من جهازك تُصغَّر وتبقى خاصة بك: لا يراها إلا أنت","الصورة من جهازكِ تُصغَّر وتبقى خاصة بكِ: لا يراها إلا أنتِ")}${window.QA_CLOUD&&QA_CLOUD.on?G("، ووليّ أمرك إن ربطت حسابك به","، ووليّ أمركِ إن ربطتِ حسابكِ به"):""}. وللصغار ننصح بالصور المرسومة.</p>
   <div class="wacts"><button class="btn o" type="button" data-step="${R.edit||R.eacct?"list":"about"}">رجوع</button></div>`}
@@ -133,14 +133,14 @@ function planHtml(W,P,D,first){const h=QA.hafiz(W),C=planCalc(W,P,D),gg=W.g=="g"
   const wd=C.wd,tH=D.days.h[wd],tT=D.days.t[wd],tR=D.days.r[wd];
   const fahmOk=!!C.nx;
   const todayL=[];
-  if(!C.full&&tH&&C.nx&&D.new)todayL.push(`📖 احفظ ${QA.count(Math.min(D.new,C.left),["آية واحدة","آيتين","آيات","آية"])} من سورة ${C.nx.name} (${QA.num(C.nx.from)}${D.new>1&&C.left>1?"-"+QA.num(Math.min(C.nx.c,C.nx.from+D.new-1)):""})`);
-  if(tT&&P.mem+(tH?1:0)>0)todayL.push(tH?"🎙️ سمّع حفظ اليوم بصوتك":"🎙️ سمّع بصوتك ما حفظته هذا الأسبوع");
-  if(tR&&P.mem)todayL.push(`🔁 راجع ${QA.count(C.rev,["آية واحدة","آيتين","آيات","آية"])} من محفوظك${P.due?`، أوّلها ${QA.count(P.due,["آية","آيتان","آيات","آية"])} حان موعدها`:""}`);
-  if(D.fahm&&fahmOk&&tH)todayL.push(`💡 اقرأ تفسير سورة ${C.nx.name}`);
+  if(!C.full&&tH&&C.nx&&D.new)todayL.push(`<i class=ic-book></i> احفظ ${QA.count(Math.min(D.new,C.left),["آية واحدة","آيتين","آيات","آية"])} من سورة ${C.nx.name} (${QA.num(C.nx.from)}${D.new>1&&C.left>1?"-"+QA.num(Math.min(C.nx.c,C.nx.from+D.new-1)):""})`);
+  if(tT&&P.mem+(tH?1:0)>0)todayL.push(tH?"<i class=ic-mic></i> سمّع حفظ اليوم بصوتك":"<i class=ic-mic></i> سمّع بصوتك ما حفظته هذا الأسبوع");
+  if(tR&&P.mem)todayL.push(`<i class=ic-loop></i> راجع ${QA.count(C.rev,["آية واحدة","آيتين","آيات","آية"])} من محفوظك${P.due?`، أوّلها ${QA.count(P.due,["آية","آيتان","آيات","آية"])} حان موعدها`:""}`);
+  if(D.fahm&&fahmOk&&tH)todayL.push(`<i class=ic-bulb></i> اقرأ تفسير سورة ${C.nx.name}`);
   return `${first?`<div class="whi"><span class="av">${QAV.html(W.av)}</span><h2>${h?`مرحباً ب${h} ${QA.esc(W.name)}`:`مرحباً يا ${QA.esc(W.name)}`}</h2><p>${gg?"وفّقكِ الله لحفظ كتابه. هذه خطة مقترحة لكِ، ويمكنكِ تعديلها.":"وفّقك الله لحفظ كتابه. هذه خطة مقترحة لك، ويمكنك تعديلها."}</p></div>`:`<h3>خطتي</h3>`}
-  <div class="pnow">📚 ${P.mem?`محفوظك الآن: <b>${QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"])}</b>${C.done?`، منها <b>${jzT(C.done)}</b> كاملة`:""}`:"لم تبدأ الحفظ بعد. نبدأ معك من أول آية."}</div>
-  <div class="ptoday"><b>📋 هكذا يبدو يومك (${WDN[wd]}${D.time?"، "+TIMES[D.time]:""}):</b>${todayL.length?todayL.map(x=>`<div>${x}</div>`).join(""):`<div>🌿 اليوم راحة في خطتك. ${P.mem?"وإن شئت فراجع ما تيسّر.":""}</div>`}</div>
-  ${C.full?"":`<div class="peta">${!C.hd||!D.new?"اختر يوماً واحداً على الأقل للحفظ.":`🌱 بهذه الخطة ${C.nx?`تُتمّ سورة ${C.nx.name} بعد نحو <b>${durT(C.left/C.rate)}</b>`:""}${C.need?`، و${C.goal>=30?"القرآن كاملاً":"هدفك ("+jzT(C.goal)+")"} بعد نحو <b>${durT(C.need/C.rate)}</b>`:""} بإذن الله.`}<small>يتغيّر الموعد أمامك كلما غيّرت الأرقام أو الأيام.</small></div>`}
+  <div class="pnow"><i class=ic-book></i> ${P.mem?`محفوظك الآن: <b>${QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"])}</b>${C.done?`، منها <b>${jzT(C.done)}</b> كاملة`:""}`:"لم تبدأ الحفظ بعد. نبدأ معك من أول آية."}</div>
+  <div class="ptoday"><b><i class=ic-list></i> هكذا يبدو يومك (${WDN[wd]}${D.time?"، "+TIMES[D.time]:""}):</b>${todayL.length?todayL.map(x=>`<div>${x}</div>`).join(""):`<div><i class=ic-leaf></i> اليوم راحة في خطتك. ${P.mem?"وإن شئت فراجع ما تيسّر.":""}</div>`}</div>
+  ${C.full?"":`<div class="peta">${!C.hd||!D.new?"اختر يوماً واحداً على الأقل للحفظ.":`<i class=ic-sprout></i> بهذه الخطة ${C.nx?`تُتمّ سورة ${C.nx.name} بعد نحو <b>${durT(C.left/C.rate)}</b>`:""}${C.need?`، و${C.goal>=30?"القرآن كاملاً":"هدفك ("+jzT(C.goal)+")"} بعد نحو <b>${durT(C.need/C.rate)}</b>`:""} بإذن الله.`}<small>يتغيّر الموعد أمامك كلما غيّرت الأرقام أو الأيام.</small></div>`}
   <details class="pmore"${PMO?" open":""}><summary>عدّل الخطة: الهدف والمقدار والأيام</summary>
   ${C.full?`<div class="psec"><p class="psub">${gg?"أتممتِ حفظ القرآن، فخطتكِ":"أتممتَ حفظ القرآن، فخطتك"} مراجعة وتثبيت.</p></div>`:`
   <div class="psec"><h4><span class="pnum">1</span> هدفك</h4>
@@ -151,7 +151,7 @@ function planHtml(W,P,D,first){const h=QA.hafiz(W),C=planCalc(W,P,D),gg=W.g=="g"
   <div class="psec"><div class="prow"><div><h4><span class="pnum">3</span> مقدار حفظك</h4><p class="psub">تحفظ ${QA.count(D.new,["آية واحدة","آيتين","آيات","آية"])} جديدة في كل يوم حفظ</p></div>
     <span class="step-n"><button type="button" data-pn="-1" aria-label="أقل">−</button><output>${QA.num(D.new)}</output><button type="button" data-pn="1" aria-label="أكثر">+</button></span></div></div>`}
   <div class="psec"><h4><span class="pnum">${C.full?1:4}</span> متى تحفظ؟ ومتى تسمّع؟ ومتى تراجع؟</h4>
-    <table class="pwk"><thead><tr><td></td>${C.full?"":`<th>📖 أحفظ</th>`}<th>🎙️ أسمّع</th><th>🔁 أراجع</th></tr></thead><tbody>
+    <table class="pwk"><thead><tr><td></td>${C.full?"":`<th><i class=ic-book></i> أحفظ</th>`}<th><i class=ic-mic></i> أسمّع</th><th><i class=ic-loop></i> أراجع</th></tr></thead><tbody>
     ${WDO.map(i=>`<tr${i==wd?' class="now"':""}><th>${WDN[i]}${i==wd?" <small>(اليوم)</small>":""}</th>${C.full?"":cb("h",i)}${cb("t",i)}${cb("r",i)}</tr>`).join("")}</tbody></table>
     <div class="plegend">${C.full?"":`<b>أحفظ:</b> آيات جديدة.<br>`}<b>أسمّع:</b> أقرأ غيباً بصوتي أمام معلّمي أو وليّ أمري، أو يستمع إليّ الموقع. وفي يوم التسميع بلا حفظ أسمّع حفظ الأسبوع كله.<br><b>أراجع:</b> أعيد قراءة محفوظي القديم كي لا يُنسى.</div></div>
   <div class="psec"><h4><span class="pnum">${C.full?2:5}</span> مراجعة محفوظك</h4>
@@ -160,8 +160,8 @@ function planHtml(W,P,D,first){const h=QA.hafiz(W),C=planCalc(W,P,D),gg=W.g=="g"
   <div class="psec"><h4><span class="pnum">${C.full?3:6}</span> إضافات تختارها</h4>
     <label class="pchk"><input type="checkbox" data-pk="fahm"${D.fahm?" checked":""}><span aria-hidden="true"></span>اقرأ تفسير ما تحفظ.</label>
     <label class="pchk"><input type="checkbox" data-pk="remind"${D.remind?" checked":""}><span aria-hidden="true"></span>ذكّرني بخطة يومي حين أفتح الموقع.</label>
-    <div class="prow"><span>🔔 ذكّرني من تقويم هاتفي</span><button class="btn o" type="button" data-ics>نزّل التذكير</button></div>
-    <div class="prow"><span>⏰ وقتي المفضّل للحفظ</span><select class="psel sm" data-pk="time" aria-label="الوقت المفضّل">${Object.keys(TIMES).map(k=>opt(k,TIMES[k],k==D.time)).join("")}</select></div></div>
+    <div class="prow"><span><i class=ic-bell></i> ذكّرني من تقويم هاتفي</span><button class="btn o" type="button" data-ics>نزّل التذكير</button></div>
+    <div class="prow"><span><i class=ic-clock></i> وقتي المفضّل للحفظ</span><select class="psel sm" data-pk="time" aria-label="الوقت المفضّل">${Object.keys(TIMES).map(k=>opt(k,TIMES[k],k==D.time)).join("")}</select></div></div>
   </details>
   <div class="wacts"${first?' style="justify-content:center"':""}><button class="btn" type="button" data-plan-ok>${first?"اعتمد خطتي وابدأ":"احفظ خطتي"}</button>${first?`<button class="btn o" type="button" data-close>لاحقاً</button>`:`<button class="lnk" type="button" data-plan-reset>اقترح لي خطة تناسب عمري</button>`}</div><p class="werr pMsg" role="status"></p>`}
 const NEWS=[1,2,3,4,5,7,10,15,20];
@@ -192,7 +192,7 @@ function planRemind(){const W=QA.who();if(!W||document.querySelector(".premind")
   const P=QA.prog(W.pid),C=planCalc(W,P,D),wd=C.wd,L=[];
   if(D.days.h[wd]&&C.nx&&D.new&&!C.full)L.push(`احفظ ${QA.count(D.new,["آية واحدة","آيتين","آيات","آية"])} من سورة ${C.nx.name}`);if(D.days.t[wd])L.push("سمّع");if(D.days.r[wd]&&P.mem)L.push(`راجع ${QA.count(C.rev,["آية واحدة","آيتين","آيات","آية"])}`);
   if(!L.length)return;const b=document.createElement("div");b.className="premind";b.setAttribute("role","status");
-  b.innerHTML=`<span>📋 خطتك اليوم${D.time?" ("+TIMES[D.time]+")":""}: ${L.join("، ثم ")}.</span><a class="btn" href="hifz.html?s=${C.nx?C.nx.n:114}#${D.days.h[wd]?"learn":"review"}">ابدأ</a><button type="button" class="lnk" aria-label="إخفاء">✕</button>`;
+  b.innerHTML=`<span><i class=ic-list></i> خطتك اليوم${D.time?" ("+TIMES[D.time]+")":""}: ${L.join("، ثم ")}.</span><a class="btn" href="hifz.html?s=${C.nx?C.nx.n:114}#${D.days.h[wd]?"learn":"review"}">ابدأ</a><button type="button" class="lnk" aria-label="إخفاء">✕</button>`;
   b.querySelector("button").onclick=()=>{QA.ls.set(k,String(t));b.remove()};document.body.append(b)}
 /* ===== الرمز السري (إلزامي، 2026-12-08): لوحة أرقام كبيرة للأطفال.
    ولاستعادته دون بريد: سؤال أمان يختاره الطفل ويكتب إجابته، ورمز استرداد يُعطى مرة واحدة ويُحفظ مع وليّ الأمر ===== */
@@ -214,12 +214,12 @@ function sqRow(i,q){return `<div class="sq"><select class="sqQ" aria-label="ال
 function stSec(){return `${R.setpin||R.secOnly?"":dots(5)}<h2>سؤال الأمان</h2><p class="wsub">${G("إن نسيت رمزك يوماً سألناك سؤالك، فإن أجبت اخترت رمزاً جديداً. اختر سؤالاً تعرف جوابه، واكتب إجابتك.","إن نسيتِ رمزكِ يوماً سألناكِ سؤالكِ، فإن أجبتِ اخترتِ رمزاً جديداً. اختاري سؤالاً تعرفين جوابه، واكتبي إجابتكِ.")}</p>
   <form id="wF"><div id="wSq">${sqRow(0,0)}</div>
   <button class="lnk" type="button" data-addq>+ أضف سؤالاً آخر (اختياري)</button>
-  <p class="wnote">⚠️ ${G("احفظ إجابتك جيداً، واكتبها كما ستتذكرها. لن نعرضها عليك مرة أخرى.","احفظي إجابتكِ جيداً، واكتبيها كما ستتذكرينها. لن نعرضها عليكِ مرة أخرى.")}</p>
+  <p class="wnote"><i class=ic-warn></i> ${G("احفظ إجابتك جيداً، واكتبها كما ستتذكرها. لن نعرضها عليك مرة أخرى.","احفظي إجابتكِ جيداً، واكتبيها كما ستتذكرينها. لن نعرضها عليكِ مرة أخرى.")}</p>
   <p class="werr" id="wErr" role="alert"></p><div class="wacts"><button class="btn" type="submit">التالي</button></div></form>`}
 function stRc(){return `${R.setpin||R.secOnly?"":dots(5)}<h2>رمز الاسترداد</h2><p class="wsub">${G("هذا رمز احتياطي لاسمك من 6 أرقام. إن نسيت رمزك وإجابتك معاً فتحت اسمك به.","هذا رمز احتياطي لاسمكِ من 6 أرقام. إن نسيتِ رمزكِ وإجابتكِ معاً فتحتِ اسمكِ به.")}</p>
   <div class="rcode" dir="ltr">${R.rc.slice(0,3)} ${R.rc.slice(3)}</div>
   <div class="wacts" style="justify-content:center"><button class="btn o" type="button" data-rccopy>انسخه</button><button class="btn o" type="button" data-rcprint>اطبعه</button></div>
-  <p class="wnote">⚠️ ${G("اكتبه في ورقة واحتفظ به مع وليّ أمرك. لن يظهر مرة أخرى.","اكتبيه في ورقة واحتفظي به مع وليّ أمركِ. لن يظهر مرة أخرى.")}</p>
+  <p class="wnote"><i class=ic-warn></i> ${G("اكتبه في ورقة واحتفظ به مع وليّ أمرك. لن يظهر مرة أخرى.","اكتبيه في ورقة واحتفظي به مع وليّ أمركِ. لن يظهر مرة أخرى.")}</p>
   <p class="werr" id="wErr" role="alert"></p><div class="wacts"><button class="btn" type="button" data-rcdone>كتبته وحفظته</button></div>`}
 /* نسيت الرمز: سؤال واحد عشوائي، أو رمز الاسترداد */
 function stForgot(){const id=R.pick,w=QA.locals().find(x=>x.id==id)||{},qs=QAPIN.secQs(id),rc=QAPIN.hasRc(id);
@@ -281,15 +281,15 @@ const waitTx=w=>w>5400?Math.ceil(w/3600)+" ساعة":w>90?Math.ceil(w/60)+" دق
 const isKid=a=>!!a&&a<QA.CFG.childAge;
 /* الصغير دون 13: على هذا الجهاز، أو ملف داخل حساب وليّ الأمر */
 function stGuard(){const act=!!R.act;return `${act?"":dots(5)}<h2>${act?"الدخول من جهاز آخر":`أين نحفظ تقدّمك يا ${QA.esc(R.name)}؟`}</h2>
-  <div class="wopt2">${act?"":`<button type="button" data-store="local"><b>📱 على هذا الجهاز</b><small>${G("تختار رمزاً من 4 أرقام، وتبدأ الآن. لا نرسل اسمك ولا عمرك إلى أي مكان.","تختارين رمزاً من 4 أرقام، وتبدئين الآن. لا نرسل اسمكِ ولا عمركِ إلى أي مكان.")}</small></button>`}
-  <a class="wopt" href="account.html#parent"><b>👪 في حساب وليّ أمري</b><small>${G("نادِ أباك أو أمك. ينشئ وليّ أمرك حساباً ببريده، ويضيفك إليه من «أضفه إلى أبنائي»، فتكمل من أي جهاز.","نادي أباكِ أو أمكِ. ينشئ وليّ أمركِ حساباً ببريده، ويضيفكِ إليه من «أضفه إلى أبنائي»، فتكملين من أي جهاز.")}</small></a></div>
+  <div class="wopt2">${act?"":`<button type="button" data-store="local"><b><i class=ic-phone></i> على هذا الجهاز</b><small>${G("تختار رمزاً من 4 أرقام، وتبدأ الآن. لا نرسل اسمك ولا عمرك إلى أي مكان.","تختارين رمزاً من 4 أرقام، وتبدئين الآن. لا نرسل اسمكِ ولا عمركِ إلى أي مكان.")}</small></button>`}
+  <a class="wopt" href="account.html#parent"><b><i class=ic-family></i> في حساب وليّ أمري</b><small>${G("نادِ أباك أو أمك. ينشئ وليّ أمرك حساباً ببريده، ويضيفك إليه من «أضفه إلى أبنائي»، فتكمل من أي جهاز.","نادي أباكِ أو أمكِ. ينشئ وليّ أمركِ حساباً ببريده، ويضيفكِ إليه من «أضفه إلى أبنائي»، فتكملين من أي جهاز.")}</small></a></div>
   <p class="wfoot">الحساب المستقل لمن بلغ 13 سنة. <a href="privacy.html">كيف نحمي بيانات الأطفال</a></p>
   <div class="wacts"><button class="btn o" type="button" data-step="${act?"list":"av"}">رجوع</button></div>`}
 /* اسم قديم على الجهاز بلا عمر: نسأل عنه قبل إنشاء حساب على الخادم */
 function stAge(){return `<h2>كم عمرك يا ${QA.esc(R.name)}؟</h2><p class="wsub">نسأل قبل حفظ أي شيء على الخادم.</p><div class="wages">${[5,6,7,8,9,10,11,12,13,14,15,16,17,18].map(a=>`<button type="button" data-actage="${a}">${a==18?"18+":a}</button>`).join("")}</div><div class="wacts"><button class="btn o" type="button" data-step="list">رجوع</button></div>`}
 function stStore(){return `${dots(5)}<h2>كيف تدخل باسمك يا ${QA.esc(R.name)}؟</h2><p class="wsub">اختر ما يناسبك، ويمكنك أن تغيّره لاحقاً.</p>
-  <div class="wopt2"><button type="button" data-store="srv"><b>🌐 من أي جهاز</b><small>تختار اسم مستخدم ورمزاً من 6 أرقام، فيُحفظ تقدّمك على الخادم، وتدخل به من الهاتف أو الحاسوب أو جهاز المدرسة.</small></button>
-  <button type="button" data-store="local"><b>📱 على هذا الجهاز فقط</b><small>رمز من 4 أرقام، ويبقى تقدّمك على هذا الجهاز. تستطيع تفعيل الدخول من أي جهاز لاحقاً.</small></button></div>
+  <div class="wopt2"><button type="button" data-store="srv"><b><i class=ic-globe></i> من أي جهاز</b><small>تختار اسم مستخدم ورمزاً من 6 أرقام، فيُحفظ تقدّمك على الخادم، وتدخل به من الهاتف أو الحاسوب أو جهاز المدرسة.</small></button>
+  <button type="button" data-store="local"><b><i class=ic-phone></i> على هذا الجهاز فقط</b><small>رمز من 4 أرقام، ويبقى تقدّمك على هذا الجهاز. تستطيع تفعيل الدخول من أي جهاز لاحقاً.</small></button></div>
   <div class="wacts"><button class="btn o" type="button" data-step="av">رجوع</button></div>`}
 /* اختيار اسم المستخدم */
 function stUname(){const l=R.act?QA.locals().find(x=>x.id==R.act):null;
@@ -332,7 +332,7 @@ function stURc(){return `<h2>${R.ureset?"تمّ. هذا رمز استردادك 
   <p class="wsub" style="margin:0">اسم المستخدم:<b class="uname-b" dir="auto">${QA.esc(R.u)}</b></p>
   <div class="rcode l" dir="ltr">${fmtRc(R.rc)}</div>
   <div class="wacts" style="justify-content:center"><button class="btn o" type="button" data-rccopy>انسخه</button><button class="btn o" type="button" data-rcprint>اطبعه</button></div>
-  <p class="wnote">⚠️ اكتبه في ورقة واحتفظ به مع وليّ أمرك. لن يظهر مرة أخرى. ولا تكتب رمزك السري في الورقة نفسها.</p>
+  <p class="wnote"><i class=ic-warn></i> اكتبه في ورقة واحتفظ به مع وليّ أمرك. لن يظهر مرة أخرى. ولا تكتب رمزك السري في الورقة نفسها.</p>
   <p class="werr" id="wErr" role="alert"></p><div class="wacts"><button class="btn" type="button" data-urcdone>كتبته وحفظته</button></div>`}
 let uT=0;
 function wireU(step){const err=m=>{const e=$("#wErr");if(e)e.textContent=m};

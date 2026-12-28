@@ -191,7 +191,7 @@ main.band{padding-block:clamp(24px,4vw,48px)}
 <p class="muted">آخر تحديث: 28 ديسمبر 2026</p>
 <div class="sum"><b>باختصار</b><ul>
 <li>كل ما في الموقع يعمل من غير حساب، ويبقى تقدّمك على جهازك.</li>
-<li>من هو دون 13 سنة لا يُنشأ له حساب وحده. يضيفه وليّ أمره إلى حساب العائلة بعد أن يوافق.</li>
+<li>من هو دون 13 سنة لا يُنشأ له حساب وحده. يضيفه وليّ أمره إلى حساب العائلة بعد أن يوافق ويؤكد موافقته من بريده.</li>
 <li>لا إعلانات، ولا نبيع البيانات، ولا نرتّب الأطفال في لوحات عامة.</li>
 <li>تنزّل نسخة من بياناتك أو تحذف حسابك من صفحة <a href="account.html#mydata">حسابي</a>.</li></ul></div>
 
@@ -200,7 +200,9 @@ main.band{padding-block:clamp(24px,4vw,48px)}
 <tr><td>التقدّم في الحفظ والمراجعة، والخطة، والعلامات والملاحظات</td><td>على جهازك. وإن كان لك حساب فنسخة على الخادم.</td><td>لنعرف ما تراجعه ومتى، ولتكمل من جهاز آخر.</td></tr>
 <tr><td>الاسم على الجهاز، والعمر، والبلد إن ذكرته</td><td>على جهازك وحده ما لم تنشئ حساباً.</td><td>لنختار لك مقدار الخطة ومستوى الشرح.</td></tr>
 <tr><td>البريد أو اسم المستخدم، والاسم والعمر</td><td>على الخادم، لمن أنشأ حساباً.</td><td>للدخول من أي جهاز. الرمز السري يُحفظ مشفّراً تشفيراً لا يُعكس، فلا نستطيع قراءته.</td></tr>
-<tr><td>اسم الطفل وعمره وتقدّمه</td><td>على الخادم داخل حساب وليّ أمره، مع وقت موافقته.</td><td>ليتابع وليّ الأمر حفظ ابنه.</td></tr>
+<tr><td>اسم الطفل وعمره وتقدّمه</td><td>على الخادم داخل حساب وليّ أمره، مع سجل الموافقة: اسم من وافق، وصلته بالطفل، ووقتها.</td><td>ليتابع وليّ الأمر حفظ ابنه، ولنثبت أنه وافق.</td></tr>
+<tr><td>سجل التسميع والأخطاء: التاريخ، والآيات، والنتيجة، والكلمات التي تعثّر فيها</td><td>مع التقدّم: على جهازك، ونسخة في حسابك إن كان لك حساب.</td><td>لنحدد المواضع الصعبة وموعد مراجعتها.</td></tr>
+<tr><td>رسائل التشجيع الصوتية والمكتوبة في صفحة العائلة</td><td>في متصفح هذا الجهاز وحده.</td><td>ليسمعها الابن من صفحته. تحذفها متى شئت.</td></tr>
 <tr><td>دفتر «رحلتي» وسجلّ المعلّم في صفحة الحلقة</td><td>على الجهاز وحده.</td><td>لا يراهما غير صاحب الجهاز.</td></tr>
 <tr><td>رقم عشوائي للجهاز</td><td>على الخادم.</td><td>لعدّ الزوّار. لا يرتبط باسم ولا بتقدّم.</td></tr>
 <tr><td>ما ترسله في «شاركنا فكرتك» أو طلب التطوّع بالصوت</td><td>على الخادم.</td><td>لنقرأ رسالتك أو نقيّم الطلب.</td></tr>
@@ -210,16 +212,25 @@ main.band{padding-block:clamp(24px,4vw,48px)}
 <ul>
 <li>«أسمّع والموقع يستمع» يستعمل خدمة تعرّف الكلام في متصفحك. قد يرسل المتصفح الصوت إلى الشركة التي تشغّله، مثل Google في متصفح Chrome و Apple في Safari، وتسري عليه سياستها.</li>
 <li>لا يصل إلينا الصوت، ولا يُحفظ على خادمنا.</li>
+<li>رسالة وليّ الأمر الصوتية تبقى في متصفح الجهاز الذي سُجّلت عليه، ولا تُرسل إلى الخادم.</li>
 <li>إن سجّلت صوتك لتسمع نفسك بقي التسجيل في الصفحة، ويزول حين تغلقها.</li>
 <li>من لا يريد ذلك لطفله فليختر «أقارن بنفسي» أو «يستمع إليّ شخص»، ولا يحتاجان إلى خدمة الصوت.</li></ul>
 
 <h2>حساب العائلة وبيانات الأطفال</h2>
 <ul>
 <li>حساب الطفل ملف داخل حساب وليّ أمره. لا نطلب للطفل بريداً ولا صورة ولا مدرسة ولا عنواناً.</li>
-<li>لا يُضاف الملف إلا بعد أن يضع وليّ الأمر علامة الموافقة، ونحفظ وقتها.</li>
+<li>لا يُضاف الملف إلا بثلاث خطوات: يكتب وليّ الأمر اسمه وصلته بالطفل، ويوافق على النص، ثم يفتح رابطاً يصل إلى بريده خلال 15 دقيقة. ولا يصل اسم الطفل إلى الخادم قبل ذلك.</li>
+<li>هذه الخطوات تثبت أن صاحب البريد هو من وافق. ولا تثبت هويته الرسمية ولا صلة القرابة.</li>
 <li>يسحب وليّ الأمر موافقته بحذف الملف، فيُحذف معه تقدّم الطفل من الخادم.</li>
 <li>من بلغ 13 سنة وله حساب مستقل لا يُربط بوليّ أمره إلا إذا وافق هو، ويستطيع إلغاء الربط.</li>
-<li>لا نستطيع التحقق من عمر من يسجّل ولا من صلة القرابة، فنعتمد على ما يكتبه صاحبه. إن عرفت أن طفلاً أنشأ حساباً وحده فأخبرنا لنحذفه.</li></ul>
+<li>لا نستطيع التحقق من عمر من يسجّل، فنعتمد على ما يكتبه صاحبه. إن عرفت أن طفلاً أنشأ حساباً وحده فأخبرنا لنحذفه.</li></ul>
+
+<h2>من يرى ماذا؟</h2>
+<ul>
+<li><b>الطفل:</b> يرى حفظه هو. وليس له حساب مستقل قبل 13 سنة.</li>
+<li><b>وليّ الأمر:</b> يرى تقدّم ملفات أبنائه في حسابه، وتقدّم من ربط حسابه به وهو موافق.</li>
+<li><b>المعلّم:</b> يرى ما يسجّله هو في صفحة الحلقة على جهازه. ولا يرى حساب أحد من الموقع.</li>
+<li><b>المدير:</b> يقرأ طلبات التطوّع بالصوت ورسائل «شاركنا فكرتك». وصاحب الموقع يستطيع فنياً الوصول إلى قاعدة البيانات لصيانتها، ولا يستعملها لغير ذلك.</li></ul>
 
 <h2>من يعالج البيانات معنا</h2>
 <ul>
@@ -738,7 +749,7 @@ async function refresh(){
   if(anon&&!p.data){ls.del(CACHE);return null}   // جهاز لم يدخل بعد إلى حساب
   const uid=p.data?p.data.id:session.user.id;
   const user=p.data?{...p.data,id:uid}:{id:uid,email:session.user.email,name:(session.user.user_metadata?.name)||String(session.user.email||'').split('@')[0],role:session.user.user_metadata?.role||'learner',country:'',age:null,pendingProfile:true};
-  const kids=(k.data||[]).map(x=>({id:x.id,name:x.name,age:x.age,kind:'local'}));
+  const kids=(k.data||[]).map(x=>({id:x.id,name:x.name,age:x.age,kind:'local',ok:x.consent_at||null}));
   const links=(l.data||[]);
   const c={user,kids,links,at:Date.now()};ls.set(CACHE,JSON.stringify(c));return c}
 function cache(){return hasSession()?J(CACHE,null):null}
@@ -916,7 +927,7 @@ const CFG={
   // خدمة استقبال «شاركنا فكرتك» (مثل Formspree). فارغ = النموذج لا يرسل بعد ويحفظ الفكرة على الجهاز.
   ideasEndpoint:'',
   // دون هذا العمر لا يُنشأ حساب على الخادم إلا ملفاً يضيفه وليّ الأمر بموافقته (supabase/child-consent-and-delete.sql)
-  childAge:13,consentVersion:'2026-12',
+  childAge:13,consentVersion:'2026-12b',
   // 'demo' = حسابات تجريبية في المتصفح. عند تفعيل Supabase تصبح 'supabase' مع url و anonKey.
   // الخادم: يُضبط في qa_cloud.js (QA_CLOUD.on)
 };
@@ -1269,10 +1280,13 @@ html[data-tier=kid] .kguide span{flex:1}
 .btn.nudge{border-color:var(--gild);box-shadow:0 0 0 4px var(--gold-s)}
 .w.cue{color:var(--gold-t)}
 .stab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:0 0 12px}.stab b{font:700 2.3rem/1 "Noto Naskh Arabic",serif;color:var(--green)}
-.fam2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}@media(max-width:860px){.fam2{grid-template-columns:minmax(0,1fr)}}
+.fam2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}@media(max-width:860px){.fam2{grid-template-columns:minmax(0,1fr)}}
 .fbar{height:16px;border-radius:99px;background:var(--earth-s);overflow:hidden;display:flex;margin:10px 0}.fbar i{display:block;height:100%}
 .fmem{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}.fmem li{display:flex;align-items:center;gap:8px}.fmem i{width:12px;height:12px;border-radius:50%}
 .vlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.vlist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.vlist li>b{flex:1;min-width:6em}
+.vf{display:grid;gap:12px}.vf label{display:grid;gap:4px;font-weight:600}.vf input,.vf select,#famPer{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-s);padding:9px 12px;min-height:44px;max-width:100%}
+html[data-tier=kid] .stat.pts,html[data-tier=adult] .stat.pts{display:none}
+.badge{opacity:1!important;filter:none!important}.badge:not(.on){background:var(--earth-s);border-style:dashed}.badge:not(.on)>*{color:var(--earth)!important}
 </style><script>(()=>{if("serviceWorker"in navigator&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const b=document.createElement("div");b.className="netoff";b.setAttribute("role","status");b.hidden=true;b.textContent="لا إنترنت الآن. القراءة والمراجعة تعملان، ويُحفظ تقدّمك على الجهاز. الاستماع والتسميع الآلي يحتاجان إلى الإنترنت.";document.body.append(b);
 const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script></body></html>

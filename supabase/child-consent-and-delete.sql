@@ -4,7 +4,7 @@
 --
 -- 1) لا يُنشأ حساب على الخادم لمن هو دون 13 سنة، أو لمتعلّم لم يذكر عمره.
 --    الطفل يحفظ على جهازه بلا حساب، أو ينشئ له وليّ أمره ملفاً داخل حسابه هو.
--- 2) إضافة ملف طفل تحتاج موافقة وليّ الأمر، ويُحفظ وقتها ونسختها.
+-- 2) إضافة ملف طفل تحتاج موافقة مكتوبة من وليّ الأمر بعد دخول جديد برابط بريده، ويُحفظ وقتها ونسختها.
 -- 3) دالة delete_my_account: يحذف صاحب الحساب حسابه وكل بياناته بنفسه.
 -- 4) سعة التقدّم: الحدّ السابق (300 كيلوبايت) لا يكفي سجلّ من يحفظ القرآن كاملاً.
 
@@ -46,17 +46,43 @@ create trigger guard_new_profile before insert on public.profiles
   for each row execute function public.guard_new_profile();
 
 -- ========== 2) موافقة وليّ الأمر على ملف الطفل ==========
+-- علامة في مربع لا تكفي. يشترط الخادم اجتماع ما يلي قبل أن يُخزَّن أي شيء عن الطفل:
+--   أ) حساب وليّ أمر ببريد مؤكَّد، مفتوح من البريد نفسه لا باسم المستخدم.
+--   ب) دخول جديد برابط وصل إلى البريد خلال آخر 15 دقيقة (من سجل الدخول داخل رمز الجلسة amr، لا من الجهاز).
+--      فمن يفتح جهاز وليّ الأمر دون بريده لا يستطيع الموافقة بدلاً منه.
+--   ج) إقرار مكتوب: صلة القرابة، والاسم الكامل لمن وافق، ونسخة نص الموافقة.
+-- هذا يثبت أن صاحب البريد هو من وافق، ولا يثبت القرابة ولا الهوية الرسمية. كفايته قانوناً يقررها مختص.
 alter table public.children add column if not exists consent_at timestamptz;
 alter table public.children add column if not exists consent_version text check (char_length(consent_version) <= 20);
+alter table public.children add column if not exists consent_relation text check (consent_relation in ('father','mother','guardian'));
+alter table public.children add column if not exists consent_signer text check (char_length(consent_signer) <= 80);
+alter table public.children add column if not exists consent_method text check (consent_method in ('email_link'));
+
+-- آخر مرة دخل فيها صاحب الجلسة برابط بريده
+create or replace function public.last_email_login() returns timestamptz
+language sql stable set search_path = '' as $$
+  select max(to_timestamp((x->>'timestamp')::double precision))
+  from jsonb_array_elements(case when jsonb_typeof(auth.jwt()->'amr') = 'array' then auth.jwt()->'amr' else '[]'::jsonb end) x
+  where jsonb_typeof(x) = 'object' and x->>'method' in ('otp','magiclink') $$;
+revoke execute on function public.last_email_login() from public, anon, authenticated;
+
 create or replace function public.require_child_consent() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   if tg_op = 'INSERT' then
     if not exists (select 1 from public.profiles p where p.id = new.parent_id and p.role = 'parent') then raise exception 'not_parent'; end if;
-    if coalesce(new.consent_version, '') = '' then raise exception 'consent_required'; end if;
+    if coalesce(new.consent_version, '') = '' or new.consent_relation is null
+       or char_length(trim(coalesce(new.consent_signer, ''))) < 5 then raise exception 'consent_required'; end if;
+    if auth.uid() is distinct from new.parent_id
+       or not exists (select 1 from auth.users u where u.id = new.parent_id and u.email is not null and u.email_confirmed_at is not null) then
+      raise exception 'guardian_email_required';
+    end if;
+    if coalesce(public.last_email_login(), '-infinity') < now() - interval '15 minutes' then raise exception 'fresh_login_required'; end if;
+    new.consent_signer := trim(new.consent_signer); new.consent_method := 'email_link';
     new.consent_at := now();                    -- وقت الخادم لا وقت الجهاز
-  else
+  else                                          -- سجل الموافقة لا يُعدَّل، ويُسحب بحذف الملف
     new.consent_at := old.consent_at; new.consent_version := old.consent_version; new.parent_id := old.parent_id;
+    new.consent_relation := old.consent_relation; new.consent_signer := old.consent_signer; new.consent_method := old.consent_method;
   end if;
   return new;
 end $$;

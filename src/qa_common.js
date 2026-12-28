@@ -16,7 +16,7 @@ const CFG={
   // خدمة استقبال «شاركنا فكرتك» (مثل Formspree). فارغ = النموذج لا يرسل بعد ويحفظ الفكرة على الجهاز.
   ideasEndpoint:'',
   // دون هذا العمر لا يُنشأ حساب على الخادم إلا ملفاً يضيفه وليّ الأمر بموافقته (supabase/child-consent-and-delete.sql)
-  childAge:13,consentVersion:'2026-12',
+  childAge:13,consentVersion:'2026-12b',
   // 'demo' = حسابات تجريبية في المتصفح. عند تفعيل Supabase تصبح 'supabase' مع url و anonKey.
   // الخادم: يُضبط في qa_cloud.js (QA_CLOUD.on)
 };

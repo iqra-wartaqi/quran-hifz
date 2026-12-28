@@ -37,13 +37,30 @@ select pg_temp.ok((select count(*) from public.profiles where email is not null)
 -- 3) ملف الطفل: بصلاحية المستخدم نفسها وبقواعد RLS
 set role authenticated;
 select set_config('test.uid', (select id::text from t where k='parent'), false);
-do $$ begin insert into public.children(name, age) values ('طفل تجربة', 8); raise exception 'should have failed';
-  exception when others then if sqlerrm not like '%consent_required%' then raise; end if; raise notice 'ok   ملف بلا موافقة مرفوض'; end $$;
-insert into public.children(name, age, consent_version, consent_at) values ('طفل تجربة', 8, '2026-12', '2001-01-01');
+create function pg_temp.child(cols text, vals text, want text, note text) returns void language plpgsql as $$
+begin
+  begin execute format('insert into public.children(name, age%s) values (''طفل تجربة'', 8%s)', cols, vals);
+  exception when others then if sqlerrm like '%'||want||'%' then raise notice 'ok   %', note; return; end if; raise; end;
+  raise exception 'should have failed: %', note; end $$;
+create function pg_temp.login(mins int, meth text) returns void language sql as $$
+  select set_config('test.jwt', jsonb_build_object('amr', jsonb_build_array(jsonb_build_object('method', meth, 'timestamp', extract(epoch from now() - make_interval(mins => mins))::bigint)))::text, false) $$;
+select pg_temp.login(1, 'otp');
+select pg_temp.child('', '', 'consent_required', 'ملف بلا موافقة مرفوض');
+select pg_temp.child(', consent_version', ', ''2026-12b''', 'consent_required', 'علامة موافقة وحدها لا تكفي');
+select pg_temp.child(', consent_version, consent_relation, consent_signer', ', ''v'', ''father'', ''أ''', 'consent_required', 'بلا اسم كامل للموافق مرفوض');
+select set_config('test.jwt', '', false);
+select pg_temp.child(', consent_version, consent_relation, consent_signer', ', ''v'', ''father'', ''وليّ أمر تجربة''', 'fresh_login_required', 'بلا دخول جديد من البريد مرفوض');
+select pg_temp.login(40, 'otp');
+select pg_temp.child(', consent_version, consent_relation, consent_signer', ', ''v'', ''father'', ''وليّ أمر تجربة''', 'fresh_login_required', 'دخول قديم من البريد مرفوض');
+select pg_temp.login(1, 'anonymous');
+select pg_temp.child(', consent_version, consent_relation, consent_signer', ', ''v'', ''father'', ''وليّ أمر تجربة''', 'fresh_login_required', 'جلسة جهاز مجهول لا تكفي');
+select pg_temp.login(1, 'otp');
+do $$ begin if exists(select 1 from public.children) then raise exception 'خُزّن شيء قبل الموافقة'; end if; raise notice 'ok   لم يُخزَّن شيء عن الطفل قبل اكتمال الموافقة'; end $$;
+insert into public.children(name, age, consent_version, consent_relation, consent_signer, consent_at) values ('طفل تجربة', 8, '2026-12b', 'father', 'وليّ أمر تجربة', '2001-01-01');
 insert into public.progress(profile, state) select id::text, '{"ay":{}}' from public.children;
 do $$ begin if not (select consent_at > now() - interval '1 minute' from public.children) then raise exception 'وقت الموافقة يجب أن يكون وقت الخادم'; end if; raise notice 'ok   وقت الموافقة من الخادم'; end $$;
-update public.children set consent_version = 'x', name = 'طفل تجربة 2';
-do $$ begin if (select consent_version from public.children) <> '2026-12' then raise exception 'الموافقة تغيّرت'; end if; raise notice 'ok   سجل الموافقة لا يُعدَّل'; end $$;
+update public.children set consent_version = 'x', consent_signer = 'شخص آخر', name = 'طفل تجربة 2';
+do $$ begin if (select consent_version || consent_signer || consent_method from public.children) <> '2026-12bوليّ أمر تجربةemail_link' then raise exception 'الموافقة تغيّرت'; end if; raise notice 'ok   سجل الموافقة لا يُعدَّل'; end $$;
 select set_config('test.uid', (select id::text from t where k='learner'), false);
 do $$ begin if exists(select 1 from public.children) or exists(select 1 from public.progress) then raise exception 'تسرّب بين الحسابات'; end if; raise notice 'ok   حساب آخر لا يرى الطفل ولا تقدّمه'; end $$;
 do $$ begin insert into public.children(name, age, consent_version) values ('س', 8, 'v'); raise exception 'should have failed';
@@ -74,3 +91,13 @@ select pg_temp.ok(not exists(select 1 from public.children) and not exists(selec
 select pg_temp.be(null);
 select pg_temp.fails($$select public.delete_my_account()$$, 'not_signed_in');
 do $$ begin if has_function_privilege('anon','public.delete_my_account(text)','execute') then raise exception 'anon يستطيع الحذف'; end if; raise notice 'ok   الزائر لا يستدعي دالة الحذف'; end $$;
+
+-- 6) فصل الأدوار: المتعلّم لا يرقّي نفسه إلى إدارة الطلبات، ولا يقرأ قائمة المديرين
+select pg_temp.be((select id from t where k='learner'));
+select pg_temp.ok(not public.is_reader_admin(), 'حساب عادي ليس مديراً');
+set role authenticated;
+do $$ begin insert into public.reader_admins(email) values ('l@example.test'); raise exception 'should have failed'; exception when insufficient_privilege then raise notice 'ok   لا أحد يضيف نفسه مديراً'; end $$;
+do $$ begin perform 1 from public.reader_admins; raise exception 'should have failed'; exception when insufficient_privilege then raise notice 'ok   قائمة المديرين لا تُقرأ من الموقع'; end $$;
+reset role;
+insert into public.reader_admins(email) values ('l@example.test');
+select pg_temp.ok(public.is_reader_admin(), 'المدير يُضاف من لوحة قاعدة البيانات وحدها');

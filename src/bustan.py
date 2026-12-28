@@ -44,6 +44,40 @@ def rad(m):
     v = float(m.group(1))
     return m.group(0) if v < 10 or v >= 40 else 'border-radius:12px'
 
+# أيقونات بخط واحد (24×24، سماكة 2)، تأخذ لون النص: <i class=ic-mic></i>
+ICONS = {
+    'mic': 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7',
+    'book': 'M12 6.5C10 5 7 4.6 3.5 5v13.5c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5zM12 6.5V20',
+    'loop': 'M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5M20 4.5v5h-5M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5M4 19.5v-5h5',
+    'bulb': 'M9 17.5h6M10 21h4M12 3a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.2v.7h6v-.7c0-.8.3-1.6 1-2.2A6.5 6.5 0 0 0 12 3z',
+    'list': 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+    'leaf': 'M5 19C4 9 10 4 20 4c0 10-5 16-13 14M5 21c1-5 4-9 9-11',
+    'sprout': 'M12 21v-9M12 12c0-4-3-6.5-8-6.5C4 10 7 12.5 12 12zM12 14.5c0-3.5 2.5-6 8-6 0 4.5-3 6.5-8 6z',
+    'bell': 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4',
+    'clock': 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
+    'warn': 'M12 4L2.8 19.5h18.4zM12 10v4.5M12 17h.01',
+    'phone': 'M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2',
+    'family': 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16.5 12.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM2.5 19.5c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5M15.5 15.5c3.4-.6 6 1.2 6 4',
+    'globe': 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17',
+    'key': 'M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.9 12.1L19.5 3.5M16 7l3 3',
+    'lock': 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+    'cam': 'M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+    'sound': 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
+    'palette': 'M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.5-2.2-.6-1.5.3-2.8 2-2.8H18c1.5 0 2.5-1 2.5-2.7C20.5 7.5 17 3.5 12 3.5zM8 11h.01M11 7.5h.01M15.5 8.5h.01',
+    'mail': 'M3.5 6h17v12.5h-17zM3.5 7l8.5 6.5L20.5 7',
+    'heart': 'M12 20C5 15.5 3.5 12 3.5 9a4.3 4.3 0 0 1 8.5-1.5A4.3 4.3 0 0 1 20.5 9c0 3-1.5 6.5-8.5 11z',
+}
+
+def icons_css(html):
+    """قاعدة لكل أيقونة مستعملة في الصفحة وحدها."""
+    out = []
+    for k, d in ICONS.items():
+        if f'ic-{k}' in html:
+            svg = f"%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='{d}'/%3E%3C/svg%3E"
+            out.append(f'.ic-{k}{{--ic:url("data:image/svg+xml,{svg}")}}')
+    base = 'i[class^=ic-]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}'
+    return base + ''.join(out) if out else ''
+
 def apply(SITE):
     for f in PAGES:
         s = open(SITE + f).read()
@@ -55,7 +89,7 @@ def apply(SITE):
         s = re.sub(r'family=Baloo\+Bhaijaan\+2:wght@[0-9;]+&', '', s)
         s = re.sub(r'border-radius:(\d+(?:\.\d+)?)px', rad, s)
         s = s.replace('</head>', TIER + '</head>', 1)
-        st = f'<style>h1,h2,h3,.logo,.nm{{font-family:"{HF}","IBM Plex Sans Arabic",sans-serif!important;font-weight:700!important}}\n' + css(sd) + '</style>'
+        st = f'<style>h1,h2,h3,.logo,.nm{{font-family:"{HF}","IBM Plex Sans Arabic",sans-serif!important;font-weight:700!important}}\n' + css(sd) + icons_css(s) + '</style>'
         # بعد آخر <style> في الصفحة وقبل محتواها قدر الإمكان، فلا يظهر الشكل القديم لحظة
         k = s.rfind('</body>'); s = s[:k] + st + s[k:]
         assert n or f == 'admin.html', f

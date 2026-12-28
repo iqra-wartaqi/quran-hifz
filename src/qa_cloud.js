@@ -51,7 +51,7 @@ async function refresh(){
   if(anon&&!p.data){ls.del(CACHE);return null}   // جهاز لم يدخل بعد إلى حساب
   const uid=p.data?p.data.id:session.user.id;
   const user=p.data?{...p.data,id:uid}:{id:uid,email:session.user.email,name:(session.user.user_metadata?.name)||String(session.user.email||'').split('@')[0],role:session.user.user_metadata?.role||'learner',country:'',age:null,pendingProfile:true};
-  const kids=(k.data||[]).map(x=>({id:x.id,name:x.name,age:x.age,kind:'local'}));
+  const kids=(k.data||[]).map(x=>({id:x.id,name:x.name,age:x.age,kind:'local',ok:x.consent_at||null}));
   const links=(l.data||[]);
   const c={user,kids,links,at:Date.now()};ls.set(CACHE,JSON.stringify(c));return c}
 function cache(){return hasSession()?J(CACHE,null):null}
