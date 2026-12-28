@@ -60,7 +60,7 @@ common = open('core.js').read() + '\n' + open('pin.js').read() + '\n' + open('av
 base = HOME[HOME.index('/* ===== الألوان'):HOME.index('/* ===== شريط المعاينة')] + HOME[HOME.index('/* ===== شريط التنقل'):HOME.index('/* ===== الواجهة')]
 home = open('home_tpl.html').read()
 assert home.count('/*HOMEJS*/') == 1 and home.count('/*TREE*/') == 1
-home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
+home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('garden.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
 assert 'window.QA=' in home
 acc = open('account_tpl.html').read().replace('/*BASECSS*/', base).replace('/*COMMON*/', common)
 SITE = os.environ.get('SITE_DIR', '../')  # جذر المستودع هو ما ينشره GitHub Pages
@@ -122,7 +122,7 @@ for f, (ti, de, rb) in PAGES.items():
     assert s.count('<meta name="viewport" content="width=device-width,initial-scale=1">') >= 1, f
     url = SITE_URL + ('' if f == 'index.html' else f)
     head = (f'<meta name="description" content="{de}">' + (f'<meta name="robots" content="{rb}">' if rb else '') +
-            f'<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#177a41">'
+            f'<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#176b50">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR">'
             f'<meta property="og:title" content="{ti}"><meta property="og:description" content="{de}"><meta property="og:url" content="{url}">'
             f'<meta property="og:image" content="{SITE_URL}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
@@ -162,9 +162,9 @@ for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 
     theme.apply(SITE + f)
 print('theme:', theme.stats)
 
-# ---- الاتجاه «ب مصحف هادئ» (اعتُمد 2026-12-13): ألوانه وخط عناوينه وزواياه فوق ما سبق
-import brand_b
-brand_b.apply(SITE)
+# ---- هوية «بستان القرآن» (2026-12-28): الألوان والشعار والنقش والواجهات العمرية فوق ما سبق
+import bustan
+bustan.apply(SITE)
 
 # ---- نخلة الحفظ (اعتُمدت 2026-12-14): تحلّ محل شجرة جزء عمّ
 import palm_patch

@@ -76,12 +76,14 @@ function betterAyah(a,b){if(!a)return b;if(!b)return a;
     const M=Object.assign({},n);
     if(n.mem&&o.mem&&o.cd&&n.cd){const lo=n.no||0;M.cd=[...new Set([...n.cd,...o.cd.filter(d=>d>lo&&!(o.no>d))])].sort((p,q)=>p-q).slice(-8)}
     if((o.tc||0)>(n.tc||0)&&n.mem)M.tc=o.tc;
+    for(const f of ['mx','f1'])if(o[f]&&!M[f])M[f]=o[f];
     M.err=Math.max(+a.err||0,+b.err||0);
     return M}
   if(!!a.mem!=!!b.mem)return a.mem?a:b;if((a.due||0)!=(b.due||0))return(a.due||0)>(b.due||0)?a:b;
   if((a.b||0)!=(b.b||0))return(a.b||0)>(b.b||0)?a:b;return(a.err||0)<=(b.err||0)?a:b}
 /* سجل الأخطاء S.el: [وقت، "س:آ"، رقم الكلمة أو -1، نوع، ما سُمع] */
 const LOGMAX=300;
+/* سجل المحاولات S.al: [وقت، "س:آ"، النتيجة 2/1/0، الطريقة]. يُدمج كسجل الأخطاء */
 function mergeLog(a,b){const m=new Map();for(const e of [...(a||[]),...(b||[])])m.set(e[0]+'|'+e[1]+'|'+e[2]+'|'+e[3],e);return[...m.values()].sort((p,q)=>p[0]-q[0]).slice(-LOGMAX)}
 
 /* ===== مطابقة التسميع ===== */
@@ -190,6 +192,30 @@ function advice(S,t,name){const ay=S.ay||{},out=[];let due=0,fg=0,weak=[],near=0
   if(!mem&&!due)out.push({k:'start',n:0});
   if(!out.length)out.push({k:'new',n:0});
   return out}
+/* ===== الواجهة العمرية والبستان والأهداف: كلها تُحسب من السجل ===== */
+/* دون 8 صغار، ومن 8 إلى 14 يافعون، ومن 15 فأكثر أو زائر لم يذكر عمره كبار. ui اختيار صاحبها من الإعدادات */
+const tier=(age,ui)=>['kid','teen','adult'].includes(ui)?ui:!+age||+age>=15?'adult':+age<8?'kid':'teen';
+/* نبتة السورة: تكبر بمستوى أضعف آية فيها، لا بعدد مرات الدخول ولا بالنقاط.
+   0 بذرة (لم تكتمل)، 1 نبتة (حفظ أولي)، 2 شجيرة (تثبيت)، 3 مزهرة (إتقان)، 4 مثمرة (إتقان واعتمدها معلّم)
+   dry: فيها آية حان موعدها أو نُسيت، فتحتاج إلى مراجعة */
+const PLANT=['بذرة','نبتة','شجيرة','شجرة مزهرة','شجرة مثمرة'];
+function plant(ay,s,c,t){let started=0,mem=0,min=4,tc=0,due=0,fg=0,ut=0;
+  for(let a=1;a<=c;a++){const x=ay[s+':'+a];if(!x)continue;const l=level(x);if(l)started++;if(x.mem){mem++;min=Math.min(min,l);if(x.tc)tc++;if(untested(x))ut++}if(x.fg)fg++;if(x.b&&x.due<=t)due++}
+  if(!started)return null;
+  const st=mem<c?0:min<=2?1:min===3?2:tc===c?4:3;
+  return{s,st,mem,c,due,fg,dry:due>0||fg>0,ut:ut===c}}
+/* أهداف الأسبوع (من الأحد): أيام حفظ أو مراجعة، وآيات جديدة، ومراجعة في وقتها. والشهر: ما بلغ الإتقان فيه.
+   plan: {goal, days أيام الحفظ في الخطة} */
+function goals(S,t,plan){const dy=S.dy||{},p=plan||{},dow=((t+4)%7+7)%7,w0=t-dow,sum=(a,b,k)=>{let n=0;for(let d=a;d<=b;d++)n+=(dy[d]||{})[k]||0;return n};
+  let days=0;for(let d=w0;d<=t;d++)if((dy[d]||{}).r)days++;
+  const hd=(p.days||[1,1,1,1,1,1,1]).filter(Boolean).length,D=new Date(t*864e5),m0=t-D.getUTCDate()+1;let due=0,fg=0;
+  for(const k in S.ay||{}){const x=S.ay[k];if(x.b&&x.due<=t)due++;if(x.fg)fg++}
+  return{days,daysGoal:Math.min(5,Math.max(3,hd)),fresh:sum(w0,t,'n'),freshGoal:Math.max(1,(p.goal||S.goal||5)*hd),clean:sum(w0,t,'c'),tested:sum(w0,t,'r'),due,fg,
+    mastered:sum(m0,t,'g'),monthNew:sum(m0,t,'n'),monthDays:(()=>{let n=0;for(let d=m0;d<=t;d++)if((dy[d]||{}).r)n++;return n})()}}
+/* ثبات الحفظ في مدة: من كل ما سُمّع، كم كان سليماً؟ وهل يتحسّن؟ */
+function stability(S,t,n){n=n||28;const dy=S.dy||{},part=(a,b)=>{let r=0,c=0,f=0;for(let d=a;d<=b;d++){const x=dy[d]||{};r+=x.r||0;c+=x.c||0;f+=x.f||0}return{r,c,f,p:r?Math.round(100*c/r):null}};
+  const now=part(t-n/2+1,t),old=part(t-n+1,t-n/2),all=part(t-n+1,t);
+  return{all,now,old,trend:now.r>=10&&old.r>=10?(now.p-old.p>=5?1:old.p-now.p>=5?-1:0):null}}
 return{IV,LV,MASTER_DAYS,MASTER_SPAN,EVIDENCE,level,untested,interval,weakWords,grade,track,priority,betterAyah,mergeLog,LOGMAX,
-  words,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice};
+  words,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,tier,PLANT,plant,goals,stability};
 });

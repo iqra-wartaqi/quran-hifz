@@ -9,17 +9,17 @@
    --p اللون الرئيسي · --p2 الثانوي · --acc لون التنبيه والميكروفون
    --field خلفية الأقسام الملوّنة · --field2 خلفية فاتحة ثانية */
 :root{
-  --bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14231a,#eef4ef);--soft:light-dark(#4b5d51,#a9bcae);--line:light-dark(#e1e9e3,#2a3a30);
-  --p:light-dark(#177a41,#4cc47c);--p2:light-dark(#ffc83d,#e7b234);--acc:light-dark(#c8452a,#ff8466);
-  --field:light-dark(#eef8f1,#132018);--field2:light-dark(#fff8e3,#1a1d16);--card:light-dark(#ffffff,#18231c);--tint:light-dark(#e2f4e8,#1c3024);
-  --onp:light-dark(#ffffff,#0f1712);
+  --bg:light-dark(#f8f5eb,#141b16);--ink:light-dark(#2b2a22,#f1ecdd);--soft:light-dark(#6b5843,#c3b79f);--line:light-dark(#e2d9c3,#37423a);
+  --p:light-dark(#176b50,#63c49d);--p2:light-dark(#c6a45c,#d3b673);--acc:light-dark(#b3321f,#ff9280);
+  --field:light-dark(#edefdd,#19221b);--field2:light-dark(#f3ecd9,#1f241c);--card:light-dark(#fffdf7,#1d2620);--tint:light-dark(#dfe9d9,#25382d);
+  --onp:light-dark(#fffdf7,#10201a);
   --dfont:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;--r:22px;--fs:1;
   color-scheme:light}
 body[data-dir=b]{
-  --bg:light-dark(#ffffff,#0c1411);--ink:light-dark(#161b19,#ecf1ee);--soft:light-dark(#56615c,#a3b2ab);--line:light-dark(#e3e7e4,#26332d);
-  --p:light-dark(#0b6b50,#3fb08c);--p2:light-dark(#c9a55a,#c9a55a);--acc:light-dark(#c2362b,#ff7a6b);
-  --field:light-dark(#f1f7f4,#111d18);--field2:light-dark(#faf7ef,#17191a);--card:light-dark(#ffffff,#121c18);--tint:light-dark(#e3f0ea,#16291f);
-  --onp:light-dark(#ffffff,#0c1411);
+  --bg:light-dark(#f8f5eb,#141b16);--ink:light-dark(#2b2a22,#f1ecdd);--soft:light-dark(#6b5843,#c3b79f);--line:light-dark(#e2d9c3,#37423a);
+  --p:light-dark(#176b50,#63c49d);--p2:light-dark(#c6a45c,#d3b673);--acc:light-dark(#b3321f,#ff9280);
+  --field:light-dark(#edefdd,#19221b);--field2:light-dark(#f3ecd9,#1f241c);--card:light-dark(#fffdf7,#1d2620);--tint:light-dark(#dfe9d9,#25382d);
+  --onp:light-dark(#fffdf7,#10201a);
   --dfont:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--r:8px}
 :root[data-theme=dark]{color-scheme:dark}
 /* ===== الأساس ===== */
@@ -574,7 +574,7 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 .pnow{background:var(--field);border-radius:14px;padding:10px 14px;margin:6px 0 4px}.pnow b{color:var(--p)}
 .psec{border-top:1px solid var(--line);padding:14px 0}
 .psec h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1.08rem}
-.pnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-size:.9rem;flex:none}
+.pnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--p);color:var(--onp);font-size:.9rem;flex:none}
 .psub{color:var(--soft);margin:6px 0 0;font-size:.95rem;line-height:1.7}.psub b{color:var(--p)}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.prow h4{margin:0}
 .psel{width:100%;font:inherit;font-weight:700;color:var(--p);border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
@@ -589,7 +589,7 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
 .pcb input,.pchk input{position:absolute;opacity:0;width:1px;height:1px}
 .pcb span,.pchk span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;border:2px solid #b9c9bd;background:var(--card);flex:none}
 .pcb input:checked+span,.pchk input:checked+span{background:var(--p);border-color:var(--p)}
-.pcb input:checked+span::after,.pchk input:checked+span::after{content:"✓";color:#fff;font-weight:800}
+.pcb input:checked+span::after,.pchk input:checked+span::after{content:"✓";color:var(--onp);font-weight:800}
 .pcb input:focus-visible+span,.pchk input:focus-visible+span{outline:3px solid var(--p2);outline-offset:2px}
 .pchk{display:flex;margin:8px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -626,20 +626,13 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
 /* ===== الرئيسية بوجهين (الدفعة 3، المرحلة 3) ===== */
 .view[data-v=home]{display:flex;flex-direction:column}
 .view[data-v=home][hidden]{display:none}
-.view[data-v=home]>.hero{order:1}.view[data-v=home]>#today{order:2}.view[data-v=home]>#daily{order:3}.view[data-v=home]>#how{order:4}.view[data-v=home]>#pray{order:5}
+.view[data-v=home]>.hero,.view[data-v=home]>.factb{order:1}.view[data-v=home]>#today{order:2}.view[data-v=home]>#daily{order:3}.view[data-v=home]>#how{order:4}.view[data-v=home]>#pray{order:5}
 body:not(.known) #today{display:none}
 body.known #how{display:none}
-body.known .hero .facts,body.known .hero .sub{display:none}
+body.known .factb,body.known .hero .sub{display:none}
 .pmore{margin:14px 0;border:1px solid var(--line);border-radius:8px;padding:0 14px}.pmore>summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--p)}.pmore[open]{padding-bottom:14px}
 #startBtn+#whoStart{background:transparent;color:var(--p);border:2px solid var(--p);box-shadow:none}
-/* صاحب الاسم دون العاشرة: المهام كبيرة، ويُخفى ما لا يحتاج إليه */
-body.kid #pray,body.kid #daily,body.kid #setupCard,body.kid #walBar,body.kid .today .lead,body.kid .pjump a[href="#shop"],body.kid .pjump a[href="#marks"],body.kid .hero .plink{display:none!important}
-body.kid .today .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
-body.kid .today .tasks li{padding:22px 18px}
-body.kid .today .tasks a>div{font-size:1.25rem;line-height:1.7}
-body.kid .today .tasks .ck{width:44px;height:44px}
-body.kid .hero .btn{font-size:1.3rem;min-height:64px;padding-inline:34px}
-@media(max-width:560px){body.kid .today .tasks{grid-template-columns:minmax(0,1fr)}}
+body.kid #setupCard,body.kid .pjump a[href="#shop"],body.kid .pjump a[href="#marks"],body.kid #marks,body.kid #shop{display:none!important}
 body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(--soft)}
 .hero .hname{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:1.5rem;font-weight:800;color:var(--p);margin:0}
 .hero h1.tag{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:clamp(2.1rem,1.4rem + 2.6vw,3.25rem);line-height:1.25;font-weight:800;color:var(--ink);max-width:16em;margin:6px 0 12px}
@@ -730,7 +723,8 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 
 <main id="views">
 <div class="view" data-v="home">
-<header class="hero band"><div class="in">
+<section class="kidhome band" id="kidHome" aria-label="صفحتي"></section>
+<header class="hero band"><div class="hills" aria-hidden="true"><i></i><i></i><i></i></div><div class="in">
   <div>
     <p class="nm hname"></p>
     <h1 class="tag">احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه.</h1>
@@ -740,13 +734,15 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
     <p class="vcount" id="vCount" hidden aria-live="polite"></p>
   </div>
   <a class="pic mini" id="heroPic" href="#progress" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
+</div></header>
+<div class="factb band"><div class="in">
   <div class="facts">
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن كاملاً بالرسم العثماني<small>مطابق لمصحف مجمع الملك فهد، رواية حفص</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="9" y="17" width="4" height="7" rx="1" fill="var(--p)"/><rect x="15" y="13" width="4" height="11" rx="1" fill="var(--p)"/><rect x="21" y="9" width="4" height="15" rx="1" fill="var(--p2)"/></svg><span>التفسير الميسّر<small>لكل آية، بجانب نصها</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="14" y="7" width="6" height="12" rx="3" fill="var(--acc)"/><path d="M10 16q0 7 7 7t7-7M17 23v4" stroke="var(--p)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>تسميع بصوتك<small>أو أمام معلّمك ووليّ أمرك</small></span></div>
   </div>
-</div></header>
+</div></div>
 
 <section class="today band alt2" id="today"><div class="in">
   <div class="tmain">
@@ -757,6 +753,7 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
     </div>
     <div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div>
     <p id="streakTxt"></p>
+    <div class="goals" id="goalsBox" hidden></div>
     <div class="wal" id="walBar" hidden></div>
     
     
@@ -845,11 +842,15 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 </div>
 
 <div class="view" data-v="progress" hidden>
-<nav class="pjump band" aria-label="أجزاء تقدّمي"><div class="in"><h1>تقدّمي</h1><div><a class="chip" href="#hifz">شجرتي وخطتي</a><a class="chip" href="#review">المراجعة والمواظبة</a><a class="chip" href="#marks">علاماتي</a><a class="chip" href="#shop">نقاطي والمتجر</a><a class="chip" href="#journal">دفتري</a><a class="chip" href="hifz.html#progress">خريطة حفظي</a></div></div></nav>
+<nav class="pjump band" aria-label="أجزاء تقدّمي"><div class="in"><h1>تقدّمي</h1><div><a class="chip" href="#hifz">شجرتي وخطتي</a><a class="chip" href="#garden">بستاني</a><a class="chip" href="#review">المراجعة والمواظبة</a><a class="chip" href="#marks">علاماتي</a><a class="chip" href="#shop">نقاطي والمتجر</a><a class="chip" href="#journal">دفتري</a><a class="chip" href="hifz.html#progress">خريطة حفظي</a></div></div></nav>
 <section class="band vhead" id="hifz"><div class="in">
   <div class="shead"><span class="eyebrow">تقدّمي</span><h2>شجرتك وخطتك</h2><p class="lead">تكبر نخلتك مع كل آية تحفظها. وفي كل يوم تُتمّ فيه وردك تظهر سعفة خضراء، ولكل سورة تُتمّها عذق تمر.</p></div>
   <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
   <div class="go"><a class="btn" href="hifz.html#learn">احفظ في المصحف</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
+</div></section>
+<section class="band vhead" id="garden"><div class="in">
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>بستاني</h2><p class="lead">لكل سورة بدأتها نبتة. تكبر حين يثبت حفظك في أيام مختلفة، وتعطش حين يحين موعد مراجعتها. لا تكبر بكثرة الدخول.</p></div>
+  <div id="gardenBody"></div>
 </div></section>
 <section class="band vhead" id="review"><div class="in">
   <div class="shead"><span class="eyebrow">تقدّمي</span><h2>المراجعة تثبّت حفظك</h2><p class="lead">يذكّرك الموقع بمراجعة كل آية في وقتها: ما حفظته حديثاً بعد أيام قليلة، والقديم بعد أسابيع.</p></div>

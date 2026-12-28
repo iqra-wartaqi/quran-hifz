@@ -489,7 +489,7 @@ function homeRefresh(){
   const known=!!W||P0.any,nx0=QA.nextSurah(W?W.pid:"");
   $("#whoStart").hidden=!!W;$("#whoStart").textContent=P0.any?"احفظ تقدّمك باسمك":"سجّل باسمك";$("#startBtn").textContent=P0.any?"واصل الحفظ":W?"ابدأ الحفظ الآن":"جرّب الآن دون تسجيل";
   $("#startBtn").href=`hifz.html${nx0?"?s="+nx0.n:""}#${nx0?"learn":"review"}`;
-  document.body.classList.toggle("known",known);document.body.classList.toggle("kid",!!(W&&W.age&&W.age<10));{const ml=$("#heroPic .mlink");if(ml)ml.textContent=W?"شجرتي كاملة":"هكذا تنمو شجرتك"}
+  document.body.classList.toggle("known",known);document.body.classList.toggle("named",!!W);{const T=QH.tier(W&&W.age,P0.S.ui);document.documentElement.dataset.tier=T;document.body.classList.toggle("kid",T=="kid")}try{drawGarden(W,P0)}catch(e){console.error(e)}{const ml=$("#heroPic .mlink");if(ml)ml.textContent=W?"شجرتي كاملة":"هكذا تنمو شجرتك"}
   drawSetup(W);
   const h=$("#hello");h.className="hello";h.hidden=!W;
   if(W)h.innerHTML=`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ولد</button> أم <button class="lnk" data-setg="g">بنت</button>؟</span>`:""}`;
@@ -503,7 +503,7 @@ function homeRefresh(){
   const t=QA.today(),ay=P0.S.ay||{};let near=0,far=0;for(const k in ay){const x=ay[k];if(x.b&&x.due<=t){if(QH.track(x)!="far")near++;else far++}}
   const pl=W?QA.planOf(W.pid):{rev:0};
   $("#revCard").innerHTML=`<h3>مراجعة اليوم</h3>${P0.mem?`<p class="rev-n">${near+far}</p><p class="dsub">آية حان موعد مراجعتها: ${QA.num(near)} قريبة و${QA.num(far)} بعيدة.${pl.rev?` وخطتك ${QA.num(pl.rev)} آية كل يوم.`:""}</p>`:`<p class="dsub">تبدأ المراجعة بعد أول آية تحفظها، وتأتيك كل آية في وقتها.</p>`}<p class="dsub" style="margin:0">من محفوظك ${QA.count(P0.mem,["آية واحدة","آيتان","آيات","آية"])}.</p>`;
-  if(W&&W.age&&typeof setAge=="function")try{setAge(W.age<10?"k":W.age<16?"t":"a")}catch(_){}
+  if(W&&W.age&&typeof setAge=="function")try{setAge({kid:"k",teen:"t",adult:"a"}[QH.tier(W.age,P0.S.ui)])}catch(_){}
 }
 /* تحدّي اليوم: من تقدّم المتعلّم الفعلي */
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],DS=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];

@@ -34,6 +34,7 @@ function merge(L,R){L=L||{};R=R||{};const M=Object.assign({},R,L);
   if((L.w||R.w)&&window.QAW)M.w=QAW.merge(L.w,R.w);  // نقاطي: اتحاد الأيام والمشتريات
   if(L.tr||R.tr)M.tr=[...new Set([...(R.tr||[]),...(L.tr||[])])].slice(-60);   // نتائج المعلّم المضافة
   if(L.el||R.el)M.el=QH.mergeLog(L.el,R.el);   // سجل الأخطاء: اتحاد
+  if(L.al||R.al)M.al=QH.mergeLog(L.al,R.al);   // سجل المحاولات: اتحاد
   for(const f of ['dy','wd','rt'])if(L[f]||R[f]){const a=L[f]||{},b=R[f]||{},o={};for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const x=a[k],y=b[k];
     if(typeof x=='object'||typeof y=='object'){o[k]={};for(const g of new Set([...Object.keys(x||{}),...Object.keys(y||{})]))o[k][g]=Math.max(+(x||{})[g]||0,+(y||{})[g]||0)}else o[k]=Math.max(+x||0,+y||0)}M[f]=o}
   for(const k of Object.keys(M))if(M[k]===undefined)delete M[k];

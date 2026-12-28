@@ -1,12 +1,18 @@
 /* نقاطي ومتجري (2026-12-14): نقاط يومية تُصرف في متجر صغير، بلا مال ولا إعلانات.
    كل شيء في ملف التقدّم نفسه S.w (hifz-proto-v1[:id])، فينتقل مع المزامنة:
-     d:{يوم:{l:دخل، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:أتمّ «افهم»}}
+     d:{يوم:{l:دخل (قديم)، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:أتمّ «افهم»، m:آيات أتقنها، z:لا مستحق باقٍ، v:2 القاعدة الجديدة}}
      sb:{سورة:يوم أتمّها}   own:{قطعة:يوم شرائها}   eq:{bg:لون صفحة المصحف}   rest:1 = يوم راحة أسبوعي (إن فُعّل في الموقع)
    الرصيد لا يُخزَّن بل يُحسب من السجل، فلا يتعارض بين جهازين ولا يُعبث به برقم واحد. */
+/* قاعدة 2026-12-28 (بتكليف صاحب الموقع: المكافأة لا ترتبط بفتح الموقع، والمراجعة أهم من الدخول):
+     - لا نقاط للدخول. أيام ما قبل القاعدة (بلا v) تُحسب كما كانت، فلا ينقص رصيد أحد.
+     - المراجعة المستحقة إن اكتملت 10، والحفظ الجديد 5، و«افهم» 5، وكل آية تبلغ الإتقان 3 (مرة واحدة في عمرها).
+     - المضاعف لا يعمل في يوم بقيت فيه مراجعة مستحقة (z:1 = لم يبق شيء). */
 window.QAW=(()=>{
 const CFG={
-  login:5,         // دخول اليوم
-  task:5,          // كل مهمة من «خطة اليوم»: حفظ اليوم، المراجعة القريبة، البعيدة، افهم
+  login:5,         // للأيام القديمة فقط
+  task:5,          // حفظ اليوم، وقراءة التفسير
+  review:10,       // إنهاء المراجعة القريبة، ومثلها البعيدة
+  master:3,        // آية بلغت الإتقان
   surah:20,        // إتمام سورة: 20 + عدد آياتها، مرة واحدة لكل سورة
   mult:[[7,2],[3,1.5]],  // مضاعف المواظبة: من اليوم السابع ×2، ومن الثالث ×1.5
   unfreeze:3,      // بعد الانقطاع: النقاط مجمّدة حتى يواظب 3 أيام متتالية
@@ -36,14 +42,13 @@ const item=id=>ITEMS.find(x=>x.id==id);
 const W=S=>{S.w=S.w||{};const w=S.w;w.d=w.d||{};w.sb=w.sb||{};w.own=w.own||{};w.eq=w.eq||{};return w};
 const day=(S,t)=>{const d=W(S).d;return d[t]||(d[t]={})};
 const active=x=>!!(x&&(x.g||x.f||x.h||x.n||x.r));
-/* الدخول: مرة في اليوم */
-function touch(S){const x=day(S,today());if(x.l)return false;x.l=1;return true}
 /* بعد كل آية يقيّمها في المصحف. due: كانت مستحقة المراجعة، near: قريبة (b ≤ 3)، c: عدد آيات السورة */
-function onGrade(S,o){const t=today(),x=day(S,t),ay=S.ay||{};x.g=(x.g||0)+1;
+function onGrade(S,o){const t=today(),x=day(S,t),ay=S.ay||{};x.v=2;x.g=(x.g||0)+1;if(o.mastered)x.m=(x.m||0)+1;
   if(S.doneDay===t&&(S.doneCount||0)>=(S.goal||5))x.h=1;
   if(o.due){let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t&&((y.b<=3)==!!o.near))left++}if(!left)x[o.near?'n':'r']=1}
+  {let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t)left++}if(left)delete x.z;else x.z=1}
   if(o.c&&!W(S).sb[o.s]){let all=true;for(let i=1;i<=o.c;i++){const y=ay[o.s+':'+i];if(!(y&&y.mem&&!y.prior)){all=false;break}}if(all)S.w.sb[o.s]=t}}
-function onQuiz(S){day(S,today()).f=1}
+function onQuiz(S){const x=day(S,today());x.v=2;x.f=1;let left=0;for(const k in S.ay||{}){const y=S.ay[k];if(y.b&&y.due<=today())left++}if(!left)x.z=1}
 /* الحساب كله من السجل */
 function calc(S,counts){counts=counts||CNT;const w=W(S),t=today(),days=Object.keys(w.d).map(Number).filter(n=>n>0&&n<=t).sort((a,b)=>a-b);
   let earned=0,streak=0,frozen=false,lastRest=-99,hist=[];
@@ -52,7 +57,7 @@ function calc(S,counts){counts=counts||CNT;const w=W(S),t=today(),days=Object.ke
     if(active(x)){streak++;if(streak>=CFG.unfreeze)frozen=false}
     else if(d<t){const rest=(CFG.restDay||w.rest)&&streak>0&&d-lastRest>=7;
       if(rest)lastRest=d;else{if(streak>0)frozen=true;streak=0}}
-    if(x){const m=active(x)?mult(streak):1,base=(x.l?CFG.login:0)+CFG.task*((x.h?1:0)+(x.n?1:0)+(x.r?1:0)+(x.f?1:0)),pts=Math.round(base*m);
+    if(x){const n2=x.v===2,m=active(x)&&(!n2||x.z)?mult(streak):1,rv=n2?CFG.review:CFG.task,base=(x.l?CFG.login:0)+CFG.task*((x.h?1:0)+(x.f?1:0))+rv*((x.n?1:0)+(x.r?1:0))+(n2?CFG.master*(x.m||0):0),pts=Math.round(base*m);
       earned+=pts;hist.push({d,pts,m,x})}}}
   let bonus=0;const sb=[];for(const s in w.sb){const c=(counts&&counts[s])||0;const p=CFG.surah+c;bonus+=p;sb.push({s:+s,d:w.sb[s],p});if(w.sb[s]){const h=hist.find(y=>y.d==w.sb[s]);if(h)h.sur=(h.sur||0)+p}}
   let spent=0;for(const id in w.own){const it=item(id);if(it)spent+=it.p}
@@ -65,7 +70,7 @@ function buy(S,id,counts){counts=counts||CNT;const it=item(id),w=W(S);if(!it)ret
 /* دمج جهازين: اتحاد الأيام والمشتريات، والأحدث محلياً لما يلبسه */
 function merge(L,R){if(!L&&!R)return undefined;L=L||{};R=R||{};const d={},ld=L.d||{},rd=R.d||{};
   for(const k of new Set([...Object.keys(ld),...Object.keys(rd)])){const a=ld[k]||{},b=rd[k]||{},o={};
-    for(const f of ['l','h','n','r','f'])if(a[f]||b[f])o[f]=1;const g=Math.max(+a.g||0,+b.g||0);if(g)o.g=g;d[k]=o}
+    for(const f of ['l','h','n','r','f','z'])if(a[f]||b[f])o[f]=1;if(a.v===2||b.v===2)o.v=2;const mm=Math.max(+a.m||0,+b.m||0);if(mm)o.m=mm;const g=Math.max(+a.g||0,+b.g||0);if(g)o.g=g;d[k]=o}
   const un=(a,b)=>{const o=Object.assign({},b||{});for(const k in a||{})o[k]=o[k]?Math.min(o[k],a[k]):a[k];return o};
   const M={d,sb:un(L.sb,R.sb),own:un(L.own,R.own),eq:Object.assign({},R.eq||{},L.eq||{})};if(L.rest||R.rest)M.rest=1;return M}
 /* لون صفحة المصحف: [فاتح، ليلي] */
@@ -82,4 +87,4 @@ function badge(){const host=document.querySelector(".qtools");if(!host)return;le
   b.setAttribute("aria-label",`رصيدك ${c.bal} نقطة${c.frozen?"، مجمّدة":""}. افتح المتجر`);
   b.innerHTML=(c.frozen?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e0b44c"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2 .6 2.9-2.7-1.5-2.7 1.5.6-2.9-2.2-2 3-.4z" fill="#fff"/></svg>')+`<b>${c.bal}</b>`}
 addEventListener("storage",e=>{if(!e.key||/^(hifz-proto-v1|qa-profile)/.test(e.key))badge()});
-return{badge,CFG,ITEMS,item,today,touch,onGrade,onQuiz,calc,buy,merge,bg,W}})();
+return{badge,CFG,ITEMS,item,today,onGrade,onQuiz,calc,buy,merge,bg,W}})();
