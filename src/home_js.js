@@ -487,9 +487,11 @@ function homeRefresh(){
   /* الشجرة المصغّرة في الرئيسية */
   $("#miniTree").innerHTML=$("#treeSvg").outerHTML.replace('id="treeSvg"','');$("#miniH").innerHTML=$("#treeH").hidden?"":$("#treeH").innerHTML;
   const known=!!W||P0.any,nx0=QA.nextSurah(W?W.pid:"");
-  $("#whoStart").hidden=!!W;$("#whoStart").textContent=P0.any?"احفظ تقدّمك باسمك":"سجّل باسمك";$("#startBtn").textContent=P0.any?"واصل الحفظ":W?"ابدأ الحفظ الآن":"جرّب الآن دون تسجيل";
-  $("#startBtn").href=`hifz.html${nx0?"?s="+nx0.n:""}#${nx0?"learn":"review"}`;
-  document.body.classList.toggle("known",known);document.body.classList.toggle("named",!!W);try{drawGarden(W,P0)}catch(e){console.error(e)}{const ml=$("#heroPic .mlink");if(ml)ml.textContent=W?"شجرتي كاملة":"هكذا تنمو شجرتك"}
+  $("#whoStart").hidden=!!W;$("#whoStart").textContent=P0.any?"احفظ تقدّمك باسمك":"سجّل باسمك";/* زر واحد رئيسي: الخطوة نفسها المميّزة في «مهام اليوم» */
+  $("#startBtn").textContent=NOW&&NOW.b||(P0.any?"واصل الحفظ":W?"ابدأ الحفظ الآن":"جرّب الآن دون تسجيل");
+  $("#startBtn").href=NOW&&NOW.href||`hifz.html${nx0?"?s="+nx0.n:""}#${nx0?"learn":"review"}`;
+  $("#nowTx").hidden=!known;$("#nowTx").textContent=known&&NOW?NOW.t:"";
+  document.body.classList.toggle("known",known);document.body.classList.toggle("named",!!W);try{drawGarden(W,P0)}catch(e){console.error(e)}{const ml=$("#heroPic .mlink");if(ml)ml.textContent=known?"شجرتي كاملة":"هكذا تنمو شجرتك"}
   drawSetup(W);
   const h=$("#hello");h.className="hello";h.hidden=!W;
   if(W)h.innerHTML=`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ذكر</button> أم <button class="lnk" data-setg="g">أنثى</button>؟</span>`:""}`;
@@ -506,12 +508,14 @@ function homeRefresh(){
 }
 /* تحدّي اليوم: من تقدّم المتعلّم الفعلي */
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],DS=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+let NOW=null;   // الخطوة التالية: {t: جملتها، b: نص الزر، href}
 function drawToday(P){
   const t=QA.today(),dToday=P.last===t;
   // آخر سبعة أيام تنتهي باليوم؛ «on» داخل السلسلة
   const end=dToday?t:t-1,startOn=end-P.streak+1;let h="";
   for(let d=t-6;d<=t;d++){const wd=new Date(d*864e5).getUTCDay();const on=P.streak&&d>=startOn&&d<=end;h+=`<span class="${on?"on":d==t?"now":""}" title="${DAYS[wd]}">${DS[wd]}</span>`}
   $("#streak").innerHTML=h;
+  $("#weekHint").textContent=P.streak?QA.count(P.streak,["يوم واحد","يومان متتاليان","أيام متتالية","يوماً متتالياً"]):"المواظبة والأهداف والنقاط";
   $("#streakTxt").textContent=P.streak?(QA.count(P.streak,["يوم واحد","يومان متتاليان","أيام متتالية","يوماً متتالياً"])+(dToday?". أحسنت، واصل غداً!":". احفظ اليوم ولو آية، حتى لا تنقطع مواظبتك.")):"ابدأ اليوم ولو بآية واحدة.";
   const W2=QA.who(),nx=QA.nextSurah(W2?W2.pid:""),sr=P.surahs.find(s=>s.n==(nx?nx.n:P.surah))||P.surahs[0];   // السورة التي تقترحها الخطة
   /* أربعة أفعال، بأسماء أوضاع المصحف وترتيبها: احفظ، سمّع، افهم، راجع. والمستحق مراجعته يسبق الجديد */
@@ -527,6 +531,10 @@ function drawToday(P){
     {done:P.mem>0&&!due,lock:!P.mem,pic:PIC.water,b:"راجع",t:due?`${ayt(due)} حان وقتها`:P.mem?"لا مراجعة اليوم":"تبدأ بعد أول آية تحفظها",s:due?`${dn.slice(0,3).join("، ")}${dn.length>3?" وغيرها":""}${near&&far?`. قريبة ${QA.num(near)}، وبعيدة ${QA.num(far)}`:""}`:P.mem?"كل محفوظك في موعده":"",pts:due?"ابدأ بها":P.mem?"✓":"",href:"hifz.html#review"}
   ];
   const first=due?3:tasks[0].done?said?-1:1:0;
+  NOW=first==3?{t:`${ayt(due)} حان وقت ${due==2?"مراجعتهما":"مراجعتها"}. راجعها قبل الجديد.`,b:"راجع الآن",href:tasks[3].href}
+    :first==1?{t:offH?"لا حفظ جديد اليوم في خطتك. سمّع ما حفظت.":"أتممت حفظ اليوم. سمّعه الآن من حفظك.",b:"سمّع الآن",href:tasks[1].href}
+    :first==0?{t:`حفظ اليوم: ${tasks[0].t}، ${tasks[0].s}.`}
+    :{t:"أتممت مهام اليوم، بارك الله فيك."};
   $("#tasks").innerHTML=tasks.map((x,i)=>`<li class="${x.lock?"lock":x.done?"done":""}${i==first?" first":""}"><a href="${x.href}">${x.pic}<span class="tx"><b>${x.b}</b><span>${x.t}</span><small>${x.s}</small></span>${x.pts?`<span class="pts">${x.done&&x.pts!="✓"?"✓ ":""}${x.pts}</span>`:""}</a></li>`).join("");
   QAHelp.show(due?"ابدأ بصورة السقاية: راجع ما حان وقته. ثم احفظ الجديد.":first==0?"اضغط صورة المصحف. استمع إلى الآية وردّدها، ثم سمّعها من حفظك.":first==1?"أتممت حفظ اليوم. اضغط صورة الميكروفون، وسمّع ما حفظته.":"أتممت حفظ اليوم وسمّعته، بارك الله فيك.",!P.mem);
 }
@@ -640,7 +648,7 @@ function setupTodo(W){if(!W||!W.local)return[];const P=QA.prog(W.pid),S=P.S||{},
 function G2(W,b,g){return W&&W.g=="g"?g:b}
 function setupHtml(W,inDlg){const L=setupTodo(W);if(!L.length)return"";
   return `<div class="setup${inDlg?" in":""}"><b>${G2(W,"أكمل حسابك","أكملي حسابكِ")}</b><small>${inDlg?"قبل أن تخرج: ":""}خطوات اختيارية تحمي اسمك وتقدّمك.</small><div class="setl">${L.map(x=>`<button type="button" class="seti" data-setup="${x.k}"><span>${x.t}<small>${x.s}</small></span><i aria-hidden="true">‹</i></button>`).join("")}</div></div>`}
-function drawSetup(W){$("#setupCard").innerHTML=setupHtml(W,false)}
+function drawSetup(W){const h=setupHtml(W,false);$("#setupCard").innerHTML=h;$("#setupFold").hidden=!h}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-setup]");if(!b)return;e.preventDefault();const W=QA.who();if(!W)return;
   const k=b.dataset.setup;
   if(k=="prior"){R={priorFor:W.pid,g:W.g,prior:{k:"none"}};return whoShow("prior")}

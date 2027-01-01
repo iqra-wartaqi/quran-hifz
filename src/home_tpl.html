@@ -593,9 +593,10 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
   <a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33c-4.5-2.6-10-3.2-16-2V14.5c6-1.4 11.5-.6 16 2.2z" class="bk" fill="#177a41"/><path d="M20 33c4.5-2.6 10-3.2 16-2V14.5c-6-1.4-11.5-.6-16 2.2z" class="bk" fill="#177a41"/><path d="M20 16.7V33" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M7.5 19.5c3.5-.6 6.8-.2 9.5 1M7.5 23.5c3.5-.6 6.8-.2 9.5 1M32.5 19.5c-3.5-.6-6.8-.2-9.5 1M32.5 23.5c-3.5-.6-6.8-.2-9.5 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5" fill="none"/><path d="M20 16.5V9" stroke="#3fae6a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 11.5c-1-3.6-4-5.6-7.6-5.2.6 3.6 3.8 5.8 7.6 5.2z" fill="#3fae6a"/><path d="M20 9.5c.8-3.6 3.6-5.8 7.2-5.6-.4 3.6-3.4 6-7.2 5.6z" fill="#3fae6a"/></svg><span class="nm"></span></a>
   <style>
 /* ===== الرئيسية بوجهين (الدفعة 3، المرحلة 3) ===== */
+/* الترتيب: المواقيت سطر رفيع، ثم الخطوة التالية، ثم اليوم (أو الخطوات للزائر)، ثم الأذكار، ثم المطوي. الأنماط في bustan.css */
 .view[data-v=home]{display:flex;flex-direction:column}
 .view[data-v=home][hidden]{display:none}
-.view[data-v=home]>.hero,.view[data-v=home]>.factb{order:1}.view[data-v=home]>#today{order:2}.view[data-v=home]>#daily{order:3}.view[data-v=home]>#how{order:4}.view[data-v=home]>#pray{order:5}
+.view[data-v=home]>#pray{order:0}.view[data-v=home]>.hero{order:1}.view[data-v=home]>:is(#today,#how){order:2}.view[data-v=home]>#adhkar{order:3}.view[data-v=home]>#more{order:4}.view[data-v=home]>.factb{order:5}
 body:not(.known) #today{display:none}
 body.known #how{display:none}
 body.known .factb,body.known .hero .sub{display:none}
@@ -605,36 +606,6 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 .hero .hname{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:1.5rem;font-weight:800;color:var(--p);margin:0}
 .hero h1.tag{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:clamp(2.1rem,1.4rem + 2.6vw,3.25rem);line-height:1.25;font-weight:800;color:var(--ink);max-width:16em;margin:6px 0 12px}
 .hero .plink{align-self:center;font-weight:700;color:var(--p);text-decoration:underline;text-underline-offset:4px;padding:10px 6px}
-/* مواقيت الصلاة: شريط عمودي صغير على اليسار من أعلى الرئيسية، وشريط أفقي مضغوط في أعلاها على الشاشات الضيقة */
-.view[data-v=home]>#pray{order:0;padding-top:14px!important;padding-bottom:0!important}
-#pray .pbox{padding:12px 16px}
-#pray .phead{margin-bottom:6px}
-#pray .phead h2{font-size:1.15rem}
-#pray .pmeta{font-size:.85rem}
-@media(max-width:1099px){#pray #pDate,#pray .pguess{display:none}#pray .phead{flex-wrap:nowrap}#pray .pall{min-height:36px;padding:4px 12px;font-size:.85rem;white-space:nowrap}#pray .pnext{font-size:.9rem;margin-top:2px}}
-@media(min-width:1100px){
-.view[data-v=home]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 220px;align-content:start}
-.view[data-v=home]>*{grid-column:1}
-.view[data-v=home]>#pray{grid-column:2;grid-row:1/span 40;align-self:start;position:sticky;top:78px;padding:22px 12px 0 max(1.5vw,14px)!important;z-index:1}
-#pray .in{max-width:none}
-#pray .pbox{padding:14px 12px}
-#pray .phead{flex-direction:column;align-items:stretch;gap:8px}
-#pray .phead h2{font-size:1.05rem;gap:6px}
-#pray .pguess{display:block;font-size:.75rem}
-#pray .pact{display:grid;gap:6px}
-#pray .pact .chip{justify-content:center;font-size:.8rem;min-height:34px;padding:4px 8px}
-#pray .pall{display:none!important}
-#pray .pcomp #pTimes{display:grid!important}#pray .pcomp .pnote,#pray .pcomp #pLoc,#pray .pcomp #pSet{display:flex!important}#pray .pcomp .pnote{display:block!important}
-#pray .pcomp #pSetBox:not([hidden]){display:grid!important}
-#pray .pset{display:grid;padding:10px;gap:8px}#pray .pset label{font-size:.8rem}#pray .pset select{font-size:.85rem;min-height:36px}
-#pray .ptimes{grid-template-columns:minmax(0,1fr);gap:4px}
-#pray .ptimes li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:6px 10px;text-align:start;gap:0 6px}
-#pray .ptimes span{font-size:.88rem}
-#pray .ptimes b{font-size:1rem}
-#pray .ptimes em{flex-basis:100%;font-size:.75rem}
-#pray .pnext{display:none}
-#pray .pnote{font-size:.72rem;line-height:1.5}
-}
 @media(max-width:440px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.steps .step{padding:14px 12px}.steps .step p{font-size:.88rem}}
 /* مواقيت الصلاة مختصرة */
 .pcomp #pTimes,.pcomp .pnote,.pcomp #pLoc,.pcomp #pSet,.pcomp #pSetBox{display:none!important}
@@ -686,48 +657,43 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
     <p class="nm hname"></p>
     <h1 class="tag">احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه.</h1>
     <p class="sub">موقع يعينك أنت ومعلّمك: يستمع إلى قراءتك وينبّهك إلى الكلمة الناقصة أو المختلفة، ويذكّرك بما حان وقت مراجعته.</p>
-    <div class="acts"><a class="btn" href="hifz.html?s=1#learn" id="startBtn">جرّب الآن دون تسجيل</a><button class="btn" type="button" id="whoStart" data-who>سجّل باسمك</button><a class="plink" href="account.html#parent">لوليّ الأمر</a></div>
     <p class="hello" id="hello"></p>
-    <div class="hplants" id="heroPlants"></div>
+    <p class="now" id="nowTx" hidden></p>
+    <div class="acts"><a class="btn" href="hifz.html?s=1#learn" id="startBtn">جرّب الآن دون تسجيل</a><button class="btn" type="button" id="whoStart" data-who>سجّل باسمك</button><a class="plink" href="account.html#parent">لوليّ الأمر</a></div>
     <p class="vcount" id="vCount" hidden aria-live="polite"></p>
   </div>
   <a class="pic mini" id="heroPic" href="#progress" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
 </div></header>
 <div class="factb band"><div class="in">
   <div class="facts">
-    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن كاملاً بالرسم العثماني<small>مطابق لمصحف مجمع الملك فهد، رواية حفص</small></span></div>
-    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="9" y="17" width="4" height="7" rx="1" fill="var(--p)"/><rect x="15" y="13" width="4" height="11" rx="1" fill="var(--p)"/><rect x="21" y="9" width="4" height="15" rx="1" fill="var(--p2)"/></svg><span>التفسير الميسّر<small>لكل آية، بجانب نصها</small></span></div>
-    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="14" y="7" width="6" height="12" rx="3" fill="var(--acc)"/><path d="M10 16q0 7 7 7t7-7M17 23v4" stroke="var(--p)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>تسميع بصوتك<small>أو أمام معلّمك ووليّ أمرك</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="9" y="17" width="4" height="7" rx="1" fill="var(--p)"/><rect x="15" y="13" width="4" height="11" rx="1" fill="var(--p)"/><rect x="21" y="9" width="4" height="15" rx="1" fill="var(--p)"/></svg><span>التفسير الميسّر<small>لكل آية، بجانب نصها</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="14" y="7" width="6" height="12" rx="3" fill="var(--p)"/><path d="M10 16q0 7 7 7t7-7M17 23v4" stroke="var(--p)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>تسميع بصوتك<small>أو أمام معلّمك ووليّ أمرك</small></span></div>
   </div>
 </div></div>
 
-<section class="today band alt2" id="today"><div class="in">
-  <div class="shead">
-    <span class="eyebrow">يومك</span>
-    <h2>احفظ شيئاً جديداً، وراجع ما حفظته</h2>
-  </div>
+<section class="today band" id="today"><div class="in">
   <div class="helpbar" id="helpBar" hidden></div>
   <div id="famVoice"></div>
+  <h2>مهام اليوم</h2>
   <ul class="tasks" id="tasks"></ul>
-  <div class="tprog">
-    <div><div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div><p id="streakTxt"></p><div class="wal" id="walBar" hidden></div><div id="setupCard"></div></div>
-    <div class="goals" id="goalsBox" hidden></div>
-  </div>
 </div></section>
 
 <section class="band how" id="how"><div class="in">
-  <div class="shead"><span class="eyebrow">كيف تتعلّم</span><h2>أربع خطوات في صفحة المصحف</h2><p class="lead">افتح المصحف واختر السورة، ثم اتبع الخطوات بالترتيب: احفظ، سمّع، افهم، راجع.</p></div>
+  <h2>كيف تتعلّم؟ أربع خطوات</h2>
   <div class="steps">
-    <a class="step" href="hifz.html#learn"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>استمع إلى القارئ آيةً آيةً، ثم أخفِ الكلمات شيئاً فشيئاً واقرأ من حفظك.</p></a>
-    <a class="step" href="hifz.html#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من حفظك أمام معلّمك، أو يستمع إليك الموقع وينبّهك إلى الكلمة الناقصة أو المختلفة.</p></a>
-    <a class="step" href="hifz.html#understand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>اقرأ التفسير الميسّر لما تحفظه، آيةً آية.</p></a>
-    <a class="step" href="hifz.html#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في الوقت المناسب</h3><p>يذكّرك الموقع بمراجعة كل سورة قبل أن تنساها.</p></a>
+    <a class="step" href="hifz.html#learn"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>استمع إلى القارئ آيةً آيةً، ثم أخفِ الكلمات شيئاً فشيئاً واقرأ من حفظك.</p></a>
+    <a class="step" href="hifz.html#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--p)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من حفظك أمام معلّمك، أو يستمع إليك الموقع وينبّهك إلى الكلمة الناقصة أو المختلفة.</p></a>
+    <a class="step" href="hifz.html#understand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p)"/></svg><h3>افهم ما تحفظ</h3><p>اقرأ التفسير الميسّر لما تحفظه، آيةً آية.</p></a>
+    <a class="step" href="hifz.html#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--p)"/></svg><h3>راجع في الوقت المناسب</h3><p>يذكّرك الموقع بمراجعة كل سورة قبل أن تنساها.</p></a>
   </div>
 </div></section>
-<section class="daily band" id="daily" style="padding-bottom:0"><div class="in">
-  <article class="dcard" aria-labelledby="aydH">
-    <div class="dh"><h2 id="aydH"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--tint)"/><path d="M7 10q4.5-2 9 1v12q-4.5-3-9-1zM25 10q-4.5-2-9 1v12q4.5-3 9-1z" fill="var(--p)"/><circle cx="16" cy="7" r="2" fill="var(--p2)"/></svg>آية اليوم</h2><small id="aydDate"></small></div>
+<section class="more band" id="more" aria-label="أقسام إضافية"><div class="in">
+  <details class="fold" id="week"><summary><span><b>أسبوعي ونقاطي</b><small id="weekHint"></small></span></summary><div class="fbody">
+    <div class="tprog"><div><div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div><p id="streakTxt"></p><div class="wal" id="walBar" hidden></div></div><div class="goals" id="goalsBox" hidden></div></div>
+  </div></details>
+  <details class="fold" id="ayah"><summary><span><b>آية اليوم</b><small id="aydDate"></small></span></summary><div class="fbody">
     <p class="ayd" id="aydText"></p>
     <p class="aydref" id="aydRef"></p>
     <div class="tfs"><b>التفسير الميسّر</b><span id="aydTf"></span></div>
@@ -737,15 +703,17 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
       <button class="chip" id="aydShare">شاركها</button>
     </div>
     <p class="qres" id="aydMsg" role="status" style="font-weight:500;color:var(--soft)"></p>
-  </article>
-  <article class="dcard" aria-labelledby="qzH">
-    <div class="dh"><h2 id="qzH"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--tint)"/><path d="M12 12.5a4 4 0 1 1 5.5 3.7c-1 .4-1.5 1.1-1.5 2.2v.8" stroke="var(--p)" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="23" r="1.8" fill="var(--acc)"/></svg>اختبر حفظك</h2><small id="qzFrom"></small></div>
+  </div></details>
+  <details class="fold" id="daily"><summary><span><b>اختبر حفظك</b><small id="qzFrom"></small></span></summary><div class="fbody">
     <p style="margin:0 0 6px;font-weight:700">ما الآية التي بعد هذه؟</p>
     <p class="qq" id="qzAy"></p>
     <div class="qopts" id="qzOpts"></div>
     <p class="qres" id="qzRes" role="status"></p>
     <div class="dacts"><button class="chip" id="qzNext">سؤال آخر</button><a class="chip" href="hifz.html#test" id="qzMore">سمّع السورة كاملة</a></div>
-  </article>
+  </div></details>
+  <details class="fold" id="setupFold" hidden><summary><span><b>أكمل حسابك</b><small>احمِ اسمك وتقدّمك</small></span></summary><div class="fbody">
+    <div id="setupCard"></div>
+  </div></details>
 </div></section>
 
 <section class="pray band" id="pray" aria-labelledby="prayH"><div class="in"><div class="pbox pcomp" id="pBox">

@@ -30,6 +30,15 @@ const NOMIC=BR=='webkit';
 test('كل الصفحات تُفتح على الحاسوب والهاتف بلا أخطاء ولا تجاوز للعرض',async()=>{for(const d of [PC,PH]){const c=await ctx(d),p=await c.newPage();
   for(const u of ['index.html','index.html#progress','index.html#review','index.html#marks','index.html#shop','index.html#journal','index.html#family','index.html#share','hifz.html?s=2','hifz.html?s=112#test','hifz.html?s=1#understand','hifz.html#review','hifz.html#progress','account.html','account.html#signup','account.html#login','search.html','privacy.html','halaqa.html','volunteer.html','404.html']){await go(p,u);
     const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert(o<=1,`${u} يتجاوز العرض بـ ${o}`);assert.deepEqual(c.er,[],u+': '+c.er.join(' / '))}await c.close()}});
+test('الرئيسية: خطوة تالية واحدة تطابق المهمة المميّزة، والبقية مطوية وتُفتح بالضغط أو بالرابط',async()=>{const c=await ctx(PH),p=await c.newPage();await go(p,'index.html');
+  assert(!await p.isVisible('#week'));assert(!await p.isVisible('#today'));assert(await p.isVisible('#how'));
+  const id=await seedName(p,'متعلّم',null,{ay:[[114,6,2,[2],0]],dy:[1]});await go(p,'index.html');assert.equal(await p.textContent('#startBtn'),'راجع الآن');assert.match(await p.textContent('#nowTx'),/6 آيات/);
+  assert.equal(await p.getAttribute('#startBtn','href'),await p.getAttribute('#tasks .first a','href'));
+  for(const [d,x] of [['week','#streak'],['ayah','#aydText'],['daily','#qzOpts'],['setupFold','[data-setup]']]){assert(!await p.isVisible(x),d);await p.click(`#${d}>summary`);assert(await p.isVisible(x+' >> nth=0'),d)}
+  assert(!await p.isVisible('#pTimes'));await p.click('#pAll');assert(await p.isVisible('#pTimes'));assert(await p.isVisible('#pLoc'));
+  await go(p,'index.html#daily');assert(await p.isVisible('#qzOpts'));
+  await p.evaluate(id=>{const k='hifz-proto-v1:'+id,S=JSON.parse(localStorage[k]);for(const a in S.ay)S.ay[a].due=QA.today()+9;localStorage[k]=JSON.stringify(S)},id);await go(p,'index.html');assert.equal(await p.textContent('#startBtn'),'واصل الحفظ');assert.match(await p.textContent('#nowTx'),/حفظ اليوم/);
+  assert.deepEqual(c.er,[]);await c.close()});
 test('كل الروابط والملفات الداخلية موجودة',async()=>{const bad=[];for(const f of fs.readdirSync(ROOT).filter(x=>x.endsWith('.html'))){const s=fs.readFileSync(path.join(ROOT,f),'utf8');
   for(const m of s.matchAll(/(?:href|src)="([^"]*)"/g)){if(/[${}]|^[a-z]+:/.test(m[1])||!m[1])continue;const u=m[1].split(/[?#]/)[0];if(!u)continue;if(/^(\/\/|data|mailto)/.test(u)||u=='./'||u=='/quran-hifz/')continue;if(!fs.existsSync(path.join(ROOT,u)))bad.push(f+' → '+u)}}assert.deepEqual([...new Set(bad)],[])});
 test('زائر بلا حساب يجرّب ويُحفظ تقدّمه على الجهاز',async()=>{const c=await ctx(PH),p=await c.newPage();await go(p,'index.html');assert.equal(await p.textContent('#startBtn'),'جرّب الآن دون تسجيل');

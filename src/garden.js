@@ -33,7 +33,5 @@ function drawGarden(W,P){
   const g=$("#goalsBox");
   if(g){g.hidden=!P.any&&!W;const row=(c,l,v,m,tx)=>`<div class="g ${c}"><span>${l}</span><i><b style="width:${Math.round(100*Math.min(1,m?v/m:0))}%"></b></i><em>${tx||`${QA.num(v)}/${QA.num(m)}`}</em></div>`;
     g.innerHTML=`<h3>أهداف هذا الأسبوع<small>من الأحد إلى السبت</small></h3>${row("o","أيام الحفظ والمراجعة",G.days,G.daysGoal)}${row("","آيات جديدة",G.fresh,G.freshGoal)}${row("y","تسميع بلا خطأ",G.clean,G.tested,G.tested?`${QA.num(G.clean)} من ${QA.num(G.tested)}`:"لم تسمّع بعد")}<p>${G.due?`حان موعد ${QA.count(G.due,["آية واحدة","آيتين","آيات","آية"])}. المراجعة قبل الجديد.`:P.mem?"لا متأخرات عليك. أحسنت.":"ابدأ بآية واحدة."}</p><p>في هذا الشهر: ${QA.num(G.monthDays)} ${G.monthDays>=3&&G.monthDays<=10?"أيام":"يوماً"} مع القرآن، و${QA.count(G.monthNew,["آية جديدة","آيتان جديدتان","آيات جديدة","آية جديدة"])}${G.mastered?`، وبلغ الإتقان ${QA.count(G.mastered,["آية واحدة","آيتان","آيات","آية"])}`:""}.</p>`}
-  /* مشهد البستان في رأس الرئيسية: ما يحتاج إلى سقيا أولاً */
-  const h=$("#heroPlants");if(h)h.innerHTML=L.slice(0,4).map(plantLink).join("");
   famVoice(W);drawFamily();drawMsgs();
 }
