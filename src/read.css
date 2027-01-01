@@ -42,3 +42,17 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .tft{overflow-y:auto;line-height:1.9;font-size:var(--fs-body);overscroll-behavior:contain}.tfc{margin:6px 0 8px;font-size:var(--fs-cap);color:var(--mute)}
 .tfn{display:flex;gap:8px}.tfn .btn{flex:1}
 @media(max-width:379px){.rdnav .btn{white-space:nowrap;padding-inline:8px;font-size:.86em}}
+/* صفحة المصحف في «احفظ» و«سمّع» */
+.pgq{--w:18;--lh:2.05;container-type:inline-size;text-align:initial;text-align-last:auto;line-height:normal}
+.pgq .rdin{flex-direction:column;align-items:center;gap:12px}.pgq .rpage{max-width:100%;box-sizing:content-box}
+.mushaf:has(.pgq){border:0!important;padding:0!important;background:none!important}.mushaf:has(.pgq) .in{border:0!important;padding:0!important;background:none!important}
+.mushaf:has(.pgq) :is(.sname,.basm),.mushaf:has(.pgq) .in::before,.mushaf:has(.pgq) .in::after{display:none!important}
+.pgq .w{padding:0;border-radius:4px;scroll-margin-top:96px}.pgq .w.bad{text-underline-offset:.35em}
+.pgq .num{font:inherit;margin:0;padding:0}.pgq .num .npen{position:absolute;top:.3em;inset-inline-end:-.1em;width:.3em;height:.3em;margin:0}
+.pgq .hint .rst{color:transparent;font-style:normal}.pgq .hint.shw .rst{color:inherit}
+.oa{color:var(--mute);cursor:pointer}.oa .amk{opacity:.75}
+.blk .oa{color:transparent;cursor:default;user-select:none}.blk .oa .amk{color:var(--mute);opacity:.6}.blk .oa .amk b{color:var(--mute)}
+.pgt{text-align:center;margin:10px 0 0}.pgt .tjbtn{min-height:44px;padding-inline:20px}
+@media(max-width:760px){.pgq{--lh:1.88}}
+/* المقطع قد يكون في آخر الصفحة: الأزرار بجانبها تبقى ظاهرة */
+@media(min-width:861px){.grid:has(.pgq)>.side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto}}
