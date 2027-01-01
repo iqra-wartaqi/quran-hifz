@@ -1,0 +1,5 @@
+/* عبارة الأذكار في أعلى الرئيسية */
+.view[data-v=home]>#adhkar{order:0;padding-block:14px 0}
+.azk p{margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 14px;text-align:center}
+.azk b{color:var(--olive-t,var(--p));font-size:.9rem}
+.azk span{font-family:"Noto Naskh Arabic",serif;font-weight:600;font-size:clamp(1.15rem,1.05rem + .5vw,1.4rem);line-height:2;text-wrap:balance}

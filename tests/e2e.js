@@ -39,6 +39,12 @@ test('الرئيسية: خطوة تالية واحدة تطابق المهمة �
   await go(p,'index.html#daily');assert(await p.isVisible('#qzOpts'));
   await p.evaluate(id=>{const k='hifz-proto-v1:'+id,S=JSON.parse(localStorage[k]);for(const a in S.ay)S.ay[a].due=QA.today()+9;localStorage[k]=JSON.stringify(S)},id);await go(p,'index.html');assert.equal(await p.textContent('#startBtn'),'واصل الحفظ');assert.match(await p.textContent('#nowTx'),/حفظ اليوم/);
   assert.deepEqual(c.er,[]);await c.close()});
+test('عبارة الأذكار: واحدة، بحسب الوقت، وتتغير كل يوم',async()=>{const A=JSON.parse(fs.readFileSync(path.join(ROOT,'src/adhkar.json'),'utf8'));
+  const at=async(t,o={})=>{const c=await ctx({...PH,...o}),p=await c.newPage();await p.clock.install({time:new Date(t)});await p.goto(base+'index.html');await p.clock.runFor(500);const r=await p.evaluate(()=>[azT.textContent,azX.textContent]);assert(await p.isVisible('#adhkar'));assert.deepEqual(c.er,[]);await c.close();return r};
+  const R=await Promise.all(['02T03:00','02T06:30','02T12:45','02T15:00','02T22:00','03T03:00','03T06:30'].map(t=>at('2027-01-'+t+':00+04:00')));
+  assert.deepEqual(R.map(r=>r[0]),['المساء','الصباح','الصباح','المساء','المساء','المساء','الصباح'].map(x=>'من أذكار '+x));
+  for(const [k,x] of R)assert(A[/الصباح/.test(k)?'m':'e'].some(y=>y.t===x),x);assert.equal(R[1][1],R[2][1]);assert.equal(R[4][1],R[5][1],'ما بعد منتصف الليل تابع لمسائه');assert.notEqual(R[1][1],R[6][1],'يوم جديد');
+  assert.equal((await at('2027-01-02T08:00:00+13:00',{timezoneId:'Pacific/Auckland'}))[0],'من أذكار الصباح')});
 test('كل الروابط والملفات الداخلية موجودة',async()=>{const bad=[];for(const f of fs.readdirSync(ROOT).filter(x=>x.endsWith('.html'))){const s=fs.readFileSync(path.join(ROOT,f),'utf8');
   for(const m of s.matchAll(/(?:href|src)="([^"]*)"/g)){if(/[${}]|^[a-z]+:/.test(m[1])||!m[1])continue;const u=m[1].split(/[?#]/)[0];if(!u)continue;if(/^(\/\/|data|mailto)/.test(u)||u=='./'||u=='/quran-hifz/')continue;if(!fs.existsSync(path.join(ROOT,u)))bad.push(f+' → '+u)}}assert.deepEqual([...new Set(bad)],[])});
 test('زائر بلا حساب يجرّب ويُحفظ تقدّمه على الجهاز',async()=>{const c=await ctx(PH),p=await c.newPage();await go(p,'index.html');assert.equal(await p.textContent('#startBtn'),'جرّب الآن دون تسجيل');

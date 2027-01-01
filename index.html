@@ -595,6 +595,11 @@ details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)
   .logo{font-size:var(--fs-h2)}.logo svg{width:30px;height:30px}
 }
 @media(max-width:440px){.iform .two{grid-template-columns:minmax(0,1fr)}.sbtns{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.facts{grid-template-columns:minmax(0,1fr)}footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}.streak span{width:2.2rem;height:2.2rem}.tool{min-width:40px}}
+/* عبارة الأذكار في أعلى الرئيسية */
+.view[data-v=home]>#adhkar{order:0;padding-block:14px 0}
+.azk p{margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 14px;text-align:center}
+.azk b{color:var(--olive-t,var(--p));font-size:var(--fs-sm)}
+.azk span{font-family:"Noto Naskh Arabic",serif;font-weight:600;font-size:var(--fs-h2);line-height:2;text-wrap:balance}
 </style>
 
 <script>/* شريط «قبل الإطلاق» وسطر النطاق المقترح لصاحب الموقع فقط: يظهران بفتح الرابط مع ?preview مرة واحدة (ويُخفيان بـ ?preview=0) */
@@ -725,6 +730,8 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
     <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن كاملاً بالرسم العثماني<small>على مصحف مجمع الملك فهد، برواية حفص</small></span></div>
   </div>
 </div></div>
+
+<section class="azk band" id="adhkar" aria-label="من أذكار الصباح والمساء"><p class="in"><b id="azT"></b><span id="azX"></span></p></section>
 
 <section class="today band" id="today"><div class="in">
   <div class="helpbar" id="helpBar" hidden></div>
@@ -3126,6 +3133,7 @@ function draw(){
   $p('#pDate').textContent=dates();
   $p('#pGuess').hidden=!L.guess;
   $p('#pHow').textContent=`طريقة الحساب: ${PT.METHODS[L.m].n}${L.a==2?'، والعصر على المذهب الحنفي':''}.`;
+  dispatchEvent(new Event('qa-pray'));
   clearTimeout(timer);timer=setTimeout(draw,(60-new Date().getSeconds())*1000+200);
 }
 /* الإعدادات */
@@ -3151,8 +3159,23 @@ locBtn.onclick=()=>{
     syncForm();msg.textContent='';draw();
   },e=>{msg.textContent=e.code===1?'لم تسمح بمعرفة موقعك. اختر مدينتك من «تغيير المدينة».':'تعذّر تحديد الموقع الآن. اختر مدينتك من «تغيير المدينة».';box2.hidden=false;setBtn.setAttribute('aria-expanded','true')},{timeout:15000,maximumAge:6e5});
 };
+/* لعبارة الأذكار: مواقيت اليوم، أو لا شيء إن كانت المدينة تخميناً لا يطابق توقيت الجهاز */
+window.QAPray=()=>L.guess&&L.tz!==myTz?null:{T:PT.day(L,0),tz:L.tz};
 draw();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+})();
+
+/* ===== عبارة واحدة من أذكار الصباح أو المساء في أعلى الرئيسية، تتغير كل يوم (2027-01-01) =====
+   الصباح من الفجر إلى الظهر، والمساء من العصر إلى الفجر، وبينهما الأقرب. الوقت من المواقيت، أو من ساعة الجهاز إن لم نعرف المدينة. */
+(()=>{
+const A={"m":["اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً","بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ","لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"],"e":["اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"]},box=document.getElementById('adhkar');if(!box)return;
+function draw(){
+  const t=Date.now(),p=window.QAPray&&QAPray(),at=h=>new Date().setHours(h,0,0,0),T=p?p.T:{fajr:at(4),dhuhr:at(12),asr:at(15)};
+  const k=t<T.fajr||t>=(T.dhuhr+T.asr)/2?'e':'m',d=new Date(t<T.fajr?t-864e5:t),x=p?PT.ymd(+d,p.tz):{year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate()};
+  box.querySelector('#azT').textContent=k==='m'?'من أذكار الصباح':'من أذكار المساء';
+  box.querySelector('#azX').textContent=A[k][Date.UTC(x.year,x.month-1,x.day)/864e5%A[k].length];
+}
+draw();addEventListener('qa-pray',draw);
 })();
 
 function openFold(){const h=location.hash.slice(1);const d=h&&document.getElementById(h==="journal"?"jdet":h);if(d&&d.tagName==="DETAILS")d.open=true}

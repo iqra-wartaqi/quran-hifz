@@ -59,7 +59,11 @@ common = open('core.js').read() + '\n' + open('pin.js').read() + '\n' + open('av
 base = open('base.css').read()  # الألوان والتنقل والأزرار المشتركة بين الصفحات
 home = open('home_tpl.html').read()
 assert home.count('/*HOMEJS*/') == 1 and home.count('/*TREE*/') == 1
-home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('help.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
+home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('help.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read() + '\n' + open('adhkar.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
+# عبارة من أذكار الصباح أو المساء في أعلى الرئيسية (adhkar.json)
+AZK = json.load(open('adhkar.json'))
+assert home.count('/*ADHKAR*/{}') == 1
+home = home.replace('/*ADHKAR*/{}', J({k: [x['t'] for x in AZK[k]] for k in 'me'})).replace('</style>', open('adhkar.css').read() + '</style>', 1)
 assert 'window.QA=' in home
 acc = open('account_tpl.html').read().replace('/*BASECSS*/', base).replace('/*COMMON*/', common)
 SITE = os.environ.get('SITE_DIR', '../')  # جذر المستودع هو ما ينشره GitHub Pages
