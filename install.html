@@ -497,7 +497,39 @@ function goals(S,t,plan){const dy=S.dy||{},p=plan||{},dow=((t+4)%7+7)%7,w0=t-dow
 function stability(S,t,n){n=n||28;const dy=S.dy||{},part=(a,b)=>{let r=0,c=0,f=0;for(let d=a;d<=b;d++){const x=dy[d]||{};r+=x.r||0;c+=x.c||0;f+=x.f||0}return{r,c,f,p:r?Math.round(100*c/r):null}};
   const now=part(t-n/2+1,t),old=part(t-n+1,t-n/2),all=part(t-n+1,t);
   return{all,now,old,trend:now.r>=10&&old.r>=10?(now.p-old.p>=5?1:old.p-now.p>=5?-1:0):null}}
-return{IV,LV,MASTER_DAYS,MASTER_SPAN,EVIDENCE,level,untested,interval,weakWords,grade,track,priority,betterAyah,afterReset,mergeLog,LOGMAX,
+/* ===== اختبار تحديد المستوى (قبل الخطة) =====
+   يتحقق من المحفوظ الذي ذكره صاحبه، ولا يغيّر حفظ آية ولا نقاطاً. نتيجته تقدير أولي تملأ نموذج الخطة، وتعدَّل.
+   q في كل موضع: 2 تذكّره، 1 بأخطاء قليلة، 0 لم يتذكّره */
+const LVMAX=6,NEWS=[1,2,3,4,5,7,10,15,20],CYC=[7,14,30,60];
+/* المواضع: موزّعة بالتساوي على محفوظه من الأقرب عهداً إلى الأبعد، أولها بدايته وآخرها نهايته.
+   C عدد آيات السور بالترتيب، fromStart من حفظ من أول المصحف */
+function levelRungs(ay,C,fromStart){const L=[];C.forEach((c,i)=>{const s=i+1,g=[];for(let a=1;a<=c;a++)if((ay[s+':'+a]||{}).mem)g.push([s,a]);if(g.length)L.push(g)});if(!fromStart)L.reverse();
+  const A=L.flat(),n=A.length,R=Math.min(n,n<20?3:n<100?5:11);return Array.from({length:R},(_,i)=>A[R>1?Math.round(i*(n-1)/(R-1)):0])}
+/* الموضع التالي: تذكّره فيقفز موضعين (أو واحداً إن قلّت المواضع)، وبأخطاء قليلة فموضع واحد، وأخفق فينزل إلى منتصف ما بينه وبين آخر ما تذكّره.
+   h: [[رقم الموضع، q]]. يُرجع null حين ينتهي */
+function levelNext(R,h){if(!R)return null;if(!h.length)return 0;const n=h.length,[i,q]=h[n-1],done=new Set(h.map(x=>x[0]));
+  if(n>=LVMAX||(n>1&&!q&&!h[n-2][1]))return null;
+  let c;if(q){const hi=Math.min(R,...h.filter(x=>!x[1]&&x[0]>i).map(x=>x[0]));c=Math.min(i+(q===2&&R>3?2:1),hi-1)}
+  else{const lo=Math.max(-1,...h.filter(x=>x[1]&&x[0]<i).map(x=>x[0]));c=lo<0?i+1:(lo+i)>>1}
+  return c<0||c>=R||done.has(c)?null:c}
+/* أقرب آية إلى a يناسب طولها السؤال. len(آية)=عدد كلماتها أو 0 إن لم تصلح. وإلا فأقربها طولاً إلى المطلوب */
+function levelPick(len,a,min,max){let best=0,bd=1e9;for(let d=0;d<=12;d++)for(const x of d?[a+d,a-d]:[a]){const n=len(x);if(!n)continue;if(n>=min&&n<=max)return x;const e=n<min?min-n:n-max;if(e<bd){bd=e;best=x}}return best}
+/* نتيجة موضع: n الكلمات المطلوبة وok ما سُمع منها. أوسع من حكم التسميع قليلاً لأن السماع الآلي قد يخطئ كلمة */
+const levelQ=(ok,n)=>n&&ok/n>=.9?2:n&&ok/n>=.6?1:0;
+/* طلاقة القراءة: 2 سلسة، 1 متوسطة، 0 تحتاج إلى تمهّل. الحدّ 35 كلمة في الدقيقة منخفض عمداً كي لا يُظلم من يرتّل */
+function fluency(ok,n,sec){const p=n?ok/n:0,w=sec>0?ok*60/sec:0;return p>=.9&&w>=35?2:p<.6||w<15?0:1}
+/* الخطة من النتيجة. b: المقترح بحسب العمر {new، cycle}، L: {q:[[س،آ،q]]، flu}، o: {mem، age} */
+function levelPlan(b,L,o){const Q=L.q||[],rate=Q.length?Q.reduce((s,x)=>s+x[2],0)/(2*Q.length):null,f=L.flu==null?null:L.flu-1,
+    g=rate==null?null:rate>=.85?1:rate>=.7?0:rate>=.5?-1:-2;
+  /* الأضعف من الحفظ والقراءة يحدد المقدار، والزيادة لا تكون إلا بقراءة سلسة سُمعت */
+  let d=Math.min(g==null?1:g,f==null?0:f),nw=b.new,cy=b.cycle;
+  if(nw){let i=NEWS.findIndex(x=>x>=nw);if(i<0)i=NEWS.length-1;nw=NEWS[Math.max(0,Math.min(NEWS.length-1,i+d))]}
+  /* الحفظ الأضعف يُراجَع في دورة أقصر، ما لم تثقل المراجعة اليومية */
+  if(rate!=null&&rate<.85){const cap=o.age&&o.age<=10?20:40;cy=Math.min(b.cycle,rate<.5?7:14);while(cy<b.cycle&&Math.ceil(o.mem/cy)>cap)cy=CYC[CYC.indexOf(cy)+1]}
+  return{new:nw,cycle:cy}}
+/* عند اعتماد الخطة: ما تعثّر فيه وما بعده (5 آيات) يُراجَع اليوم. لا يتغيّر مستوى الآية ولا حفظها */
+function levelReview(ay,L,t,now){let n=0;for(const [s,a,q] of L.q||[])if(!q)for(let i=a;i<a+5;i++){const x=ay[s+':'+i];if(x&&x.mem&&!(x.due<=t)){x.due=t;x.b=x.b||1;x.at=now;n++}}return n}
+return{NEWS,LVMAX,levelRungs,levelNext,levelPick,levelQ,fluency,levelPlan,levelReview,IV,LV,MASTER_DAYS,MASTER_SPAN,EVIDENCE,level,untested,interval,weakWords,grade,track,priority,betterAyah,afterReset,mergeLog,LOGMAX,
   words,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,PLANT,plant,goals,stability};
 });
 
@@ -1055,6 +1087,8 @@ function planRev(mem,o){if(!mem)return 0;const r=Math.max(1,(o.days&&o.days.r||[
 function savePlan(pid,pl){const S=J(progKey(pid),{}),P=prog(pid);const o=Object.assign({},planOf(pid),pl);o.rev=planRev(P.mem,o);
   if(+o.new>0)S.goal=+o.new;S.plan=Object.assign({},o,{at:Date.now()});ls.set(progKey(pid),JSON.stringify(S));
   const nx=nextSurah(pid,o.start);if(nx){const T=J(progKey(pid),{});T.surah=nx.n;ls.set(progKey(pid),JSON.stringify(T))}}
+/* اعتُمدت خطة بُنيت على اختبار المستوى: ما تعثّر فيه يُراجَع أولاً */
+function levelDone(pid){const S=J(progKey(pid),{});if(!S.lvl||S.lvl.ok)return;QH.levelReview(S.ay||{},S.lvl,today(),Date.now());S.lvl.ok=1;ls.set(progKey(pid),JSON.stringify(S))}
 function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
 function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
 /* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
@@ -1068,7 +1102,7 @@ function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));e
 const hafiz=W=>W&&W.g=='b'?'الحافظ':W&&W.g=='g'?'الحافظة':'';
 function setG(W,g){if(!W)return;if(W.local)editLocal(W.pid,{g});else if(W.acct){ls.set('qa-acct-g',g);const S=J(progKey(''),{});S.g=g;ls.set(progKey(''),JSON.stringify(S))}}
 const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
-return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,setPrior,planOf,savePlan,planOrder,juzStats,suggestStart,nextSurah,surJuz,planRev,CYCLES,
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,setPrior,planOf,savePlan,levelDone,planOrder,juzStats,suggestStart,nextSurah,surJuz,planRev,CYCLES,
   name(){return NAMES[0]||['اقرأ وارتقِ','','']}};
 })();
 

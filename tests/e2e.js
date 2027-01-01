@@ -57,6 +57,7 @@ test('طفل عمره 7: يسجّل على الجهاز، ولا يُعرض عل
   await p.click('[data-step=name]');await p.fill('#wIn','طفل تجربة');await p.click('[data-g=b]');await p.click('#wF [type=submit]');await p.click('[data-age2="7"]');await p.click('#wF [type=submit]');await p.click('[data-av] >> nth=0');await p.waitForTimeout(150);
   assert.equal(await p.locator('[data-store=srv]').count(),0);
   const pin=async x=>{for(const d of x)await p.click(`[data-pd="${d}"]`);await p.waitForTimeout(120)};await pin('1234');assert.match(await p.textContent('#wErr'),/سهل التخمين/);await pin('5927');await pin('5927');
+  await p.waitForSelector('#whoBody [data-golevel]');await p.click('#whoBody [data-step=plan]');
   await p.waitForSelector('#whoBody [data-plan-ok]');
   assert(await p.isVisible('#whoBody [data-plan-ok]'),await p.innerText('#whoBody'));assert(!await p.isVisible('#whoBody [data-pk=goal]'),'تفاصيل الخطة مطوية');await p.click('#whoBody [data-plan-ok]');await p.waitForURL(/hifz\.html\?s=1#learn/);await p.waitForTimeout(300);assert(await p.isVisible('#from'));assert.equal(await p.inputValue('#spanSel'),'7');
   await go(p,'index.html');assert.equal(await p.locator('#tasks>li').count(),4);const L=await p.$$eval('#tasks a',a=>a.map(x=>x.textContent));assert.match(L[0],/الفاتحة/);assert.match(await p.locator('#treeKey').textContent(),/فاتك \(0\)/);await go(p,'index.html#act='+await p.evaluate(()=>QA.who().pid));assert.match(await p.textContent('#whoBody'),/في حساب وليّ أمري/);assert.equal(await p.locator('#uIn').count(),0);assert.deepEqual(net,[]);assert.deepEqual(c.er,[]);await c.close()});
@@ -239,6 +240,37 @@ test('مسح التقدم يمسح السجل ومتابعة التسميع، و
   let up=DB.progress.at(-1);up=Array.isArray(up)?up[0]:up;assert(up.state.ay['1:1'],'ما على الخادم لا يُمحى برفع من جهاز آخر');assert(up.state.ay['112:1']);
   await go(p,'hifz.html#progress');await p.click('#reset');await p.click('#reset');await p.waitForTimeout(4600);up=DB.progress.at(-1);up=Array.isArray(up)?up[0]:up;assert.deepEqual(up.state.ay,{});assert.deepEqual(up.state.al,[]);const s=await st(p);assert.deepEqual(s.ay,{});assert.equal(await p.evaluate(()=>localStorage.getItem('qa-resume')),null);await c.close()});
 test('الحساب المستقل لا يُعدَّل عمره إلى ما دون 13 (خادم بديل)',async()=>{const c=await ctx(),DB=await fake(c,'learner'),p=await c.newPage();await go(p,'account.html');await p.waitForSelector('#edit');await p.click('#edit');await p.fill('#fEdit [name=age]','9');const n=DB.calls.filter(x=>/PATCH/.test(x)).length;await p.click('#fEdit [type=submit]');await p.waitForTimeout(200);assert.match(await p.textContent('#err2'),/من 13/);assert.equal(DB.calls.filter(x=>/PATCH/.test(x)).length,n);await c.close()});
+
+/* ===== اختبار تحديد المستوى قبل الخطة ===== */
+const lvAsk=p=>p.evaluate(async()=>{const m=document.querySelector('#tSide .box').textContent,n=QH.words(document.querySelector('#tName').textContent),w=[...document.querySelectorAll('#vt .w')].map(x=>x.textContent);return{w,m,last:/الأخير/.test(m),n}});
+/* الموضع التالي بعد كل إجابة: ننتظر تغيّر السؤال */
+const lvGo=async(p,f)=>{const b=await p.textContent('#tSide .box p');await f();await p.waitForFunction(b=>!/hifz\.html/.test(location.pathname)||(document.querySelector('#tSide .box p')||{textContent:b}).textContent!==b,b)};
+test('اختبار المستوى: من التسجيل إلى الخطة، بلا سؤال مكرر ولا حفظ ولا نقاط',async()=>{const c=await ctx(PH),p=await c.newPage();await go(p,'index.html');const id=await seedName(p,'متعلّم',20,{});
+  await p.evaluate(id=>{QA.setPrior(id,{k:'juz',n:1,d:'end'});QA.savePlan(id,{new:10,cycle:30,days:{h:[1,0,1,0,1,0,1],t:[1,1,1,1,1,1,1],r:[1,1,1,1,1,1,1]}})},id);const was=await st(p,id);
+  await go(p,'index.html#progress');await p.click('#planCard [data-golevel]');await p.waitForURL(/hifz\.html\?r=67:1#level/);await p.waitForSelector('#mic');
+  assert(!await p.isVisible('#modes'));assert(!await p.isVisible('#from'));assert(await p.locator('#vt .cue').count()>=1,'تظهر بداية الآية');assert(await p.locator('#vt .hid').count()>=1);
+  /* لم يُسمع شيء: لا تُحسب */
+  const q0=await p.textContent('#tSide .box p');await say(p,'كلام آخر');assert.match(await p.textContent('#vMsg'),/لم نسمع/);assert.equal(await p.textContent('#tSide .box p'),q0);
+  let n=0;for(;n<9;n++){const q=await lvAsk(p);if(q.last)break;await lvGo(p,()=>n==1?p.click('#lvNo'):say(p,q.w.join(' ')))}assert(n>=3&&n<=6,'عدد الأسئلة '+n);
+  assert.match(await p.textContent('#tSide'),/سورة الملك/);assert.equal(await p.locator('#vt .hid').count(),0,'آية القراءة ظاهرة');const w=(await lvAsk(p)).w;
+  await say(p,w.join(' '));await p.waitForSelector('#whoBody [data-plan-ok]');
+  let s=await st(p,id);assert.deepEqual(s.ay,was.ay,'لا يغيّر سجل الحفظ');assert.equal(s.pts||0,was.pts||0);for(const f of ['al','el','dy'])assert.deepEqual(s[f],was[f],f);assert(!s.last,'ولا يُعدّ يوم مواظبة');assert.equal(s.lvl.q.length,n);assert.equal(s.lvl.q.filter(x=>!x[2]).length,1);assert.equal(s.lvl.flu,2);
+  assert.match(await p.textContent('#lvlNote'),/تقدير أولي، والمعلّم أدرى/);assert.deepEqual(s.plan,was.plan,'لا تُحفظ الخطة قبل اعتمادها');
+  const want=await p.evaluate(([b,L])=>QH.levelPlan(b,L,{mem:564,age:20}),[{new:10,cycle:30},s.lvl]);
+  await p.click('#whoBody [data-plan-ok]');await p.waitForURL(/s=67#learn/);s=await st(p,id);assert.equal(s.plan.new,want.new);assert.equal(s.plan.cycle,want.cycle);assert.equal(s.plan.start,67);assert.deepEqual(s.plan.days.h,[1,0,1,0,1,0,1],'أيامه كما اختارها');
+  const t=await p.evaluate(()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5)),f=s.lvl.q.find(x=>!x[2]);assert.equal(s.ay[f[0]+':'+f[1]].due,t);assert.equal(s.ay[f[0]+':'+f[1]].prior,1);assert.equal(await p.evaluate(x=>QH.untested(x),s.ay[f[0]+':'+f[1]]),true);
+  await go(p,'index.html#progress');assert(await p.isVisible('#planCard [data-golevel]'));assert.equal(await p.locator('[data-lvlres]').count(),0);assert.deepEqual(c.er,[]);await c.close()});
+test('اختبار المستوى: من لم يُسأل عن محفوظه يُسأل مرة واحدة، ومن لم يحفظ يقرأ آية فقط، والتخطي متاح',async()=>{const c=await ctx(),p=await c.newPage();await go(p,'index.html');const id=await seedName(p,'متعلّم',9,{});
+  await p.evaluate(id=>{const k=QA.progKey(id),S=JSON.parse(localStorage[k]);S.ay={};S.prof={age:9};localStorage[k]=JSON.stringify(S);QA.savePlan(id,{new:3,cycle:60})},id);
+  await go(p,'index.html#progress');await p.click('#planCard [data-golevel]');await p.click('#whoBody [data-pk=none]');await p.click('#wF [type=submit]');await p.waitForURL(/r=1:1#level/);await p.waitForSelector('#mic');assert((await lvAsk(p)).last);
+  await p.click('#lvNo');await p.waitForSelector('#whoBody [data-plan-ok]');assert.equal(await p.locator('#lvlNote').count(),0);assert(!(await st(p,id)).lvl);
+  await go(p,'index.html#progress');await p.click('#planCard [data-golevel]');await p.waitForURL(/#level/,{timeout:5000});await p.waitForSelector('#mic');await p.click('#lvQuit');await p.waitForSelector('#whoBody [data-plan-ok]');assert.deepEqual(c.er,[]);await c.close()});
+test('اختبار المستوى بلا ميكروفون: ترتيب الكلمات، ولا سؤال قراءة ولا زيادة في المقدار',async()=>{const c=await ctx(PH);await c.addInitScript(()=>{delete window.webkitSpeechRecognition;delete window.SpeechRecognition});const p=await c.newPage();await go(p,'index.html');const id=await seedName(p,'متعلّم',20,{});
+  await p.evaluate(id=>{QA.setPrior(id,{k:'surahs',s:[112,113]});QA.savePlan(id,{new:10,cycle:30})},id);const was=await st(p,id);await go(p,'hifz.html?r=67:1#level');await p.waitForSelector('#oc');const V=Object.fromEntries([112,113].map(n=>[n,JSON.parse(fs.readFileSync(path.join(ROOT,`q/${n}.json`),'utf8')).v]));let k=0;
+  while(/hifz\.html/.test(p.url())&&k++<6){const h=await p.textContent('#tSide .box p'),a=+h.match(/الآية (\d+)/)[1],s=/الإخلاص/.test(h)?112:113;
+    await lvGo(p,async()=>{for(const w of V[s][a-1].split(/\s+/)){await p.locator('#oc .chip').filter({hasText:w}).first().click()}await p.waitForTimeout(950)})}
+  await p.waitForSelector('#whoBody [data-plan-ok]');const s=await st(p,id);assert(k<=6&&s.lvl.q.length>=2);assert(s.lvl.q.every(x=>x[2]==2));assert.equal(s.lvl.flu,null);assert.deepEqual(s.ay,was.ay);assert.deepEqual(s.dy,was.dy,'ولا يُعدّ تدريباً');
+  await p.click('#whoBody .pmore>summary');assert.equal((await p.textContent('#whoBody .step-n output')).trim(),'10');assert.deepEqual(c.er,[]);await c.close()});
 
 (async()=>{await Promise.all([srv,srv2].map(s=>new Promise(r=>s.listen(0,r))));base=`http://localhost:${srv.address().port}/quran-hifz/`;base2=`http://localhost:${srv2.address().port}/quran-hifz/`;br=await PW[BR].launch({executablePath:arg('exe')||undefined,...(BR=='chromium'?{args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']}:BR=='firefox'?{firefoxUserPrefs:{'media.navigator.streams.fake':true,'media.navigator.permission.disabled':true}}:{})});console.log(BR,br.version());let bad=0;
   /* ‎--jobs=3 يشغّل ثلاثة سيناريوهات معاً، ولكل منها متصفح معزول البيانات */

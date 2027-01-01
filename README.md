@@ -14,6 +14,7 @@
 | `src/home_tpl.html`، `src/home_js.js` | الرئيسية وتقدّمي والعائلة |
 | `src/adhkar.json`، `src/adhkar.js` | عبارة واحدة من أذكار الصباح أو المساء في أعلى الرئيسية، تتغير كل يوم |
 | `src/account_tpl.html`، `src/qa_cloud.js` | الحساب والمزامنة |
+| `level*` في `src/core.js`، و`startLevel` في `src/tpl.html` | اختبار تحديد المستوى قبل الخطة (`hifz.html#level`): التكيّف وبناء الخطة من نتيجته. لا يغيّر سجل الحفظ ولا النقاط |
 | `src/halaqa_body.html`، `src/halaqa.js` | صفحة الحلقة للمعلّم |
 | `src/privacy_body.html` | الخصوصية |
 | `src/install_body.html`، `src/install.js` | صفحة «ثبّت التطبيق» وبطاقة QR الخاصة بها. التطبيق هو الموقع نفسه (PWA)، ويتحدّث معه |

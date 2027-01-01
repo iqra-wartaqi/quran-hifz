@@ -114,6 +114,8 @@ function planRev(mem,o){if(!mem)return 0;const r=Math.max(1,(o.days&&o.days.r||[
 function savePlan(pid,pl){const S=J(progKey(pid),{}),P=prog(pid);const o=Object.assign({},planOf(pid),pl);o.rev=planRev(P.mem,o);
   if(+o.new>0)S.goal=+o.new;S.plan=Object.assign({},o,{at:Date.now()});ls.set(progKey(pid),JSON.stringify(S));
   const nx=nextSurah(pid,o.start);if(nx){const T=J(progKey(pid),{});T.surah=nx.n;ls.set(progKey(pid),JSON.stringify(T))}}
+/* اعتُمدت خطة بُنيت على اختبار المستوى: ما تعثّر فيه يُراجَع أولاً */
+function levelDone(pid){const S=J(progKey(pid),{});if(!S.lvl||S.lvl.ok)return;QH.levelReview(S.ay||{},S.lvl,today(),Date.now());S.lvl.ok=1;ls.set(progKey(pid),JSON.stringify(S))}
 function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
 function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
 /* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
@@ -127,6 +129,6 @@ function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));e
 const hafiz=W=>W&&W.g=='b'?'الحافظ':W&&W.g=='g'?'الحافظة':'';
 function setG(W,g){if(!W)return;if(W.local)editLocal(W.pid,{g});else if(W.acct){ls.set('qa-acct-g',g);const S=J(progKey(''),{});S.g=g;ls.set(progKey(''),JSON.stringify(S))}}
 const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
-return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,setPrior,planOf,savePlan,planOrder,juzStats,suggestStart,nextSurah,surJuz,planRev,CYCLES,
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,setPrior,planOf,savePlan,levelDone,planOrder,juzStats,suggestStart,nextSurah,surJuz,planRev,CYCLES,
   name(){return NAMES[0]||['اقرأ وارتقِ','','']}};
 })();

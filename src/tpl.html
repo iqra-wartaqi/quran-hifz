@@ -220,6 +220,7 @@ body{zoom:var(--fs,1)}
 header.top{padding-block:14px}
 header.top h1{margin:0}
 main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding:12px 0;margin-bottom:16px;border-bottom:1px solid var(--line)}
+body.lvtest main.wrap>.bar,body.lvtest #setPanel,body.lvtest #modes,body.lvtest #modeNote,body.lvtest #jmp,body.lvtest #statsBox{display:none}
 .bar .pick{display:flex;gap:8px;align-items:end}
 .bar .fsur select{min-width:190px}
 .bar .fnum input{width:5.2em}
@@ -606,6 +607,7 @@ function cur(){return tState.list[tState.i]}
 function unit(){const L=tState.list,out=[cur()];for(let k=tState.i+1;k<L.length&&out.length<40;k++){const p=out[out.length-1];if(L[k].s===p.s&&L[k].a===p.a+1)out.push(L[k]);else break}return out}
 function note(c,q,r){tState.results.push(q);if(q<2)tState.hard.push(c);return r}
 function advance(q,o){
+  if(tState.lv)return lvAnswer(q);
   const c=cur();note(c,q,grade(c.s,c.a,q,o));
   if(TRAIN[mode])toast(q==2?'تدريب موفّق':'أحسنت، أكملت الآية');else if(q==2)toast('أحسنت');
   tState.i++;tState.u=null;renderTest();
@@ -630,6 +632,7 @@ function finishTest(){
 const LVC=['','lv1','lv2','lv3','lv4'];
 const lvPill=x=>{const l=QH.level(x);return l?`<span class="lv ${LVC[l]}">${QH.untested(x)?'من محفوظك السابق':QH.LV[l]}</span>`:''};
 function renderTest(){
+  if(tState.lv)return lvRender();
   const L=tState.list||[];rsPut();$('#rsBar').hidden=true;
   $('#tName').textContent=tState.rev||('سورة '+sur().name);
   $('#modeNote').textContent=TRAIN[mode]?'تدريب فقط: كلمات الآية ظاهرة أمامك، فلا يُحسب حفظاً ولا يغيّر موعد المراجعة.':mode=='listener'?'اقرأ من حفظك على معلّمك أو وليّ أمرك، وهو يضغط على مواضع الخطأ.':mode=='self'?'اقرأ من حفظك ثم اكشف الآية واحكم على نفسك بصدق.':'اقرأ من حفظك، ويكشف الموقع الكلمات الساقطة والزائدة والمختلفة. لا يسمع التشكيل ولا التجويد.';
@@ -687,6 +690,7 @@ let vStep=0,vOk=0;setInterval(()=>{const p=$('#peek');if(!p||!listening||$('#tab
 function liveUpdate(){
   if(luPending||!$('#live'))return;luPending=true;
   /* المطابقة كلها تُعاد مع كل كلمة؛ نؤجلها قليلاً كي لا تُثقل الهواتف في المقاطع الطويلة */
+  if(tState.lv){const x=(heard+' '+partial).trim();if(x!==tState.lv.tx){tState.lv.tx=x;tState.lv.t1=Date.now()}}
   const run=()=>requestAnimationFrame(()=>{luPending=false;luLast=Date.now();if(!$('#live'))return;
     const txt=(heard+' '+partial).trim();$('#live').textContent=txt||'…';
     const {T}=vFlat(),r=align(T,words(norm(txt)));
@@ -882,6 +886,47 @@ function renderListener(){
   $('#lt').onclick=tap;$('#lt').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tap(e)}};
   side();
 }
+
+// ---------- اختبار تحديد المستوى (hifz.html?r=سورة:آية#level) ----------
+/* يفتحه زر في «خطتي». يستعمل الميكروفون والمطابقة وترتيب الكلمات كما هي في «سمّع»، ولا يمرّ على grade:
+   لا يُحسب حفظاً ولا نقاطاً ولا يدخل سجل الأخطاء. القواعد في core.js (level*)، والنتيجة في S.lvl، والرئيسية تملأ بها الخطة */
+function startLevel(read){stopVoice();document.body.classList.add('lvtest');for(const s of ['learn','understand','test','review','progress'])$('#tab-'+s).hidden=s!=='test';
+  setMode(voiceAvailable()&&!IOSAPP?'voice':'order');$('#revBar').hidden=$('#rsBar').hidden=$('#helpBar').hidden=true;
+  const pr=(S.prof||{}).prior||{};
+  tState={lv:{R:QH.levelRungs(S.ay,META.map(m=>m[2]),pr.k=='juz'&&pr.d=='start'),h:[],q:[],read,flu:null},list:[],i:0};lvNext()}
+async function lvNext(){const V=tState.lv,i=QH.levelNext(V.R.length,V.h);stopVoice();
+  /* بعد المواضع: قراءة آية مما سيحفظه، لمن يقرأ بصوته */
+  const rd=i==null;if(rd&&(!V.read||V.rd||mode!=='voice'))return lvEnd();
+  const [s,a]=rd?V.read:V.R[i];V.rd=rd;V.at=i;V.none=false;
+  $('#tName').textContent='اختبار تحديد المستوى';$('#tBody').innerHTML='<p class="muted">لحظة…</p>';$('#tSide').innerHTML='';
+  try{await ensure(s)}catch(e){if(tState.lv!==V)return;
+    $('#tBody').innerHTML='<p class="muted">تعذّر تحميل السورة. تحقّق من الإنترنت.</p>';$('#tSide').innerHTML='<div class="actbar"><button class="btn pri" id="lvRe">أعد المحاولة</button><a class="btn" href="./#plan">ارجع إلى خطتي</a></div>';
+    V.rd=false;$('#lvRe').onclick=lvNext;return}
+  if(tState.lv!==V)return;V.sa=[s,a];lvAsk()}
+/* الآية المسؤول عنها: أقرب آية يناسب طولها. في الترتيب أقصر لكثرة الكلمات المعروضة */
+function lvAsk(){const V=tState.lv,[s,a]=V.sa,v=QD[s].v,len=x=>v[x-1]&&(V.rd||(S.ay[K(s,x)]||{}).mem&&!V.q.some(y=>y[0]===s&&y[1]===x))?words(v[x-1]).length:0;
+  const x=QH.levelPick(len,a,V.rd?8:3,mode==='order'?12:25)||a;
+  tState.list=[{s,a:x,x:S.ay[K(s,x)],text:v[x-1],w:words(v[x-1]),cue:V.rd?0:1}];tState.i=0;lvRender()}
+function lvRender(){const V=tState.lv,c=cur();if(!c)return;stopVoice();heard=vDone='';partial='';V.tx='';V.t0=V.t1=0;
+  const ord=mode==='order',n=ord?0:V.rd?c.w.length:cueN(c);V.cue=n;
+  const top=`<p class="muted" style="margin:0">${V.rd?'السؤال الأخير':`السؤال ${AR(V.h.length+1)} من ${AR(Math.min(QH.LVMAX,V.R.length))} على الأكثر`}. سورة ${esc(nameOf(c.s))}، الآية ${AR(c.a)}</p>`;
+  if(ord){renderOrder(c,top);$('#tSide .box').insertAdjacentHTML('afterend',`<div class="actbar"><button class="btn" id="lvNo">لا أتذكّرها</button>${voiceAvailable()?'<button class="lnk2" id="lvSw">أجيب بصوتي</button>':''}</div>`)}
+  else{tState.u={L:[c]};
+    $('#tBody').innerHTML=`<div class="qt" id="vt">${c.w.map((w,i)=>`<span class="w ${V.rd?'':i<n?'cue':'hid'}" data-g="${i}">${esc(w)}</span>`).join(' ')} <span class="num">﴿${AR(c.a)}﴾</span></div><div class="live" id="live">ما تقرؤه سيظهر هنا…</div>`;
+    $('#tSide').innerHTML=`<div class="box">${top}<h3 style="margin-top:8px">${V.rd?'اقرأ هذه الآية بصوتك':'أكمل الآية من حفظك'}</h3><p class="muted" id="vMsg" role="status" style="margin:0">${V.rd?'اقرأها من المصحف كما تقرأ عادة، ولا تستعجل.':'اقرأها كلها من أولها.'}</p>
+      <p class="muted" style="margin:8px 0 0">قد يرسل متصفحك صوتك إلى شركته لتحويله إلى نص. موقعنا لا يحفظه. <a class="lnk2" href="privacy.html">الخصوصية</a></p></div>
+      <div class="actbar"><button class="btn rec" id="mic"><i class=ic-mic></i> ابدأ القراءة</button><button class="btn" id="vDone" disabled>${V.rd?'انتهيت':'التالي'}</button><button class="btn" id="lvNo">${V.rd?'تخطَّ القراءة':'لا أتذكّرها'}</button>${V.rd?'':'<button class="lnk2" id="lvSw">أجيب بترتيب الكلمات</button>'}</div>`;
+    $('#mic').onclick=()=>{if(!listening&&!V.t0)V.t0=Date.now();toggleVoice()};$('#vDone').onclick=lvScore}
+  $('#tSide').insertAdjacentHTML('beforeend','<p style="margin:12px 0 0"><a class="lnk2" id="lvQuit" href="./#plan">اترك الاختبار وارجع إلى خطتي</a></p>');
+  $('#lvNo').onclick=()=>V.rd?lvEnd():lvAnswer(0);
+  if($('#lvSw'))$('#lvSw').onclick=()=>{stopVoice();setMode(ord?'voice':'order');lvAsk()}}
+function lvScore(){const V=tState.lv,c=cur();stopVoice();setMic(false);const r=analyze(c.w,heard),from=V.rd?0:V.cue,ok=r.ok.slice(from).filter(Boolean).length,n=c.w.length-from;
+  /* لم يُسمع منها شيء: قد يكون الميكروفون، فلا تُحسب عليه */
+  if(!r.ok.some(Boolean)){lvRender();$('#vMsg').textContent='لم نسمع قراءتك. قرّب الجهاز منك وأعد المحاولة.';return}
+  if(V.rd){V.flu=QH.fluency(ok,n,(V.t1-V.t0)/1000);return lvEnd()}
+  lvAnswer(QH.levelQ(ok,n))}
+function lvAnswer(q){const V=tState.lv,c=cur();V.h.push([V.at,q]);V.q.push([c.s,c.a,q]);lvNext()}
+function lvEnd(){const V=tState.lv;stopVoice();if(V.q.length||V.flu!=null){S.lvl={at:today(),q:V.q,flu:V.flu};save()}location.href='./#plan'}
 
 // ---------- review ----------
 function dueKeys(){const t=today();return Object.entries(S.ay).filter(([k,x])=>x.b>0&&x.due<=t&&MI[+k.split(':')[0]])}
@@ -1148,7 +1193,9 @@ if(qS&&MI[qS]){S.surah=qS;save()}
 if(!MI[S.surah])S.surah=114;
 /* رابط إلى وضع آخر والصفحة مفتوحة (من التذييل أو القائمة) */
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['learn','test','understand','review','progress'].includes(h))tab(h);else if(h.startsWith('teacher='))location.reload()});
-{const h=location.hash.slice(1),t0=['understand','test','review','progress'].includes(h)?h:'learn';
+if(location.hash==='#level'){if(!QD[S.surah]){const w=S.surah;S.surah=114;fillSel();S.surah=w}else fillSel();stats();
+  const r=(QS.get('r')||'').split(':').map(Number);startLevel(MI[r[0]]&&r[1]>=1&&r[1]<=MI[r[0]][2]?r:null)}
+else{const h=location.hash.slice(1),t0=['understand','test','review','progress'].includes(h)?h:'learn';
  stats();
  if(QD[S.surah]){fillSel();if(qA)setAyah(qA);tab(t0);if(qA&&t0==='learn')flashAyah(qA)}
  else{const want=S.surah;S.surah=114;fillSel();tab(t0);goSurah(want,t0,qA)}}
