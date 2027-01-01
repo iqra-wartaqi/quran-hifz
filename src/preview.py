@@ -19,6 +19,7 @@ for f in ('index', 'hifz', 'halaqa', 'account', 'search', 'privacy'):
     s = re.sub(r'\s*(?:https|wss)://\w+\.supabase\.co', '', s)
     s = one(r'(<meta http-equiv="Content-Security-Policy"[^>]*>)', ISO, s, f); s = one(r'(<body[^>]*>)', RIB, s, f)
     s = re.sub(r'<link[^>]*rel="manifest"[^>]*>', '', s).replace('"serviceWorker"in navigator', 'false').replace('indexedDB.open("qa-voice"', 'indexedDB.open("pv-voice"')
+    s = s.replace('href="install.html', 'href="../install.html')
     s = s.replace('href="volunteer.html', 'href="../volunteer.html').replace('href="./volunteer.html', 'href="../volunteer.html')
     assert 'supabase.co' not in s and "sb_publishable" not in s, f
     open(O + f + '.html', 'w', encoding='utf-8').write(s)

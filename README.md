@@ -16,6 +16,8 @@
 | `src/account_tpl.html`، `src/qa_cloud.js` | الحساب والمزامنة |
 | `src/halaqa_body.html`، `src/halaqa.js` | صفحة الحلقة للمعلّم |
 | `src/privacy_body.html` | الخصوصية |
+| `src/install_body.html`، `src/install.js` | صفحة «ثبّت التطبيق» وبطاقة QR الخاصة بها. التطبيق هو الموقع نفسه (PWA)، ويتحدّث معه |
+| `src/qrcard.js` | رسم بطاقة QR، لصفحتي «شارك» و«ثبّت التطبيق» |
 | `src/q/` | نص القرآن والتفسير لكل سورة، و`meta.json` (السور والأجزاء والصفحات) |
 | `src/reviews.json` | بطاقات «افهم» التي اعتمدها مراجع |
 | `src/bustan.py`، `src/bustan.css` | هوية «بستان القرآن»: الشعار والألوان والأيقونات ([docs/IDENTITY.md](docs/IDENTITY.md)) |

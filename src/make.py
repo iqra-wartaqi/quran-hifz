@@ -59,7 +59,7 @@ common = open('core.js').read() + '\n' + open('pin.js').read() + '\n' + open('av
 base = open('base.css').read()  # الألوان والتنقل والأزرار المشتركة بين الصفحات
 home = open('home_tpl.html').read()
 assert home.count('/*HOMEJS*/') == 1 and home.count('/*TREE*/') == 1
-home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('help.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read() + '\n' + open('adhkar.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
+home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('qrcard.js').read() + '\n' + open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('help.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read() + '\n' + open('adhkar.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
 # عبارة من أذكار الصباح أو المساء في أعلى الرئيسية (adhkar.json)
 AZK = json.load(open('adhkar.json'))
 assert home.count('/*ADHKAR*/{}') == 1
@@ -100,6 +100,8 @@ def shell(body, js='', cur=''):
     return chrome.inject_footer(chrome.inject(page(t), cur))
 open(SITE + 'privacy.html', 'w').write(shell(open('privacy_body.html').read()))
 open(SITE + 'halaqa.html', 'w').write(shell(open('halaqa_body.html').read(), open('halaqa.js').read(), 'family'))
+# ثبّت التطبيق (install.html): رابط بطاقة QR الخاصة بالتثبيت يفتح هذه الصفحة
+open(SITE + 'install.html', 'w').write(shell(open('install_body.html').read(), open('qrcard.js').read() + '\n' + open('install.js').read()))
 import shutil; shutil.copyfile('quran_search.json', SITE + 'quran.json')
 import shutil
 os.makedirs(SITE + 'q', exist_ok=True)
@@ -119,19 +121,20 @@ PAGES = {'index.html': ('اقرأ وارتقِ: احفظ القرآن وافهم
          'admin.html': ('طلبات القرّاء: إدارة', DESC, 'noindex,nofollow'),
          'privacy.html': ('الخصوصية وبيانات الأطفال: اقرأ وارتقِ', 'ما الذي يحفظه موقع «اقرأ وارتقِ» من البيانات، وأين، ولماذا، وكيف تُحمى بيانات الأطفال وتُحذف.', ''),
          'halaqa.html': ('حلقتي: اقرأ وارتقِ', 'صفحة لمعلّم القرآن: الطلاب، والحضور، والتسميع كلمة كلمة، والواجب، والتقرير. كل شيء يبقى على جهاز المعلّم.', ''),
+         'install.html': ('ثبّت التطبيق: اقرأ وارتقِ', 'ثبّت «اقرأ وارتقِ» على هاتفك تطبيقاً مجانياً من المتصفح، بلا متجر ولا دفع.', ''),
          '404.html': ('الصفحة غير موجودة: اقرأ وارتقِ', DESC, 'noindex')}
 for f, (ti, de, rb) in PAGES.items():
     s = open(SITE + f).read()
     assert s.count('<meta name="viewport" content="width=device-width,initial-scale=1">') >= 1, f
     url = SITE_URL + ('' if f == 'index.html' else f)
     head = (f'<meta name="description" content="{de}">' + (f'<meta name="robots" content="{rb}">' if rb else '') +
-            f'<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#176b50">'
+            f'<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#176b50"><meta name="apple-mobile-web-app-title" content="اقرأ وارتقِ">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR">'
             f'<meta property="og:title" content="{ti}"><meta property="og:description" content="{de}"><meta property="og:url" content="{url}">'
             f'<meta property="og:image" content="{SITE_URL}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta name="twitter:card" content="summary_large_image">')
     s = s.replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1">' + head, 1)
-    if f in ('account.html', 'search.html', 'record.html', '404.html', 'privacy.html', 'halaqa.html', 'volunteer.html', 'admin.html'):
+    if f in ('account.html', 'search.html', 'record.html', '404.html', 'privacy.html', 'halaqa.html', 'install.html', 'volunteer.html', 'admin.html'):
         s = re.sub(r'<title>[^<]*</title>', f'<title>{ti}</title>', s, count=1)
     open(SITE + f, 'w').write(s)
 shutil.copytree('assets', SITE, dirs_exist_ok=True)
@@ -139,7 +142,7 @@ print('meta + icons')
 
 # ---- الأرقام: أرقام غربية (0-9) في الموقع كله، بطلب صاحب الموقع (2026-11-26)
 WEST = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
-for f in [SITE + x for x in ['index.html', 'hifz.html', 'account.html', 'record.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html']] + ['hifz.html', 'hifz-standalone.html', 'record.html']:
+for f in [SITE + x for x in ['index.html', 'hifz.html', 'account.html', 'record.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html', 'install.html']] + ['hifz.html', 'hifz-standalone.html', 'record.html']:
     s = open(f).read(); open(f, 'w').write(s.translate(WEST))
 print('digits: western')
 
@@ -155,13 +158,13 @@ print('open tanwin: unicode')
 
 # ---- نظام الخطوط (الدفعة 3، المرحلة 5): 3 خطوط و10 أحجام ثابتة متغيراتٍ في :root
 import fonts
-for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html']:
+for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html', 'install.html']:
     fonts.apply(SITE + f)
 print('fonts:', fonts.stats)
 
 # ---- الألوان (بقية بنود التدقيق، 2026-12-13): ألوان أعمق، وبديل light-dark() للمتصفحات الأقدم، ولون الشعار ليلاً
 import theme
-for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html']:
+for f in ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html', 'install.html']:
     theme.apply(SITE + f)
 print('theme:', theme.stats)
 

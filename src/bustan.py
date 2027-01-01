@@ -3,7 +3,7 @@
 import re, urllib.parse
 import theme
 
-PAGES = ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html']
+PAGES = ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html', 'install.html']
 HF = 'Noto Naskh Arabic'
 MAP = {'#177a41': '#176b50', '#4cc47c': '#63c49d', '#e2f4e8': '#dfe9d9', '#1c3024': '#25382d', '#0b6b50': '#176b50', '#3fb08c': '#63c49d',
        '#eef8f1': '#edefdd', '#132018': '#19221b', '#fff8e3': '#f3ecd9', '#1a1d16': '#1f241c', '#ffc83d': '#c6a45c', '#e7b234': '#d3b673',

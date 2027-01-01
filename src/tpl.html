@@ -661,6 +661,8 @@ if(window.claude&&claude.use)claude.use('dictation').then(d=>{if(!d)return;dict=
   d.onState(({state,reason})=>{if(state==='idle'){setMic(false);if(reason&&!['stopped','viewer_stopped','hidden'].includes(reason)&&$('#vMsg'))$('#vMsg').textContent='تعذّر الاستماع. جرّب «تسميع ذاتي».'}});
   if(mode==='voice'&&!$('#tab-test').hidden&&cur())renderTest()}).catch(()=>{});
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* التطبيق المثبَّت على آيفون: خدمة الصوت قد لا تعمل فيه، وإن عملت في Safari (bugs.webkit.org 225298) */
+const IOSAPP=navigator.standalone===true,IOSMSG='التسميع الصوتي قد لا يعمل داخل التطبيق على آيفون. اختر «تسميع ذاتي» أو «أمام معلّم»، أو افتح الموقع في Safari.';
 function voiceAvailable(){return !!(dict||SR)}
 function vFlat(L){const T=[],M=[];(L||tState.u.L).forEach((c,k)=>c.w.forEach((w,i)=>{T.push(w);M.push(k)}));return {T,M}}
 /* كلمات البداية في «مواضع عشوائية» و«المتشابهات»: ثلاث على الأكثر، ولا تزيد على نصف الآية */
@@ -674,7 +676,7 @@ function renderVoice(){
   $('#tSide').innerHTML=`<div class="box"><p class="muted" style="margin:0">${u.pass==2?'الآيات التي فيها خطأ: ':many?`الآيات ${AR(L[0].a)} إلى ${AR(L[L.length-1].a)}`:`الآية ${AR(L[0].a)}`}${u.pass==2?L.map(c=>AR(c.a)).join('، '):''} من سورة ${esc(nameOf(L[0].s))}</p><h3 style="margin-top:8px">${u.pass==2?'أعد قراءتها من حفظك':many?'اقرأ المقطع كله من حفظك':'اقرأ الآية من حفظك'}</h3>
    <div class="row"><button class="btn rec" id="mic"><i class=ic-mic></i> ابدأ القراءة</button><button class="btn" id="vDone" disabled>انتهيت، صحّح</button></div>
    <p class="muted" style="font-size:13px;margin:8px 0 0">قد يرسل متصفحك صوتك إلى شركته لتحويله إلى نص. موقعنا لا يحفظه. <a href="privacy.html">الخصوصية</a></p>
-   <p class="muted" id="vMsg" style="margin:8px 0 0">${voiceAvailable()?'تتلوّن الكلمة بالأخضر حين نسمعها. وبعد القراءة نخبرك بعدد المواضع المختلفة لتصحّحها بنفسك أولاً.':'التسميع الصوتي غير متاح في هذا المتصفح. جرّب Chrome، أو اختر «تسميع ذاتي» أو «أمام معلّم».'}</p></div>
+   <p class="muted" id="vMsg" style="margin:8px 0 0">${voiceAvailable()?'تتلوّن الكلمة بالأخضر حين نسمعها. وبعد القراءة نخبرك بعدد المواضع المختلفة لتصحّحها بنفسك أولاً.':IOSAPP?IOSMSG:'التسميع الصوتي غير متاح في هذا المتصفح. جرّب Chrome، أو اختر «تسميع ذاتي» أو «أمام معلّم».'}</p></div>
    <div class="box"><h3>توقّفت؟</h3><button class="btn" id="peek">لقّنّي الكلمة التالية</button><p class="muted" id="peekTx" style="margin:6px 0 0">نُظهر لك الكلمة التي بعد آخر ما قرأت. والآية التي تُلقَّن فيها تُحسب «بتردد».</p></div>`;
   $('#mic').disabled=!voiceAvailable();
   $('#mic').onclick=toggleVoice;$('#vDone').onclick=()=>scoreVoice();
@@ -785,7 +787,7 @@ function srSession(){
     heard=(vDone+' '+fin).trim();partial=p;liveUpdate()};
   r.onerror=e=>{if(r!==rec)return;
     if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)){vWant=false;
-      $('#vMsg').textContent=e.error==='audio-capture'?'لم يُعثر على ميكروفون. يمكنك «التسميع الذاتي».':e.error==='language-not-supported'?'هذا المتصفح لا يستطيع سماع العربية. جرّب Chrome، أو اختر «تسميع ذاتي».':'لم يُسمح بالميكروفون. اسمح به من إعدادات المتصفح، أو اختر «التسميع الذاتي».'}
+      $('#vMsg').textContent=e.error==='audio-capture'?'لم يُعثر على ميكروفون. يمكنك «التسميع الذاتي».':e.error==='language-not-supported'?'هذا المتصفح لا يستطيع سماع العربية. جرّب Chrome، أو اختر «تسميع ذاتي».':IOSAPP?IOSMSG:'لم يُسمح بالميكروفون. اسمح به من إعدادات المتصفح، أو اختر «التسميع الذاتي».'}
     else if(e.error==='network'&&++vRestarts>3){vWant=false;$('#vMsg').textContent='التسميع بالصوت يحتاج إلى الإنترنت. تحقّق من الاتصال ثم أعد المحاولة.'}};
   r.onend=()=>{if(r!==rec)return;
     /* ما بقي جزئياً دون نتيجة نهائية (يحدث في آيفون) نحفظه أيضاً */
