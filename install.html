@@ -246,6 +246,27 @@ main.band{padding-block:clamp(24px,4vw,48px)}
   <p class="muted" id="insMsg" role="status" style="margin:8px 0 0;min-height:1.6em"></p></div>
 </div>
 
+<style>
+.inv{display:grid;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-top:20px;text-align:start}
+.inv h2,.inv h3{font-size:var(--fs-h3);margin:0}.inv p{margin:4px 0 0;color:var(--soft);font-size:var(--fs-body);line-height:1.7}
+.inv .ic1{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:14px}
+.inv .ic1>a{flex:none;width:124px;border-radius:12px;overflow:hidden;line-height:0}.inv .ic1 img{width:100%;height:auto;display:block}
+.inv .ic1>div{min-width:0}.inv b{color:var(--ink);font-size:var(--fs-h3)}
+.inv .iacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.inv .ib{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--p);background:var(--p);color:var(--onp)!important;font:700 var(--fs-body) "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.inv .ib.o{background:transparent;color:var(--p)!important}.inv .ib[hidden]{display:none}
+.inv #invMsg{min-height:1.6em;margin:0;color:var(--p);font-weight:700}
+</style>
+<div class="inv" id="invite">
+  <div><h2>بطاقة دعوة</h2><p>أرسلها إلى أهلك وأصدقائك. من يمسح رمزها تُفتح له صفحة تثبيت التطبيق.</p></div>
+  <div class="ic1"><a href="invite-tall.png" target="_blank" rel="noopener"><img src="invite-tall-s.png" width="300" height="533" loading="lazy" decoding="async" alt="بطاقة دعوة عمودية إلى «اقرأ وارتقِ» فيها رمز التثبيت. اضغط لتكبيرها"></a>
+    <div><b>البطاقة العمودية</b><p>تناسب حالة الواتساب والقصص.</p><div class="iacts"><a class="ib" href="invite-tall.png" download="iqra-wartaqi-invite-tall.png" aria-label="حمّل البطاقة العمودية">حمّل البطاقة</a><button class="ib o" type="button" data-inv="invite-tall" aria-label="شارك البطاقة العمودية" hidden>شاركها</button></div></div></div>
+  <div class="ic1"><a href="invite-square.png" target="_blank" rel="noopener"><img src="invite-square-s.png" width="400" height="400" loading="lazy" decoding="async" alt="بطاقة دعوة مربعة إلى «اقرأ وارتقِ» فيها رمز التثبيت. اضغط لتكبيرها"></a>
+    <div><b>البطاقة المربعة</b><p>تناسب المحادثات والمجموعات.</p><div class="iacts"><a class="ib" href="invite-square.png" download="iqra-wartaqi-invite-square.png" aria-label="حمّل البطاقة المربعة">حمّل البطاقة</a><button class="ib o" type="button" data-inv="invite-square" aria-label="شارك البطاقة المربعة" hidden>شاركها</button></div></div></div>
+  <p id="invMsg" role="status"></p>
+</div>
+
+
 <div class="box"><b>بعد التثبيت</b><ul>
 <li>لتقرأ بلا إنترنت: افتح «العرض والمساعدة» في أعلى الصفحة واضغط «نزّل المصحف» مرة واحدة.</li>
 <li>الاستماع والتسميع الصوتي يحتاجان إلى الإنترنت.</li>
@@ -1095,6 +1116,18 @@ async function qrCard(url,act="امسح الرمز بكاميرا هاتفك"){
   x.direction="ltr";x.fillStyle=G;x.font='700 34px "IBM Plex Sans Arabic",sans-serif';x.fillText(url.replace(/^https?:\/\//,"").replace(/\/$/,""),W/2,1170);
   x.direction="rtl";x.fillStyle="#4d5547";x.font='500 30px "IBM Plex Sans Arabic",sans-serif';x.fillText("مجاني للصغار والكبار: حفظ، تسميع، فهم",W/2,1250);
   return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("toBlob")),"image/png"))}
+
+/* بطاقتا الدعوة (invite_body.html) في «شارك» و«ثبّت التطبيق». التنزيل رابط عادي يعمل بلا شيفرة.
+   زر «شاركها» يظهر فقط حيث يقبل المتصفح مشاركة صورة. الصورة الكاملة لا تُجلب إلا عند الضغط */
+{const files={},url=QA.CFG.siteUrl+"install.html",msg=t=>{$("#invMsg").textContent=t};
+const get=n=>files[n]=files[n]||fetch(n+".png").then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(b=>new File([b],"iqra-wartaqi-"+n+".png",{type:"image/png"})).catch(e=>{delete files[n];throw e});
+let can=false;try{can=!!navigator.share&&navigator.canShare({files:[new File(["x"],"x.png",{type:"image/png"})]})}catch(_){}
+if(can)for(const b of document.querySelectorAll("[data-inv]")){b.hidden=false;const n=b.dataset.inv;
+  b.addEventListener("pointerdown",()=>get(n).catch(()=>{}));
+  b.onclick=async()=>{msg("");let f;try{f=await get(n)}catch(_){msg("تعذّر تجهيز البطاقة. تأكد من الإنترنت وأعد المحاولة.");return}
+    try{await navigator.share({files:[f],text:"السلام عليكم ورحمة الله وبركاته،\nيسرّنا دعوتكم إلى «اقرأ وارتقِ»، رفيقكم في رحلة مع القرآن الكريم.\n"+url})}
+    /* على شبكة بطيئة تنتهي مهلة الضغطة قبل وصول الصورة، فتكفي ضغطة ثانية */
+    catch(e){if(e.name=="NotAllowedError")msg("البطاقة جاهزة. اضغط «شاركها» مرة أخرى.");else if(e.name!="AbortError")msg("تعذّرت المشاركة. حمّل البطاقة ثم أرسلها.")}}}}
 
 /* ثبّت التطبيق (install.html). الزر يظهر حين يسمح المتصفح بالتثبيت (beforeinstallprompt: Chrome وEdge وSamsung)، وآيفون بالخطوات فقط */
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);

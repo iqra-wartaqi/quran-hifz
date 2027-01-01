@@ -59,7 +59,10 @@ common = open('core.js').read() + '\n' + open('pin.js').read() + '\n' + open('av
 base = open('base.css').read()  # الألوان والتنقل والأزرار المشتركة بين الصفحات
 home = open('home_tpl.html').read()
 assert home.count('/*HOMEJS*/') == 1 and home.count('/*TREE*/') == 1
-home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('qrcard.js').read() + '\n' + open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('help.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read() + '\n' + open('adhkar.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
+# بطاقتا الدعوة: قالب واحد لصفحتي «شارك» و«ثبّت التطبيق»
+invite = lambda h: open('invite_body.html').read().replace('{H}', h)
+assert '<!--INVITE-->' in home
+home = home.replace('<!--INVITE-->', invite('h3')).replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('qrcard.js').read() + '\n' + open('invite.js').read() + '\n' + open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('help.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read() + '\n' + open('adhkar.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
 # عبارة من أذكار الصباح أو المساء في أعلى الرئيسية (adhkar.json)
 AZK = json.load(open('adhkar.json'))
 assert home.count('/*ADHKAR*/{}') == 1
@@ -101,7 +104,7 @@ def shell(body, js='', cur=''):
 open(SITE + 'privacy.html', 'w').write(shell(open('privacy_body.html').read()))
 open(SITE + 'halaqa.html', 'w').write(shell(open('halaqa_body.html').read(), open('halaqa.js').read(), 'family'))
 # ثبّت التطبيق (install.html): رابط بطاقة QR الخاصة بالتثبيت يفتح هذه الصفحة
-open(SITE + 'install.html', 'w').write(shell(open('install_body.html').read(), open('qrcard.js').read() + '\n' + open('install.js').read()))
+open(SITE + 'install.html', 'w').write(shell(open('install_body.html').read().replace('<!--INVITE-->', invite('h2')), open('qrcard.js').read() + '\n' + open('invite.js').read() + '\n' + open('install.js').read()))
 import shutil; shutil.copyfile('quran_search.json', SITE + 'quran.json')
 import shutil
 os.makedirs(SITE + 'q', exist_ok=True)
