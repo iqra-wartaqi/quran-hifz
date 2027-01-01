@@ -31,7 +31,7 @@ function drawShop(W){
     const why=c.frozen?"مجمّدة":c.bal<it.p?`ينقصك ${QA.num(it.p-c.bal)}`:"";
     return `<button class="btn sm" type="button" data-wbuy="${it.id}"${why?" disabled":""}>${COIN}${QA.num(it.p)}</button>${why?`<small class="wwhy">${why}</small>`:""}`};
   const DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],t=QA.today();
-  const hist=c.hist.slice(-7).reverse().map(h=>{const x=h.x||{},parts=[x.l?"دخول":"",x.h?"حفظ اليوم":"",x.n?"مراجعة قريبة":"",x.r?"مراجعة بعيدة":"",x.f?"افهم":"",x.m?`إتقان ${QA.num(x.m)}`:"",h.sur?"إتمام سورة":""].filter(Boolean);
+  const hist=c.hist.slice(-7).reverse().map(h=>{const x=h.x||{},parts=[x.l?"دخول":"",x.h?"حفظ اليوم":"",x.n?"مراجعة قريبة":"",x.r?"مراجعة بعيدة":"",x.f?"قراءة التفسير":"",x.m?`إتقان ${QA.num(x.m)}`:"",h.sur?"إتمام سورة":""].filter(Boolean);
     return `<li><span>${h.d==t?"اليوم":h.d==t-1?"أمس":DN[new Date(h.d*864e5).getUTCDay()]}</span><small>${parts.join("، ")||"—"}${h.m>1?` · ×${QA.num(h.m)}`:""}</small><b>+${QA.num(h.pts+(h.sur||0))}</b></li>`}).join("");
   box.innerHTML=`<div class="wgrid">
   <div class="card wcard ${c.frozen?"frozen":""}">
@@ -40,13 +40,13 @@ function drawShop(W){
     <h3>كيف تجمع النقاط</h3>
     <ul class="wrules">
       <li><span>إنهاء المراجعة القريبة، ومثلها البعيدة</span><b>+${QA.num(cfg.review)}</b></li>
-      <li><span>حفظ اليوم الجديد، وقراءة التفسير</span><b>+${QA.num(cfg.task)}</b></li>
+      <li><span>حفظ اليوم الجديد</span><b>+${QA.num(cfg.task)}</b></li>
       <li><span>كل آية تبلغ الإتقان، مرة واحدة</span><b>+${QA.num(cfg.master)}</b></li>
       <li><span>إتمام سورة حفظاً</span><b>+${QA.num(cfg.surah)} وعدد آياتها</b></li>
       <li><span>مواظبة ${QA.num(cfg.mult[1][0])} أيام متتالية</span><b>×${QA.num(cfg.mult[1][1])}</b></li>
       <li><span>مواظبة ${QA.num(cfg.mult[0][0])} أيام متتالية</span><b>×${QA.num(cfg.mult[0][1])}</b></li>
     </ul>
-    <p class="dsub">لا نقاط لمجرد فتح الموقع. ومكافأة المواظبة لا تُحسب في يوم بقيت فيه مراجعة حان موعدها. النقاط للتشجيع، ولا تدل على مستوى الحفظ.</p><p class="dsub">يُحسب لك اليوم إذا حفظت فيه أو راجعت أو أتممت «افهم». إن غبت يوماً تُجمَّد نقاطك، فلا تستطيع صرفها حتى تواظب ${QA.num(cfg.unfreeze)} أيام متتالية.${cfg.restDay||(S.w&&S.w.rest)?" ولك يوم راحة في الأسبوع لا يُحسب غياباً.":""}</p>
+    <p class="dsub">لا نقاط لمجرد فتح الموقع. ومكافأة المواظبة لا تُحسب في يوم بقيت فيه مراجعة حان موعدها. النقاط للتشجيع، ولا تدل على مستوى الحفظ.</p><p class="dsub">يُحسب لك اليوم إذا حفظت فيه أو راجعت. إن غبت يوماً تُجمَّد نقاطك، فلا تستطيع صرفها حتى تواظب ${QA.num(cfg.unfreeze)} أيام متتالية.${cfg.restDay||(S.w&&S.w.rest)?" ولك يوم راحة في الأسبوع لا يُحسب غياباً.":""}</p>
     ${hist?`<h3>آخر أيامك</h3><ol class="whist">${hist}</ol>`:""}
   </div>
   <div class="card wstore">

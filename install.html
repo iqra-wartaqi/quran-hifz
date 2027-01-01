@@ -666,17 +666,17 @@ return{list:g=>g=="b"?LIST.b:g=="g"?LIST.g:LIST.b.concat(LIST.g),svg,html,inner,
 
 /* نقاطي ومتجري (2026-12-14): نقاط يومية تُصرف في متجر صغير، بلا مال ولا إعلانات.
    كل شيء في ملف التقدّم نفسه S.w (hifz-proto-v1[:id])، فينتقل مع المزامنة:
-     d:{يوم:{l:دخل (قديم)، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:أتمّ «افهم»، m:آيات أتقنها، z:لا مستحق باقٍ، v:2 القاعدة الجديدة}}
+     d:{يوم:{l:دخل (قديم)، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:قرأ التفسير (قديم، حُذف «افهم» 2027-01-01)، m:آيات أتقنها، z:لا مستحق باقٍ، v:2 القاعدة الجديدة}}
      sb:{سورة:يوم أتمّها}   own:{قطعة:يوم شرائها}   eq:{bg:لون صفحة المصحف}   rest:1 = يوم راحة أسبوعي (إن فُعّل في الموقع)
    الرصيد لا يُخزَّن بل يُحسب من السجل، فلا يتعارض بين جهازين ولا يُعبث به برقم واحد. */
 /* قاعدة 2026-12-28 (بتكليف صاحب الموقع: المكافأة لا ترتبط بفتح الموقع، والمراجعة أهم من الدخول):
      - لا نقاط للدخول. أيام ما قبل القاعدة (بلا v) تُحسب كما كانت، فلا ينقص رصيد أحد.
-     - المراجعة المستحقة إن اكتملت 10، والحفظ الجديد 5، و«افهم» 5، وكل آية تبلغ الإتقان 3 (مرة واحدة في عمرها).
+     - المراجعة المستحقة إن اكتملت 10، والحفظ الجديد 5، وكل آية تبلغ الإتقان 3 (مرة واحدة في عمرها).
      - المضاعف لا يعمل في يوم بقيت فيه مراجعة مستحقة (z:1 = لم يبق شيء). */
 window.QAW=(()=>{
 const CFG={
   login:5,         // للأيام القديمة فقط
-  task:5,          // حفظ اليوم، وقراءة التفسير
+  task:5,          // حفظ اليوم (وقراءة التفسير في الأيام القديمة)
   review:10,       // إنهاء المراجعة القريبة، ومثلها البعيدة
   master:3,        // آية بلغت الإتقان
   surah:20,        // إتمام سورة: 20 + عدد آياتها، مرة واحدة لكل سورة
@@ -714,7 +714,6 @@ function onGrade(S,o){const t=today(),x=day(S,t),ay=S.ay||{};x.v=2;x.g=(x.g||0)+
   if(o.due){let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t&&((y.b<=3)==!!o.near))left++}if(!left)x[o.near?'n':'r']=1}
   {let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t)left++}if(left)delete x.z;else x.z=1}
   if(o.c&&!W(S).sb[o.s]){let all=true;for(let i=1;i<=o.c;i++){const y=ay[o.s+':'+i];if(!(y&&y.mem&&!y.prior)){all=false;break}}if(all)S.w.sb[o.s]=t}}
-function onQuiz(S){const x=day(S,today());x.v=2;x.f=1;let left=0;for(const k in S.ay||{}){const y=S.ay[k];if(y.b&&y.due<=today())left++}if(!left)x.z=1}
 /* الحساب كله من السجل */
 function calc(S,counts){counts=counts||CNT;const w=W(S),t=today(),days=Object.keys(w.d).map(Number).filter(n=>n>0&&n<=t).sort((a,b)=>a-b);
   let earned=0,streak=0,frozen=false,lastRest=-99,hist=[];
@@ -753,7 +752,7 @@ function badge(){const host=document.querySelector(".qtools");if(!host)return;le
   b.setAttribute("aria-label",`رصيدك ${c.bal} نقطة${c.frozen?"، مجمّدة":""}. افتح المتجر`);
   b.innerHTML=(c.frozen?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c6a45c"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2 .6 2.9-2.7-1.5-2.7 1.5.6-2.9-2.2-2 3-.4z" fill="#fff"/></svg>')+`<b>${c.bal}</b>`}
 addEventListener("storage",e=>{if(!e.key||/^(hifz-proto-v1|qa-profile)/.test(e.key))badge()});
-return{badge,CFG,ITEMS,item,today,onGrade,onQuiz,calc,buy,merge,bg,W}})();
+return{badge,CFG,ITEMS,item,today,onGrade,calc,buy,merge,bg,W}})();
 
 /* الربط بالخادم (Supabase): الدخول، ونسخ التقدّم إلى الحساب ومزامنته بين الأجهزة، ونموذج الأفكار.
    مشترك بين الصفحات الثلاث. إن كان الإعداد فارغاً يعمل الموقع كله على الجهاز كما كان.
@@ -1196,8 +1195,8 @@ const e=document.getElementById("regX");if(e&&w&&w.name){const g=w.g=="b"?"ال�
    - اسم المخزن يُسأل عنه sw.js (يتغيّر حين يتغيّر نص السور). و‎?dl تطلب الملف من الشبكة لا من المحفوظ.
    qa-off: أراد صاحب الجهاز التنزيل. qa-off-run (للجلسة): تنزيل جارٍ، يُستأنف عند الانتقال بين الصفحات. */
 window.QAOff=(()=>{
-const DL="1.6",DISK="6.1",BASE=new URL("./",document.baseURI).href;
-const FILES=Array.from({length:114},(_,i)=>"q/"+String(i+1).padStart(3,"0")+".json").concat("q/mut.json","quran.json"),N=FILES.length;
+const DL="1.8",DISK="6.4",BASE=new URL("./",document.baseURI).href;
+const FILES=Array.from({length:114},(_,i)=>"q/"+String(i+1).padStart(3,"0")+".json").concat("q/mut.json","quran.json","fonts/kfgqpc-hafs-v3.ttf"),N=FILES.length;
 const ls=(s,k,v)=>{try{if(v===undefined)return s.getItem(k);v===null?s.removeItem(k):s.setItem(k,v)}catch(e){return null}};
 let btn,dlg,run=null,have=null,err="",gone=false;
 /* اسم مخزن السور من عامل الخدمة العامل الآن */
@@ -1209,7 +1208,7 @@ async function check(){try{have=N-(await missing())[1].length}catch(e){have=null
 async function start(){if(run)return;const me=run=new AbortController();let net=false;err="";gone=false;ls(localStorage,"qa-off","1");ls(sessionStorage,"qa-off-run","1");draw();
   try{const [c,L]=await missing();have=N-L.length;draw();
     const one=async()=>{while(L.length&&!me.signal.aborted){const f=L.shift(),r=await fetch(BASE+f+"?dl",{cache:"no-cache",signal:me.signal});
-      if(!r.ok||!/json/.test(r.headers.get("content-type")||""))throw Error("net");   // شبكة عامة قد تردّ بصفحة دخول بدل الملف
+      if(!r.ok||/html/.test(r.headers.get("content-type")||"html"))throw Error("net");   // شبكة عامة قد تردّ بصفحة دخول بدل الملف
       await c.put(BASE+f,r);if(!me.signal.aborted){have++;draw()}}};
     /* ننتظر الأربعة كلها ولو فشل أحدها، فلا يُكتب ملف بعد إعلان النتيجة */
     const R=await Promise.allSettled([one(),one(),one(),one()].map(p=>p.catch(e=>{L.length=0;throw e}))),x=R.find(r=>r.status=="rejected");if(x)throw x.reason;
@@ -1231,7 +1230,7 @@ function draw(){const want=ls(localStorage,"qa-off"),pc=Math.floor((have||0)/N*1
   const A=run?[["no","إلغاء"]]:full?[["rm","احذف من الجهاز"]]:[["go",have&&want?"أكمل التنزيل":"ابدأ التنزيل"]].concat(have&&want?[["rm","احذف ما نزل"]]:[]),k=A.map(a=>a[0]+a[1]).join();
   const b=q(".of-b");if(b.dataset.k!==k){const f=b.contains(document.activeElement);b.dataset.k=k;b.innerHTML=A.map(([o,t])=>`<button type="button" data-o="${o}"${o=="go"?' class="pri"':""}>${t}</button>`).join("");if(f)b.firstElementChild.focus()}}
 function open(){if(!dlg){dlg=document.createElement("dialog");dlg.className="ofd";dlg.setAttribute("aria-labelledby","ofT");
-  dlg.innerHTML=`<button type="button" class="of-x" data-o="x" aria-label="إغلاق">×</button><h2 id="ofT">القرآن بلا إنترنت</h2><div class="of-i"><p>نزّل القرآن كاملاً مرة واحدة، فتفتح كل سورة وتفسيرها، ويعمل البحث، ولو انقطع الإنترنت.</p><p><b>الحجم:</b> تنزيل نحو ${DL} ميغابايت، ويشغل نحو ${DISK} ميغابايت من الجهاز.</p><p>أصوات القرّاء والتسميع الصوتي لا يشملها التنزيل، وتبقى محتاجة إلى الإنترنت.</p></div><p class="of-m"></p><div class="of-p"><progress max="${N}" value="0" aria-label="تقدّم التنزيل"></progress><span class="of-n"></span></div><p class="of-s" role="status"></p><div class="of-b"></div>`;
+  dlg.innerHTML=`<button type="button" class="of-x" data-o="x" aria-label="إغلاق">×</button><h2 id="ofT">القرآن بلا إنترنت</h2><div class="of-i"><p>نزّل القرآن كاملاً مرة واحدة، فتفتح صفحات المصحف وكل سورة وتفسيرها، ويعمل البحث، ولو انقطع الإنترنت.</p><p><b>الحجم:</b> تنزيل نحو ${DL} ميغابايت، ويشغل نحو ${DISK} ميغابايت من الجهاز.</p><p>أصوات القرّاء والتسميع الصوتي لا يشملها التنزيل، وتبقى محتاجة إلى الإنترنت.</p></div><p class="of-m"></p><div class="of-p"><progress max="${N}" value="0" aria-label="تقدّم التنزيل"></progress><span class="of-n"></span></div><p class="of-s" role="status"></p><div class="of-b"></div>`;
   dlg.onclick=e=>{const o=e.target===dlg?"x":e.target.dataset&&e.target.dataset.o;if(o)({x:()=>dlg.close(),go:start,no:stop,rm:del})[o]()};document.body.append(dlg)}
   gone=false;dlg.showModal();draw();if(!run)check()}
 function bind(b){if(!("serviceWorker"in navigator)||!("caches"in window)||!window.HTMLDialogElement||window.top!==window){b.closest(".qrow").remove();return}
@@ -1260,7 +1259,7 @@ document.addEventListener("click",e=>{if(!w.contains(e.target))open(false)});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!pop.hidden){open(false);b.focus()}});
 })()</script><footer class="qfoot band"><div class="in">
   <div class="about"><a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34c-4.4-2.7-9.8-3.5-15.6-2.6a.9.9 0 0 1-1-.9V15.6c0-.5.3-.9.8-1 6-1.1 11.4-.2 15.8 2.7z" class="bk" fill="#176b50"/><path d="M20 34c4.4-2.7 9.8-3.5 15.6-2.6a.9.9 0 0 0 1-.9V15.6c0-.5-.3-.9-.8-1-6-1.1-11.4-.2-15.8 2.7z" class="bk" fill="#176b50"/><path d="M20 17.6V33.6" stroke="#fffdf7" stroke-width="1.1" opacity=".7"/><path d="M7.4 19.4c3.5-.5 6.7 0 9.4 1.3M7.4 23.3c3.5-.5 6.7 0 9.4 1.3M7.4 27.2c3.5-.5 6.7 0 9.4 1.3M32.6 19.4c-3.5-.5-6.7 0-9.4 1.3M32.6 23.3c-3.5-.5-6.7 0-9.4 1.3M32.6 27.2c-3.5-.5-6.7 0-9.4 1.3" stroke="#fffdf7" stroke-width="1.1" stroke-linecap="round" opacity=".55" fill="none"/><path d="M20 17.4V8.6" stroke="#82966a" stroke-width="1.7" stroke-linecap="round"/><path d="M20 14.6c-.9-3.7-4.1-5.8-8.4-5.3.7 3.9 4.1 6.1 8.4 5.3z" fill="#82966a"/><path d="M20 12.2c.8-3.8 3.9-6.1 8.2-5.8-.5 4-3.9 6.5-8.2 5.8z" fill="#82966a"/><path d="M20 9.4c-1.7-1.6-1.9-4.1 0-6.6 1.9 2.5 1.7 5 0 6.6z" fill="#c6a45c"/></svg><span>اقرأ وارتقِ</span></a><p>«اقرأ وارتقِ ورتّل كما كنت ترتّل في الدنيا، فإنّ منزلتك عند آخر آية تقرؤها». رواه أبو داود والترمذي.</p></div>
-  <div><h4>تعلّم</h4><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#understand">افهم</a><a href="hifz.html#review">راجع</a></div>
+  <div><h4>تعلّم</h4><a href="hifz.html#read">اقرأ</a><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#review">راجع</a></div>
   <div><h4>للعائلة</h4><a href="./#family">لوليّ الأمر</a><a href="halaqa.html">لمعلّم القرآن</a><a href="account.html">حسابي</a><a href="./#daily">اختبر حفظك</a></div>
   <div><h4>عن الموقع</h4><a href="./#share">شارك الموقع</a><a class="inst" href="install.html">ثبّت التطبيق</a><a href="search.html">ابحث في القرآن</a><a href="./#ideas">اقترح فكرة أو أبلغ عن خطأ</a></div>
   <div class="legal"><a href="privacy.html" style="display:inline;text-decoration:underline">الخصوصية وبيانات الأطفال</a> · النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد.</div>

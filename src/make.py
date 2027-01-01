@@ -5,7 +5,7 @@ J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('
 
 # ---- index.html
 t = open('tpl.html').read()
-assert t.count('/*DATA*/') == 1 and t.count('/*TJ*/{}') == 1 and t.count('/*AUDIO*/{}') == 1
+assert t.count('/*DATA*/') == 1 and t.count('/*TJ*/{}') == 1
 TJ = json.load(open('tj.json'))
 # الخادم: cloud.json فيه رابط مشروع Supabase والمفتاح العام فقط (لا أسرار)
 CL = json.load(open('cloud.json')) if os.path.exists('cloud.json') else {}
@@ -15,8 +15,12 @@ assert t.count('/*CLOUD*/') == 1
 QM = json.load(open('q/meta.json'))
 assert t.count('/*META*/[]') == 1 and t.count('/*JUZ*/[]') == 1
 t = t.replace('/*META*/[]', J(QM['surahs'])).replace('/*JUZ*/[]', J(QM['juz'])).replace('/*PAGES*/[]', J(QM['pages']))
-t = t.replace('/*CLOUD*/', CLOUD).replace('/*CORE*/', open('core.js').read()).replace('/*REVIEWS*/{}', J(json.load(open('reviews.json'))))
-t = t.replace('/*DATA*/', J(D)).replace('/*AUDIO*/{}', J(AUD)).replace('/*TJ*/{}', J(TJ))
+LN = json.load(open('mushaf_lines.json'))
+assert len(LN) == 604 and t.count('/*READ*/') == 1 and t.count('/*READCSS*/') == 1
+t = t.replace('/*READCSS*/', open('read.css').read()).replace('/*READ*/', open('read.js').read().replace('/*LINES*/[]', J(LN)))
+t = t.replace('/*CLOUD*/', CLOUD).replace('/*CORE*/', open('core.js').read())
+# بطاقات «افهم» حُذفت من الواجهة بطلب صاحب الموقع (2027-01-01). نصوصها ومراجعاتها باقية في data-full.json وreviews.json ولا تُنشر
+t = t.replace('/*DATA*/', J([{k: v for k, v in s.items() if k != 'c'} for s in D])).replace('/*TJ*/{}', J(TJ))
 open('hifz.html', 'w').write(t)
 i = t.index('<style>')
 open('hifz-standalone.html', 'w').write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + t[:i].rstrip('\n') + '\n</head><body>' + t[i:] + '</body></html>')

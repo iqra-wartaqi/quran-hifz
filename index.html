@@ -762,7 +762,7 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
   <div class="steps">
     <a class="step" href="hifz.html#learn"><i class="spic" data-pic="learn" aria-hidden="true"></i><h3>احفظ</h3><p>استمع إلى الآية وردّدها حتى تحفظها.</p></a>
     <a class="step" href="hifz.html#test"><i class="spic" data-pic="say" aria-hidden="true"></i><h3>سمّع</h3><p>اقرأ من حفظك، والموقع يستمع إليك.</p></a>
-    <a class="step" href="hifz.html#understand"><i class="spic" data-pic="und" aria-hidden="true"></i><h3>افهم</h3><p>اقرأ التفسير الميسّر لكل آية.</p></a>
+    <a class="step" href="hifz.html#read"><i class="spic" data-pic="und" aria-hidden="true"></i><h3>اقرأ</h3><p>صفحات المصحف كاملة. اضغط الآية لترى تفسيرها.</p></a>
     <a class="step" href="hifz.html#review"><i class="spic" data-pic="water" aria-hidden="true"></i><h3>راجع</h3><p>نذكّرك بكل آية حين يحين موعدها.</p></a>
   </div>
 </div></section>
@@ -1000,7 +1000,7 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
 
 <footer class="band"><div class="in">
   <div class="about"><a class="logo" href="./"><span class="nm"></span></a><p id="nmTag" style="margin-top:6px"></p></div>
-  <div><h4>تعلّم</h4><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#understand">افهم</a><a href="hifz.html#review">راجع</a></div>
+  <div><h4>تعلّم</h4><a href="hifz.html#read">اقرأ</a><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#review">راجع</a></div>
   <div><h4>للعائلة</h4><a href="account.html#parent">لوليّ الأمر</a><a href="halaqa.html">لمعلّم القرآن</a><a href="account.html">حسابي</a><a href="#daily">اختبر حفظك</a></div>
   <div><h4>عن الموقع</h4><a href="#share">شارك الموقع</a><a class="inst" href="install.html">ثبّت التطبيق</a><a href="search.html">ابحث في القرآن</a><a href="#ideas">اقترح فكرة أو أبلغ عن خطأ</a></div>
   <div class="legal"><a href="privacy.html" style="display:inline;text-decoration:underline">الخصوصية وبيانات الأطفال</a> · النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد. <span id="dom"></span></div>
@@ -1411,17 +1411,17 @@ return{list:g=>g=="b"?LIST.b:g=="g"?LIST.g:LIST.b.concat(LIST.g),svg,html,inner,
 
 /* نقاطي ومتجري (2026-12-14): نقاط يومية تُصرف في متجر صغير، بلا مال ولا إعلانات.
    كل شيء في ملف التقدّم نفسه S.w (hifz-proto-v1[:id])، فينتقل مع المزامنة:
-     d:{يوم:{l:دخل (قديم)، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:أتمّ «افهم»، m:آيات أتقنها، z:لا مستحق باقٍ، v:2 القاعدة الجديدة}}
+     d:{يوم:{l:دخل (قديم)، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:قرأ التفسير (قديم، حُذف «افهم» 2027-01-01)، m:آيات أتقنها، z:لا مستحق باقٍ، v:2 القاعدة الجديدة}}
      sb:{سورة:يوم أتمّها}   own:{قطعة:يوم شرائها}   eq:{bg:لون صفحة المصحف}   rest:1 = يوم راحة أسبوعي (إن فُعّل في الموقع)
    الرصيد لا يُخزَّن بل يُحسب من السجل، فلا يتعارض بين جهازين ولا يُعبث به برقم واحد. */
 /* قاعدة 2026-12-28 (بتكليف صاحب الموقع: المكافأة لا ترتبط بفتح الموقع، والمراجعة أهم من الدخول):
      - لا نقاط للدخول. أيام ما قبل القاعدة (بلا v) تُحسب كما كانت، فلا ينقص رصيد أحد.
-     - المراجعة المستحقة إن اكتملت 10، والحفظ الجديد 5، و«افهم» 5، وكل آية تبلغ الإتقان 3 (مرة واحدة في عمرها).
+     - المراجعة المستحقة إن اكتملت 10، والحفظ الجديد 5، وكل آية تبلغ الإتقان 3 (مرة واحدة في عمرها).
      - المضاعف لا يعمل في يوم بقيت فيه مراجعة مستحقة (z:1 = لم يبق شيء). */
 window.QAW=(()=>{
 const CFG={
   login:5,         // للأيام القديمة فقط
-  task:5,          // حفظ اليوم، وقراءة التفسير
+  task:5,          // حفظ اليوم (وقراءة التفسير في الأيام القديمة)
   review:10,       // إنهاء المراجعة القريبة، ومثلها البعيدة
   master:3,        // آية بلغت الإتقان
   surah:20,        // إتمام سورة: 20 + عدد آياتها، مرة واحدة لكل سورة
@@ -1459,7 +1459,6 @@ function onGrade(S,o){const t=today(),x=day(S,t),ay=S.ay||{};x.v=2;x.g=(x.g||0)+
   if(o.due){let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t&&((y.b<=3)==!!o.near))left++}if(!left)x[o.near?'n':'r']=1}
   {let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t)left++}if(left)delete x.z;else x.z=1}
   if(o.c&&!W(S).sb[o.s]){let all=true;for(let i=1;i<=o.c;i++){const y=ay[o.s+':'+i];if(!(y&&y.mem&&!y.prior)){all=false;break}}if(all)S.w.sb[o.s]=t}}
-function onQuiz(S){const x=day(S,today());x.v=2;x.f=1;let left=0;for(const k in S.ay||{}){const y=S.ay[k];if(y.b&&y.due<=today())left++}if(!left)x.z=1}
 /* الحساب كله من السجل */
 function calc(S,counts){counts=counts||CNT;const w=W(S),t=today(),days=Object.keys(w.d).map(Number).filter(n=>n>0&&n<=t).sort((a,b)=>a-b);
   let earned=0,streak=0,frozen=false,lastRest=-99,hist=[];
@@ -1498,7 +1497,7 @@ function badge(){const host=document.querySelector(".qtools");if(!host)return;le
   b.setAttribute("aria-label",`رصيدك ${c.bal} نقطة${c.frozen?"، مجمّدة":""}. افتح المتجر`);
   b.innerHTML=(c.frozen?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c6a45c"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2 .6 2.9-2.7-1.5-2.7 1.5.6-2.9-2.2-2 3-.4z" fill="#fff"/></svg>')+`<b>${c.bal}</b>`}
 addEventListener("storage",e=>{if(!e.key||/^(hifz-proto-v1|qa-profile)/.test(e.key))badge()});
-return{badge,CFG,ITEMS,item,today,onGrade,onQuiz,calc,buy,merge,bg,W}})();
+return{badge,CFG,ITEMS,item,today,onGrade,calc,buy,merge,bg,W}})();
 
 /* الربط بالخادم (Supabase): الدخول، ونسخ التقدّم إلى الحساب ومزامنته بين الأجهزة، ونموذج الأفكار.
    مشترك بين الصفحات الثلاث. إن كان الإعداد فارغاً يعمل الموقع كله على الجهاز كما كان.
@@ -2098,12 +2097,10 @@ function planHtml(W,P,D,first){const h=QA.hafiz(W),C=planCalc(W,P,D),gg=W.g=="g"
   const opt=(v,l,on)=>`<option value="${v}"${on?" selected":""}>${l}</option>`;
   const cb=(k,i)=>`<td><label class="pcb"><input type="checkbox" data-pd="${k}" data-i="${i}"${D.days[k][i]?" checked":""}><span aria-hidden="true"></span><i class="sr">${WDN[i]}</i></label></td>`;
   const wd=C.wd,tH=D.days.h[wd],tT=D.days.t[wd],tR=D.days.r[wd];
-  const fahmOk=!!C.nx;
   const todayL=[];
   if(!C.full&&tH&&C.nx&&D.new)todayL.push(`<i class=ic-book></i> احفظ ${QA.count(Math.min(D.new,C.left),["آية واحدة","آيتين","آيات","آية"])} من سورة ${C.nx.name} (${QA.num(C.nx.from)}${D.new>1&&C.left>1?"-"+QA.num(Math.min(C.nx.c,C.nx.from+D.new-1)):""})`);
   if(tT&&P.mem+(tH?1:0)>0)todayL.push(tH?"<i class=ic-mic></i> سمّع حفظ اليوم بصوتك":"<i class=ic-mic></i> سمّع بصوتك ما حفظته هذا الأسبوع");
   if(tR&&P.mem)todayL.push(`<i class=ic-loop></i> راجع ${QA.count(C.rev,["آية واحدة","آيتين","آيات","آية"])} من محفوظك${P.due?`، أوّلها ${QA.count(P.due,["آية","آيتان","آيات","آية"])} حان موعدها`:""}`);
-  if(D.fahm&&fahmOk&&tH)todayL.push(`<i class=ic-bulb></i> اقرأ تفسير سورة ${C.nx.name}`);
   return `${first?`<div class="whi"><span class="av">${QAV.html(W.av)}</span><h2>${h?`مرحباً ب${h} ${QA.esc(W.name)}`:`مرحباً يا ${QA.esc(W.name)}`}</h2><p>${gg?"وفّقكِ الله لحفظ كتابه. هذه خطة مقترحة لكِ، ويمكنكِ تعديلها.":"وفّقك الله لحفظ كتابه. هذه خطة مقترحة لك، ويمكنك تعديلها."}</p></div>`:`<h3>خطتي</h3>`}
   ${first?lvlNote(P):`<p style="margin:0 0 8px">${lvlOf(P)?`<button class="lnk" type="button" data-lvlres>نتيجة اختبارك جاهزة: اعرض الخطة المقترحة</button>`:`<button class="lnk" type="button" data-golevel>حدّد مستواي باختبار قصير</button>`}</p>`}
   <div class="pnow"><i class=ic-book></i> ${P.mem?`محفوظك الآن: <b>${QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"])}</b>${C.done?`، منها <b>${jzT(C.done)}</b> كاملة`:""}`:"لم تبدأ الحفظ بعد. نبدأ معك من أول آية."}</div>
@@ -2127,7 +2124,6 @@ function planHtml(W,P,D,first){const h=QA.hafiz(W),C=planCalc(W,P,D),gg=W.g=="g"
     <div class="prow"><span>أراجع محفوظي كله مرة كل</span><select class="psel sm" data-pk="cycle" aria-label="دورة المراجعة">${QA.CYCLES.map(c=>opt(c,CYC[c],c==D.cycle)).join("")}</select></div>
     <p class="psub">${P.mem?`فتراجع <b>${QA.count(C.rev,["آية واحدة","آيتين","آيات","آية"])}</b> في كل يوم مراجعة. ونضيف إليها في يومها الآيات التي بدأت تُنسى.`:"تبدأ المراجعة بعد أول آية تحفظها."}</p></div>
   <div class="psec"><h4><span class="pnum">${C.full?3:6}</span> إضافات تختارها</h4>
-    <label class="pchk"><input type="checkbox" data-pk="fahm"${D.fahm?" checked":""}><span aria-hidden="true"></span>اقرأ تفسير ما تحفظ.</label>
     <label class="pchk"><input type="checkbox" data-pk="remind"${D.remind?" checked":""}><span aria-hidden="true"></span>ذكّرني بخطة يومي حين أفتح الموقع.</label>
     <div class="prow"><span><i class=ic-bell></i> ذكّرني من تقويم هاتفي</span><button class="btn o" type="button" data-ics>نزّل التذكير</button></div>
     <div class="prow"><span><i class=ic-clock></i> وقتي المفضّل للحفظ</span><select class="psel sm" data-pk="time" aria-label="الوقت المفضّل">${Object.keys(TIMES).map(k=>opt(k,TIMES[k],k==D.time)).join("")}</select></div></div>
@@ -2149,7 +2145,7 @@ function wirePlan(box,first){const W=QA.who();if(!W)return;let D=first?planDraft
   box.onchange=e=>{const t=e.target;
     if(t.dataset.pd){D.days[t.dataset.pd][+t.dataset.i]=t.checked?1:0;return draw()}
     const k=t.dataset.pk;if(!k)return;
-    if(k=="fahm"||k=="remind")D[k]=t.checked?1:0;else if(k=="time")D.time=t.value;else D[k]=+t.value;draw()}}
+    if(k=="remind")D[k]=t.checked?1:0;else if(k=="time")D.time=t.value;else D[k]=+t.value;draw()}}
 /* تذكير في تقويم الجهاز (ملف .ics): موعد متكرر في أيام الخطة، بلا خادم ولا إشعارات من الموقع */
 const TIMEH={"":17,fajr:6,duha:9,asr:16,maghrib:19,isha:20};
 function planIcs(D){const on=[0,1,2,3,4,5,6].filter(i=>D.days.h[i]||D.days.t[i]||D.days.r[i]);if(!on.length)return 0;
@@ -2437,7 +2433,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-who]")){e.preve
 function showView(h,scroll){
   h=(h||"").replace(/^#/,"")||"home";
   /* الأفعال صارت أوضاعاً في المصحف (2026-12-13): الروابط القديمة تفتح المصحف على الوضع نفسه */
-  {const M={test:"test",fahm:"understand"};if(M[h]){location.replace("hifz.html#"+M[h]);return true}}
+  {const M={test:"test",fahm:"read"};if(M[h]){location.replace("hifz.html#"+M[h]);return true}}
   let v=document.querySelector(`.view[data-v="${CSS.escape(h)}"]`);
   if(!v){const el=document.getElementById(h);v=el&&el.closest(".view");if(!v)return false;
     $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);{const d=el.querySelector(":scope>.in>details.fold");if(d)d.open=true}el.scrollIntoView({block:"start"});return true}
@@ -2487,16 +2483,17 @@ function drawToday(P){
   $("#weekHint").textContent=P.streak?QA.count(P.streak,["يوم واحد","يومان متتاليان","أيام متتالية","يوماً متتالياً"]):"المواظبة والأهداف والنقاط";
   $("#streakTxt").textContent=P.streak?(QA.count(P.streak,["يوم واحد","يومان متتاليان","أيام متتالية","يوماً متتالياً"])+(dToday?". أحسنت، واصل غداً!":". احفظ اليوم ولو آية، حتى لا تنقطع مواظبتك.")):"ابدأ اليوم ولو بآية واحدة.";
   const W2=QA.who(),nx=QA.nextSurah(W2?W2.pid:""),sr=P.surahs.find(s=>s.n==(nx?nx.n:P.surah))||P.surahs[0];   // السورة التي تقترحها الخطة
-  /* أربعة أفعال، بأسماء أوضاع المصحف وترتيبها: احفظ، سمّع، افهم، راجع. والمستحق مراجعته يسبق الجديد */
+  /* أربعة أفعال، بأسماء أوضاع المصحف وترتيبها: احفظ، سمّع، اقرأ، راجع. والمستحق مراجعته يسبق الجديد */
   const ay=P.S.ay||{},dueS=new Set();let near=0,far=0;
   for(const k in ay){const x=ay[k];if(x.b&&x.due<=t){dueS.add(+k.split(":")[0]);if(QH.track(x)!="far")near++;else far++}}
   const due=near+far,ayt=n=>QA.count(n,["آية واحدة","آيتان","آيات","آية"]),dn=[...dueS].map(n=>(P.surahs.find(s=>s.n==n)||{}).name).filter(Boolean);
   const PL=W2?QA.planOf(W2.pid):null,offH=PL&&P.mem<6236&&!PL.days.h[new Date(t*864e5).getUTCDay()],doneN=Math.min(P.doneToday,P.goal),said=((P.S.dy||{})[t]||{}).r||0,url=`hifz.html?s=${sr.n}&a=${nx?nx.from:1}`;
+  let RDP=0;try{RDP=+(JSON.parse(localStorage.getItem("qa-read"+(W2&&W2.pid?":"+W2.pid:""))||"{}").p)||0}catch(e){}   // آخر صفحة بلغها في «اقرأ»
   const tasks=[
     offH?{done:1,pic:PIC.learn,b:"احفظ",t:"لا حفظ جديد اليوم في خطتك",s:"سمّع وراجع ما حفظت",pts:"راحة",href:url+"#learn"}
       :{done:doneN>=P.goal,pic:PIC.learn,b:"احفظ",t:QA.count(P.goal,["آية جديدة","آيتان جديدتان","آيات جديدة","آية جديدة"]),s:`سورة ${sr.name}${nx?`، من الآية ${QA.num(nx.from)}`:""}`,pts:`${QA.num(doneN)}/${QA.num(P.goal)}`,href:url+"#learn"},
     {done:said>0,pic:PIC.say,b:"سمّع",t:"اقرأ من حفظك",s:"بصوتك، أو أمام معلّمك أو أهلك",pts:said?`سمّعت ${ayt(said)}`:"ابدأ",href:url+"#test"},
-    {done:(P.S.quiz||{})[sr.n]>=1||(P.S.rt||{})[sr.n]===t,pic:PIC.und,b:"افهم",t:`تفسير سورة ${sr.name}`,s:"التفسير الميسّر",pts:"اقرأ",href:`hifz.html?s=${sr.n}#understand`},
+    {pic:PIC.und,b:"اقرأ",t:RDP?`من الصفحة ${QA.num(RDP)}`:"صفحات المصحف كاملة",s:"اضغط الآية لترى تفسيرها",pts:"افتح",href:"hifz.html#read"},
     {done:P.mem>0&&!due,lock:!P.mem,pic:PIC.water,b:"راجع",t:due?`${ayt(due)} حان وقتها`:P.mem?"لا مراجعة اليوم":"تبدأ بعد أول آية تحفظها",s:due?`${dn.slice(0,3).join("، ")}${dn.length>3?" وغيرها":""}${near&&far?`. قريبة ${QA.num(near)}، وبعيدة ${QA.num(far)}`:""}`:P.mem?"كل محفوظك في موعده":"",pts:due?"ابدأ بها":P.mem?"✓":"",href:"hifz.html#review"}
   ];
   const first=due?3:tasks[0].done?said?-1:1:0;
@@ -2638,7 +2635,7 @@ function drawShop(W){
     const why=c.frozen?"مجمّدة":c.bal<it.p?`ينقصك ${QA.num(it.p-c.bal)}`:"";
     return `<button class="btn sm" type="button" data-wbuy="${it.id}"${why?" disabled":""}>${COIN}${QA.num(it.p)}</button>${why?`<small class="wwhy">${why}</small>`:""}`};
   const DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],t=QA.today();
-  const hist=c.hist.slice(-7).reverse().map(h=>{const x=h.x||{},parts=[x.l?"دخول":"",x.h?"حفظ اليوم":"",x.n?"مراجعة قريبة":"",x.r?"مراجعة بعيدة":"",x.f?"افهم":"",x.m?`إتقان ${QA.num(x.m)}`:"",h.sur?"إتمام سورة":""].filter(Boolean);
+  const hist=c.hist.slice(-7).reverse().map(h=>{const x=h.x||{},parts=[x.l?"دخول":"",x.h?"حفظ اليوم":"",x.n?"مراجعة قريبة":"",x.r?"مراجعة بعيدة":"",x.f?"قراءة التفسير":"",x.m?`إتقان ${QA.num(x.m)}`:"",h.sur?"إتمام سورة":""].filter(Boolean);
     return `<li><span>${h.d==t?"اليوم":h.d==t-1?"أمس":DN[new Date(h.d*864e5).getUTCDay()]}</span><small>${parts.join("، ")||"—"}${h.m>1?` · ×${QA.num(h.m)}`:""}</small><b>+${QA.num(h.pts+(h.sur||0))}</b></li>`}).join("");
   box.innerHTML=`<div class="wgrid">
   <div class="card wcard ${c.frozen?"frozen":""}">
@@ -2647,13 +2644,13 @@ function drawShop(W){
     <h3>كيف تجمع النقاط</h3>
     <ul class="wrules">
       <li><span>إنهاء المراجعة القريبة، ومثلها البعيدة</span><b>+${QA.num(cfg.review)}</b></li>
-      <li><span>حفظ اليوم الجديد، وقراءة التفسير</span><b>+${QA.num(cfg.task)}</b></li>
+      <li><span>حفظ اليوم الجديد</span><b>+${QA.num(cfg.task)}</b></li>
       <li><span>كل آية تبلغ الإتقان، مرة واحدة</span><b>+${QA.num(cfg.master)}</b></li>
       <li><span>إتمام سورة حفظاً</span><b>+${QA.num(cfg.surah)} وعدد آياتها</b></li>
       <li><span>مواظبة ${QA.num(cfg.mult[1][0])} أيام متتالية</span><b>×${QA.num(cfg.mult[1][1])}</b></li>
       <li><span>مواظبة ${QA.num(cfg.mult[0][0])} أيام متتالية</span><b>×${QA.num(cfg.mult[0][1])}</b></li>
     </ul>
-    <p class="dsub">لا نقاط لمجرد فتح الموقع. ومكافأة المواظبة لا تُحسب في يوم بقيت فيه مراجعة حان موعدها. النقاط للتشجيع، ولا تدل على مستوى الحفظ.</p><p class="dsub">يُحسب لك اليوم إذا حفظت فيه أو راجعت أو أتممت «افهم». إن غبت يوماً تُجمَّد نقاطك، فلا تستطيع صرفها حتى تواظب ${QA.num(cfg.unfreeze)} أيام متتالية.${cfg.restDay||(S.w&&S.w.rest)?" ولك يوم راحة في الأسبوع لا يُحسب غياباً.":""}</p>
+    <p class="dsub">لا نقاط لمجرد فتح الموقع. ومكافأة المواظبة لا تُحسب في يوم بقيت فيه مراجعة حان موعدها. النقاط للتشجيع، ولا تدل على مستوى الحفظ.</p><p class="dsub">يُحسب لك اليوم إذا حفظت فيه أو راجعت. إن غبت يوماً تُجمَّد نقاطك، فلا تستطيع صرفها حتى تواظب ${QA.num(cfg.unfreeze)} أيام متتالية.${cfg.restDay||(S.w&&S.w.rest)?" ولك يوم راحة في الأسبوع لا يُحسب غياباً.":""}</p>
     ${hist?`<h3>آخر أيامك</h3><ol class="whist">${hist}</ol>`:""}
   </div>
   <div class="card wstore">
@@ -2719,7 +2716,7 @@ const PLANTS=(()=>{
 const plantsOf=S=>{const ay=S.ay||{},t=QA.today(),on=new Set(Object.keys(ay).map(k=>+k.split(":")[0]));return QA.SUR.filter(x=>on.has(x[0])).map(([n,nm,c])=>{const p=QH.plant(ay,n,c,t);return p&&Object.assign(p,{nm})}).filter(Boolean)};
 const plantText=p=>p.fg?`نُسي منها ${QA.num(p.fg)}، أعد حفظها`:p.due?`عطشى: راجع ${QA.count(p.due,["آية","آيتين","آيات","آية"])}`:p.ut?"من محفوظك السابق، سمّعها":p.un&&p.mem==p.c?`بقي ${QA.count(p.un,["آية","آيتان","آيات","آية"])} لم تسمّعها`:p.st==0?`${QA.num(p.mem)} من ${QA.num(p.c)}`:QH.PLANT[p.st];
 const plantLink=p=>`<a class="gp${p.dry?" dry":""}" href="hifz.html${p.dry?"#review":`?s=${p.s}#${p.st==0?"learn":"test"}`}" aria-label="سورة ${p.nm}: ${QH.PLANT[p.st]}، ${plantText(p)}">${PLANTS.svg(p.st,p.dry)}<b>${p.nm}</b><small>${plantText(p)}</small></a>`;
-/* صور الأفعال الأربعة في «يومك»: احفظ، سمّع، افهم، راجع */
+/* صور الأفعال الأربعة في «يومك»: احفظ، سمّع، اقرأ، راجع */
 const PIC={learn:`<svg viewBox="0 0 112 104" aria-hidden="true"><path d="M56 88C44 79 29 77 12 80V37c17-3 32-1 44 8z" fill="#176b50"/><path d="M56 88c12-9 27-11 44-8V37c-17-3-32-1-44 8z" fill="#1f7c5e"/><path d="M56 45v43" stroke="#f8f5eb" stroke-width="2.5"/><path d="M21 48c10-1 19 0 27 4M21 58c10-1 19 0 27 4M21 68c10-1 19 0 27 4M91 48c-10-1-19 0-27 4M91 58c-10-1-19 0-27 4M91 68c-10-1-19 0-27 4" stroke="#f8f5eb" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/><g class="sway"><path d="M56 45V20" stroke="#82966a" stroke-width="4.5" stroke-linecap="round"/><path d="M56 37C53 26 44 20 31 21c2 12 12 18 25 16z" fill="#82966a"/><path d="M56 30c3-12 12-18 25-17-2 12-12 19-25 17z" fill="#9db083"/></g></svg>`,
     say:`<svg viewBox="0 0 112 104" aria-hidden="true"><circle cx="56" cy="50" r="40" fill="#f5ebd0"/><rect x="43" y="17" width="26" height="44" rx="13" fill="#c6a45c"/><path d="M50 27h12M50 34h12M50 41h12" stroke="#fffdf7" stroke-width="2.6" stroke-linecap="round"/><path d="M33 49a23 23 0 0 0 46 0M56 72v13M43 86h26" stroke="#176b50" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M19 40c-3 6-3 13 0 19M93 40c3 6 3 13 0 19" stroke="#c6a45c" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
     water:`<svg viewBox="0 0 112 104" aria-hidden="true"><path d="M50 40h38l-5 36H55z" fill="#82966a"/><path d="M52 50L22 30l-6 4 34 32z" fill="#6f8259"/><path d="M12 28l10-6 6 10-9 6z" fill="#51623a"/><path d="M86 46c14 0 16 22-2 22" stroke="#6f8259" stroke-width="5.5" fill="none"/><path d="M58 40c2-9 20-9 22 0" stroke="#6f8259" stroke-width="5" fill="none"/><g fill="#63a58b"><path d="M14 46c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM24 56c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM12 66c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/></g><g class="sway"><path d="M24 98V84" stroke="#176b50" stroke-width="3.5" stroke-linecap="round"/><path d="M24 90c-2-7-7-10-14-9 1 7 7 10 14 9zM24 87c2-7 7-10 14-9-1 7-7 10-14 9z" fill="#3d8a5f"/></g></svg>`,
@@ -3368,8 +3365,8 @@ setName(0);setDir("b");homeInit();
    - اسم المخزن يُسأل عنه sw.js (يتغيّر حين يتغيّر نص السور). و‎?dl تطلب الملف من الشبكة لا من المحفوظ.
    qa-off: أراد صاحب الجهاز التنزيل. qa-off-run (للجلسة): تنزيل جارٍ، يُستأنف عند الانتقال بين الصفحات. */
 window.QAOff=(()=>{
-const DL="1.6",DISK="6.1",BASE=new URL("./",document.baseURI).href;
-const FILES=Array.from({length:114},(_,i)=>"q/"+String(i+1).padStart(3,"0")+".json").concat("q/mut.json","quran.json"),N=FILES.length;
+const DL="1.8",DISK="6.4",BASE=new URL("./",document.baseURI).href;
+const FILES=Array.from({length:114},(_,i)=>"q/"+String(i+1).padStart(3,"0")+".json").concat("q/mut.json","quran.json","fonts/kfgqpc-hafs-v3.ttf"),N=FILES.length;
 const ls=(s,k,v)=>{try{if(v===undefined)return s.getItem(k);v===null?s.removeItem(k):s.setItem(k,v)}catch(e){return null}};
 let btn,dlg,run=null,have=null,err="",gone=false;
 /* اسم مخزن السور من عامل الخدمة العامل الآن */
@@ -3381,7 +3378,7 @@ async function check(){try{have=N-(await missing())[1].length}catch(e){have=null
 async function start(){if(run)return;const me=run=new AbortController();let net=false;err="";gone=false;ls(localStorage,"qa-off","1");ls(sessionStorage,"qa-off-run","1");draw();
   try{const [c,L]=await missing();have=N-L.length;draw();
     const one=async()=>{while(L.length&&!me.signal.aborted){const f=L.shift(),r=await fetch(BASE+f+"?dl",{cache:"no-cache",signal:me.signal});
-      if(!r.ok||!/json/.test(r.headers.get("content-type")||""))throw Error("net");   // شبكة عامة قد تردّ بصفحة دخول بدل الملف
+      if(!r.ok||/html/.test(r.headers.get("content-type")||"html"))throw Error("net");   // شبكة عامة قد تردّ بصفحة دخول بدل الملف
       await c.put(BASE+f,r);if(!me.signal.aborted){have++;draw()}}};
     /* ننتظر الأربعة كلها ولو فشل أحدها، فلا يُكتب ملف بعد إعلان النتيجة */
     const R=await Promise.allSettled([one(),one(),one(),one()].map(p=>p.catch(e=>{L.length=0;throw e}))),x=R.find(r=>r.status=="rejected");if(x)throw x.reason;
@@ -3403,7 +3400,7 @@ function draw(){const want=ls(localStorage,"qa-off"),pc=Math.floor((have||0)/N*1
   const A=run?[["no","إلغاء"]]:full?[["rm","احذف من الجهاز"]]:[["go",have&&want?"أكمل التنزيل":"ابدأ التنزيل"]].concat(have&&want?[["rm","احذف ما نزل"]]:[]),k=A.map(a=>a[0]+a[1]).join();
   const b=q(".of-b");if(b.dataset.k!==k){const f=b.contains(document.activeElement);b.dataset.k=k;b.innerHTML=A.map(([o,t])=>`<button type="button" data-o="${o}"${o=="go"?' class="pri"':""}>${t}</button>`).join("");if(f)b.firstElementChild.focus()}}
 function open(){if(!dlg){dlg=document.createElement("dialog");dlg.className="ofd";dlg.setAttribute("aria-labelledby","ofT");
-  dlg.innerHTML=`<button type="button" class="of-x" data-o="x" aria-label="إغلاق">×</button><h2 id="ofT">القرآن بلا إنترنت</h2><div class="of-i"><p>نزّل القرآن كاملاً مرة واحدة، فتفتح كل سورة وتفسيرها، ويعمل البحث، ولو انقطع الإنترنت.</p><p><b>الحجم:</b> تنزيل نحو ${DL} ميغابايت، ويشغل نحو ${DISK} ميغابايت من الجهاز.</p><p>أصوات القرّاء والتسميع الصوتي لا يشملها التنزيل، وتبقى محتاجة إلى الإنترنت.</p></div><p class="of-m"></p><div class="of-p"><progress max="${N}" value="0" aria-label="تقدّم التنزيل"></progress><span class="of-n"></span></div><p class="of-s" role="status"></p><div class="of-b"></div>`;
+  dlg.innerHTML=`<button type="button" class="of-x" data-o="x" aria-label="إغلاق">×</button><h2 id="ofT">القرآن بلا إنترنت</h2><div class="of-i"><p>نزّل القرآن كاملاً مرة واحدة، فتفتح صفحات المصحف وكل سورة وتفسيرها، ويعمل البحث، ولو انقطع الإنترنت.</p><p><b>الحجم:</b> تنزيل نحو ${DL} ميغابايت، ويشغل نحو ${DISK} ميغابايت من الجهاز.</p><p>أصوات القرّاء والتسميع الصوتي لا يشملها التنزيل، وتبقى محتاجة إلى الإنترنت.</p></div><p class="of-m"></p><div class="of-p"><progress max="${N}" value="0" aria-label="تقدّم التنزيل"></progress><span class="of-n"></span></div><p class="of-s" role="status"></p><div class="of-b"></div>`;
   dlg.onclick=e=>{const o=e.target===dlg?"x":e.target.dataset&&e.target.dataset.o;if(o)({x:()=>dlg.close(),go:start,no:stop,rm:del})[o]()};document.body.append(dlg)}
   gone=false;dlg.showModal();draw();if(!run)check()}
 function bind(b){if(!("serviceWorker"in navigator)||!("caches"in window)||!window.HTMLDialogElement||window.top!==window){b.closest(".qrow").remove();return}
@@ -3718,6 +3715,6 @@ a.lnk2{display:inline-flex;align-items:center;min-height:44px;color:var(--p);fon
 :is(.jmp,.pmore,.tf,.jgrp)>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}:is(.jmp,.pmore,.tf,.jgrp)>summary::-webkit-details-marker{display:none}
 :is(.jmp,.pmore,.tf,.jgrp)>summary::before{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}:is(.jmp,.pmore,.tf,.jgrp)[open]>summary::before{transform:rotate(-135deg) translate(-2px)}
 .jmp{margin-top:-10px!important}
-i[class^=ic-]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}.ic-mic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'/%3E%3C/svg%3E")}.ic-book{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.6 3.5 5v13.5c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5zM12 6.5V20'/%3E%3C/svg%3E")}.ic-loop{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5M20 4.5v5h-5M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5M4 19.5v-5h5'/%3E%3C/svg%3E")}.ic-bulb{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17.5h6M10 21h4M12 3a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.2v.7h6v-.7c0-.8.3-1.6 1-2.2A6.5 6.5 0 0 0 12 3z'/%3E%3C/svg%3E")}.ic-list{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'/%3E%3C/svg%3E")}.ic-leaf{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C4 9 10 4 20 4c0 10-5 16-13 14M5 21c1-5 4-9 9-11'/%3E%3C/svg%3E")}.ic-sprout{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21v-9M12 12c0-4-3-6.5-8-6.5C4 10 7 12.5 12 12zM12 14.5c0-3.5 2.5-6 8-6 0 4.5-3 6.5-8 6z'/%3E%3C/svg%3E")}.ic-bell{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4'/%3E%3C/svg%3E")}.ic-clock{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2'/%3E%3C/svg%3E")}.ic-warn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4L2.8 19.5h18.4zM12 10v4.5M12 17h.01'/%3E%3C/svg%3E")}.ic-phone{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2'/%3E%3C/svg%3E")}.ic-family{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16.5 12.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM2.5 19.5c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5M15.5 15.5c3.4-.6 6 1.2 6 4'/%3E%3C/svg%3E")}.ic-globe{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17'/%3E%3C/svg%3E")}.ic-key{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.9 12.1L19.5 3.5M16 7l3 3'/%3E%3C/svg%3E")}.ic-lock{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'/%3E%3C/svg%3E")}.ic-cam{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/%3E%3C/svg%3E")}.ic-heart{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20C5 15.5 3.5 12 3.5 9a4.3 4.3 0 0 1 8.5-1.5A4.3 4.3 0 0 1 20.5 9c0 3-1.5 6.5-8.5 11z'/%3E%3C/svg%3E")}</style><script>(()=>{if("serviceWorker"in navigator&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+i[class^=ic-]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}.ic-mic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'/%3E%3C/svg%3E")}.ic-book{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.6 3.5 5v13.5c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5zM12 6.5V20'/%3E%3C/svg%3E")}.ic-loop{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5M20 4.5v5h-5M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5M4 19.5v-5h5'/%3E%3C/svg%3E")}.ic-list{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'/%3E%3C/svg%3E")}.ic-leaf{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C4 9 10 4 20 4c0 10-5 16-13 14M5 21c1-5 4-9 9-11'/%3E%3C/svg%3E")}.ic-sprout{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21v-9M12 12c0-4-3-6.5-8-6.5C4 10 7 12.5 12 12zM12 14.5c0-3.5 2.5-6 8-6 0 4.5-3 6.5-8 6z'/%3E%3C/svg%3E")}.ic-bell{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4'/%3E%3C/svg%3E")}.ic-clock{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2'/%3E%3C/svg%3E")}.ic-warn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4L2.8 19.5h18.4zM12 10v4.5M12 17h.01'/%3E%3C/svg%3E")}.ic-phone{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2'/%3E%3C/svg%3E")}.ic-family{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16.5 12.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM2.5 19.5c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5M15.5 15.5c3.4-.6 6 1.2 6 4'/%3E%3C/svg%3E")}.ic-globe{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17'/%3E%3C/svg%3E")}.ic-key{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.9 12.1L19.5 3.5M16 7l3 3'/%3E%3C/svg%3E")}.ic-lock{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'/%3E%3C/svg%3E")}.ic-cam{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/%3E%3C/svg%3E")}.ic-heart{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20C5 15.5 3.5 12 3.5 9a4.3 4.3 0 0 1 8.5-1.5A4.3 4.3 0 0 1 20.5 9c0 3-1.5 6.5-8.5 11z'/%3E%3C/svg%3E")}</style><script>(()=>{if("serviceWorker"in navigator&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const b=document.createElement("div");b.className="netoff";b.setAttribute("role","status");b.hidden=true;b.textContent="لا إنترنت الآن. القراءة والمراجعة تعملان، ويُحفظ تقدّمك على الجهاز. الاستماع والتسميع الآلي يحتاجان إلى الإنترنت.";document.body.append(b);
 const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script><script>document.documentElement.classList.add("rdy")</script></body></html>
