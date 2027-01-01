@@ -115,7 +115,7 @@ function savePlan(pid,pl){const S=J(progKey(pid),{}),P=prog(pid);const o=Object.
   if(+o.new>0)S.goal=+o.new;S.plan=Object.assign({},o,{at:Date.now()});ls.set(progKey(pid),JSON.stringify(S));
   const nx=nextSurah(pid,o.start);if(nx){const T=J(progKey(pid),{});T.surah=nx.n;ls.set(progKey(pid),JSON.stringify(T))}}
 function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
-function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
+function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));ls.del('qa-adhkar:'+id);const ap=active();if(ap&&ap.id==id)use(null)}
 /* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
 function who(){const ap=active(),s=session();
   if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||({b:"b1",g:"g1"})[(l||ap).g]||'⭐',g:(l||ap).g||'',age:(l||ap).age||null,local:!!l}}

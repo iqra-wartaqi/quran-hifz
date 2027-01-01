@@ -59,7 +59,18 @@ common = open('core.js').read() + '\n' + open('pin.js').read() + '\n' + open('av
 base = open('base.css').read()  # الألوان والتنقل والأزرار المشتركة بين الصفحات
 home = open('home_tpl.html').read()
 assert home.count('/*HOMEJS*/') == 1 and home.count('/*TREE*/') == 1
-home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('help.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
+home = home.replace('/*TREE*/\n', '').replace('/*HOMEJS*/', open('home_js.js').read() + '\n' + open('shop_home.js').read() + '\n' + open('help.js').read() + '\n' + open('garden.js').read() + '\n' + open('family.js').read() + '\n' + open('marks_home.js').read() + '\n' + open('prayer.js').read() + '\n' + open('adhkar.js').read()).replace('<script>\n{\ndocument.documentElement.dir', '<script>\n' + common + '\n</script>\n<script>\n{\ndocument.documentElement.dir', 1)
+# أذكار الصباح والمساء: الآيات من نص المصحف نفسه (q/)، لا تُكتب في adhkar.json
+def _ayat(s, a, b):
+    v = json.load(open(f'q/{s:03d}.json')); bas = json.load(open('q/001.json'))['v'][0]
+    return {'b': bas if a == 1 else '', 'v': [[i, v['v'][i - 1]] for i in range(a, b + 1)], 'r': f"سورة {v['name']}" + (f'، الآية {a}' if a == b else '')}
+AZK = json.load(open('adhkar.json'))
+for x in AZK:
+    if 'q' in x: x['q'] = [_ayat(*q) for q in x['q']]
+    for k in ('ev', 'wpg'): x.pop(k, None)  # للمراجعة فقط
+assert home.count('/*AZKAR*/[]') == 1
+home = home.replace('</style>', open('adhkar.css').read() + '</style>', 1)
+home = home.replace('/*AZKAR*/[]', J(AZK))
 assert 'window.QA=' in home
 acc = open('account_tpl.html').read().replace('/*BASECSS*/', base).replace('/*COMMON*/', common)
 SITE = os.environ.get('SITE_DIR', '../')  # جذر المستودع هو ما ينشره GitHub Pages

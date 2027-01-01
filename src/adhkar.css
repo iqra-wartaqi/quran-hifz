@@ -1,0 +1,14 @@
+/* أذكار الصباح والمساء */
+.view[data-v=home]>#adhkar{order:2}
+.azk{padding-bottom:0}.azk .dcard{max-width:860px;margin-inline:auto}
+.azk[data-k=m] .moon,.azk[data-k=e] .sun{display:none}
+.azsw,.azdo,.aznav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.azdo{justify-content:center;margin-top:14px}.aznav{justify-content:space-between;margin-top:16px;color:var(--soft)}.aznav[hidden]{display:none}
+.azby{margin:0 0 10px;color:var(--soft);font-size:.95rem}
+.azpr{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-weight:700}.azpr>div{flex:1;height:8px;border-radius:9px;background:var(--tint);overflow:hidden}.azpr i{display:block;height:100%;background:var(--p);border-radius:9px;transition:width .3s}
+.azt{font-family:"Noto Naskh Arabic",serif;font-weight:600;font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);line-height:2.1;text-align:center;margin:0 0 6px;text-wrap:pretty}
+.azc .ayd{margin-top:8px}.azc .aydref{margin:6px 0 10px}.azb{display:block}
+.azr{text-align:center;color:var(--olive-t,var(--p));font-weight:700;margin:6px 0 0}
+.azdo .btn{min-width:190px}.azdo .btn b{font-weight:500}
+.azs{margin-top:14px;border-top:1px solid var(--line)}.azs summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--p);font-weight:700}.azs p{margin:0 0 8px;line-height:1.9}.azp{color:var(--soft)}
+#azBody>.azc+.azc{margin-top:26px;padding-top:26px;border-top:2px solid var(--line)}
+.azend{text-align:center;padding:24px 0;font-weight:700;font-size:1.15rem}.azk .chip:disabled{opacity:.45;cursor:default}
