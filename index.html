@@ -614,9 +614,10 @@ try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("prev
   <a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34c-4.4-2.7-9.8-3.5-15.6-2.6a.9.9 0 0 1-1-.9V15.6c0-.5.3-.9.8-1 6-1.1 11.4-.2 15.8 2.7z" class="bk" fill="#176b50"/><path d="M20 34c4.4-2.7 9.8-3.5 15.6-2.6a.9.9 0 0 0 1-.9V15.6c0-.5-.3-.9-.8-1-6-1.1-11.4-.2-15.8 2.7z" class="bk" fill="#176b50"/><path d="M20 17.6V33.6" stroke="#fffdf7" stroke-width="1.1" opacity=".7"/><path d="M7.4 19.4c3.5-.5 6.7 0 9.4 1.3M7.4 23.3c3.5-.5 6.7 0 9.4 1.3M7.4 27.2c3.5-.5 6.7 0 9.4 1.3M32.6 19.4c-3.5-.5-6.7 0-9.4 1.3M32.6 23.3c-3.5-.5-6.7 0-9.4 1.3M32.6 27.2c-3.5-.5-6.7 0-9.4 1.3" stroke="#fffdf7" stroke-width="1.1" stroke-linecap="round" opacity=".55" fill="none"/><path d="M20 17.4V8.6" stroke="#82966a" stroke-width="1.7" stroke-linecap="round"/><path d="M20 14.6c-.9-3.7-4.1-5.8-8.4-5.3.7 3.9 4.1 6.1 8.4 5.3z" fill="#82966a"/><path d="M20 12.2c.8-3.8 3.9-6.1 8.2-5.8-.5 4-3.9 6.5-8.2 5.8z" fill="#82966a"/><path d="M20 9.4c-1.7-1.6-1.9-4.1 0-6.6 1.9 2.5 1.7 5 0 6.6z" fill="#c6a45c"/></svg><span class="nm"></span></a>
   <style>
 /* ===== الرئيسية بوجهين (الدفعة 3، المرحلة 3) ===== */
+/* الترتيب: المواقيت سطر رفيع، ثم الخطوة التالية، ثم اليوم (أو الخطوات للزائر)، ثم المطوي. وعبارة الأذكار اليومية فوق المواقيت. الأنماط في bustan.css */
 .view[data-v=home]{display:flex;flex-direction:column}
 .view[data-v=home][hidden]{display:none}
-.view[data-v=home]>.hero,.view[data-v=home]>.factb{order:1}.view[data-v=home]>#today{order:2}.view[data-v=home]>#daily{order:3}.view[data-v=home]>#how{order:4}.view[data-v=home]>#pray{order:5}
+.view[data-v=home]>#pray{order:0}.view[data-v=home]>.hero{order:1}.view[data-v=home]>:is(#today,#how){order:2}.view[data-v=home]>#adhkar{order:0}.view[data-v=home]>#more{order:4}.view[data-v=home]>.factb{order:5}
 body:not(.known) #today{display:none}
 body.known #how{display:none}
 body.known .factb,body.known .hero .sub{display:none}
@@ -626,36 +627,6 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
 .hero .hname{font-family:"Noto Naskh Arabic",var(--fh,inherit);font-size:var(--fs-h2);font-weight:800;color:var(--p);margin:0}
 .hero h1.tag{font-family:"Noto Naskh Arabic",var(--fh,inherit);font-size:clamp(2.1rem,1.4rem + 2.6vw,3.25rem);line-height:1.25;font-weight:800;color:var(--ink);max-width:16em;margin:6px 0 12px}
 .hero .plink{align-self:center;font-weight:700;color:var(--p);text-decoration:underline;text-underline-offset:4px;padding:10px 6px}
-/* مواقيت الصلاة: شريط عمودي صغير على اليسار من أعلى الرئيسية، وشريط أفقي مضغوط في أعلاها على الشاشات الضيقة */
-.view[data-v=home]>#pray{order:0;padding-top:14px!important;padding-bottom:0!important}
-#pray .pbox{padding:12px 16px}
-#pray .phead{margin-bottom:6px}
-#pray .phead h2{font-size:var(--fs-h3)}
-#pray .pmeta{font-size:var(--fs-sm)}
-@media(max-width:1099px){#pray #pDate,#pray .pguess{display:none}#pray .phead{flex-wrap:nowrap}#pray .pall{min-height:36px;padding:4px 12px;font-size:var(--fs-sm);white-space:nowrap}#pray .pnext{font-size:var(--fs-sm);margin-top:2px}}
-@media(min-width:1100px){
-.view[data-v=home]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 220px;align-content:start}
-.view[data-v=home]>*{grid-column:1}
-.view[data-v=home]>#pray{grid-column:2;grid-row:1/span 40;align-self:start;position:sticky;top:78px;padding:22px 12px 0 max(1.5vw,14px)!important;z-index:1}
-#pray .in{max-width:none}
-#pray .pbox{padding:14px 12px}
-#pray .phead{flex-direction:column;align-items:stretch;gap:8px}
-#pray .phead h2{font-size:var(--fs-h3);gap:6px}
-#pray .pguess{display:block;font-size:var(--fs-cap)}
-#pray .pact{display:grid;gap:6px}
-#pray .pact .chip{justify-content:center;font-size:var(--fs-cap);min-height:34px;padding:4px 8px}
-#pray .pall{display:none!important}
-#pray .pcomp #pTimes{display:grid!important}#pray .pcomp .pnote,#pray .pcomp #pLoc,#pray .pcomp #pSet{display:flex!important}#pray .pcomp .pnote{display:block!important}
-#pray .pcomp #pSetBox:not([hidden]){display:grid!important}
-#pray .pset{display:grid;padding:10px;gap:8px}#pray .pset label{font-size:var(--fs-cap)}#pray .pset select{font-size:var(--fs-sm);min-height:36px}
-#pray .ptimes{grid-template-columns:minmax(0,1fr);gap:4px}
-#pray .ptimes li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:6px 10px;text-align:start;gap:0 6px}
-#pray .ptimes span{font-size:var(--fs-sm)}
-#pray .ptimes b{font-size:var(--fs-body)}
-#pray .ptimes em{flex-basis:100%;font-size:var(--fs-cap)}
-#pray .pnext{display:none}
-#pray .pnote{font-size:var(--fs-cap);line-height:1.5}
-}
 @media(max-width:440px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.steps .step{padding:14px 12px}.steps .step p{font-size:var(--fs-sm)}}
 /* مواقيت الصلاة مختصرة */
 .pcomp #pTimes,.pcomp .pnote,.pcomp #pLoc,.pcomp #pSet,.pcomp #pSetBox{display:none!important}
@@ -744,52 +715,45 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
 <header class="hero band"><div class="hills" aria-hidden="true"><i></i><i></i><i></i></div><div class="in">
   <div>
     <p class="nm hname"></p>
-    <h1 class="tag">احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه.</h1>
-    <p class="sub">موقع يعينك أنت ومعلّمك: يستمع إلى قراءتك وينبّهك إلى الكلمة الناقصة أو المختلفة، ويذكّرك بما حان وقت مراجعته.</p>
-    <div class="acts"><a class="btn" href="hifz.html?s=1#learn" id="startBtn">جرّب الآن دون تسجيل</a><button class="btn" type="button" id="whoStart" data-who>سجّل باسمك</button><a class="plink" href="account.html#parent">لوليّ الأمر</a></div>
+    <h1 class="tag">رفيقك في حفظ القرآن ومراجعته</h1>
+    <p class="sub">اختر سورة، واستمع إليها، ثم اقرأها من حفظك. ونذكّرك بموعد مراجعتها.</p>
     <p class="hello" id="hello"></p>
-    <div class="hplants" id="heroPlants"></div>
+    <p class="now" id="nowTx" hidden></p>
+    <div class="acts"><a class="btn" href="hifz.html?s=1#learn" id="startBtn">جرّب الآن دون تسجيل</a><button class="btn" type="button" id="whoStart" data-who>سجّل باسمك</button><a class="plink" href="account.html#parent">لوليّ الأمر</a></div>
     <p class="vcount" id="vCount" hidden aria-live="polite"></p>
   </div>
   <a class="pic mini" id="heroPic" href="#progress" aria-label="نخلتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">نخلتي كاملة</span></a>
 </div></header>
 <div class="factb band"><div class="in">
   <div class="facts">
-    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
-    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن كاملاً بالرسم العثماني<small>مطابق لمصحف مجمع الملك فهد، رواية حفص</small></span></div>
-    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="9" y="17" width="4" height="7" rx="1" fill="var(--p)"/><rect x="15" y="13" width="4" height="11" rx="1" fill="var(--p)"/><rect x="21" y="9" width="4" height="15" rx="1" fill="var(--p2)"/></svg><span>التفسير الميسّر<small>لكل آية، بجانب نصها</small></span></div>
-    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="14" y="7" width="6" height="12" rx="3" fill="var(--acc)"/><path d="M10 16q0 7 7 7t7-7M17 23v4" stroke="var(--p)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>تسميع بصوتك<small>أو أمام معلّمك ووليّ أمرك</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن كاملاً بالرسم العثماني<small>على مصحف مجمع الملك فهد، برواية حفص</small></span></div>
   </div>
 </div></div>
 
 <section class="azk band" id="adhkar" aria-label="من أذكار الصباح والمساء"><p class="in"><b id="azT"></b><span id="azX"></span></p></section>
 
-<section class="today band alt2" id="today"><div class="in">
-  <div class="shead">
-    <span class="eyebrow">يومك</span>
-    <h2>احفظ شيئاً جديداً، وراجع ما حفظته</h2>
-  </div>
+<section class="today band" id="today"><div class="in">
   <div class="helpbar" id="helpBar" hidden></div>
   <div id="famVoice"></div>
+  <h2>مهام اليوم</h2>
   <ul class="tasks" id="tasks"></ul>
-  <div class="tprog">
-    <div><div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div><p id="streakTxt"></p><div class="wal" id="walBar" hidden></div><div id="setupCard"></div></div>
-    <div class="goals" id="goalsBox" hidden></div>
-  </div>
 </div></section>
 
 <section class="band how" id="how"><div class="in">
-  <div class="shead"><span class="eyebrow">كيف تتعلّم</span><h2>أربع خطوات في صفحة المصحف</h2><p class="lead">افتح المصحف واختر السورة، ثم اتبع الخطوات بالترتيب: احفظ، سمّع، افهم، راجع.</p></div>
+  <h2>كيف تبدأ؟</h2>
   <div class="steps">
-    <a class="step" href="hifz.html#learn"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>استمع إلى القارئ آيةً آيةً، ثم أخفِ الكلمات شيئاً فشيئاً واقرأ من حفظك.</p></a>
-    <a class="step" href="hifz.html#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من حفظك أمام معلّمك، أو يستمع إليك الموقع وينبّهك إلى الكلمة الناقصة أو المختلفة.</p></a>
-    <a class="step" href="hifz.html#understand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>اقرأ التفسير الميسّر لما تحفظه، آيةً آية.</p></a>
-    <a class="step" href="hifz.html#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في الوقت المناسب</h3><p>يذكّرك الموقع بمراجعة كل سورة قبل أن تنساها.</p></a>
+    <a class="step" href="hifz.html#learn"><i class="spic" data-pic="learn" aria-hidden="true"></i><h3>احفظ</h3><p>استمع إلى الآية وردّدها حتى تحفظها.</p></a>
+    <a class="step" href="hifz.html#test"><i class="spic" data-pic="say" aria-hidden="true"></i><h3>سمّع</h3><p>اقرأ من حفظك، والموقع يستمع إليك.</p></a>
+    <a class="step" href="hifz.html#understand"><i class="spic" data-pic="und" aria-hidden="true"></i><h3>افهم</h3><p>اقرأ التفسير الميسّر لكل آية.</p></a>
+    <a class="step" href="hifz.html#review"><i class="spic" data-pic="water" aria-hidden="true"></i><h3>راجع</h3><p>نذكّرك بكل آية حين يحين موعدها.</p></a>
   </div>
 </div></section>
-<section class="daily band" id="daily" style="padding-bottom:0"><div class="in">
-  <article class="dcard" aria-labelledby="aydH">
-    <div class="dh"><h2 id="aydH"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--tint)"/><path d="M7 10q4.5-2 9 1v12q-4.5-3-9-1zM25 10q-4.5-2-9 1v12q4.5-3 9-1z" fill="var(--p)"/><circle cx="16" cy="7" r="2" fill="var(--p2)"/></svg>آية اليوم</h2><small id="aydDate"></small></div>
+<section class="more band" id="more" aria-label="أقسام إضافية"><div class="in">
+  <details class="fold" id="week"><summary><span><b>أسبوعي ونقاطي</b><small id="weekHint"></small></span></summary><div class="fbody">
+    <div class="tprog"><div><div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div><p id="streakTxt"></p><div class="wal" id="walBar" hidden></div></div><div class="goals" id="goalsBox" hidden></div></div>
+  </div></details>
+  <details class="fold" id="ayah"><summary><span><b>آية اليوم</b><small id="aydDate"></small></span></summary><div class="fbody">
     <p class="ayd" id="aydText"></p>
     <p class="aydref" id="aydRef"></p>
     <div class="tfs"><b>التفسير الميسّر</b><span id="aydTf"></span></div>
@@ -799,15 +763,17 @@ body.known .hero h1.tag{font-size:var(--fs-h1);color:var(--soft)}
       <button class="chip" id="aydShare">شاركها</button>
     </div>
     <p class="qres" id="aydMsg" role="status" style="font-weight:500;color:var(--soft)"></p>
-  </article>
-  <article class="dcard" aria-labelledby="qzH">
-    <div class="dh"><h2 id="qzH"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--tint)"/><path d="M12 12.5a4 4 0 1 1 5.5 3.7c-1 .4-1.5 1.1-1.5 2.2v.8" stroke="var(--p)" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="23" r="1.8" fill="var(--acc)"/></svg>اختبر حفظك</h2><small id="qzFrom"></small></div>
+  </div></details>
+  <details class="fold" id="daily"><summary><span><b>اختبر حفظك</b><small id="qzFrom"></small></span></summary><div class="fbody">
     <p style="margin:0 0 6px;font-weight:700">ما الآية التي بعد هذه؟</p>
     <p class="qq" id="qzAy"></p>
     <div class="qopts" id="qzOpts"></div>
     <p class="qres" id="qzRes" role="status"></p>
     <div class="dacts"><button class="chip" id="qzNext">سؤال آخر</button><a class="chip" href="hifz.html#test" id="qzMore">سمّع السورة كاملة</a></div>
-  </article>
+  </div></details>
+  <details class="fold" id="setupFold" hidden><summary><span><b>أكمل حسابك</b><small>احمِ اسمك وتقدّمك</small></span></summary><div class="fbody">
+    <div id="setupCard"></div>
+  </div></details>
 </div></section>
 
 <section class="pray band" id="pray" aria-labelledby="prayH"><div class="in"><div class="pbox pcomp" id="pBox">
@@ -2361,9 +2327,11 @@ function homeRefresh(){
   /* الشجرة المصغّرة في الرئيسية */
   $("#miniTree").innerHTML=$("#treeSvg").outerHTML.replace('id="treeSvg"','');$("#miniH").innerHTML=$("#treeH").hidden?"":$("#treeH").innerHTML;
   const known=!!W||P0.any,nx0=QA.nextSurah(W?W.pid:"");
-  $("#whoStart").hidden=!!W;$("#whoStart").textContent=P0.any?"احفظ تقدّمك باسمك":"سجّل باسمك";$("#startBtn").textContent=P0.any?"واصل الحفظ":W?"ابدأ الحفظ الآن":"جرّب الآن دون تسجيل";
-  $("#startBtn").href=`hifz.html${nx0?"?s="+nx0.n:""}#${nx0?"learn":"review"}`;
-  document.body.classList.toggle("known",known);document.body.classList.toggle("named",!!W);try{drawGarden(W,P0)}catch(e){console.error(e)}{const ml=$("#heroPic .mlink");if(ml)ml.textContent=W?"نخلتي كاملة":"هكذا تنمو نخلتك"}
+  $("#whoStart").hidden=!!W;$("#whoStart").textContent=P0.any?"احفظ تقدّمك باسمك":"سجّل باسمك";/* زر واحد رئيسي: الخطوة نفسها المميّزة في «مهام اليوم» */
+  $("#startBtn").textContent=NOW&&NOW.b||(P0.any?"واصل الحفظ":W?"ابدأ الحفظ الآن":"جرّب الآن دون تسجيل");
+  $("#startBtn").href=NOW&&NOW.href||`hifz.html${nx0?"?s="+nx0.n:""}#${nx0?"learn":"review"}`;
+  $("#nowTx").hidden=!known;$("#nowTx").textContent=known&&NOW?NOW.t:"";
+  document.body.classList.toggle("known",known);document.body.classList.toggle("named",!!W);try{drawGarden(W,P0)}catch(e){console.error(e)}{const ml=$("#heroPic .mlink");if(ml)ml.textContent=known?"نخلتي كاملة":"هكذا تنمو نخلتك"}
   drawSetup(W);
   const h=$("#hello");h.className="hello";h.hidden=!W;
   if(W)h.innerHTML=`<span class="av" aria-hidden="true">${QAV.html(W.av)}</span><span>${QA.hafiz(W)?`أهلاً ب${QA.hafiz(W)} <b>${QA.esc(W.name)}</b>`:`أهلاً يا <b>${QA.esc(W.name)}</b>`}</span>${!W.g?`<span class="gask">أنت: <button class="lnk" data-setg="b">ذكر</button> أم <button class="lnk" data-setg="g">أنثى</button>؟</span>`:""}`;
@@ -2380,12 +2348,14 @@ function homeRefresh(){
 }
 /* تحدّي اليوم: من تقدّم المتعلّم الفعلي */
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],DS=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+let NOW=null;   // الخطوة التالية: {t: جملتها، b: نص الزر، href}
 function drawToday(P){
   const t=QA.today(),dToday=P.last===t;
   // آخر سبعة أيام تنتهي باليوم؛ «on» داخل السلسلة
   const end=dToday?t:t-1,startOn=end-P.streak+1;let h="";
   for(let d=t-6;d<=t;d++){const wd=new Date(d*864e5).getUTCDay();const on=P.streak&&d>=startOn&&d<=end;h+=`<span class="${on?"on":d==t?"now":""}" title="${DAYS[wd]}">${DS[wd]}</span>`}
   $("#streak").innerHTML=h;
+  $("#weekHint").textContent=P.streak?QA.count(P.streak,["يوم واحد","يومان متتاليان","أيام متتالية","يوماً متتالياً"]):"المواظبة والأهداف والنقاط";
   $("#streakTxt").textContent=P.streak?(QA.count(P.streak,["يوم واحد","يومان متتاليان","أيام متتالية","يوماً متتالياً"])+(dToday?". أحسنت، واصل غداً!":". احفظ اليوم ولو آية، حتى لا تنقطع مواظبتك.")):"ابدأ اليوم ولو بآية واحدة.";
   const W2=QA.who(),nx=QA.nextSurah(W2?W2.pid:""),sr=P.surahs.find(s=>s.n==(nx?nx.n:P.surah))||P.surahs[0];   // السورة التي تقترحها الخطة
   /* أربعة أفعال، بأسماء أوضاع المصحف وترتيبها: احفظ، سمّع، افهم، راجع. والمستحق مراجعته يسبق الجديد */
@@ -2401,6 +2371,10 @@ function drawToday(P){
     {done:P.mem>0&&!due,lock:!P.mem,pic:PIC.water,b:"راجع",t:due?`${ayt(due)} حان وقتها`:P.mem?"لا مراجعة اليوم":"تبدأ بعد أول آية تحفظها",s:due?`${dn.slice(0,3).join("، ")}${dn.length>3?" وغيرها":""}${near&&far?`. قريبة ${QA.num(near)}، وبعيدة ${QA.num(far)}`:""}`:P.mem?"كل محفوظك في موعده":"",pts:due?"ابدأ بها":P.mem?"✓":"",href:"hifz.html#review"}
   ];
   const first=due?3:tasks[0].done?said?-1:1:0;
+  NOW=first==3?{t:`${ayt(due)} حان وقت ${due==2?"مراجعتهما":"مراجعتها"}. راجعها قبل الجديد.`,b:"راجع الآن",href:tasks[3].href}
+    :first==1?{t:offH?"لا حفظ جديد اليوم في خطتك. سمّع ما حفظت.":"أتممت حفظ اليوم. سمّعه الآن من حفظك.",b:"سمّع الآن",href:tasks[1].href}
+    :first==0?{t:`حفظ اليوم: ${tasks[0].t}، ${tasks[0].s}.`}
+    :{t:"أتممت مهام اليوم، بارك الله فيك."};
   $("#tasks").innerHTML=tasks.map((x,i)=>`<li class="${x.lock?"lock":x.done?"done":""}${i==first?" first":""}"><a href="${x.href}">${x.pic}<span class="tx"><b>${x.b}</b><span>${x.t}</span><small>${x.s}</small></span>${x.pts?`<span class="pts">${x.done&&x.pts!="✓"?"✓ ":""}${x.pts}</span>`:""}</a></li>`).join("");
   QAHelp.show(due?"ابدأ بصورة السقاية: راجع ما حان وقته. ثم احفظ الجديد.":first==0?"اضغط صورة المصحف. استمع إلى الآية وردّدها، ثم سمّعها من حفظك.":first==1?"أتممت حفظ اليوم. اضغط صورة الميكروفون، وسمّع ما حفظته.":"أتممت حفظ اليوم وسمّعته، بارك الله فيك.",!P.mem);
 }
@@ -2514,7 +2488,7 @@ function setupTodo(W){if(!W||!W.local)return[];const P=QA.prog(W.pid),S=P.S||{},
 function G2(W,b,g){return W&&W.g=="g"?g:b}
 function setupHtml(W,inDlg){const L=setupTodo(W);if(!L.length)return"";
   return `<div class="setup${inDlg?" in":""}"><b>${G2(W,"أكمل حسابك","أكملي حسابكِ")}</b><small>${inDlg?"قبل أن تخرج: ":""}خطوات اختيارية تحمي اسمك وتقدّمك.</small><div class="setl">${L.map(x=>`<button type="button" class="seti" data-setup="${x.k}"><span>${x.t}<small>${x.s}</small></span><i aria-hidden="true">‹</i></button>`).join("")}</div></div>`}
-function drawSetup(W){$("#setupCard").innerHTML=setupHtml(W,false)}
+function drawSetup(W){const h=setupHtml(W,false);$("#setupCard").innerHTML=h;$("#setupFold").hidden=!h}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-setup]");if(!b)return;e.preventDefault();const W=QA.who();if(!W)return;
   const k=b.dataset.setup;
   if(k=="prior"){R={priorFor:W.pid,g:W.g,prior:{k:"none"}};return whoShow("prior")}
@@ -2647,9 +2621,10 @@ const plantText=p=>p.fg?`نُسي منها ${QA.num(p.fg)}، أعد حفظها`:
 const plantLink=p=>`<a class="gp${p.dry?" dry":""}" href="hifz.html${p.dry?"#review":`?s=${p.s}#${p.st==0?"learn":"test"}`}" aria-label="سورة ${p.nm}: ${QH.PLANT[p.st]}، ${plantText(p)}">${PLANTS.svg(p.st,p.dry)}<b>${p.nm}</b><small>${plantText(p)}</small></a>`;
 /* صور الأفعال الأربعة في «يومك»: احفظ، سمّع، افهم، راجع */
 const PIC={learn:`<svg viewBox="0 0 112 104" aria-hidden="true"><path d="M56 88C44 79 29 77 12 80V37c17-3 32-1 44 8z" fill="#176b50"/><path d="M56 88c12-9 27-11 44-8V37c-17-3-32-1-44 8z" fill="#1f7c5e"/><path d="M56 45v43" stroke="#f8f5eb" stroke-width="2.5"/><path d="M21 48c10-1 19 0 27 4M21 58c10-1 19 0 27 4M21 68c10-1 19 0 27 4M91 48c-10-1-19 0-27 4M91 58c-10-1-19 0-27 4M91 68c-10-1-19 0-27 4" stroke="#f8f5eb" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/><g class="sway"><path d="M56 45V20" stroke="#82966a" stroke-width="4.5" stroke-linecap="round"/><path d="M56 37C53 26 44 20 31 21c2 12 12 18 25 16z" fill="#82966a"/><path d="M56 30c3-12 12-18 25-17-2 12-12 19-25 17z" fill="#9db083"/></g></svg>`,
-    say:`<svg viewBox="0 0 112 104" aria-hidden="true"><circle cx="56" cy="50" r="40" fill="#f5ebd0"/><rect x="43" y="17" width="26" height="44" rx="13" fill="#c6a45c"/><path d="M50 27h12M50 34h12M50 41h12" stroke="#fffdf7" stroke-width="2.6" stroke-linecap="round"/><path d="M33 49a23 23 0 0 0 46 0M56 72v13M43 86h26" stroke="#78634c" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M19 40c-3 6-3 13 0 19M93 40c3 6 3 13 0 19" stroke="#c6a45c" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
-    water:`<svg viewBox="0 0 112 104" aria-hidden="true"><path d="M50 40h38l-5 36H55z" fill="#82966a"/><path d="M52 50L22 30l-6 4 34 32z" fill="#6f8259"/><path d="M12 28l10-6 6 10-9 6z" fill="#51623a"/><path d="M86 46c14 0 16 22-2 22" stroke="#6f8259" stroke-width="5.5" fill="none"/><path d="M58 40c2-9 20-9 22 0" stroke="#6f8259" stroke-width="5" fill="none"/><g fill="#3a86b7"><path d="M14 46c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM24 56c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM12 66c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/></g><g class="sway"><path d="M24 98V84" stroke="#176b50" stroke-width="3.5" stroke-linecap="round"/><path d="M24 90c-2-7-7-10-14-9 1 7 7 10 14 9zM24 87c2-7 7-10 14-9-1 7-7 10-14 9z" fill="#3d8a5f"/></g></svg>`,
-    und:`<svg viewBox="0 0 112 104" aria-hidden="true"><path d="M56 92C45 84 31 82 15 85V50c16-3 30-1 41 7z" fill="#78634c"/><path d="M56 92c11-8 25-10 41-7V50c-16-3-30-1-41 7z" fill="#8f7659"/><path d="M56 57v35" stroke="#f8f5eb" stroke-width="2.5"/><path d="M24 60c9-1 17 0 24 4M24 70c9-1 17 0 24 4M88 60c-9-1-17 0-24 4M88 70c-9-1-17 0-24 4" stroke="#f8f5eb" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/><g class="sway"><path d="M56 8a15 15 0 0 0-9 27c2 1.5 3 3.5 3 6h12c0-2.5 1-4.5 3-6a15 15 0 0 0-9-27z" fill="#c6a45c"/><path d="M51 45h10" stroke="#78634c" stroke-width="3.5" stroke-linecap="round"/></g><path d="M30 24h-7M34 10l-5-5M82 24h7M78 10l5-5" stroke="#c6a45c" stroke-width="3.5" stroke-linecap="round"/></svg>`};
+    say:`<svg viewBox="0 0 112 104" aria-hidden="true"><circle cx="56" cy="50" r="40" fill="#f5ebd0"/><rect x="43" y="17" width="26" height="44" rx="13" fill="#c6a45c"/><path d="M50 27h12M50 34h12M50 41h12" stroke="#fffdf7" stroke-width="2.6" stroke-linecap="round"/><path d="M33 49a23 23 0 0 0 46 0M56 72v13M43 86h26" stroke="#176b50" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M19 40c-3 6-3 13 0 19M93 40c3 6 3 13 0 19" stroke="#c6a45c" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
+    water:`<svg viewBox="0 0 112 104" aria-hidden="true"><path d="M50 40h38l-5 36H55z" fill="#82966a"/><path d="M52 50L22 30l-6 4 34 32z" fill="#6f8259"/><path d="M12 28l10-6 6 10-9 6z" fill="#51623a"/><path d="M86 46c14 0 16 22-2 22" stroke="#6f8259" stroke-width="5.5" fill="none"/><path d="M58 40c2-9 20-9 22 0" stroke="#6f8259" stroke-width="5" fill="none"/><g fill="#63a58b"><path d="M14 46c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM24 56c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8zM12 66c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/></g><g class="sway"><path d="M24 98V84" stroke="#176b50" stroke-width="3.5" stroke-linecap="round"/><path d="M24 90c-2-7-7-10-14-9 1 7 7 10 14 9zM24 87c2-7 7-10 14-9-1 7-7 10-14 9z" fill="#3d8a5f"/></g></svg>`,
+    und:`<svg viewBox="0 0 112 104" aria-hidden="true"><path d="M56 92C45 84 31 82 15 85V50c16-3 30-1 41 7z" fill="#176b50"/><path d="M56 92c11-8 25-10 41-7V50c-16-3-30-1-41 7z" fill="#2f7d60"/><path d="M56 57v35" stroke="#f8f5eb" stroke-width="2.5"/><path d="M24 60c9-1 17 0 24 4M24 70c9-1 17 0 24 4M88 60c-9-1-17 0-24 4M88 70c-9-1-17 0-24 4" stroke="#f8f5eb" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/><g class="sway"><path d="M56 8a15 15 0 0 0-9 27c2 1.5 3 3.5 3 6h12c0-2.5 1-4.5 3-6a15 15 0 0 0-9-27z" fill="#c6a45c"/><path d="M51 45h10" stroke="#176b50" stroke-width="3.5" stroke-linecap="round"/></g><path d="M30 24h-7M34 10l-5-5M82 24h7M78 10l5-5" stroke="#c6a45c" stroke-width="3.5" stroke-linecap="round"/></svg>`};
+$$(".spic").forEach(e=>e.innerHTML=PIC[e.dataset.pic]);   // أيقونات خطوات الزائر هي أيقونات مهام اليوم نفسها
 function drawGarden(W,P){
   const S=P.S,L=plantsOf(S).sort((a,b)=>(b.dry-a.dry)||b.st-a.st||a.s-b.s),t=QA.today(),pl=W?QA.planOf(W.pid):null,G=QH.goals(S,t,{goal:P.goal,days:pl&&pl.days&&pl.days.h});
   const b=$("#gardenBody");
@@ -2659,8 +2634,6 @@ function drawGarden(W,P){
   const g=$("#goalsBox");
   if(g){g.hidden=!P.any&&!W;const row=(c,l,v,m,tx)=>`<div class="g ${c}"><span>${l}</span><i><b style="width:${Math.round(100*Math.min(1,m?v/m:0))}%"></b></i><em>${tx||`${QA.num(v)}/${QA.num(m)}`}</em></div>`;
     g.innerHTML=`<h3>أهداف هذا الأسبوع<small>من الأحد إلى السبت</small></h3>${row("o","أيام الحفظ والمراجعة",G.days,G.daysGoal)}${row("","آيات جديدة",G.fresh,G.freshGoal)}${row("y","تسميع بلا خطأ",G.clean,G.tested,G.tested?`${QA.num(G.clean)} من ${QA.num(G.tested)}`:"لم تسمّع بعد")}<p>${G.due?`حان موعد ${QA.count(G.due,["آية واحدة","آيتين","آيات","آية"])}. المراجعة قبل الجديد.`:P.mem?"لا متأخرات عليك. أحسنت.":"ابدأ بآية واحدة."}</p><p>في هذا الشهر: ${QA.num(G.monthDays)} ${G.monthDays>=3&&G.monthDays<=10?"أيام":"يوماً"} مع القرآن، و${QA.count(G.monthNew,["آية جديدة","آيتان جديدتان","آيات جديدة","آية جديدة"])}${G.mastered?`، وبلغ الإتقان ${QA.count(G.mastered,["آية واحدة","آيتان","آيات","آية"])}`:""}.</p>`}
-  /* مشهد البستان في رأس الرئيسية: ما يحتاج إلى سقيا أولاً */
-  const h=$("#heroPlants");if(h)h.innerHTML=L.slice(0,4).map(plantLink).join("");
   famVoice(W);drawFamily();drawMsgs();
 }
 
@@ -3155,7 +3128,7 @@ function draw(){
   $p('#pTimes').innerHTML=order.map(k=>{const nm=k==='dhuhr'&&fri?'الجمعة':NAMES[k],on=k===next;
     return`<li class="${k==='sunrise'?'sr':''}${on?' on':''}"${on?' aria-current="time"':''}><span>${nm}</span><b>${hm(T[k])}</b>${on?`<em>${left(nextAt-now)}</em>`:''}</li>`}).join('');
   const nn=tmr?'الفجر':(next==='dhuhr'&&fri?'الجمعة':NAMES[next]);
-  $p('#pNext').innerHTML=(tmr?'انتهت صلوات اليوم، وهذه مواقيت الغد. ':'')+`الصلاة القادمة: <b>${nn}</b> ${left(nextAt-now)}، عند ${hm(nextAt).replace(/<[^>]*>/g,' ').replace(/ +/g,' ').trim()}`;
+  $p('#pNext').innerHTML=(tmr?'<span class="ptm">انتهت صلوات اليوم، وهذه مواقيت الغد. </span>':'')+`<span class="pnl">الصلاة القادمة: </span><b>${nn}</b> ${left(nextAt-now)}، عند ${hm(nextAt).replace(/<[^>]*>/g,' ').replace(/ +/g,' ').trim()}`;
   $p('#pPlace').textContent=L.name;
   $p('#pDate').textContent=dates();
   $p('#pGuess').hidden=!L.guess;
@@ -3364,39 +3337,101 @@ body[data-dir=b] :is(.chip,.sbtn,.tool.one,.tgrp,.iform .rchip){border-radius:va
 .hero::before,.qfoot::before,footer.band::before,header.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--p);opacity:.042;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 132 132%22%3E%3Cpath transform=%22translate(66 66) rotate(0) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(45) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(90) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(135) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(180) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(225) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(270) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(315) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath d=%22M66 22v14M66 96v14M22 66h14M96 66h14%22 stroke=%22%23000%22 stroke-width=%221.2%22/%3E%3C/svg%3E") center top/132px;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 132 132%22%3E%3Cpath transform=%22translate(66 66) rotate(0) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(45) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(90) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(135) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(180) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(225) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(270) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(315) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath d=%22M66 22v14M66 96v14M22 66h14M96 66h14%22 stroke=%22%23000%22 stroke-width=%221.2%22/%3E%3C/svg%3E") center top/132px}
 :root[data-theme=dark] :is(.hero,.qfoot,footer.band,header.top)::before{opacity:.07}
 .qfoot,footer.band{background:var(--field)!important;border-top:3px solid color-mix(in srgb,var(--gild) 45%,var(--field))}
-/* الرئيسية: البستان. تلال من ألوان الهوية والنخلة واقفة عليها */
-.hero{overflow:hidden;padding-bottom:0!important}
-.hills{position:absolute;inset-inline:0;bottom:0;height:clamp(110px,16vw,210px);z-index:-1;pointer-events:none}
+/* ===== الرئيسية (2027-01-01: تبسيط) =====
+   السؤال الأول: ماذا أفعل الآن؟ زر زمردي ممتلئ واحد في الرأس، والبقية هادئة أو مطوية.
+   خلفية عاجية واحدة وبطاقات بيضاء بحد رقيق. الزمردي للفعل، والذهبي للبرعم والتنبيه فقط. لا لون لكل بطاقة. */
+.view[data-v=home]>.band{background:var(--bg);padding-block:clamp(22px,3vw,36px) 0}
+.view[data-v=home]>.band:not(.hero)>.in>h2{font-size:1.5rem;margin:0 0 14px}
+.view[data-v=home] .today .in{gap:0}.today :is(.helpbar,#famVoice:not(:empty)){margin-bottom:16px}
+.view[data-v=home]{padding-bottom:clamp(32px,5vw,60px)}
+/* المواقيت: سطر رفيع، والجدول عند الطلب */
+.view[data-v=home]>#pray{padding-block:6px!important;background:var(--card);border-bottom:1px solid var(--line)}
+#pray .pbox{padding:0;border:0;background:none}
+#pray .pcomp{display:flex;align-items:center;flex-wrap:nowrap;gap:4px 14px}
+#pray .pcomp .phead{display:contents}#pray .pcomp .phead>div:first-child{display:flex;align-items:center;gap:4px 10px}
+#pray .pcomp .pact{order:3;margin-inline-start:auto}
+#pray .phead h2{font-size:1rem;gap:8px;white-space:nowrap}#pray .phead h2 svg{width:22px;height:22px}
+#pray .pcomp .pmeta{font-size:var(--fs-sm,.9rem);margin:0;white-space:nowrap;font-size:0}#pray .pcomp .pmeta b{font-size:var(--fs-sm,.9rem);font-weight:500;color:var(--soft)}
+#pray .pcomp :is(#pDate,#pGuess){display:none}
+#pray .pcomp .pnext{margin:0;font-size:var(--fs-sm,.9rem);font-weight:500}
+#pray .pcomp .ptm{display:none}
+#pray .pguess{color:var(--soft)}
+#pray .pall{min-height:44px;border-width:1px;white-space:nowrap;padding-inline:14px;flex:none}#pray .pcomp .pact{flex:none}
+#pray .pbox:not(.pcomp){padding-block:6px 10px}#pray .ptimes{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+@media(max-width:760px){#pray .pcomp .phead h2{font-size:0;gap:0}#pray .pcomp .pmeta{display:none}#pray .pcomp .pnl{display:none}#pray .pcomp .pnext{line-height:1.5}#pray .pcomp{gap:4px 8px}}
+/* الرأس: الترحيب، ثم جملة الخطوة التالية، ثم زرها */
+.view[data-v=home]>.hero{background:var(--field);overflow:hidden;padding-block:clamp(20px,3vw,36px) 0!important}
+.hills{position:absolute;inset-inline:0;bottom:0;height:clamp(60px,9vw,120px);z-index:-1;pointer-events:none}
 .hills i{position:absolute;inset:0;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important}
-.hills i:nth-child(1){background:color-mix(in srgb,var(--olive) 26%,var(--field));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 120C180 40 330 30 520 84S900 150 1090 70s260-40 350-10V210H0Z%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 120C180 40 330 30 520 84S900 150 1090 70s260-40 350-10V210H0Z%22/%3E%3C/svg%3E")}
-.hills i:nth-child(2){background:color-mix(in srgb,var(--olive) 46%,var(--field));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 170C160 110 300 96 470 132s330 50 560-8 300-44 410-14V210H0Z%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 170C160 110 300 96 470 132s330 50 560-8 300-44 410-14V210H0Z%22/%3E%3C/svg%3E")}
-.hills i:nth-child(3){background:color-mix(in srgb,var(--p) 58%,var(--field));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 200c240-40 420-44 700-24s520-20 740-14v48H0Z%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 200c240-40 420-44 700-24s520-20 740-14v48H0Z%22/%3E%3C/svg%3E")}
-.hero .in{align-items:end}
-.hero .in>div:first-child{padding-bottom:clamp(120px,15vw,200px);align-self:center}
-.hero .hname{color:var(--gold-t)!important;font-size:1.35rem!important}
-.hero h1.tag{color:var(--p)!important;text-wrap:balance}
-body.known .hero h1.tag{color:var(--ink)!important}
-.hero .pic.mini{background:none!important;border:0!important;box-shadow:none!important;min-height:0;padding:0 0 26px;max-width:380px;width:100%;margin-inline:auto;align-self:end}
-.hero .pic.mini #miniTree svg{width:100%;height:auto;max-height:390px;display:block}
+.hills i:nth-child(1){background:color-mix(in srgb,var(--olive) 22%,var(--field));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 120C180 40 330 30 520 84S900 150 1090 70s260-40 350-10V210H0Z%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 120C180 40 330 30 520 84S900 150 1090 70s260-40 350-10V210H0Z%22/%3E%3C/svg%3E")}
+.hills i:nth-child(2){background:color-mix(in srgb,var(--olive) 36%,var(--field));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 170C160 110 300 96 470 132s330 50 560-8 300-44 410-14V210H0Z%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 170C160 110 300 96 470 132s330 50 560-8 300-44 410-14V210H0Z%22/%3E%3C/svg%3E")}
+.hills i:nth-child(3){display:none}
+.hero .in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.hero .in>div:first-child{align-self:center;padding-bottom:clamp(28px,4vw,56px)}
+.hero .hname{display:none}
+.hero h1.tag{color:var(--p)!important;text-wrap:balance;margin-top:0}
+body.known .hero h1.tag{font-size:1.5rem}
+.hero .now{font-size:1.2rem;font-weight:600;color:var(--ink);margin:10px 0 0;max-width:30em}
+.hero .acts{margin:20px 0 0}
+.acts .btn{min-height:3.4rem;padding-inline:1.7rem}.hero .acts .btn{min-height:3.5rem;padding-inline:2rem;font-size:1.2rem}
+body.known .hero .plink{display:none}
+.hero .hello{font:700 clamp(1.6rem,1.3rem + 1.2vw,2.1rem)/1.4 "Noto Naskh Arabic",serif;color:var(--p);margin:0;gap:12px}
+.hero .hello[hidden]{display:none}
+.hero .hello .av,.hero .hello .av svg{width:56px;height:56px}
+.hero .hello .gask{font:500 var(--fs-body,1rem) "IBM Plex Sans Arabic",sans-serif;color:var(--ink)}
+.hero .vcount{margin:16px 0 0}
+body.named .hero h1.tag{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero .pic.mini{background:none!important;border:0!important;box-shadow:none!important;min-height:0;padding:0 0 14px;max-width:270px;width:100%;margin-inline:auto;align-self:end}
+.hero .pic.mini #miniH{display:none}
+.hero .pic.mini #miniTree{width:100%}.hero .pic.mini #miniTree svg{width:100%;height:auto;max-height:270px;display:block}
 .hero .pic.mini .mlink{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 16px;color:var(--p);font-weight:700}
-.factb{padding-block:26px 0!important}.facts{border-radius:var(--r-l)!important;margin:0!important;border-color:var(--line)}
-@media(max-width:760px){.hero .in>div:first-child{padding-bottom:0}.hero .pic.mini{max-width:270px;padding-bottom:16px}}
-body.known .hero .in>div:first-child{padding-bottom:clamp(60px,8vw,110px)}
-@media(max-width:760px){body.known .hero .in>div:first-child{padding-bottom:0}}
-.acts .btn{min-height:3.4rem;padding-inline:1.7rem}
-/* لصاحب الاسم: الترحيب أولاً */
-body.named .hero :is(.hname,h1.tag){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-body.named .hero .in>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
-body.named .hero .hello{order:-1;font:700 clamp(1.6rem,1.3rem + 1.6vw,2.4rem)/1.4 "Noto Naskh Arabic",serif;color:var(--p);margin:0;gap:14px}
-body.named .hero .hello .av,body.named .hero .hello .av svg{width:64px;height:64px}
-body.named .hero .acts{margin:14px 0}
-/* خطوات التعلّم ومهام اليوم: لون لكل فعل */
-.step{border-top:4px solid var(--k,var(--p))}
-.step:nth-child(1),.tasks li:nth-child(1){--k:var(--p);--ks:var(--tint)}.step:nth-child(2),.tasks li:nth-child(2){--k:var(--gild);--ks:var(--gold-s)}
-.step:nth-child(3),.tasks li:nth-child(3){--k:var(--olive);--ks:var(--olive-s)}.step:nth-child(4),.tasks li:nth-child(4){--k:var(--earth);--ks:var(--earth-s)}
-.step::before{color:var(--earth);opacity:.55}
-.tasks li{border-top:4px solid var(--k)!important}
-.tasks .pts{background:var(--ks);color:var(--ink);border-radius:var(--r-s)}
+@media(max-width:760px){
+  .hero .in{grid-template-columns:minmax(0,1fr)}.hero .in>div:first-child{padding-bottom:0}
+  .hero .pic.mini{max-width:170px}
+  .hero .acts .btn{width:100%}.hero .acts .plink{margin-inline:auto}
+  body.known .hero .in{grid-template-columns:minmax(0,1fr) 92px;gap:10px}body.known .hero .in>div:first-child{display:contents}
+  body.known .hero :is(.hello,.now,h1.tag){grid-column:1}body.known .hero .pic.mini{grid-column:2;grid-row:1/span 2;padding:0}
+  body.known .hero .now{margin:0;align-self:start}body.known .hero .pic.mini .mlink{font-size:var(--fs-cap,.8rem);padding:2px 6px;white-space:nowrap}
+  body.known .hero .acts{grid-column:1/-1;margin:6px 0 20px}body.known .hero .vcount{grid-column:1/-1;justify-self:start;margin:0 0 16px}
+  .hero .hello{font-size:1.4rem;gap:10px}.hero .hello .av,.hero .hello .av svg{width:46px;height:46px}}
+/* مهام اليوم وخطوات التعلّم: بطاقات بلون واحد، والخطوة التالية وحدها بإطار زمردي */
+.tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.tasks li{display:grid;background:var(--card);border:1.5px solid var(--line)}
+.tasks li:hover{border-color:var(--olive)}
+.tasks li.first{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p)!important}
+.tasks a{display:grid;grid-template:"pic" auto "tx" 1fr "pts" auto/minmax(0,1fr);justify-items:center;text-align:center;gap:6px;padding:14px 12px 16px;color:var(--ink);text-decoration:none}
+.tasks svg{grid-area:pic;width:76px;height:70px}
+.tasks .tx{grid-area:tx}
+.tasks b{display:block;font:700 1.35rem/1.4 "Noto Naskh Arabic",serif;color:var(--p)}
+.tasks .tx span{display:block;font-weight:600}
+.tasks small{display:block;color:var(--soft);font-size:var(--fs-sm,.9rem)}
+.tasks .pts{grid-area:pts;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 14px;background:var(--tint);color:var(--ink);border-radius:var(--r-s)}
+.tasks :is(.first,.done) .pts{background:var(--p);color:var(--onp)}
+.tasks .lock svg{opacity:.55}
+.steps{gap:14px}.step{padding:16px;text-decoration:none;color:var(--ink)}.step:hover{border-color:var(--olive)}
+.spic svg{display:block;width:76px;height:70px;margin:0 auto 6px}.step{text-align:center}.step h3{color:var(--p);font-size:1.35rem}.step p{margin:4px 0 0}.step::before{display:none}
+@media(max-width:860px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:620px){
+  .tasks,.view[data-v=home] .steps{grid-template-columns:minmax(0,1fr);gap:8px}
+  .tasks a{grid-template:"pic tx pts" auto/56px minmax(0,1fr) auto;justify-items:start;text-align:start;align-items:center;gap:0 12px;padding:8px 12px;min-height:76px}
+  .tasks svg{width:56px;height:52px}.tasks b{font-size:1.2rem;line-height:1.3}.tasks .tx span{line-height:1.5}
+  .view[data-v=home] .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 12px;align-items:center;text-align:start;padding:10px 12px}.spic{grid-row:1/span 2}.spic svg{width:56px;height:52px;margin:0}.view[data-v=home] .step p{margin:0}}
+/* الأقسام المطوية */
+#more .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.fold{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l)}.fold[open]{grid-column:1/-1}
+.fold>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 18px;cursor:pointer;list-style:none;border-radius:var(--r-l)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary>span{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+.fold>summary b{font:700 1.2rem/1.5 "Noto Naskh Arabic",serif;color:var(--ink)}.fold>summary small{color:var(--soft);font-size:var(--fs-sm,.9rem)}
+.fold>summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--p);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.fold[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.fold>summary:hover b{color:var(--p)}
+.fbody{padding:4px 18px 18px}
+.fold .setup{margin:0;padding:0;border:0;max-width:none}.fold .setup>:is(b,small){display:none}
+body:not(.known) #week{display:none}
+@media(max-width:760px){#more .in{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* مزايا الموقع للزائر: سطر هادئ في آخر الصفحة */
+.facts{border:0!important;background:none;gap:12px 40px;grid-template-columns:auto auto;justify-content:center;margin:0!important}.facts div{background:none;padding:6px 0;font-size:var(--fs-sm,.9rem)}
+@media(max-width:760px){.view[data-v=home] .facts{grid-template-columns:minmax(0,1fr);gap:4px}.facts svg{width:28px;height:28px}}
 .streak span{border-radius:50%!important;border-width:1.5px}
 
 .streak span.on{background:var(--olive)!important;border-color:var(--olive)!important;color:#1c2413!important}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] .streak span.on{color:#141b16!important}}@supports (color:light-dark(#000,#fff)){.streak span.on{color:light-dark(#1c2413,#141b16)!important}}
@@ -3446,39 +3481,13 @@ header.top h1{font-size:clamp(24px,3.4vw,32px)}
 .btn{min-height:48px;font-size:var(--fs-body,1rem)}.btn.sm{min-height:44px}#pAll,#pLoc,#pSet,button.lnk,#goalSel{min-height:44px!important}
 .bar nav.tabs button,.stages button{min-height:48px}
 .bar :is(select,input),.setp select,.tjbtn{min-height:48px}
-/* «يومك»: أربعة أفعال مصوّرة بأسماء أوضاع المصحف نفسها وترتيبها */
-.tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
-.tasks li{display:grid;background:var(--card);border:1.5px solid var(--line)}
-.tasks li:hover{border-color:var(--k)}
-.tasks li.first{border-color:var(--k);box-shadow:0 0 0 3px var(--ks)!important}
-.tasks a{display:grid;grid-template:"pic" auto "tx" 1fr "pts" auto/minmax(0,1fr);justify-items:center;text-align:center;gap:6px;padding:14px 12px 16px;color:var(--ink);text-decoration:none}
-.tasks svg{grid-area:pic;width:104px;height:96px}
-.tasks .tx{grid-area:tx}
-.tasks b{display:block;font:700 1.5rem/1.4 "Noto Naskh Arabic",serif;color:var(--p)}
-.tasks .tx span{display:block;font-weight:600}
-.tasks small{display:block;color:var(--soft);font-size:var(--fs-sm,.9rem)}
-.tasks .pts{grid-area:pts;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 14px}
-.tasks .done .pts{background:var(--p);color:var(--onp)}
-.tasks .first .pts{background:var(--k);color:var(--kt,var(--onp))}
-.tasks li:nth-child(1){--kt:var(--onp)}
-.tasks li:nth-child(4){--kt:#fffdf7}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] .tasks li:nth-child(4){--kt:#1f241c}}@supports (color:light-dark(#000,#fff)){.tasks li:nth-child(4){--kt:light-dark(#fffdf7,#1f241c)}}
-.tasks .lock svg{opacity:.55}
 .tprog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 28px;align-items:start}.tprog .goals{margin-top:0}
-.today .streak{margin-top:0}.today .setup{max-width:none}
-@media(max-width:860px){.tprog{grid-template-columns:minmax(0,1fr)}.tasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media(max-width:620px){.tasks{grid-template-columns:minmax(0,1fr);gap:10px}.tasks a{grid-template:"pic tx pts" auto/84px minmax(0,1fr) auto;justify-items:start;text-align:start;align-items:center;gap:0 14px;padding:10px 14px;min-height:104px}.tasks svg{width:84px;height:78px}.tasks b{font-size:1.4rem}}
-/* النبات بجانب النخلة في رأس الرئيسية، وعلى الهاتف في «تقدّمي» وحدها */
-.hplants{display:flex;gap:6px;margin-top:auto}.hplants:empty{display:none}
-.hplants .gp svg{width:74px;height:84px}
-.hplants :is(b,small){background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:8px;padding:1px 9px}
-body.named .hero .in{align-items:stretch}body.named .hero .in>div:first-child{align-self:stretch;padding:14px 0 22px}
-/* على الهاتف: التحية والنخلة في سطر واحد، لتظهر الأفعال دون تمرير طويل */
-@media(max-width:760px){.hplants{display:none}body.named .hero{padding-top:14px!important}body.named .hero .in{grid-template-columns:minmax(0,1fr) 108px;gap:10px}body.named .hero .in>div:first-child{padding:0 0 26px}body.named .hero #miniH{display:none}body.named .hero .pic.mini{padding:0 0 12px;align-self:end}body.named .hero .pic.mini .mlink{font-size:var(--fs-cap,.8rem);padding:2px 6px}
-  body.named .hero .hello{gap:10px;font-size:1.45rem}body.named .hero .hello .av,body.named .hero .hello .av svg{width:52px;height:52px}body.named .hills{height:90px}}
+.tprog .streak{margin-top:0}
+@media(max-width:860px){.tprog{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.streak{gap:4px}.streak span{flex:1;width:auto!important;border-radius:var(--r-m)!important;font-size:.75rem}}
 /* التلميحات الاختيارية (help.js) ورسالة الأهل */
 .helpbar,.fvoice{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;background:var(--gold-s);border:1.5px solid var(--gild);border-radius:var(--r-l);padding:8px 16px;font-weight:600;line-height:1.7}
-.helpbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;margin:0 0 14px}.helpbar[hidden]{display:none}.today .helpbar{margin:0}.helpbar small{grid-column:1/-1;order:3}
+.helpbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;margin:0 0 14px}.helpbar[hidden]{display:none}.helpbar small{grid-column:1/-1;order:3}
 .fvoice span{flex:1;min-width:min(100%,13em)}@media(max-width:620px){.helpbar{grid-template-columns:minmax(0,1fr) auto}.helpbar span{grid-row:1/span 2}.helpbar .saybtn{justify-self:center}.helpbar .helpx{grid-column:2}}.helpbar small:empty{display:none}.helpbar small{color:var(--earth)}
 .saybtn{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--gild);background:var(--card,var(--panel));color:var(--ink);cursor:pointer;flex:none}
 .saybtn svg{width:26px;height:26px}

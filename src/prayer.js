@@ -410,7 +410,7 @@ function draw(){
   $p('#pTimes').innerHTML=order.map(k=>{const nm=k==='dhuhr'&&fri?'الجمعة':NAMES[k],on=k===next;
     return`<li class="${k==='sunrise'?'sr':''}${on?' on':''}"${on?' aria-current="time"':''}><span>${nm}</span><b>${hm(T[k])}</b>${on?`<em>${left(nextAt-now)}</em>`:''}</li>`}).join('');
   const nn=tmr?'الفجر':(next==='dhuhr'&&fri?'الجمعة':NAMES[next]);
-  $p('#pNext').innerHTML=(tmr?'انتهت صلوات اليوم، وهذه مواقيت الغد. ':'')+`الصلاة القادمة: <b>${nn}</b> ${left(nextAt-now)}، عند ${hm(nextAt).replace(/<[^>]*>/g,' ').replace(/ +/g,' ').trim()}`;
+  $p('#pNext').innerHTML=(tmr?'<span class="ptm">انتهت صلوات اليوم، وهذه مواقيت الغد. </span>':'')+`<span class="pnl">الصلاة القادمة: </span><b>${nn}</b> ${left(nextAt-now)}، عند ${hm(nextAt).replace(/<[^>]*>/g,' ').replace(/ +/g,' ').trim()}`;
   $p('#pPlace').textContent=L.name;
   $p('#pDate').textContent=dates();
   $p('#pGuess').hidden=!L.guess;
