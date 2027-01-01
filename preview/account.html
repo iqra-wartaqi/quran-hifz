@@ -1,0 +1,1745 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob: https://everyayah.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="robots" content="noindex,nofollow"><script>/* بيانات النسخة التجريبية معزولة عن بيانات الموقع الحي على الجهاز نفسه */
+{const L=window.localStorage,P="pv:",K=()=>{const o=[];for(let i=0;i<L.length;i++){const k=L.key(i);if(k.startsWith(P))o.push(k.slice(3))}return o};
+Object.defineProperty(window,"localStorage",{value:{getItem:k=>L.getItem(P+k),setItem:(k,v)=>L.setItem(P+k,v),removeItem:k=>L.removeItem(P+k),key:i=>K()[i]??null,get length(){return K().length},clear(){K().forEach(k=>L.removeItem(P+k))}}})}</script><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه: مصحف ملوّن بالتجويد، وتسميع ومراجعة، والتفسير الميسّر، وصفحة لمعلّم القرآن. مجاني لوجه الله."><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#176b50"><meta property="og:type" content="website"><meta property="og:site_name" content="اقرأ وارتقِ"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="حسابي: اقرأ وارتقِ"><meta property="og:description" content="احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه: مصحف ملوّن بالتجويد، وتسميع ومراجعة، والتفسير الميسّر، وصفحة لمعلّم القرآن. مجاني لوجه الله."><meta property="og:url" content="https://iqra-wartaqi.github.io/quran-hifz/account.html"><meta property="og:image" content="https://iqra-wartaqi.github.io/quran-hifz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>حسابي: اقرأ وارتقِ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const f=[.9,1,1.12,1.25,1.4][+(localStorage.getItem("fs")??1)];if(f)document.documentElement.style.setProperty("--fs",f)}catch(e){}</script>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css"><style>.netoff{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:620px;margin-inline:auto;background:#3b2f14;color:#fff;border-radius:8px;padding:10px 16px;font:500 .95rem/1.7 "IBM Plex Sans Arabic",sans-serif;text-align:center}.netoff[hidden]{display:none}@media(max-width:760px){.netoff{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}</style><style>main{min-height:calc(100vh - 56px)}</style></head><body><p style="margin:0;padding:8px 14px;background:#7a4b00;color:#fff;font:14px/1.6 sans-serif;text-align:center">نسخة للتجربة. تقدّمك فيها منفصل عن الموقع، ولا تُنشأ فيها حسابات حقيقية. <a href="../" style="color:#fff">الموقع الحالي</a></p><style>
+/* ===== الألوان: غيّر القيم هنا فقط بعد اعتماد الاسم =====
+   كل لون له قيمتان: (الوضع النهاري، الوضع الليلي)
+   --p اللون الرئيسي · --p2 الثانوي · --acc لون التنبيه والميكروفون
+   --field خلفية الأقسام الملوّنة · --field2 خلفية فاتحة ثانية */
+:root{
+  --bg:#f8f5eb;--ink:#2b2a22;--soft:#6b5843;--line:#e2d9c3;
+  --p:#176b50;--p2:#c6a45c;--acc:#b3321f;
+  --field:#edefdd;--field2:#f3ecd9;--card:#fffdf7;--tint:#dfe9d9;
+  --onp:#fffdf7;
+  --dfont:"Noto Naskh Arabic","IBM Plex Sans Arabic",sans-serif;--r:22px;--fs:1;
+  color-scheme:light}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark]{
+  --bg:#141b16;--ink:#f1ecdd;--soft:#c3b79f;--line:#37423a;
+  --p:#63c49d;--p2:#d3b673;--acc:#ff9280;
+  --field:#19221b;--field2:#1f241c;--card:#1d2620;--tint:#25382d;
+  --onp:#10201a}}@supports (color:light-dark(#000,#fff)){:root{
+  --bg:light-dark(#f8f5eb,#141b16);--ink:light-dark(#2b2a22,#f1ecdd);--soft:light-dark(#6b5843,#c3b79f);--line:light-dark(#e2d9c3,#37423a);
+  --p:light-dark(#176b50,#63c49d);--p2:light-dark(#c6a45c,#d3b673);--acc:light-dark(#b3321f,#ff9280);
+  --field:light-dark(#edefdd,#19221b);--field2:light-dark(#f3ecd9,#1f241c);--card:light-dark(#fffdf7,#1d2620);--tint:light-dark(#dfe9d9,#25382d);
+  --onp:light-dark(#fffdf7,#10201a)}}
+
+body[data-dir=b]{
+  --bg:#f8f5eb;--ink:#2b2a22;--soft:#6b5843;--line:#e2d9c3;
+  --p:#176b50;--p2:#c6a45c;--acc:#b3321f;
+  --field:#edefdd;--field2:#f3ecd9;--card:#fffdf7;--tint:#dfe9d9;
+  --onp:#fffdf7;
+  --dfont:"Noto Naskh Arabic","IBM Plex Sans Arabic",sans-serif;--r:8px}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] body[data-dir=b]{
+  --bg:#141b16;--ink:#f1ecdd;--soft:#c3b79f;--line:#37423a;
+  --p:#63c49d;--p2:#d3b673;--acc:#ff9280;
+  --field:#19221b;--field2:#1f241c;--card:#1d2620;--tint:#25382d;
+  --onp:#10201a}}@supports (color:light-dark(#000,#fff)){body[data-dir=b]{
+  --bg:light-dark(#f8f5eb,#141b16);--ink:light-dark(#2b2a22,#f1ecdd);--soft:light-dark(#6b5843,#c3b79f);--line:light-dark(#e2d9c3,#37423a);
+  --p:light-dark(#176b50,#63c49d);--p2:light-dark(#c6a45c,#d3b673);--acc:light-dark(#b3321f,#ff9280);
+  --field:light-dark(#edefdd,#19221b);--field2:light-dark(#f3ecd9,#1f241c);--card:light-dark(#fffdf7,#1d2620);--tint:light-dark(#dfe9d9,#25382d);
+  --onp:light-dark(#fffdf7,#10201a)}}
+:root[data-theme=dark]{color-scheme:dark}
+/* ===== الأساس ===== */
+html{font-size:calc(100% * var(--fs))}
+*{box-sizing:border-box;min-width:0}
+body{direction:rtl;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;margin:0;transition:background .25s,color .25s}
+.band{padding-block:clamp(44px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin-inline:auto}
+h1,h2,h3{font-family:var(--dfont);line-height:1.2;margin:0;letter-spacing:0}
+h2{font-size:var(--fs-h1)}
+h3{font-size:var(--fs-h3)}
+p{margin:0 0 .6em}
+a{color:inherit}
+.q{font-family:"Amiri Quran",serif;font-size:var(--fs-h1);line-height:2.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3rem;padding:0 1.4rem;border-radius:999px;border:2px solid var(--p);background:var(--p);color:var(--onp);font:700 var(--fs-h3)/1 "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--p)}
+.btn:hover{filter:brightness(1.08)}
+:is(.btn,.chip,.tool,.qz button,a):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body[data-dir=b] .btn{border-radius:6px}
+/* رأس كل قسم: شارة، عنوان، تمهيد */
+.shead{max-width:40em;margin-bottom:clamp(22px,3vw,36px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--fs-sm);color:var(--p);background:var(--tint);border-radius:999px;padding:4px 14px 4px 6px;margin-bottom:12px}
+.eyebrow b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--p);color:var(--onp);font-size:var(--fs-sm)}
+body[data-dir=b] .eyebrow,body[data-dir=b] .eyebrow b{border-radius:4px}
+.lead{color:var(--soft);font-size:var(--fs-h3);margin-top:10px}
+.alt{background:var(--field)}
+.alt2{background:var(--field2)}
+
+/* ===== شريط التنقل ===== */
+.site{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px!important}
+.site .in{display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--dfont);font-size:var(--fs-h2);font-weight:800;text-decoration:none;white-space:nowrap}
+.logo svg{width:36px;height:36px;flex:none}
+.links{display:flex;gap:4px;margin-inline-start:auto;font-weight:500}
+.links a{text-decoration:none;color:var(--soft);padding:6px 12px;border-radius:999px}
+.links a:hover{color:var(--p);background:var(--tint)}
+.tools{display:flex;align-items:center;gap:6px;margin-inline-start:8px}
+.links+.tools{margin-inline-start:8px}
+.tgrp{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.tool{display:grid;place-items:center;min-width:44px;height:44px;padding:0 8px;background:var(--card);border:0;color:var(--ink);font:700 var(--fs-body) "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tool:hover{background:var(--tint)}
+.tool:disabled{opacity:.35;cursor:default;background:var(--card)}
+.tool svg{width:20px;height:20px}
+.tool.one{border:1.5px solid var(--line);border-radius:999px}
+.tgrp .tool+.tool{border-inline-start:1.5px solid var(--line)}
+.tool{white-space:nowrap}
+body[data-dir=b] .tgrp,body[data-dir=b] .tool.one{border-radius:6px}
+.site .btn{min-height:44px;padding:0 1.1rem}
+.ic-sun{display:none}
+:root[data-theme=dark] .ic-sun{display:block}:root[data-theme=dark] .ic-moon{display:none}
+
+
+/* ===== صفحة الحساب ===== */
+[hidden]{display:none!important}
+.demo-note{background:var(--field2);border-bottom:1px solid var(--line);font-size:var(--fs-sm);color:var(--soft);padding-block:10px!important}
+.demo-note b{color:var(--ink)}
+main.band{padding-block:clamp(28px,5vw,56px)}
+main .in{max-width:860px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px);box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent);margin-bottom:18px}
+.card h2{font-size:var(--fs-h1);margin-bottom:6px}
+.card h3{margin-bottom:6px}
+.muted{color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.why{background:var(--field);border-radius:12px;padding:14px}
+.why b{display:block;margin-bottom:2px}
+.why span{color:var(--soft);font-size:var(--fs-sm)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+form.f{display:grid;gap:14px;margin-top:14px}
+.f label>span{font-weight:700;font-size:var(--fs-body);margin-bottom:6px;display:block}
+.f label>span small{font-weight:400;color:var(--soft)}
+.f input[type=text],.f input[type=email],.f input[type=number],.f select{width:100%;font:var(--fs-body) "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px}
+.f :is(input,select):focus{outline:2px solid var(--p);border-color:var(--p)}
+.f .hint{font-size:var(--fs-sm);color:var(--soft);margin-top:4px}
+.f .btn{justify-self:start}
+.seg2{display:flex;flex-wrap:wrap;gap:8px}
+.seg2 input{position:absolute;opacity:0;pointer-events:none}
+.seg2 label{display:block}
+.seg2 span{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 1.1rem;border:2px solid var(--line);border-radius:999px;cursor:pointer;font-weight:700}
+.seg2 input:checked+span{border-color:var(--p);background:var(--p);color:var(--onp)}
+.seg2 input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+body[data-dir=b] .seg2 span{border-radius:6px}
+.err{color:var(--acc);font-weight:700;min-height:1.4em;font-size:var(--fs-body)}
+.ok{background:color-mix(in srgb,var(--p) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--p) 40%,var(--line));border-radius:12px;padding:12px 14px}
+.big{display:grid;place-items:center;text-align:center;padding-block:10px}
+.big svg{width:72px;height:72px;margin-bottom:8px}
+.pill{display:inline-block;font-size:var(--fs-cap);font-weight:700;border-radius:999px;padding:2px 10px;background:var(--tint);color:var(--p);white-space:nowrap}
+.pill.wait{background:var(--field2);color:color-mix(in srgb,var(--p2) 60%,var(--ink))}
+.pill.no{background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}
+.who{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.who .meta{color:var(--soft);font-size:var(--fs-sm)}
+.kids{display:grid;gap:12px;margin-top:12px}
+.kid{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.kid.on{border-color:var(--p);box-shadow:0 0 0 2px color-mix(in srgb,var(--p) 25%,transparent)}
+.kid b{font-size:var(--fs-h3)}
+.kid .st{color:var(--soft);font-size:var(--fs-sm)}
+.kid .ka{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.kid .ka .btn{min-height:2.6rem;padding:0 1rem;font-size:var(--fs-body)}
+.btn.s{min-height:2.6rem;padding:0 1rem;font-size:var(--fs-body)}
+.btn.d{border-color:var(--acc);color:var(--acc);background:transparent}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.tabs2 button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;padding:0 1rem;font:700 var(--fs-body) "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tabs2 button[aria-selected=true]{border-color:var(--p);color:var(--p);background:var(--tint)}
+body[data-dir=b] .tabs2 button{border-radius:6px}
+.list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.list li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:var(--field);border-radius:12px;padding:10px 14px}
+.list li .sp{margin-inline-start:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;text-align:center}
+.stats div{background:var(--field2);border-radius:12px;padding:10px 4px}
+.stats b{display:block;font-size:var(--fs-h2);color:var(--p);font-family:var(--dfont)}
+.stats span{font-size:var(--fs-cap);color:var(--soft)}
+/* البريد التجريبي */
+.mbtn{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;min-height:48px;padding:0 18px;font:700 var(--fs-body) "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.mbtn i{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;min-width:1.6em;padding:0 6px;font-size:var(--fs-sm)}
+.mbox{position:fixed;inset-inline-start:16px;bottom:76px;z-index:9;width:min(420px,calc(100vw - 32px));max-height:min(70vh,620px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:16px}
+.mbox h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mbox h3 button{background:none;border:0;color:var(--soft);font-size:var(--fs-h2);cursor:pointer;min-width:40px;min-height:40px}
+.mail{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;font-size:var(--fs-sm)}
+.mail .to{color:var(--soft);font-size:var(--fs-cap);direction:ltr;text-align:end}
+.mail b{display:block;margin:2px 0 4px}
+.mail p{margin:0 0 8px;color:var(--soft);white-space:pre-line}
+.mail .btn{min-height:2.5rem;font-size:var(--fs-sm);padding:0 1rem}
+@media(max-width:760px){.site .links{display:none}.site .tools{margin-inline-start:auto}}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.site .btn{display:none}.logo{font-size:var(--fs-h2)}}
+
+.tabbar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabbar .tin{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(2vw,10px)}
+.tabbar .tin::-webkit-scrollbar{display:none}
+.tabbar a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--soft,var(--mute));font:700 var(--fs-sm) "IBM Plex Sans Arabic",sans-serif}
+.tabbar a i{font-style:normal;font-size:var(--fs-h2);line-height:1.2}
+.tabbar a:hover{background:var(--field,var(--green2))}
+.tabbar a[aria-current=page]{background:var(--tint,var(--green2));color:var(--p,var(--green))}
+.tabbar a.ext{border:1.5px dashed var(--line)}
+.reg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink,#2b2a22);color:var(--bg,#fff)!important;font:800 var(--fs-body) "IBM Plex Sans Arabic",sans-serif;text-decoration:none;white-space:nowrap;box-shadow:none}
+.reg .av{font-size:var(--fs-h3)}
+.reg.gh{background:transparent;color:var(--ink,#2b2a22)!important;border:2px solid var(--line,#e1e9e3);box-shadow:none}
+.reg[hidden],.site .reg[hidden]{display:none!important}
+.site .reg{display:inline-flex!important}
+
+.qi{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qnav{display:flex;gap:4px;margin-inline:auto}
+.qnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;color:var(--soft,var(--mute,#4b5d51));font:700 var(--fs-sm)/1.3 "IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
+.qnav a:hover{background:var(--field,var(--green2,#eef4ef))}
+.qnav a[aria-current=page]{background:var(--tint,var(--green2,#e6f3ea));color:var(--p,var(--green,#176b50))}
+.qnav a:focus-visible{outline:2px solid var(--p,var(--green));outline-offset:2px}
+.qnav .qn-acct{display:none}
+.qtools{display:inline-flex;align-items:center;gap:6px;position:relative}
+.qtools .qib{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;text-decoration:none;padding:0}
+.qtools .qib[aria-expanded=true]{background:var(--tint,var(--green2));color:var(--p,var(--green))}
+.qpop{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:30;min-width:230px;background:var(--card,var(--bg,#fff));color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.2);padding:14px;display:grid;gap:12px}
+.qpop[hidden]{display:none}
+/* ترويسة المصحف ثابتة في الأعلى مثل بقية الصفحات، فتبقى شارة النقاط ظاهرة */
+.homebar{position:sticky;top:0;z-index:20}
+.qpts{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 12px;border-radius:999px;border:1px solid color-mix(in srgb,#c6a45c 55%,var(--line));background:color-mix(in srgb,#c6a45c 12%,var(--bg,#fff));color:var(--ink);text-decoration:none;font:800 var(--fs-sm) "IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qpts svg{width:20px;height:20px;flex:none}
+.qpts:hover{background:color-mix(in srgb,#c6a45c 22%,var(--bg,#fff))}
+.qpts.fz{border-color:#9cc3e4;background:color-mix(in srgb,#dcecf9 60%,var(--bg,#fff));color:#2f6fa3}
+@media(max-width:760px){.qpts{height:40px;padding:0 10px;font-size:var(--fs-sm)}}
+@media(min-width:761px) and (max-width:1000px){.qnav a{padding:0 11px}.qnav a .qi{display:none}}
+.qpop .qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 var(--fs-sm) "IBM Plex Sans Arabic",sans-serif}
+.qpop .qrow>span:last-child{display:inline-flex;gap:6px}
+.qpop button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);font:700 var(--fs-sm) "IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:inline-grid;place-items:center;padding:0 10px}
+.qpop button svg{width:20px;height:20px}
+/* زر الحساب واحد ومحايد: «دخول» أو الاسم والصورة؛ التسجيل والخروج داخل نافذته */
+#newBtn,#outBtn,#newX,#outX{display:none!important}
+.reg,.reg.gh{background:var(--bg,#fff)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;font-weight:700!important}
+@media(max-width:760px){
+  .qnav{position:fixed;inset-inline:0;bottom:0;z-index:40;margin:0;justify-content:space-around;gap:0;background:var(--bg,#fff);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .qnav a{flex-direction:column;gap:2px;min-height:52px;min-width:0;flex:1;padding:4px 2px;font-size:var(--fs-cap);background:none!important;border-radius:12px}
+  .qnav a .qi{width:24px;height:24px;padding:2px 12px;box-sizing:content-box;border-radius:999px}
+  .qnav a[aria-current=page] .qi{background:var(--tint,var(--green2,#e6f3ea))}
+  .qnav .qn-acct{display:flex}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .reg,.site .reg,.homebar .reg,.acc-on{display:none!important}
+  /* backdrop-filter يجعل الترويسة حاوية للعناصر الثابتة، فيلتصق الشريط بها لا بأسفل الشاشة */
+  .site,.homebar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg,#fff)!important}
+}
+
+.qfoot{background:var(--field);color:var(--ink);font-size:var(--fs-body,1rem);border-top:1px solid var(--line);padding-block:44px 28px!important;margin-top:clamp(28px,5vw,56px)}
+.qfoot .in{display:grid!important;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.qfoot h4{margin:0 0 8px;font-size:var(--fs-body,1rem)}
+.qfoot a{display:block;text-decoration:none;color:var(--soft);padding:3px 0}
+.qfoot a:hover{color:var(--p)}
+.qfoot .logo{display:flex;align-items:center;gap:8px;color:var(--p);font:800 var(--fs-h2) "Noto Naskh Arabic",sans-serif}
+.qfoot .logo svg{width:34px;height:34px}
+.qfoot .about p{color:var(--soft);margin:6px 0 0}
+.qfoot .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;color:var(--soft);font-size:var(--fs-sm,.9rem)}
+@media(max-width:900px){.qfoot .in{grid-template-columns:repeat(3,minmax(0,1fr))}.qfoot .about{grid-column:1/-1}}
+@media(max-width:560px){.qfoot .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.qfoot{padding-bottom:96px!important}}
+</style>
+
+<nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
+  <a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34c-4.4-2.7-9.8-3.5-15.6-2.6a.9.9 0 0 1-1-.9V15.6c0-.5.3-.9.8-1 6-1.1 11.4-.2 15.8 2.7z" class="bk" fill="#176b50"/><path d="M20 34c4.4-2.7 9.8-3.5 15.6-2.6a.9.9 0 0 0 1-.9V15.6c0-.5-.3-.9-.8-1-6-1.1-11.4-.2-15.8 2.7z" class="bk" fill="#176b50"/><path d="M20 17.6V33.6" stroke="#fffdf7" stroke-width="1.1" opacity=".7"/><path d="M7.4 19.4c3.5-.5 6.7 0 9.4 1.3M7.4 23.3c3.5-.5 6.7 0 9.4 1.3M7.4 27.2c3.5-.5 6.7 0 9.4 1.3M32.6 19.4c-3.5-.5-6.7 0-9.4 1.3M32.6 23.3c-3.5-.5-6.7 0-9.4 1.3M32.6 27.2c-3.5-.5-6.7 0-9.4 1.3" stroke="#fffdf7" stroke-width="1.1" stroke-linecap="round" opacity=".55" fill="none"/><path d="M20 17.4V8.6" stroke="#82966a" stroke-width="1.7" stroke-linecap="round"/><path d="M20 14.6c-.9-3.7-4.1-5.8-8.4-5.3.7 3.9 4.1 6.1 8.4 5.3z" fill="#82966a"/><path d="M20 12.2c.8-3.8 3.9-6.1 8.2-5.8-.5 4-3.9 6.5-8.2 5.8z" fill="#82966a"/><path d="M20 9.4c-1.7-1.6-1.9-4.1 0-6.6 1.9 2.5 1.7 5 0 6.6z" fill="#c6a45c"/></svg><span class="nm"></span></a>
+  <nav class="qnav" aria-label="أقسام الموقع"><a href="./#home" data-tab="home"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a><a href="hifz.html" data-tab="mushaf"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg><span>المصحف</span></a><a href="./#progress" data-tab="progress"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-6M12 15c-4 0-7-2.5-7-6a7 7 0 0 1 14 0c0 3.5-3 6-7 6z"/><path d="M9 21h6"/></svg><span>تقدّمي</span></a><a href="./#family" data-tab="family"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14.5 20c0-2.5 1.2-4.5 3.5-4.5s3.5 2 3.5 4.5"/></svg><span>العائلة</span></a><a href="./#who" class="qn-acct"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>حسابي</span></a></nav>
+  <div class="tools">
+    <span class="tgrp" role="group" aria-label="حجم الخط"><button class="tool" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="tool" id="fsUp" aria-label="تكبير الخط">أ+</button></span>
+    <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <a class="reg gh" id="newX" href="./#new">تسجيل</a><a class="reg" id="regX" href="./#who"><span class="av" aria-hidden="true"><svg class="qi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="tx">دخول</span></a><a class="reg gh" id="outX" href="./#who" hidden>خروج</a>
+</div></nav>
+
+<div class="demo-note band"><div class="in"><b>نسخة تجريبية:</b> الحسابات هنا تُحفظ في هذا المتصفح فقط، ورسائل البريد لا تُرسل فعلاً بل تظهر في «البريد التجريبي» أسفل الصفحة. تعمل الحسابات الحقيقية بعد ربط الموقع بخادم مجاني.</div></div>
+
+<main class="band"><div class="in" id="view" aria-live="polite"></div></main>
+
+<button class="mbtn" id="mbtn" aria-expanded="false"><i class=ic-mail></i> البريد التجريبي <i id="mcount">0</i></button>
+<div class="mbox" id="mbox" hidden role="dialog" aria-label="البريد التجريبي"></div>
+
+<script>
+/* نواة «اقرأ وارتقِ»: منطق الحفظ والمراجعة ومطابقة التسميع، بلا واجهة.
+   تُضمَّن في الصفحات (window.QH)، وتُختبر وحدها في tests/ (module.exports).
+
+   مستويات الآية (تُحسب من السجل ولا تُخزَّن):
+     0 لم تبدأ · 1 تحتاج إلى حفظ (تعثّر أو نسيها) · 2 حفظ أولي (تسميع سليم من الذاكرة مرة)
+     3 تثبيت (تسميع سليم في يومين مختلفين) · 4 إتقان (ثلاثة أيام مختلفة، بين أولها وآخرها 7 أيام فأكثر)
+     و«prior» = قال صاحبها إنه يحفظها من قبل، ولم تُختبر في الموقع بعد.
+   سجل الآية S.ay["س:آ"]:
+     b مرحلة المراجعة 0-6 · due يوم المراجعة القادمة · err عدد مرات النسيان · mem محفوظة الآن · prior
+     lg آخر يوم سُمِّعت فيه · at وقت آخر تسميع (للدمج بين الأجهزة) · cd أيام التسميع السليم (آخر 8)
+     no آخر يوم نُسيت فيه · hs يوم تردّد فيه وهي محفوظة · fg نُسيت ولم تُستعد بعد · we {رقم الكلمة:[عدد الأخطاء، آخر يوم]} · tc آخر يوم اعتمدها فيه مستمع · ev نوع آخر تسميع */
+(function(root,f){const m=f();if(typeof module=='object'&&module.exports)module.exports=m;else root.QH=m})(typeof window!='undefined'?window:globalThis,()=>{
+const IV=[0,1,2,4,7,15,30];
+const MASTER_DAYS=3,MASTER_SPAN=7;
+/* ما يُعدّ تسميعاً من الذاكرة. «رتّب الكلمات» و«أكمل الفراغ» يُظهران كلمات الآية، فهما تدريب فقط */
+const EVIDENCE={voice:1,self:1,listener:1};
+const LV=['لم تبدأ','تحتاج إلى حفظ','حفظ أولي','تثبيت','إتقان'];
+
+function level(x){
+  if(!x)return 0;
+  if(!x.mem)return x.b||x.fg?1:0;
+  const cd=x.cd||[];
+  if(cd.length>=MASTER_DAYS&&cd[cd.length-1]-cd[0]>=MASTER_SPAN)return 4;
+  return cd.length>=2?3:2;
+}
+const untested=x=>!!(x&&x.mem&&x.prior&&!(x.cd||[]).length&&!x.lg);
+/* الفاصل يقصر للآية التي يتكرر الخطأ فيها */
+function interval(b,x){const n=weakWords(x).reduce((s,w)=>s+w.n,0),f=n>=4?.5:n>=2?.75:1;return Math.max(b?1:0,Math.round(IV[Math.max(0,Math.min(6,b))]*f))}
+/* الكلمات التي تكرر الخطأ فيها ولم تُصحَّح بعد، الأكثر أولاً */
+function weakWords(x){return Object.entries(x&&x.we||{}).map(([i,[n,d]])=>({i:+i,n,d})).filter(w=>w.n>0).sort((a,b)=>b.n-a.n||b.d-a.d)}
+
+/* نتيجة تسميع آية. q: 2 سليم، 1 بتردد أو تلميح أو تصحيح ذاتي، 0 نسيها.
+   o: {mode، t اليوم، now الوقت، errs:[أرقام الكلمات التي أخطأ فيها]، teacher}
+   يُرجع {counted هل غيّر المستوى، first أول تسميع لها اليوم، newMem، from، to، why}.
+   القاعدة: موعد المراجعة لا يتقدّم إلا مرة في اليوم، والنسيان يُحتسب في أي وقت. */
+function grade(x,q,o){
+  const t=o.t,from=level(x);
+  if(!EVIDENCE[o.mode])return{counted:false,training:true,first:false,newMem:false,from,to:from,why:'training'};
+  const same=x.lg===t,due=!!x.b&&x.due<=t,b0=x.b||0,hadMem=!!x.mem;let newMem=false,why='';
+  for(const i of o.errs||[]){x.we=x.we||{};const w=x.we[i]||[0,0];x.we[i]=[Math.min(9,w[0]+1),t]}
+  if(q===2){
+    /* الكلمة الضعيفة تخفّ بتسميع سليم في يوم آخر */
+    if(x.we)for(const i in x.we)if(x.we[i][1]<t){x.we[i]=[x.we[i][0]-1,t];if(x.we[i][0]<=0)delete x.we[i]}
+    if(x.we&&!Object.keys(x.we).length)delete x.we;
+    if(!x.mem){x.mem=1;newMem=true}
+    delete x.fg;
+    const cd=x.cd||[];if(x.no!==t&&x.hs!==t){if(cd[cd.length-1]!==t)cd.push(t)}x.cd=cd.length>8?[cd[0],...cd.slice(-7)]:cd;
+    if(same){why='same-day';if(!x.b){x.b=1;x.due=t+1}}
+    else if(!b0||due){x.b=Math.min(6,b0+1);x.due=t+interval(x.b,x);why='advanced'}
+    else{x.due=Math.max(x.due||0,t+interval(b0,x));why='early'}   // راجعها قبل موعدها: يوم جديد في الإتقان دون قفز في المرحلة
+  }else if(q===1){
+    x.b=Math.max(1,b0);if(hadMem)x.hs=t;   // تردّد في محفوظه: إعادته سليماً بعد قليل لا تجعل اليوم يوم إتقان
+    const nd=t+Math.max(1,interval(Math.max(1,x.b-1),x));
+    x.due=same&&x.due>t?Math.min(x.due,nd):nd;
+    if(from===4)x.cd=x.cd.slice(-2);
+    why='hesitant';
+  }else{
+    x.b=1;x.err=(x.err||0)+1;x.due=t+1;x.cd=[];x.no=t;   // يوم النسيان لا يُحتسب يوم تسميع سليم
+    if(hadMem){x.mem=0;x.fg=1}
+    why='forgot';
+  }
+  x.lg=t;x.at=o.now||0;x.ev=o.mode[0];
+  if(o.teacher&&q===2)x.tc=t;
+  if(o.teacher&&q===0)delete x.tc;
+  return{counted:true,training:false,first:!same,newMem,from,to:level(x),why};
+}
+
+/* مسارات المراجعة: الجديد (حفظ أولي أو منسي)، القريب، البعيد */
+function track(x){return level(x)<=1||(level(x)===2&&!x.prior)?'new':x.b<=3?'near':'far'}
+/* ترتيب المستحق: المنسي، ثم ما تأخر نسبةً إلى فاصله، ثم كثير الأخطاء، ثم الأقل إتقاناً */
+function priority(x,t){const late=(t-x.due)/Math.max(1,IV[x.b]||1);return (x.fg?100:0)+Math.min(20,late*4)+Math.min(12,(x.err||0)*2)+weakWords(x).reduce((s,w)=>s+w.n,0)*2+(4-level(x))}
+
+/* دمج سجلين لآية واحدة من جهازين: الأحدث تسميعاً هو الأصل، فلا يُلغي جهازٌ قديم نسياناً سُجّل بعده */
+function betterAyah(a,b){if(!a)return b;if(!b)return a;
+  if(a.at||b.at){const n=(a.at||0)>=(b.at||0)?a:b,o=n===a?b:a;
+    const M=Object.assign({},n);
+    if(n.mem&&o.mem&&o.cd&&n.cd){const lo=n.no||0;M.cd=[...new Set([...n.cd,...o.cd.filter(d=>d>lo&&!(o.no>d))])].sort((p,q)=>p-q).slice(-8)}
+    if((o.tc||0)>(n.tc||0)&&n.mem)M.tc=o.tc;
+    for(const f of ['mx','f1'])if(o[f]&&!M[f])M[f]=o[f];
+    M.err=Math.max(+a.err||0,+b.err||0);
+    return M}
+  if(!!a.mem!=!!b.mem)return a.mem?a:b;if((a.due||0)!=(b.due||0))return(a.due||0)>(b.due||0)?a:b;
+  if((a.b||0)!=(b.b||0))return(a.b||0)>(b.b||0)?a:b;return(a.err||0)<=(b.err||0)?a:b}
+/* بعد «مسح التقدم» (S.rs وقت المسح): ما سبق المسح من سجل جهاز آخر لا يعود، وما جاء بعده يبقى */
+function afterReset(S,rs){if(!S||!rs||(S.rs||0)>=rs)return S;const M=Object.assign({},S),d0=Math.floor((rs-new Date(rs).getTimezoneOffset()*60000)/864e5),
+    pick=(o,f)=>{const r={};for(const k in o||{})if(f(o[k],k))r[k]=o[k];return r};
+  M.rs=rs;M.ay=pick(S.ay,x=>(x.at||0)>rs);M.dy=pick(S.dy,(_,d)=>+d>d0);M.wd=pick(S.wd,(_,d)=>+d>d0);
+  M.el=(S.el||[]).filter(e=>e[0]>rs);M.al=(S.al||[]).filter(e=>e[0]>rs);M.badges={};M.pts=0;
+  if(!((S.last||0)>d0)){M.last=0;M.streak=0}if(!((S.doneDay||0)>d0)){M.doneDay=0;M.doneCount=0}return M}
+/* سجل الأخطاء S.el: [وقت، "س:آ"، رقم الكلمة أو -1، نوع، ما سُمع] */
+const LOGMAX=300;
+/* سجل المحاولات S.al: [وقت، "س:آ"، النتيجة 2/1/0، الطريقة]. يُدمج كسجل الأخطاء */
+function mergeLog(a,b){const m=new Map();for(const e of [...(a||[]),...(b||[])])m.set(e[0]+'|'+e[1]+'|'+e[2]+'|'+e[3],e);return[...m.values()].sort((p,q)=>p[0]-q[0]).slice(-LOGMAX)}
+
+/* ===== مطابقة التسميع ===== */
+const words=t=>t.split(/\s+/).filter(Boolean);
+function norm(t){
+  t=t.replace(/[ؤئ]/g,'ء').replace(/[يوى]([ً-ْ]*)[ٕٔ]/g,'ء$1').replace(/(?<!ء[ً-ٟ]*)ا[ْ۟]/g,'').replace(/ٱ/g,'ا').replace(/[ىو]ٰ(?=[ً-ٟۖ-ۭ]*[ء-ي])/g,'ا').replace(/ىٰ/g,'ى').replace(/ٰ/g,'ا').normalize('NFKD').replace(/[ً-ٟۖ-ۭـࣰ-ࣲ]/g,'');
+  return t.replace(/[أإآٲٳ]/g,'ا').replace(/[ىیۍې]/g,'ي').replace(/ة/g,'ه').replace(/[ؤئء]/g,'').replace(/ک/g,'ك').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+/* هيكل الكلمة: الحرف المكرّر حرف واحد (الليل = اليل، وما فيه شدّة) */
+const KC=new Map();
+/* رسم خاص في المصحف يخالف الإملاء: أفإين = أفإن، امرؤا = امرؤ */
+const RASM={'افاين':'افان','امرا':'امر','ليكه':'الايكه','والو':'وانلو','اتاني':'اتان'};
+const key=t=>{let k=KC.get(t);if(k==null){k=norm(t).replace(/\s/g,'');k=(RASM[k]||k).replace(/(.)\1+/g,'$1').replace(/وا$/,'و').replace(/[اي]$/,'ى');KC.set(t,k)}return k};
+/* كلفة الفروق: حروف المدّ (ا و ي) يختلف رسمها بين المصحف والإملاء فكلفتها ربع خطأ،
+   والحروف التي يخلط بينها التعرّف الصوتي كثيراً نصف خطأ تقريباً، وغير ذلك خطأ كامل */
+const NEAR={};['سصث','زذظ','ضدظ','تط','كق','هح','غخ'].forEach(g=>{for(const a of g)for(const b of g)if(a!==b)NEAR[a+b]=.4});NEAR['عا']=NEAR['اع']=.55;
+'اويى'.split('').forEach(a=>'اويى'.split('').forEach(b=>{if(a!==b)NEAR[a+b]=.25}));
+/* في الكلمات القصيرة (حرفان غير المدّ أو أقل) كل حرف يفرّق بين كلمتين (ما/وما، لا/إلا، يوم/ما)، فلا تسامح إلا في الألف الوسطى والحروف المتقاربة */
+function lev(a,b,st){const D=(c,k)=>c==='ا'?(st&&k===0?1:.25):c==='و'||c==='ي'||c==='ى'?(st?1:.25):c==='ع'||c==='ه'?.6:1,S=(x,y)=>x===y?0:st&&(x+y).replace(/[ويى]/g,'').length<2?1:NEAR[x+y]||1;
+  const m=a.length,n=b.length;let p=[0];for(let j=1;j<=n;j++)p[j]=p[j-1]+D(b[j-1],j-1);
+  for(let i=1;i<=m;i++){const x=a[i-1],dx=D(x,i-1),c=[p[0]+dx];for(let j=1;j<=n;j++){const y=b[j-1];
+    c[j]=Math.min(p[j]+dx,c[j-1]+D(y,j-1),p[j-1]+S(x,y))}p=c}return p[n]}
+const cons=k=>k.replace(/[اويى]/g,'').length;
+const SC=new Map();
+function simK(x,y){if(x===y)return 1;const cx=cons(x),cy=cons(y),L=Math.max(cx,cy);
+  if(L>2&&Math.abs(cx-cy)*.6>.3*L)return 0;
+  const ck=x+'|'+y;let r=SC.get(ck);if(r!=null)return r;
+  const c=lev(x,y,L<=2);r=L<=2?(c<=.5?1:0):1-c/L;
+  if(SC.size>200000)SC.clear();SC.set(ck,r);return r}
+const sim=(a,b)=>simK(key(a),key(b));
+/* كلمتان في المصحف كتبهما التعرّف كلمة واحدة: لا تُقبل إلا مطابقة شبه تامة */
+const raw=t=>norm(t).replace(/\s/g,'');
+function merged(x,y,ka,kb,ks){if(y.length<x.length-1||y.length>x.length+1||simK(ka,ks)>=.7||simK(kb,ks)>=.7)return false;return lev0(x,y)<=1}
+function lev0(a,b){const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]}
+/* الحروف المقطّعة تُقرأ بأسماء حروفها: «الم» = ألف لام ميم */
+const LET={'ا':'الف','ل':'لام','م':'ميم','ص':'صاد','ر':'را','ك':'كاف','ه':'ها','ي':'يا','ى':'يا','ع':'عين','ط':'طا','س':'سين','ح':'حا','ق':'قاف','ن':'نون'};
+function muq(w){if(/[\u064B-\u0652\u06E1\u0670]/.test(w)||/ّ/.test(w))return'';const r=raw(w);if(!r||r.length>5||[...r].some(c=>!LET[c]))return'';return[...r].map(c=>LET[c]).join('')}
+/* محاذاة كلمات الآيات بما سُمع (برمجة ديناميكية). للمقاطع الطويلة نحصر البحث في شريط حول القطر */
+function align(T,Sp){
+  const n=T.length,m=Sp.length,W=m+1,NEG=-1e9;
+  const D=new Float64Array((n+1)*W).fill(NEG),P=new Int32Array((n+1)*W).fill(-1),Ty=new Int8Array((n+1)*W);
+  const rT=T.map(raw),rS=Sp.map(raw),kT=T.map(key),kS=Sp.map(key),kS2=Sp.map((w,j)=>j+1<m?key(w+Sp[j+1]):''),kS3=Sp.map((w,j)=>j+2<m?key(w+Sp[j+1]+Sp[j+2]):'');
+  const B=n*m>30000?Math.max(60,Math.abs(m-n)+40):1e9;
+  const MQ=T.map(muq);
+  D[0]=0;
+  for(let i=0;i<=n;i++){const lo=Math.max(0,i-B),hi=Math.min(m,i+B);
+   for(let j=lo;j<=hi;j++){
+    const at=i*W+j,v=D[at];if(v<-1e8)continue;
+    const up=(a,b,s,t)=>{const q=a*W+b;if(v+s>D[q]){D[q]=v+s;P[q]=at;Ty[q]=t}};
+    if(i<n&&j<m&&MQ[i]){let h='',hit=0;for(let k=0;k<6&&j+k<m;k++){h+=rS[j+k];const g=MQ[i].length;if(h===rT[i]||lev0(h.replace(/[ءه]$/,''),MQ[i].replace(/ه$/,''))<=Math.max(0,Math.floor(g*.25))){up(i+1,j+k+1,2,1);hit=1}}if(!hit)up(i+1,j+1,-1.2,2)}
+    else if(i<n&&j<m){const s=simK(kT[i],kS[j]);if(s>=.7)up(i+1,j+1,2,1);else{up(i+1,j+1,-1.2,2);
+      if(j+1<m&&simK(kT[i],kS2[j])>=.75)up(i+1,j+2,2,1);
+      if(j+2<m&&simK(kT[i],kS3[j])>=.92)up(i+1,j+3,2,1);
+      if(i+1<n&&merged(rT[i]+rT[i+1],rS[j],kT[i],kT[i+1],kS[j]))up(i+2,j+1,4,3)}}
+    if(i<n)up(i+1,j,-1,0);
+    if(j<m)up(i,j+1,-.3,4);
+  }}
+  const ok=new Array(n).fill(false),said=new Array(n).fill(''),pair=new Array(n).fill(null),extra=[];let q=n*W+m;
+  while(q>0&&P[q]>=0){const i=Math.floor(q/W),j=q%W,t=Ty[q];if(t===1){ok[i-1]=true;pair[i-1]=Sp.slice(P[q]%W,j)}else if(t===3){ok[i-1]=ok[i-2]=true}else if(t===2)said[i-1]=Sp[j-1];else if(t===4)extra.unshift({at:i,j:j-1});q=P[q]}
+  return {ok,said,pair,extra};
+}
+
+/* هل يختلف المسموع عن كلمة الآية اختلافاً قد يكون خطأ حفظ أو نطق، مع أنه قريب منها؟ (يعلمون/تعلمون، وقال/قال، الضالين/الظالين) */
+const skel=k=>k.replace(/^ال(?=.{2})/,'').replace(/(?!^)[اويىهع]/g,'');
+function doubt(w,h){const a=key(w),b=key(h);if(a===b)return'';
+  const nk=k=>k.replace(/(?!^)[اويىهع]/g,'');if(nk(a)===nk(b))return'';
+  const x=skel(a),y=skel(b);if(x===y)return(/^ال/.test(a)&&a.length>4)!==(/^ال/.test(b)&&b.length>4)?'word':'';
+  if(x.length===y.length){let near=0,oth=0;for(let i=0;i<x.length;i++)if(x[i]!==y[i])(NEAR[x[i]+y[i]]===.4?near++:oth++);if(near&&!oth)return'letter'}
+  return'word'}
+const LEAD=['اعوذ بالله من الشيطان الرجيم','اعوذ بالله السميع العليم من الشيطان الرجيم','بسم الله الرحمن الرحيم'].map(words),TAIL=[['صدق','الله','العظيم'],['امين']];
+/* الاستعاذة والبسملة قبل القراءة، و«صدق الله العظيم» بعدها: ليست زيادة في الآية */
+function trimLead(Sp,T){let s=Sp.slice();const eq=(a,b)=>a&&simK(key(a),key(b))>=.7;
+  for(let r=0;r<2;r++)for(const L of LEAD)if(s.length>=L.length&&L.every((w,i)=>eq(s[i],w))&&!L.slice(0,3).every((w,i)=>T[i]&&eq(T[i],w)))s=s.slice(L.length);
+  for(const L of TAIL)if(s.length>L.length&&L.every((w,i)=>eq(s[s.length-L.length+i],w))&&!L.every((w,i)=>eq(T[T.length-L.length+i]||'',w)))s=s.slice(0,-L.length);
+  return s}
+/* تحليل تسميع كامل: T كلمات المصحف، heard النص المسموع.
+   يُرجع ok[]، said[] (ما قيل بدل الكلمة)، doubt[] ('letter' حرف متقارب، 'word' كلمة قريبة)، doubtSaid[]،
+   extra:[{at: قبل الكلمة رقم at، w}]، repeat: عدد الإعادات */
+function analyze(T,heard){
+  const Sp=trimLead(words(norm(heard||'')),T),r=align(T,Sp),n=T.length;
+  const dt=new Array(n).fill(''),ds=new Array(n).fill('');
+  r.pair.forEach((p,i)=>{if(p&&!muq(T[i])&&!T[i].includes('\u06DC')){const h=p.join('');const d=doubt(T[i],h);if(d){dt[i]=d;ds[i]=p.join(' ')}}});
+  const extra=[];let repeat=0;
+  for(let a=0;a<r.extra.length;){let b=a;while(b+1<r.extra.length&&r.extra[b+1].at===r.extra[a].at&&r.extra[b+1].j===r.extra[b].j+1)b++;
+    const run=r.extra.slice(a,b+1),at=run[0].at,ws=run.map(e=>Sp[e.j]);
+    const near=(w,lo,hi)=>{for(let i=Math.max(0,lo);i<Math.min(n,hi);i++)if(simK(key(T[i]),key(w))>=.7)return true;return false};
+    for(const w of ws){
+      if(raw(w).length<2||!cons(key(w))||near(w,at-Math.max(6,ws.length+2),at+3)){repeat++;continue}
+      if(at<n&&simK(key(T[at]),key(w))>=.6||at>0&&simK(key(T[at-1]),key(w))>=.6){repeat++;continue}   // تعثّر ثم صحّح
+      extra.push({at,w})}
+    a=b+1}
+  return{ok:r.ok,said:r.said,doubt:dt,doubtSaid:ds,extra,repeat}}
+/* حكم الآية بعد تسميع صوتي. e: {n كلماتها، ok الصحيحة، extra، doubts لم يؤكدها القارئ، hint، fixed صحّح نفسه، seen أعادها بعد أن ظهر له الصواب} */
+function verdict(e){const p=e.n?e.ok/e.n:0;if(p===1&&!e.extra&&!e.doubts&&!e.hint&&!e.fixed&&!e.seen)return 2;return p>=.6?1:0}
+
+/* ===== المتشابهات: مواضع تتشابه لفظاً، تُحسب من نص المصحف نفسه ===== */
+/* نصيحة اليوم: قواعد صريحة على سجل القارئ، بلا نموذج لغوي */
+function advice(S,t,name){const ay=S.ay||{},out=[];let due=0,fg=0,weak=[],near=0,mem=0,ut=0,ready=0;
+  for(const k in ay){const x=ay[k];if(x.mem)mem++;if(x.fg)fg++;if(x.b&&x.due<=t){due++;if(x.b<=3)near++}if(untested(x))ut++;const w=weakWords(x);if(w.length&&w[0].n>=2)weak.push([k,w[0]]);
+    if(x.mem&&level(x)===3&&x.due<=t)ready++}
+  if(fg)out.push({k:'forgot',n:fg});
+  if(due>40)out.push({k:'slow',n:due});else if(near)out.push({k:'near',n:near});
+  if(weak.length)out.push({k:'weak',n:weak.length,a:weak.sort((p,q)=>q[1].n-p[1].n)[0][0]});
+  if(ready)out.push({k:'ready',n:ready});
+  if(ut)out.push({k:'prior',n:ut});
+  if(!mem&&!due)out.push({k:'start',n:0});
+  if(!out.length)out.push({k:'new',n:0});
+  return out}
+/* ===== البستان والأهداف: كلها تُحسب من السجل ===== */
+/* نبتة السورة: تكبر بمستوى أضعف آية فيها، لا بعدد مرات الدخول ولا بالنقاط.
+   0 بذرة (لم تكتمل)، 1 نبتة (حفظ أولي)، 2 شجيرة (تثبيت)، 3 مزهرة (إتقان)، 4 مثمرة (إتقان واعتمدها معلّم)
+   وما قال صاحبها إنه يحفظه ولم يسمّعه هنا بعد (un) لا يُنبتها. dry: فيها آية حان موعدها أو نُسيت، فتحتاج إلى مراجعة */
+const PLANT=['بذرة','نبتة','شجيرة','شجرة مزهرة','شجرة مثمرة'];
+function plant(ay,s,c,t){let started=0,mem=0,min=4,tc=0,due=0,fg=0,ut=0;
+  for(let a=1;a<=c;a++){const x=ay[s+':'+a];if(!x)continue;const l=level(x);if(l)started++;if(x.mem){mem++;min=Math.min(min,l);if(x.tc)tc++;if(untested(x))ut++}if(x.fg)fg++;if(x.b&&x.due<=t)due++}
+  if(!started)return null;
+  const st=mem<c||ut?0:min<=2?1:min===3?2:tc===c?4:3;
+  return{s,st,mem,c,due,fg,dry:due>0||fg>0,un:ut,ut:ut===c}}
+/* أهداف الأسبوع (من الأحد): أيام حفظ أو مراجعة، وآيات جديدة، ومراجعة في وقتها. والشهر: ما بلغ الإتقان فيه.
+   plan: {goal, days أيام الحفظ في الخطة} */
+function goals(S,t,plan){const dy=S.dy||{},p=plan||{},dow=((t+4)%7+7)%7,w0=t-dow,sum=(a,b,k)=>{let n=0;for(let d=a;d<=b;d++)n+=(dy[d]||{})[k]||0;return n};
+  let days=0;for(let d=w0;d<=t;d++)if((dy[d]||{}).r)days++;
+  const hd=(p.days||[1,1,1,1,1,1,1]).filter(Boolean).length,D=new Date(t*864e5),m0=t-D.getUTCDate()+1;let due=0,fg=0;
+  for(const k in S.ay||{}){const x=S.ay[k];if(x.b&&x.due<=t)due++;if(x.fg)fg++}
+  return{days,daysGoal:Math.min(5,Math.max(3,hd)),fresh:sum(w0,t,'n'),freshGoal:Math.max(1,(p.goal||S.goal||5)*hd),clean:sum(w0,t,'c'),tested:sum(w0,t,'r'),due,fg,
+    mastered:sum(m0,t,'g'),monthNew:sum(m0,t,'n'),monthDays:(()=>{let n=0;for(let d=m0;d<=t;d++)if((dy[d]||{}).r)n++;return n})()}}
+/* ثبات الحفظ في مدة: من كل ما سُمّع، كم كان سليماً؟ وهل يتحسّن؟ */
+function stability(S,t,n){n=n||28;const dy=S.dy||{},part=(a,b)=>{let r=0,c=0,f=0;for(let d=a;d<=b;d++){const x=dy[d]||{};r+=x.r||0;c+=x.c||0;f+=x.f||0}return{r,c,f,p:r?Math.round(100*c/r):null}};
+  const now=part(t-n/2+1,t),old=part(t-n+1,t-n/2),all=part(t-n+1,t);
+  return{all,now,old,trend:now.r>=10&&old.r>=10?(now.p-old.p>=5?1:old.p-now.p>=5?-1:0):null}}
+return{IV,LV,MASTER_DAYS,MASTER_SPAN,EVIDENCE,level,untested,interval,weakWords,grade,track,priority,betterAyah,afterReset,mergeLog,LOGMAX,
+  words,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,PLANT,plant,goals,stability};
+});
+
+/* الرمز السري للأسماء على الجهاز (2026-12-08): يمنع أخاً من الدخول باسم أخيه، بلا بريد.
+   الرمز وإجابات أسئلة الأمان ورمز الاسترداد تُحفظ مجزّأة (SHA-256 مع ملح) داخل قائمة الأسماء qa-locals، لا نصاً صريحاً.
+   ملاحظة: البيانات على الجهاز نفسه، فالرمز يمنع الفضول لا الاختراق الجاد. */
+window.QAPIN=(()=>{
+const L=()=>{try{return JSON.parse(localStorage.getItem('qa-locals')||'[]')||[]}catch(e){return[]}};
+const S=a=>localStorage.setItem('qa-locals',JSON.stringify(a));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const salt=()=>hex(crypto.getRandomValues(new Uint8Array(8)));
+async function hash(s,v){const t=s+':'+v;
+  try{if(crypto&&crypto.subtle)return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))}catch(e){}
+  let h=2166136261;for(let r=0;r<2000;r++)for(let i=0;i<t.length;i++){h^=t.charCodeAt(i)+r;h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}
+const rec=async v=>{const s=salt();return{s,h:await hash(s,v)}};
+/* أسئلة الأمان: يختار الطفل سؤالاً أو أكثر ويكتب إجابته */
+const QS=["ما اسم أول سورة حفظتها من القرآن الكريم؟","ما اسم المسجد الذي اعتدت الصلاة فيه وأنت صغير؟","ما اسم الشخص الذي شجّعك على حفظ القرآن الكريم؟",
+  "ما اسم أول معلّم علّمك القرآن؟","ما اسم مدرستك الأولى؟","ما اسم المدينة التي وُلدت فيها؟","ما اسم أعزّ صديق لك؟"];
+/* توحيد الإجابة: بلا تشكيل ولا مسافات زائدة، والألف والتاء المربوطة والياء موحّدة */
+const norm=a=>String(a||'').normalize('NFKC').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[^\p{L}\p{N} ]/gu,' ').toLowerCase().replace(/\s+/g,' ').trim().replace(/^(سوره|السوره|مسجد|المسجد|جامع|الجامع|المدرسه|المدينه|الشيخ|الاستاذ|الاستاذه|المعلم|المعلمه|مدرسه|مدينه) /,'');
+const get=id=>L().find(x=>x.id==id)||{};
+const has=id=>!!get(id).pin, hasSec=id=>!!(get(id).sec||[]).length, hasRc=id=>!!get(id).rc;
+const secQs=id=>(get(id).sec||[]).map(x=>x.q);
+async function upd(id,f){const a=L(),p=a.find(x=>x.id==id);if(!p)return;await f(p);S(a)}
+const set=(id,pin)=>upd(id,async p=>{if(pin)p.pin=await rec(pin);else delete p.pin});
+const setSec=(id,list)=>upd(id,async p=>{p.sec=[];for(const x of list)p.sec.push(Object.assign({q:x.q},await rec(norm(x.a))))});
+const setRc=(id,code)=>upd(id,async p=>{p.rc=await rec(String(code).replace(/\D/g,''))});
+const newRc=()=>{const n=crypto.getRandomValues(new Uint32Array(1));return String(n[0]%1e6).padStart(6,'0')};
+const LK=k=>'qa-pinlock:'+k;
+function wait(k){try{const x=JSON.parse(localStorage.getItem(LK(k))||'null');return x&&x.until>Date.now()?Math.ceil((x.until-Date.now())/1000):0}catch(e){return 0}}
+/* محاولة: {ok:true} أو {ok:false,wait}. بعد 3 أخطاء: 30 ثانية، وتتضاعف حتى 5 دقائق (للسؤال ورمز الاسترداد: حتى 15 دقيقة) */
+async function verify(k,r,v,cap){if(!r)return{ok:false};const w=wait(k);if(w)return{ok:false,wait:w};
+  if(await hash(r.s,v)===r.h){localStorage.removeItem(LK(k));return{ok:true}}
+  let x={n:0};try{x=JSON.parse(localStorage.getItem(LK(k))||'{"n":0}')}catch(e){}
+  x.n=(x.n||0)+1;x.until=x.n>=3?Date.now()+Math.min(cap||300,30*2**(x.n-3))*1000:0;localStorage.setItem(LK(k),JSON.stringify(x));
+  return{ok:false,wait:wait(k)}}
+const check=(id,pin)=>get(id).pin?verify(id,get(id).pin,pin):Promise.resolve({ok:true});
+const checkSec=(id,q,a)=>verify(id+':sec',(get(id).sec||[]).find(x=>x.q==q),norm(a),900);
+const checkRc=(id,c)=>verify(id+':rc',get(id).rc,String(c).replace(/\D/g,''),900);
+/* نهاية الجلسة: اسم له رمز يخرج تلقائياً بعد ساعتين بلا استعمال */
+const IDLE=2*3600e3;
+try{const ap=JSON.parse(localStorage.getItem('qa-profile')||'null'),t=+localStorage.getItem('qa-act')||0;
+  if(ap&&ap.id&&has(ap.id)&&t&&Date.now()-t>IDLE)localStorage.removeItem('qa-profile');
+  localStorage.setItem('qa-act',String(Date.now()));
+  let last=Date.now();addEventListener('pointerdown',()=>{if(Date.now()-last>6e4){last=Date.now();localStorage.setItem('qa-act',String(last))}},{passive:true});
+}catch(e){}
+return{QS,norm,has,hasSec,hasRc,secQs,set,setSec,setRc,newRc,check,checkSec,checkRc,wait}})();
+
+/* الصور الرمزية (2026-12-08): وجوه أولاد بكندورات عربية وبنات بحجاب، رسوم SVG بلا ملفات خارجية.
+   الرمز يُحفظ في الملف (av) مثل "b3" أو "g7"، والرموز القديمة (إيموجي) تبقى تعمل. */
+window.QAV=(()=>{
+const SK=["#f6d3b5","#e9b98f","#cf9667","#a8714a"];
+const BOYS=[
+ ["emirati","إماراتية",0,"#e3f1ff"],["emirati","إماراتية",2,"#fff1d6"],
+ ["omani","عُمانية",1,"#e8f6ec"],["omani","عُمانية",3,"#f3e8ff"],
+ ["saudi","سعودية",0,"#ffe9e6"],["saudi","سعودية",2,"#e3f1ff"],
+ ["bahraini","بحرينية",1,"#fff6dd"],["bahraini","بحرينية",3,"#e6f7f5"],
+ ["syrian","سورية",0,"#eef0ff"],["syrian","سورية",1,"#fff0e6",1]];
+const GIRLS=[
+ ["#f49ac1","#fde3ee","وردي",0,"flower"],["#a98be0","#efe7ff","بنفسجي",1,"star"],
+ ["#2fb3a6","#dcf5f1","فيروزي",2,"dots"],["#2e4a7d","#e4ebf8","كحلي",0,"trim",1],
+ ["#d8c3a5","#faf2e6","بيج",1,"flower"],["#8fd3b0","#e5f7ee","نعناعي",3,"pearl"],
+ ["#f08a6c","#ffe8df","مرجاني",2,"star"],["#f4f4f4","#e4eefb","أبيض",0,"trim"],
+ ["#8e2f4a","#f8e4ea","عنّابي",3,"pearl"],["#7cc2ec","#e3f3fc","سماوي",1,"dots",1]];
+const eyes=(y,lash)=>`<ellipse cx="42" cy="${y}" rx="2.6" ry="3.2" fill="#2a2320"/><ellipse cx="58" cy="${y}" rx="2.6" ry="3.2" fill="#2a2320"/><circle cx="43" cy="${y-1.2}" r=".9" fill="#fff"/><circle cx="59" cy="${y-1.2}" r=".9" fill="#fff"/>`+
+  (lash?`<path d="M38.6 ${y-2.6}l-1.8-1.6M61.4 ${y-2.6}l1.8-1.6" stroke="#2a2320" stroke-width="1.2" stroke-linecap="round"/>`:"");
+const face=(s,y,lash,glass)=>`<circle cx="36" cy="${y+7}" r="3.6" fill="#f39a9a" opacity=".45"/><circle cx="64" cy="${y+7}" r="3.6" fill="#f39a9a" opacity=".45"/>${eyes(y,lash)}
+<path d="M38 ${y-6}q4-2.5 8 0M54 ${y-6}q4-2.5 8 0" stroke="#5a3a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M44 ${y+9}q6 5.5 12 0" stroke="${lash?"#c2546a":"#8a4b38"}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`+
+ (glass?`<circle cx="42" cy="${y}" r="6" fill="none" stroke="#3b3b4f" stroke-width="1.6"/><circle cx="58" cy="${y}" r="6" fill="none" stroke="#3b3b4f" stroke-width="1.6"/><path d="M48 ${y}h4" stroke="#3b3b4f" stroke-width="1.6"/>`:"");
+function boy([k,,si,bg,gl]){
+  const s=SK[si],red=k=="saudi",cloth=k=="omani"?"#dcebf7":k=="syrian"?"#a9b7c9":k=="bahraini"?"#f4ecdc":"#fbfbfb";
+  let o=`<rect width="100" height="100" fill="${bg}"/>`;
+  const head=`<rect x="43" y="60" width="14" height="14" fill="${s}"/><ellipse cx="50" cy="48" rx="18" ry="20" fill="${s}"/>`;
+  const body=`<path d="M12 100c2-18 16-27 38-27s36 9 38 27z" fill="${cloth}" stroke="#d9d9d9" stroke-width="1"/>`;
+  if(k=="omani"||k=="syrian"){
+    o+=body+`<circle cx="32" cy="50" r="4.2" fill="${s}"/><circle cx="68" cy="50" r="4.2" fill="${s}"/>`+head;
+    if(k=="syrian")o+=`<path d="M31 46c-1-14 8-22 19-22s20 8 19 22c-3-6-6-9-9-10-5 2-15 2-20 0-3 1-6 4-9 10z" fill="#3a2a22"/><path d="M36 30c2-7 8-10 14-10s12 3 14 10c-5-2-9-3-14-3s-9 1-14 3z" fill="#fff" stroke="#dcdcdc"/><path d="M38 27.5h24M40 24.5h20" stroke="#e2e2e2" stroke-dasharray="1.5 1.5"/>`+
+      `<path d="M41 73l9 12 9-12" fill="none" stroke="#5b6b82" stroke-width="2"/><path d="M43 75l7 9 7-9" fill="none" stroke="#c6a45c" stroke-width="1.3" stroke-dasharray="1.5 2"/>`;
+    else o+=`<path d="M32 43c-1-15 7-24 18-24s19 9 18 24z" fill="#fff" stroke="#d7d7d7"/><path d="M33 37h34" stroke="#2f8f6a" stroke-width="2.4" stroke-dasharray="3 2"/><path d="M35 31h30" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="1.5 2.5"/><circle cx="50" cy="24" r="1.6" fill="#2f8f6a"/><path d="M36 43c2-3 4-3.5 4-3.5M64 43c-2-3-4-3.5-4-3.5" stroke="#2a1d17" stroke-width="2.4" stroke-linecap="round"/>`+
+      `<path d="M50 74c3 6 5 11 6 17" stroke="#c9b48a" stroke-width="1.6" fill="none"/><ellipse cx="56.5" cy="93" rx="2.4" ry="3.4" fill="#c9b48a"/>`;
+    o+=face(s,48,0,gl);
+  }else{
+    const g=red?"#d8343a":"#ffffff";
+    o+=`<path d="M26 46c0-18 11-28 24-28s24 10 24 28l7 42c-10-2-19-8-22-15H41c-3 7-12 13-22 15z" fill="${g}" stroke="#d6d6d6"/>`;
+    if(red)o+=`<path d="M24 62l8-3M22 74l9-4M76 62l-8-3M78 74l-9-4" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2.5"/>`;
+    o+=body+head+`<path d="M31 46c0-15 8-23 19-23s19 8 19 23c-4-7-10-10-19-10s-15 3-19 10z" fill="${g}" stroke="#d6d6d6"/>`;
+    if(red)o+=`<path d="M35 33q15-7 30 0M33 39q17-6 34 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="2 2.5"/>`;
+    o+=`<path d="M33.5 30.5Q50 23 66.5 30.5M32.5 35Q50 27.5 67.5 35" fill="none" stroke="#1f1f1f" stroke-width="3.2" stroke-linecap="round"/>`;
+    if(k=="emirati")o+=`<path d="M50 74v15" stroke="#cfcfcf" stroke-width="1.6"/><path d="M48 89h4l1 7h-6z" fill="#d9d9d9"/>`;
+    else o+=`<path d="M42 73l8 7 8-7" fill="none" stroke="#cfc4ad" stroke-width="1.8"/><path d="M50 80v18" stroke="#cfc4ad" stroke-width="1.2"/><circle cx="50" cy="85" r="1.1" fill="#b9ad94"/><circle cx="50" cy="91" r="1.1" fill="#b9ad94"/>`;
+    o+=face(s,49,0,gl);
+  }
+  return o}
+function girl([c,bg,,si,dec,gl]){
+  const s=SK[si],dk=`color-mix(in srgb,${c} 78%,#000)`,lt=c=="#f4f4f4"?"#7cc2ec":"#fff";
+  let o=`<rect width="100" height="100" fill="${bg}"/>
+<path d="M10 100c2-20 18-30 40-30s38 10 40 30z" fill="${c}"/>
+<path d="M22 52c0-24 13-36 28-36s28 12 28 36c0 14-4 22-10 26H32c-6-4-10-12-10-26z" fill="${c}" stroke="${dk}" stroke-width="1.2"/>
+<ellipse cx="50" cy="51" rx="16.5" ry="19" fill="${s}"/>
+<path d="M33.5 47c1-12 8-19 16.5-19s15.5 7 16.5 19c-3-6-9-9.5-16.5-9.5S36.5 41 33.5 47z" fill="${dk}" opacity=".55"/>
+<path d="M32 60c4 12 32 12 36 0l2 8c-6 9-34 9-40 0z" fill="${c}" stroke="${dk}" stroke-width="1"/>`;
+  if(dec=="flower")o+=`<g transform="translate(68 70)">${[0,72,144,216,288].map(a=>`<circle r="3.2" cx="${(4*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(4*Math.sin(a*Math.PI/180)).toFixed(1)}" fill="${lt}"/>`).join("")}<circle r="2.4" fill="#ffd24d"/></g>`;
+  if(dec=="star")o+=`<path d="M68 63l2 4.4 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#ffd24d" stroke="#e0a800" stroke-width=".6"/>`;
+  if(dec=="dots")o+=[[24,88],[34,82],[66,82],[76,88],[18,96],[82,96],[50,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" opacity=".85"/>`).join("");
+  if(dec=="trim")o+=`<path d="M22 52c0-24 13-36 28-36s28 12 28 36" fill="none" stroke="${c=="#f4f4f4"?"#7cc2ec":"#f2c94c"}" stroke-width="2.2"/>`;
+  if(dec=="pearl")o+=[[30,66],[36,74],[44,78],[50,79],[56,78],[64,74],[70,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fffbea" stroke="#d8c98f" stroke-width=".5"/>`).join("");
+  return o+face(s,50,1,gl)}
+/* صور المتجر (2026-12-14): تُشترى بالنقاط. الرمز bs1…bs4 وgs1…gs4: الشخصية نفسها في مشهد مع إضافة */
+const SCN={
+ night:`<rect width="100" height="100" fill="#1f3354"/><circle cx="79" cy="20" r="9" fill="#f5d76e"/><circle cx="83" cy="17" r="8" fill="#1f3354"/>`+[[18,16],[30,8],[60,10],[90,38],[12,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="#fff6c2"/>`).join(""),
+ arch:`<rect width="100" height="100" fill="#e6f4ea"/><path d="M14 100V44a36 34 0 0 1 72 0V100" fill="#cfe9d8" stroke="#8fcaa5" stroke-width="2"/><path d="M50 6l2 4-2 4-2-4z" fill="#c6a45c"/>`,
+ palm:`<rect width="100" height="100" fill="#fdf1d8"/><circle cx="80" cy="18" r="8" fill="#ffd27a"/>`+[[9,1],[91,-1]].map(([x,s])=>`<g transform="translate(${x} 0) scale(${s} 1)"><path d="M0 100c1-20 3-38 6-52" stroke="#9a6b3a" stroke-width="3.4" fill="none"/>${[-60,-25,10,40,75].map(a=>`<path d="M6 48q${(14*Math.cos(a*Math.PI/180)).toFixed(1)} ${(-10+10*Math.sin(a*Math.PI/180)).toFixed(1)} ${(20*Math.cos(a*Math.PI/180)).toFixed(1)} ${(4+14*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#3f8f4f" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")}</g>`).join("")};
+const ACC={
+ bisht:`<path d="M12 100c2-18 16-27 32-27l-4 27z" fill="#3b2a1e"/><path d="M88 100c-2-18-16-27-32-27l4 27z" fill="#3b2a1e"/><path d="M44 73l-4 27M56 73l4 27" stroke="#c6a45c" stroke-width="2.4"/>`,
+ mushaf:`<g transform="translate(50 91)"><rect x="-14" y="-9" width="28" height="17" rx="2" fill="#176b50" stroke="#c6a45c" stroke-width="1.4"/><path d="M0-9v17" stroke="#c6a45c" stroke-width="1"/><circle cx="-7" r="3" fill="none" stroke="#c6a45c" stroke-width="1"/><circle cx="7" r="3" fill="none" stroke="#c6a45c" stroke-width="1"/></g>`,
+ lantern:`<g transform="translate(15 66)"><circle r="12" fill="#ffd970" opacity=".25"/><path d="M0-17v5" stroke="#c6a45c" stroke-width="1.4"/><path d="M-5-12h10l2 4h-14z" fill="#c6a45c"/><path d="M-7-8h14l-2 16h-10z" fill="#ffe28a" stroke="#c6a45c" stroke-width="1.2"/><path d="M-5 8h10v3h-10z" fill="#c6a45c"/><circle r="3" fill="#fffbe0"/></g>`,
+ stars:[[24,88],[76,88],[50,95]].map(([x,y])=>`<path d="M${x} ${y-3}l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#ffd24d"/>`).join("")};
+const SHOP={bs1:["b",["emirati","",0,"none"],"night","bisht"],bs2:["b",["omani","",2,"none"],"arch","mushaf"],bs3:["b",["saudi","",1,"none"],"palm",""],bs4:["b",["syrian","",0,"none"],"night","lantern"],
+ gs1:["g",["#c6a45c","none","",0,"trim"],"night","stars"],gs2:["g",["#2f8f5b","none","",2,"pearl"],"arch","mushaf"],gs3:["g",["#b79ad9","none","",1,"flower"],"palm",""],gs4:["g",["#7cc2ec","none","",3,"star"],"night","lantern"]};
+function shop(code){const s=SHOP[code];if(!s)return null;return SCN[s[2]]+(s[0]=="b"?boy(s[1]):girl(s[1]))+(ACC[s[3]]||"")}
+const LIST={b:BOYS.map((x,i)=>["b"+(i+1),x[1]]),g:GIRLS.map((x,i)=>["g"+(i+1),x[2]])};
+/* صورة رفعها صاحبها من جهازه (2026-12-12): تُصغَّر إلى 160×160 وتُحفظ نصاً (data URL) مع الملف */
+const isPhoto=v=>typeof v=="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
+function inner(code){if(isPhoto(code))return `<image href="${code}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`;if(SHOP[code])return shop(code);const m=/^([bg])(\d+)$/.exec(code||"");if(!m)return null;const d=(m[1]=="b"?BOYS:GIRLS)[m[2]-1];return d?(m[1]=="b"?boy(d):girl(d)):null}
+function svg(code,size){const i=inner(code);return i?`<svg class="avs" viewBox="0 0 100 100" width="${size||"1.6em"}" height="${size||"1.6em"}" aria-hidden="true" style="border-radius:50%;overflow:hidden;vertical-align:middle;flex:none">${i}</svg>`:null}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* يُرجع HTML: رسماً للرمز الجديد، أو الإيموجي القديم كما هو */
+function html(av,size){return svg(av,size)||esc(av||"⭐")}
+/* تصغير صورة من الجهاز: قصّ مربّع من الوسط ثم 160×160 JPEG */
+function fromFile(f){return new Promise((res,rej)=>{if(!f||!/^image\//.test(f.type))return rej(new Error("type"));const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const n=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement("canvas");c.width=c.height=160;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,160,160);x.drawImage(im,(im.naturalWidth-n)/2,(im.naturalHeight-n)/2,n,n,0,0,160,160);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.82))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("load"))};im.src=u})}
+return{list:g=>g=="b"?LIST.b:g=="g"?LIST.g:LIST.b.concat(LIST.g),svg,html,inner,isPhoto,fromFile}})();
+
+/* نقاطي ومتجري (2026-12-14): نقاط يومية تُصرف في متجر صغير، بلا مال ولا إعلانات.
+   كل شيء في ملف التقدّم نفسه S.w (hifz-proto-v1[:id])، فينتقل مع المزامنة:
+     d:{يوم:{l:دخل (قديم)، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:أتمّ «افهم»، m:آيات أتقنها، z:لا مستحق باقٍ، v:2 القاعدة الجديدة}}
+     sb:{سورة:يوم أتمّها}   own:{قطعة:يوم شرائها}   eq:{bg:لون صفحة المصحف}   rest:1 = يوم راحة أسبوعي (إن فُعّل في الموقع)
+   الرصيد لا يُخزَّن بل يُحسب من السجل، فلا يتعارض بين جهازين ولا يُعبث به برقم واحد. */
+/* قاعدة 2026-12-28 (بتكليف صاحب الموقع: المكافأة لا ترتبط بفتح الموقع، والمراجعة أهم من الدخول):
+     - لا نقاط للدخول. أيام ما قبل القاعدة (بلا v) تُحسب كما كانت، فلا ينقص رصيد أحد.
+     - المراجعة المستحقة إن اكتملت 10، والحفظ الجديد 5، و«افهم» 5، وكل آية تبلغ الإتقان 3 (مرة واحدة في عمرها).
+     - المضاعف لا يعمل في يوم بقيت فيه مراجعة مستحقة (z:1 = لم يبق شيء). */
+window.QAW=(()=>{
+const CFG={
+  login:5,         // للأيام القديمة فقط
+  task:5,          // حفظ اليوم، وقراءة التفسير
+  review:10,       // إنهاء المراجعة القريبة، ومثلها البعيدة
+  master:3,        // آية بلغت الإتقان
+  surah:20,        // إتمام سورة: 20 + عدد آياتها، مرة واحدة لكل سورة
+  mult:[[7,2],[3,1.5]],  // مضاعف المواظبة: من اليوم السابع ×2، ومن الثالث ×1.5
+  unfreeze:3,      // بعد الانقطاع: النقاط مجمّدة حتى يواظب 3 أيام متتالية
+  restDay:true     // يوم راحة واحد في الأسبوع لا يقطع السلسلة (اعتمده صاحب الموقع 2026-12-14)
+};
+/* عدد آيات كل سورة (لمكافأة إتمام السورة في أي صفحة) */
+const AYAT=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const CNT={};AYAT.forEach((c,i)=>CNT[i+1]=c);
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+/* المتجر: صور رمزية إضافية (رسوم في avatars.js) وألوان لصفحة المصحف */
+const ITEMS=[
+ {id:'bs1',k:'av',g:'b',n:'ببشت ذهبي تحت الهلال',p:250},
+ {id:'bs2',k:'av',g:'b',n:'بالكمّة العُمانية ومصحف',p:150},
+ {id:'bs3',k:'av',g:'b',n:'بغترة حمراء والنخيل',p:200},
+ {id:'bs4',k:'av',g:'b',n:'بالطاقية البيضاء وفانوس',p:200},
+ {id:'gs1',k:'av',g:'g',n:'بحجاب مطرّز تحت الهلال',p:250},
+ {id:'gs2',k:'av',g:'g',n:'بحجاب أخضر ومصحف',p:150},
+ {id:'gs3',k:'av',g:'g',n:'بحجاب ليلكي والنخيل',p:200},
+ {id:'gs4',k:'av',g:'g',n:'بحجاب سماوي وفانوس',p:200},
+ {id:'pg1',k:'bg',n:'رملي',p:80,c:['#f7ecd4','#1d1912']},
+ {id:'pg2',k:'bg',n:'نعناعي',p:80,c:['#e6f5ec','#111d17']},
+ {id:'pg3',k:'bg',n:'سماوي',p:100,c:['#e5f1fb','#101924']},
+ {id:'pg4',k:'bg',n:'وردي هادئ',p:100,c:['#fbe9ee','#1f1418']},
+ {id:'pg5',k:'bg',n:'ليلكي',p:120,c:['#efe9fa','#17142a']},
+ {id:'pg6',k:'bg',n:'ورق قديم',p:150,c:['#f1e3c2','#221c10'],tex:1}];
+const item=id=>ITEMS.find(x=>x.id==id);
+const W=S=>{S.w=S.w||{};const w=S.w;w.d=w.d||{};w.sb=w.sb||{};w.own=w.own||{};w.eq=w.eq||{};return w};
+const day=(S,t)=>{const d=W(S).d;return d[t]||(d[t]={})};
+const active=x=>!!(x&&(x.g||x.f||x.h||x.n||x.r));
+/* بعد كل آية يقيّمها في المصحف. due: كانت مستحقة المراجعة، near: قريبة (b ≤ 3)، c: عدد آيات السورة */
+function onGrade(S,o){const t=today(),x=day(S,t),ay=S.ay||{};x.v=2;x.g=(x.g||0)+1;if(o.mastered)x.m=(x.m||0)+1;
+  if(S.doneDay===t&&(S.doneCount||0)>=(S.goal||5))x.h=1;
+  if(o.due){let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t&&((y.b<=3)==!!o.near))left++}if(!left)x[o.near?'n':'r']=1}
+  {let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t)left++}if(left)delete x.z;else x.z=1}
+  if(o.c&&!W(S).sb[o.s]){let all=true;for(let i=1;i<=o.c;i++){const y=ay[o.s+':'+i];if(!(y&&y.mem&&!y.prior)){all=false;break}}if(all)S.w.sb[o.s]=t}}
+function onQuiz(S){const x=day(S,today());x.v=2;x.f=1;let left=0;for(const k in S.ay||{}){const y=S.ay[k];if(y.b&&y.due<=today())left++}if(!left)x.z=1}
+/* الحساب كله من السجل */
+function calc(S,counts){counts=counts||CNT;const w=W(S),t=today(),days=Object.keys(w.d).map(Number).filter(n=>n>0&&n<=t).sort((a,b)=>a-b);
+  let earned=0,streak=0,frozen=false,lastRest=-99,hist=[];
+  const mult=s=>{for(const [n,m] of CFG.mult)if(s>=n)return m;return 1};
+  if(days.length){for(let d=days[0];d<=t;d++){const x=w.d[d];
+    if(active(x)){streak++;if(streak>=CFG.unfreeze)frozen=false}
+    else if(d<t){const rest=(CFG.restDay||w.rest)&&streak>0&&d-lastRest>=7;
+      if(rest)lastRest=d;else{if(streak>0)frozen=true;streak=0}}
+    if(x){const n2=x.v===2,m=active(x)&&(!n2||x.z)?mult(streak):1,rv=n2?CFG.review:CFG.task,base=(x.l?CFG.login:0)+CFG.task*((x.h?1:0)+(x.f?1:0))+rv*((x.n?1:0)+(x.r?1:0))+(n2?CFG.master*(x.m||0):0),pts=Math.round(base*m);
+      earned+=pts;hist.push({d,pts,m,x})}}}
+  let bonus=0;const sb=[];for(const s in w.sb){const c=(counts&&counts[s])||0;const p=CFG.surah+c;bonus+=p;sb.push({s:+s,d:w.sb[s],p});if(w.sb[s]){const h=hist.find(y=>y.d==w.sb[s]);if(h)h.sur=(h.sur||0)+p}}
+  let spent=0;for(const id in w.own){const it=item(id);if(it)spent+=it.p}
+  const tx=w.d[t],act=active(tx),run=act?streak:streak+1;  // run: سلسلته إن عمل اليوم
+  const need=frozen?Math.max(0,CFG.unfreeze-streak):0;
+  return{earned:earned+bonus,spent,bal:Math.max(0,earned+bonus-spent),frozen,need,streak,actToday:act,mult:mult(run),nextMult:CFG.mult.slice().reverse().find(([n])=>n>run),
+    todayPts:(hist.find(y=>y.d==t)||{pts:0}).pts+((hist.find(y=>y.d==t)||{}).sur||0),hist:hist.slice(-14),sb}}
+function buy(S,id,counts){counts=counts||CNT;const it=item(id),w=W(S);if(!it)return 'no';if(w.own[id])return 'own';const c=calc(S,counts);
+  if(c.frozen)return 'frozen';if(c.bal<it.p)return 'poor';w.own[id]=today();return 'ok'}
+/* دمج جهازين: اتحاد الأيام والمشتريات، والأحدث محلياً لما يلبسه */
+function merge(L,R){if(!L&&!R)return undefined;L=L||{};R=R||{};const d={},ld=L.d||{},rd=R.d||{};
+  for(const k of new Set([...Object.keys(ld),...Object.keys(rd)])){const a=ld[k]||{},b=rd[k]||{},o={};
+    for(const f of ['l','h','n','r','f','z'])if(a[f]||b[f])o[f]=1;if(a.v===2||b.v===2)o.v=2;const mm=Math.max(+a.m||0,+b.m||0);if(mm)o.m=mm;const g=Math.max(+a.g||0,+b.g||0);if(g)o.g=g;d[k]=o}
+  const un=(a,b)=>{const o=Object.assign({},b||{});for(const k in a||{})o[k]=o[k]?Math.min(o[k],a[k]):a[k];return o};
+  const M={d,sb:un(L.sb,R.sb),own:un(L.own,R.own),eq:Object.assign({},R.eq||{},L.eq||{})};if(L.rest||R.rest)M.rest=1;return M}
+/* لون صفحة المصحف: [فاتح، ليلي] */
+function bg(S){const id=(S&&S.w&&S.w.eq&&S.w.eq.bg)||'';const it=item(id);return it&&S.w.own[id]?it:null}
+/* شارة النقاط في الشريط العلوي لكل الصفحات (2026-12-14): للمسجّل باسم أو بحساب */
+function owner(){try{const J=k=>JSON.parse(localStorage.getItem(k)||"null"),p=J("qa-profile");if(p&&p.id)return"hifz-proto-v1:"+p.id;
+  const C=J("qa-cache");let s=0;for(let i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))s=1;return s&&C&&C.user?"hifz-proto-v1":null}catch(e){return null}}
+function badge(){const host=document.querySelector(".qtools");if(!host)return;let b=host.querySelector(".qpts");const k=owner();
+  if(!k){if(b)b.remove();return}
+  let S={};try{S=JSON.parse(localStorage.getItem(k)||"{}")}catch(e){}const c=calc(S);
+  if(!b){b=document.createElement("a");b.className="qpts";b.href="./#shop";host.appendChild(b)}
+  b.classList.toggle("fz",c.frozen);
+  b.title=c.frozen?`نقاطك مجمّدة: واظب ${c.need==1?"يوماً واحداً":c.need==2?"يومين متتاليين":c.need+" أيام متتالية"} لتعود إليك`:"نقاطي والمتجر";
+  b.setAttribute("aria-label",`رصيدك ${c.bal} نقطة${c.frozen?"، مجمّدة":""}. افتح المتجر`);
+  b.innerHTML=(c.frozen?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c6a45c"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2 .6 2.9-2.7-1.5-2.7 1.5.6-2.9-2.2-2 3-.4z" fill="#fff"/></svg>')+`<b>${c.bal}</b>`}
+addEventListener("storage",e=>{if(!e.key||/^(hifz-proto-v1|qa-profile)/.test(e.key))badge()});
+return{badge,CFG,ITEMS,item,today,onGrade,onQuiz,calc,buy,merge,bg,W}})();
+
+/* الربط بالخادم (Supabase): الدخول، ونسخ التقدّم إلى الحساب ومزامنته بين الأجهزة، ونموذج الأفكار.
+   مشترك بين الصفحات الثلاث. إن كان الإعداد فارغاً يعمل الموقع كله على الجهاز كما كان.
+   المفتاح هنا هو المفتاح العام (anon/publishable) وحده، والحماية في قواعد RLS على الخادم. */
+window.QA_CLOUD=(()=>{
+const CFG={url:'',key:''};
+const on=!!(CFG.url&&!CFG.url.startsWith('/*')&&CFG.key&&!CFG.key.startsWith('/*'));
+const LIB='supabase.js';
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const J=(k,d)=>{try{const v=JSON.parse(ls.get(k));return v??d}catch(e){return d}};
+const CACHE='qa-cache',SYNCED='qa-synced';
+const progKey=pid=>'hifz-proto-v1'+(pid?':'+pid:'');
+/* هل على هذا الجهاز جلسة دخول؟ (دون تحميل المكتبة) */
+function hasSession(){if(!on)return false;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))return true}}catch(e){}return false}
+let _c=null;
+function client(){
+  if(!on)return Promise.reject(new Error('off'));
+  return _c||(_c=new Promise((res,rej)=>{
+    const go=()=>res(window.supabase.createClient(CFG.url,CFG.key,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}}));
+    if(window.supabase&&window.supabase.createClient)return go();
+    const s=document.createElement('script');s.src=LIB;s.onload=go;s.onerror=()=>{_c=null;rej(new Error('تعذّر الاتصال بالخادم. تحقّق من الإنترنت ثم أعد المحاولة.'))};document.head.append(s)}));
+}
+
+/* ===== دمج تقدّمين: لا يضيع حفظ من أي جهاز ===== */
+function canon(o){if(Array.isArray(o))return'['+o.map(canon).join(',')+']';if(o&&typeof o=='object')return'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}';return JSON.stringify(o)}
+const better=(a,b)=>QH.betterAyah(a,b);   // core.js: الأحدث تسميعاً لكل آية
+function merge(L,R){L=L||{};R=R||{};const rs=Math.max(+L.rs||0,+R.rs||0);if(rs){L=QH.afterReset(L,rs);R=QH.afterReset(R,rs)}
+  const M=Object.assign({},R,L);
+  const ay={},A=L.ay||{},B=R.ay||{};for(const k of new Set([...Object.keys(A),...Object.keys(B)]))ay[k]=better(A[k],B[k]);M.ay=ay;
+  const q={},qa=L.quiz||{},qb=R.quiz||{};for(const k of new Set([...Object.keys(qa),...Object.keys(qb)]))q[k]=Math.max(+qa[k]||0,+qb[k]||0);if(L.quiz||R.quiz)M.quiz=q;
+  if(L.badges||R.badges)M.badges=Object.assign({},R.badges||{},L.badges||{});
+  if('pts'in L||'pts'in R)M.pts=Math.max(+L.pts||0,+R.pts||0);
+  if('last'in L||'last'in R){const ll=+L.last||0,rl=+R.last||0;if(rl>ll){M.last=rl;M.streak=R.streak||0}else if(rl==ll)M.streak=Math.max(+L.streak||0,+R.streak||0)}
+  if('doneDay'in L||'doneDay'in R){const ld=+L.doneDay||0,rd=+R.doneDay||0;if(rd>ld){M.doneDay=rd;M.doneCount=R.doneCount||0}else if(rd==ld)M.doneCount=Math.max(+L.doneCount||0,+R.doneCount||0)}
+  if(L.nt||R.nt){const n={},a=L.nt||{},b=R.nt||{};for(const k of new Set([...Object.keys(a),...Object.keys(b)]))n[k]=!a[k]?b[k]:!b[k]?a[k]:((+a[k].at||0)>=(+b[k].at||0)?a[k]:b[k]);M.nt=n}  // علاماتي: الأحدث لكل آية
+  if((L.w||R.w)&&window.QAW)M.w=QAW.merge(L.w,R.w);  // نقاطي: اتحاد الأيام والمشتريات
+  if(L.tr||R.tr)M.tr=[...new Set([...(R.tr||[]),...(L.tr||[])])].slice(-60);   // نتائج المعلّم المضافة
+  if(L.el||R.el)M.el=QH.mergeLog(L.el,R.el);   // سجل الأخطاء: اتحاد
+  if(L.al||R.al)M.al=QH.mergeLog(L.al,R.al);   // سجل المحاولات: اتحاد
+  for(const f of ['dy','wd','rt'])if(L[f]||R[f]){const a=L[f]||{},b=R[f]||{},o={};for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const x=a[k],y=b[k];
+    if(typeof x=='object'||typeof y=='object'){o[k]={};for(const g of new Set([...Object.keys(x||{}),...Object.keys(y||{})]))o[k][g]=Math.max(+(x||{})[g]||0,+(y||{})[g]||0)}else o[k]=Math.max(+x||0,+y||0)}M[f]=o}
+  for(const k of Object.keys(M))if(M[k]===undefined)delete M[k];
+  return M}
+
+/* ===== بيانات الحساب المحفوظة مؤقتاً على الجهاز (لتعمل الصفحات فوراً) ===== */
+async function refresh(){
+  const sb=await client();const {data:{session}}=await sb.auth.getSession();
+  if(!session){ls.del(CACHE);return null}
+  /* حساب البريد: صاحبه هو المستخدم نفسه. الدخول باسم مستخدم: الجهاز مستخدم مجهول مربوط بالحساب، فنقرأ الملف بقواعد الخادم (acct) */
+  const anon=!!session.user.is_anonymous;
+  const [p,k,l]=await Promise.all([anon?sb.from('profiles').select('*').maybeSingle():sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle(),sb.from('children').select('*').order('created_at'),sb.rpc('my_links')]);
+  if(p.error)throw p.error;
+  if(anon&&!p.data){ls.del(CACHE);return null}   // جهاز لم يدخل بعد إلى حساب
+  const uid=p.data?p.data.id:session.user.id;
+  const user=p.data?{...p.data,id:uid}:{id:uid,email:session.user.email,name:(session.user.user_metadata?.name)||String(session.user.email||'').split('@')[0],role:session.user.user_metadata?.role||'learner',country:'',age:null,pendingProfile:true};
+  const kids=(k.data||[]).map(x=>({id:x.id,name:x.name,age:x.age,kind:'local',ok:x.consent_at||null}));
+  const links=(l.data||[]);
+  const c={user,kids,links,at:Date.now()};ls.set(CACHE,JSON.stringify(c));return c}
+function cache(){return hasSession()?J(CACHE,null):null}
+
+/* ===== المزامنة ===== */
+const pushT={};
+async function pushNow(pid){
+  const c=cache();if(!c)return;const sb=await client();
+  const st=J(progKey(pid),null);if(!st)return;
+  /* ندمج مع ما في الحساب قبل الرفع: صفحة قديمة مفتوحة على جهاز لا تمحو ما حُفظ من جهاز آخر */
+  const {data:row,error:e1}=await sb.from('progress').select('state').eq('owner_id',c.user.id).eq('profile',pid||'').maybeSingle();if(e1)throw e1;
+  const {error}=await sb.from('progress').upsert({owner_id:c.user.id,profile:pid||'',state:row&&row.state?merge(st,row.state):st,updated_at:new Date().toISOString()});
+  if(error)throw error;ls.set(SYNCED,String(Date.now()))}
+/* يُستدعى بعد كل حفظ في المصحف: يرفع بعد ثوانٍ قليلة من آخر تغيير */
+function push(pid){if(!hasSession())return;pid=pid||'';
+  const c=J(CACHE,null);if(pid&&!(c&&c.kids.some(k=>k.id==pid)))return; // ملف حساب مربوط: للقراءة فقط
+  clearTimeout(pushT[pid]);pushT[pid]=setTimeout(()=>pushNow(pid).catch(()=>{}),4000)}
+function flush(){for(const pid in pushT){clearTimeout(pushT[pid]);delete pushT[pid];pushNow(pid).catch(()=>{})}}
+/* يجلب تقدّم الحساب ويدمجه مع الجهاز ويرفع الناتج. يُرجع true إن تغيّر شيء على هذا الجهاز. */
+async function sync(){
+  if(!hasSession())return false;const sb=await client();const c=await refresh();if(!c)return false;
+  let changed=false;
+  /* اسم على الجهاز أضاف صاحبه بريده: يُدمج تقدّمه في تقدّم الحساب (دمج لا استبدال)، ثم يصير الحساب هو صاحبه */
+  const cl=J('qa-claim',null);
+  if(cl&&cl.id&&Date.now()-(+cl.at||0)<3*864e5){
+    const lp=J(progKey(cl.id),null);if(lp){ls.set(progKey(''),JSON.stringify(merge(lp,J(progKey(''),{}))));changed=true}
+    const a=J('qa-locals',[]),x=a.find(p=>p&&p.id==cl.id);
+    if(x){if(x.av){ls.set('qa-acct-av',x.av);const S=J(progKey(''),{});S.av=x.av;ls.set(progKey(''),JSON.stringify(S))}if(x.g){ls.set('qa-acct-g',x.g);const S=J(progKey(''),{});S.g=x.g;ls.set(progKey(''),JSON.stringify(S))}ls.set('qa-locals',JSON.stringify(a.filter(p=>p.id!=cl.id)));ls.set(progKey(cl.id)+'-moved',ls.get(progKey(cl.id))||'');ls.set('qa-moved:'+cl.id,c.user.id);ls.del(progKey(cl.id))}
+    const ap=J('qa-profile',null);if(ap&&ap.id==cl.id){ls.del('qa-profile');changed=true}
+  }
+  if(cl)ls.del('qa-claim');
+  const mine=['',...c.kids.map(k=>k.id)];
+  const {data,error}=await sb.from('progress').select('owner_id,profile,state,updated_at');if(error)throw error;
+  const rows=data||[];
+  for(const pid of mine){
+    const row=rows.find(r=>r.owner_id==c.user.id&&r.profile==pid),loc=J(progKey(pid),null);
+    if(!row&&!loc)continue;
+    const m=merge(loc||{},row?row.state:{});
+    if(canon(m)!=canon(loc||{})){ls.set(progKey(pid),JSON.stringify(m));changed=true}
+    if(!row||canon(m)!=canon(row.state)){const {error:e2}=await sb.from('progress').upsert({owner_id:c.user.id,profile:pid,state:m,updated_at:new Date().toISOString()});if(e2)throw e2}
+  }
+  /* تقدّم الأبناء المربوطين بموافقتهم: نسخة للعرض فقط */
+  for(const l of c.links)if(l.side=='parent'&&l.status=='approved'){
+    const row=rows.find(r=>r.owner_id==l.other_id&&r.profile=='');const key=progKey(l.other_id);
+    if(row&&canon(row.state)!=canon(J(key,{}))){ls.set(key,JSON.stringify(row.state));changed=true}}
+  {const S=J(progKey(''),{});if(S.av&&!ls.get('qa-acct-av'))ls.set('qa-acct-av',S.av)}
+  ls.set(SYNCED,String(Date.now()));return changed}
+
+/* ===== الدخول من أي جهاز باسم مستخدم ورمز سري (2026-12-12) =====
+   الجهاز يدخل دخولاً مجهولاً (جلسة Supabase حقيقية)، ثم تتحقّق دوال الخادم من الاسم والرمز وتربطه بالحساب.
+   الرمز لا يُخزَّن على الجهاز، ويُجزَّأ ويُحدّ عدد محاولاته في الخادم. */
+const UNAMES='qa-unames';
+const digits=s=>String(s??'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0);   // أرقام عربية/فارسية ← 0-9 (بترميز \u لأن البناء يحوّل الأرقام)
+const cleanU=u=>digits(u).trim();
+/* رمز ضعيف (كما في الخادم): أقل من 6 أرقام، أو رقم مكرّر، أو أرقام متتالية */
+function weakPin(p){p=digits(p);return!/^\d{6,12}$/.test(p)||/^(.)\1+$/.test(p)||'01234567890123456789'.includes(p)||'98765432109876543210'.includes(p)}
+const UERR={needs_guardian:'من هو دون 13 سنة لا يُنشأ له حساب وحده. يحفظ على هذا الجهاز، أو يضيفه وليّ أمره إلى حساب العائلة.',bad_username:'اسم المستخدم من 3 إلى 20 حرفاً: حروف عربية أو إنجليزية وأرقام و _ أو نقطة، بلا مسافات.',username_taken:'هذا الاسم مأخوذ، فاختر اسماً آخر.',
+  weak_pin:'اختر رمزاً أصعب: 6 أرقام ليست متتالية ولا مكرّرة.',has_username:'لهذا الحساب اسم مستخدم من قبل.',signed_in:'اخرج من الحساب الحالي أولاً.',
+  not_signed_in:'تعذّر الاتصال بالخادم. أعد المحاولة.',no_username:'ليس لهذا الحساب اسم مستخدم.'};
+function uerr(e){const m=String(e&&e.message||e||'');for(const k in UERR)if(m.includes(k))return new Error(UERR[k]);
+  if(/anonymous.*disabled|Anonymous sign-ins are disabled/i.test(m))return new Error('الدخول باسم المستخدم غير متاح الآن.');
+  if(/rate|too many|security purposes/i.test(m))return new Error('محاولات كثيرة من هذا الجهاز. انتظر قليلاً ثم حاول.');
+  if(/fetch|network|Failed|الاتصال/i.test(m))return new Error('تعذّر الاتصال بالخادم. تحقّق من الإنترنت ثم أعد المحاولة.');
+  return new Error('حدث خطأ، أعد المحاولة. ('+m.slice(0,80)+')')}
+/* جلسة لهذا الجهاز: الموجودة، أو دخول مجهول جديد */
+async function deviceSession(){const sb=await client();const {data:{session}}=await sb.auth.getSession();if(session)return{sb,session};
+  const {data,error}=await sb.auth.signInAnonymously();if(error)throw uerr(error);return{sb,session:data.session}}
+const unames=()=>J(UNAMES,[]).filter(x=>x&&x.u);
+function remember(x){const a=unames().filter(y=>y.u.toLowerCase()!=x.u.toLowerCase());a.unshift(x);ls.set(UNAMES,JSON.stringify(a.slice(0,8)))}
+function forget(u){ls.set(UNAMES,JSON.stringify(unames().filter(y=>y.u.toLowerCase()!=String(u).toLowerCase())))}
+const isUname=()=>{const c=cache();return!!(c&&c.user&&c.user.username&&!c.user.email)};
+async function uAvailable(u){const sb=await client();const {data,error}=await sb.rpc('pin_available',{u:cleanU(u)});if(error)throw uerr(error);return data}
+/* تقدّم الجهاز بلا صاحب (زائر) لا يُدمج في حساب غيره: نحفظه جانباً */
+function stashGuest(){const v=ls.get(progKey(''));if(v){ls.set(progKey('')+'-guest',v);ls.del(progKey(''))}}
+/* إنشاء حساب باسم مستخدم (أو إضافته لحساب بالبريد). d: {u,pin,name,country,age,role}. يُرجع رمز الاسترداد */
+async function uRegister(d){
+  if(weakPin(d.pin))throw new Error(UERR.weak_pin);
+  if(!cache()&&(d.role||'learner')!='parent'&&!(+d.age>=QA.CFG.childAge))throw new Error(UERR.needs_guardian);
+  const {sb}=await deviceSession();
+  const {data,error}=await sb.rpc('pin_register',{u:cleanU(d.u),pin:digits(d.pin),p_name:d.name||null,p_country:d.country||null,p_age:+d.age||null,p_role:d.role||'learner'});
+  if(error)throw uerr(error);
+  const c=await refresh();if(c&&c.user)remember({u:c.user.username||cleanU(d.u),name:c.user.name,av:d.av||'',g:d.g||''});
+  return data}
+/* الدخول من أي جهاز. يُرجع {ok:true} أو {ok:false,err,wait,left} */
+async function uLogin(u,pin){
+  if(hasSession()&&cache())throw new Error(UERR.signed_in);
+  const {sb}=await deviceSession();
+  const {data,error}=await sb.rpc('pin_login',{u:cleanU(u),pin:digits(pin)});if(error)throw uerr(error);
+  if(!data||!data.ok)return data||{ok:false,err:'bad'};
+  const known=unames().some(x=>x.u.toLowerCase()==cleanU(u).toLowerCase());
+  stashGuest();ls.del('qa-acct-av');ls.del('qa-acct-g');ls.del('qa-profile');
+  await sync();const c=cache();
+  if(c&&c.user&&recoverMoved(c.user.id,known)){await sync()}
+  if(c&&c.user){const S=J(progKey(''),{});remember({u:c.user.username||cleanU(u),name:c.user.name,av:S.av||'',g:S.g||''})}
+  return{ok:true}}
+/* نسخة احتياطية لاسم محلي فُعّل على هذا الجهاز ولم يُرفع تقدّمه (خلل 2026-12-12): تُدمج في حسابه عند الدخول.
+   تُعرف بربطها بالحساب (qa-moved:<id>)، أو إن كان على الجهاز اسم واحد فقط فُعّل بلا ربط وهذا الحساب فُعّل من هنا. */
+function recoverMoved(acc,known){let done=false;const keys=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^hifz-proto-v1:l-.*-moved$/.test(k)&&!ls.get(k+'-merged'))keys.push(k)}}catch(e){}
+  const id=k=>k.slice('hifz-proto-v1:'.length,-'-moved'.length);
+  const mine=keys.filter(k=>ls.get('qa-moved:'+id(k))==acc),loose=keys.filter(k=>!ls.get('qa-moved:'+id(k)));
+  const use=mine.length?mine:(known&&loose.length==1?loose:[]);
+  for(const k of use){const b=J(k,null);if(b&&b.ay){ls.set(progKey(''),JSON.stringify(merge(J(progKey(''),{}),b)));done=true}ls.set('qa-moved:'+id(k),acc);ls.set(k+'-merged','1')}
+  return done}
+/* نسيت الرمز: رمز الاسترداد + رمز جديد. يُرجع {ok:true,rc} أو {ok:false,...} */
+async function uReset(u,rc,pin){
+  if(weakPin(pin))throw new Error(UERR.weak_pin);
+  const {sb}=await deviceSession();
+  const {data,error}=await sb.rpc('pin_reset',{u:cleanU(u),rc:digits(rc),new_pin:digits(pin)});if(error)throw uerr(error);
+  if(!data||!data.ok)return data||{ok:false,err:'bad'};
+  if(!cache()){stashGuest();ls.del('qa-acct-av');ls.del('qa-acct-g');ls.del('qa-profile')}
+  await sync();const c=cache();if(c&&c.user){const S=J(progKey(''),{});remember({u:c.user.username||cleanU(u),name:c.user.name,av:S.av||'',g:S.g||''})}
+  return data}
+async function uChange(oldPin,pin){if(weakPin(pin))throw new Error(UERR.weak_pin);const sb=await client();
+  const {data,error}=await sb.rpc('pin_change',{old_pin:digits(oldPin),new_pin:digits(pin)});if(error)throw uerr(error);return data}
+/* الخروج من حساب باسم مستخدم: يُرفع التقدّم، ويُفكّ ربط الجهاز، ويُزال تقدّم الحساب من الجهاز حتى لا يراه غيره */
+async function uLogout(){
+  const sb=await client();let pushed=true;
+  for(const pid in pushT){clearTimeout(pushT[pid]);delete pushT[pid]}
+  try{await pushNow('')}catch(e){pushed=false}
+  const c=cache();if(c)for(const k of c.kids)try{await pushNow(k.id)}catch(e){pushed=false}
+  try{await sb.rpc('pin_logout')}catch(e){}
+  try{await sb.auth.signOut()}catch(e){}
+  ls.del(CACHE);ls.del('qa-profile');ls.del('qa-acct-av');ls.del('qa-acct-g');
+  if(pushed){ls.del(progKey(''));if(c)for(const k of c.kids)ls.del(progKey(k.id))}
+  return pushed}
+
+/* بعد حذف الحساب على الخادم: يُزال أثره من هذا الجهاز (الأسماء المحلية الأخرى لا تُمسّ) */
+function forgetAccount(kids){const c=J(CACHE,null),u=c&&c.user;for(const p in pushT){clearTimeout(pushT[p]);delete pushT[p]}
+  if(u&&u.username)forget(u.username);
+  try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))ls.del(k)}}catch(e){}
+  for(const k of ['',...(kids||[])])for(const x of [progKey(k),'qa-journal'+(k?':'+k:''),'qa-days'+(k?':'+k:'')])ls.del(x);
+  for(const k of [CACHE,SYNCED,'qa-acct-av','qa-acct-g','qa-claim'])ls.del(k);
+  const ap=J('qa-profile',null);if(!ap||!J('qa-locals',[]).some(p=>p&&p.id==ap.id))ls.del('qa-profile');_c=null}
+/* نموذج «شاركنا فكرتك» */
+async function sendIdea(d){if(!on)return false;
+  const r=await fetch(CFG.url+'/rest/v1/ideas',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:JSON.stringify({kind:String(d.kind||'').slice(0,30),body:String(d.text||'').slice(0,3000),name:String(d.name||'').slice(0,80)||null,email:String(d.email||'').slice(0,120)||null,site:String(d.site||'').slice(0,60)})});
+  return r.ok}
+
+/* عدّاد الزوّار: كل جهاز يُعدّ مرة واحدة برقم عشوائي يُحفظ عنده (لا بيانات شخصية).
+   visits() تسجّل الجهاز أول مرة وتعيد العدد، والعدد الأخير يُحفظ ليظهر فوراً. */
+const VID='qa-visitor',VOK='qa-visitor-ok',VN='qa-visitors';
+function uuid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}
+  return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)})}
+let _v=null;
+function visits(){if(!on)return Promise.resolve(null);
+  return _v||(_v=(async()=>{let id=ls.get(VID);if(!id){id=uuid();ls.set(VID,id)}
+    const reg=!ls.get(VOK);
+    try{const r=await fetch(CFG.url+'/rest/v1/rpc/visitor_count',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(reg?{p_id:id}:{})});
+      if(!r.ok)return null;const n=+(await r.json());if(!isFinite(n))return null;
+      if(reg)ls.set(VOK,'1');ls.set(VN,String(n));return n}catch(e){return null}})())}
+const visitsCached=()=>{const n=+ls.get(VN);return n>0?n:null};
+/* الصفحات غير الرئيسية: تسجيل صامت أول مرة فقط */
+if(on&&typeof document!='undefined'&&!ls.get(VOK))setTimeout(visits,1500);
+
+if(on&&typeof addEventListener=='function'){addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush()})}
+return{on,CFG,client,hasSession,refresh,cache,sync,push,flush,merge,canon,sendIdea,visits,visitsCached,lastSync:()=>+(ls.get(SYNCED)||0),
+  weakPin,uAvailable,uRegister,uLogin,uReset,uChange,uLogout,forgetAccount,unames,remember,forget,isUname,stashGuest,digits};
+})();
+
+/* مشترك بين الرئيسية وصفحة الحساب: الإعدادات، قراءة التقدّم المحفوظ على الجهاز، والجلسة */
+/* نقل بيانات الجهاز من الرابط القديم (drabdulhafizjumah-crypto.github.io) بعد نقل الموقع 2026-12-10:
+   الصفحة القديمة تحوّل إلى ‎#import=‎ ومعها مفاتيح التخزين. لا يُكتب مفتاح موجود، ولا يُقبل إلا من الرابط القديم. */
+(()=>{try{const h=location.hash;if(!h.startsWith('#import='))return;
+const clean=()=>history.replaceState(null,'',location.pathname+location.search);
+if(!/^https:\/\/drabdulhafizjumah-crypto\.github\.io\//.test(document.referrer)){clean();return}
+const b=atob(decodeURIComponent(h.slice(8))),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+const d=JSON.parse(new TextDecoder().decode(u));let n=0;
+for(const k in d){if(!/^(hifz-|qa-|theme$|fs$|age$|rec-ui$)/.test(k)||/^qa-(session|act)$/.test(k)||typeof d[k]!=='string')continue;
+ if(localStorage.getItem(k)===null){localStorage.setItem(k,d[k]);n++}}
+clean();if(n)location.reload()}catch(e){}})();
+window.QA=(()=>{
+const CFG={
+  // رابط الموقع الذي يُرسل في المشاركة ورسائل البريد. يُستبدل بالنطاق بعد شرائه.
+  siteUrl:'https://iqra-wartaqi.github.io/quran-hifz/',
+  // خدمة استقبال «شاركنا فكرتك» (مثل Formspree). فارغ = النموذج لا يرسل بعد ويحفظ الفكرة على الجهاز.
+  ideasEndpoint:'',
+  // دون هذا العمر لا يُنشأ حساب على الخادم إلا ملفاً يضيفه وليّ الأمر بموافقته (supabase/child-consent-and-delete.sql)
+  childAge:13,consentVersion:'2026-12b',
+  // 'demo' = حسابات تجريبية في المتصفح. عند تفعيل Supabase تصبح 'supabase' مع url و anonKey.
+  // الخادم: يُضبط في qa_cloud.js (QA_CLOUD.on)
+};
+const NAMES=[["اقرأ وارتقِ","iqrawartaqi","«اقرأ وارتقِ ورتّل كما كنت ترتّل في الدنيا، فإنّ منزلتك عند آخر آية تقرؤها»."],["أترجّة","otrujja","«مثلُ المؤمنِ الذي يقرأُ القرآنَ كمثلِ الأُترجّة، ريحُها طيّبٌ وطعمُها طيّب»."],["غَرْس","ghars","نغرس القرآن في القلوب صغاراً، فيكبر معنا."],["رَتِّل","rattil","﴿وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا﴾"],["سَكِينة","sakina","حفظ هادئ وفهم مطمئن، لكل الأعمار."],["مِشكاة","mishkah","نور يُهتدى به في الحفظ والفهم."],["تدبّر وحفظ","hifzwatadabbur","نحفظ لنفهم، ونفهم لنعمل."]];
+const SUR=[[1,"الفاتحة",7],[2,"البقرة",286],[3,"آل عمران",200],[4,"النساء",176],[5,"المائدة",120],[6,"الأنعام",165],[7,"الأعراف",206],[8,"الأنفال",75],[9,"التوبة",129],[10,"يونس",109],[11,"هود",123],[12,"يوسف",111],[13,"الرعد",43],[14,"إبراهيم",52],[15,"الحجر",99],[16,"النحل",128],[17,"الإسراء",111],[18,"الكهف",110],[19,"مريم",98],[20,"طه",135],[21,"الأنبياء",112],[22,"الحج",78],[23,"المؤمنون",118],[24,"النور",64],[25,"الفرقان",77],[26,"الشعراء",227],[27,"النمل",93],[28,"القصص",88],[29,"العنكبوت",69],[30,"الروم",60],[31,"لقمان",34],[32,"السجدة",30],[33,"الأحزاب",73],[34,"سبإ",54],[35,"فاطر",45],[36,"يس",83],[37,"الصافات",182],[38,"ص",88],[39,"الزمر",75],[40,"غافر",85],[41,"فصلت",54],[42,"الشورى",53],[43,"الزخرف",89],[44,"الدخان",59],[45,"الجاثية",37],[46,"الأحقاف",35],[47,"محمد",38],[48,"الفتح",29],[49,"الحجرات",18],[50,"ق",45],[51,"الذاريات",60],[52,"الطور",49],[53,"النجم",62],[54,"القمر",55],[55,"الرحمن",78],[56,"الواقعة",96],[57,"الحديد",29],[58,"المجادلة",22],[59,"الحشر",24],[60,"الممتحنة",13],[61,"الصف",14],[62,"الجمعة",11],[63,"المنافقون",11],[64,"التغابن",18],[65,"الطلاق",12],[66,"التحريم",12],[67,"الملك",30],[68,"القلم",52],[69,"الحاقة",52],[70,"المعارج",44],[71,"نوح",28],[72,"الجن",28],[73,"المزمل",20],[74,"المدثر",56],[75,"القيامة",40],[76,"الإنسان",31],[77,"المرسلات",50],[78,"النبإ",40],[79,"النازعات",46],[80,"عبس",42],[81,"التكوير",29],[82,"الانفطار",19],[83,"المطففين",36],[84,"الانشقاق",25],[85,"البروج",22],[86,"الطارق",17],[87,"الأعلى",19],[88,"الغاشية",26],[89,"الفجر",30],[90,"البلد",20],[91,"الشمس",15],[92,"الليل",21],[93,"الضحى",11],[94,"الشرح",8],[95,"التين",8],[96,"العلق",19],[97,"القدر",5],[98,"البينة",8],[99,"الزلزلة",8],[100,"العاديات",11],[101,"القارعة",11],[102,"التكاثر",8],[103,"العصر",3],[104,"الهمزة",9],[105,"الفيل",5],[106,"قريش",4],[107,"الماعون",7],[108,"الكوثر",3],[109,"الكافرون",6],[110,"النصر",3],[111,"المسد",5],[112,"الإخلاص",4],[113,"الفلق",5],[114,"الناس",6]];
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const J=(k,d)=>{try{const v=JSON.parse(ls.get(k));return v??d}catch(e){return d}};
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const num=n=>String(n).replace(/\d/g,d=>"0123456789"[d]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* عدد مع المعدود: days(3) = «3 أيام» */
+function count(n,[one,two,few,many]){if(n==1)return one;if(n==2)return two;if(n>=3&&n<=10)return num(n)+' '+few;return num(n)+' '+many}
+const progKey=pid=>'hifz-proto-v1'+(pid?':'+pid:'');
+/* ملخّص تقدّم ملف (pid فارغ = صاحب الجهاز) */
+function prog(pid){
+  const S=J(progKey(pid),{}),ay=S.ay||{},t=today();let mem=0,due=0;
+  for(const k in ay){if(ay[k].mem)mem++;if(ay[k].b&&ay[k].due<=t)due++}
+  const surahs=SUR.map(([n,name,c])=>{let m=0;for(let i=1;i<=c;i++)if(ay[n+':'+i]?.mem)m++;return{n,name,c,m}});
+  const live=S.last>=t-1;
+  return{S,mem,due,surahs,full:surahs.filter(s=>s.m===s.c),started:surahs.filter(s=>s.m>0&&s.m<s.c),
+    quiz:Object.values(S.quiz||{}).filter(v=>v>=1).length,streak:live?(S.streak||0):0,last:S.last||0,
+    doneToday:S.doneDay===t?(S.doneCount||0):0,goal:S.goal||5,pts:S.pts||0,surah:S.surah||114,any:Object.keys(ay).length>0};
+}
+/* الجلسة في النسخة التجريبية */
+function session(){if(window.QA_CLOUD&&QA_CLOUD.on){const c=QA_CLOUD.cache();return c&&c.user?{user:c.user,cloud:c}:null}
+  const ss=J('qa-session',null),db=J('qa-demo-db',{});const u=ss&&db.users&&db.users[ss.uid];return u?{user:u,db}:null}
+/* ملفات الأبناء لوليّ الأمر المسجّل: ملفات أنشأها على الجهاز + حسابات مربوطة بموافقة الابن */
+function kids(){
+  const s=session();if(!s||s.user.role!=='parent')return[];
+  if(s.cloud)return[...s.cloud.kids,...s.cloud.links.filter(l=>l.side=='parent'&&l.status=='approved').map(l=>({id:l.other_id,name:l.other_name||'',age:l.other_age,kind:'linked'}))];
+  const db=s.db;
+  const local=Object.values(db.kids||{}).filter(k=>k.parent===s.user.id).map(k=>({id:k.id,name:k.name,age:k.age,kind:'local'}));
+  const linked=Object.values(db.links||{}).filter(l=>l.parent===s.user.id&&l.status==='approved').map(l=>{const u=db.users[l.child];return u&&{id:u.id,name:u.name,age:u.age,kind:'linked'}}).filter(Boolean);
+  return[...local,...linked];
+}
+/* ===== «ابدأ باسمك»: أسماء على هذا الجهاز بلا بريد ولا بيانات شخصية =====
+   كل اسم ملف مستقل: تقدّمه في hifz-proto-v1:<id>، والنشط في qa-profile كبقية الملفات. */
+const AV=[["📖","مصحف"],["🕌","مسجد"],["🌙","هلال"],["⭐","نجمة"],["💡","نور"],["✏️","قلم"],["🎧","أستمع"],["🌴","نخلة"],["🌱","نبتة"],["🌳","شجرة"],["🧭","هداية"],["🏆","فوز"]];
+const locals=()=>J('qa-locals',[]).filter(p=>p&&p.id&&p.name);
+const saveLocals=a=>ls.set('qa-locals',JSON.stringify(a));
+const active=()=>J('qa-profile',null);
+function use(p){if(p&&p.id)ls.set('qa-profile',JSON.stringify(p));else ls.del('qa-profile')}
+function addLocal(name,av,g,x){x=x||{};
+  name=String(name||'').trim().replace(/\s+/g,' ').slice(0,30);if(!name)return null;
+  const a=locals(),id='l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p={id,name,av:av||'⭐',g:g=='b'||g=='g'?g:'',age:+x.age||null,country:x.country||'',at:Date.now()};
+  /* أول اسم على جهاز حفظ عليه صاحبه قبل الأسماء (ولا حساب فيه): يأخذ ذلك التقدّم، وتبقى نسخة احتياطية */
+  if(!a.length&&!session()&&!(active()&&active().id)){const old=ls.get(progKey(''));if(old){ls.set(progKey(id),old);ls.set('hifz-proto-v1-before-names',old);ls.del(progKey(''))}}
+  a.push(p);saveLocals(a);use({id,name:p.name,av:p.av,g:p.g,age:p.age,local:1});
+  /* بيانات الملف تُحفظ مع التقدّم أيضاً، فتنتقل إلى الحساب بالدمج */
+  const S=J(progKey(id),{});S.g=p.g;S.prof={age:p.age,country:p.country};ls.set(progKey(id),JSON.stringify(S));return p}
+const SUR_JUZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+/* ما يحفظه من قبل: يُعلَّم محفوظاً وتوزَّع مراجعته على الأيام القادمة. يُرجع عدد الآيات */
+function setPrior(pid,pr){
+  const S=J(progKey(pid),{}),ay=S.ay=S.ay||{},t=today(),keys=[];
+  const all=[];SUR.forEach(([n,,c])=>{for(let i=1;i<=c;i++)all.push([n,i])});
+  const jz=all.map(([n,i])=>{let j=0;SUR_JUZ.forEach(([s,a],k)=>{if(n>s||(n==s&&i>=a))j=k+1});return j});
+  if(pr.k=='all')all.forEach(x=>keys.push(x));
+  else if(pr.k=='surahs'){const set=new Set(pr.s||[]);all.forEach(x=>{if(set.has(x[0]))keys.push(x)})}
+  else if(pr.k=='juz'){const n=Math.max(1,Math.min(30,+pr.n||1)),ok=j=>pr.d=='start'?j<=n:j>30-n;all.forEach((x,k)=>{if(ok(jz[k]))keys.push(x)})}
+  keys.forEach(([n,i],k)=>{const key=n+':'+i;/* ما سُمّع هنا أو نُسي يبقى سجله: الدليل أولى من القول */const x=ay[key];if(!x||!(x.mem||x.lg||x.fg||x.b))ay[key]={mem:1,b:4,due:t+1+(n%14),prior:1}});
+  S.prof=Object.assign(S.prof||{},{prior:{k:pr.k,n:pr.n,d:pr.d,s:pr.s}});
+  ls.set(progKey(pid),JSON.stringify(S));return Object.values(ay).filter(x=>x.mem).length}
+/* خطة الحفظ والمراجعة: حفظ جديد (يستعمله المصحف goal) ومراجعة يومية */
+/* الخطة المفصّلة (2026-12-12): الهدف بالأجزاء، سورة البداية، مقدار الحفظ، أيام الحفظ والتسميع والمراجعة (0=الأحد)،
+   دورة المراجعة بالأيام، والإضافات. new = آيات في يوم الحفظ، rev = آيات المراجعة في يوم المراجعة (تُحسب من الدورة) */
+const CYCLES=[7,14,30,60];
+function surJuz(n){let j=1;SUR_JUZ.forEach(([s,a],k)=>{if(n>s||(n==s&&a<=1))j=k+1});return j}
+const juzSur=j=>SUR.filter(([n])=>surJuz(n)==j).map(([n])=>n);
+/* ترتيب السور بعد سورة البداية: إلى آخر جزئها، ثم ما قبلها من الجزء صعوداً، ثم الأجزاء السابقة كل جزء من أوله، ثم اللاحقة.
+   والبداية بالفاتحة: بعدها الناس ثم الفلق صعوداً، كما يحفظ أكثر الصغار */
+function planOrder(start){start=+start||114;const out=[],seen=new Set(),add=n=>{if(!seen.has(n)){seen.add(n);out.push(n)}};
+  if(start==1){add(1);start=114}const j0=surJuz(start),L=juzSur(j0);
+  L.filter(n=>n>=start).forEach(add);L.filter(n=>n<start).reverse().forEach(add);
+  for(let j=j0-1;j>=1;j--)juzSur(j).forEach(add);for(let j=j0+1;j<=30;j++)juzSur(j).forEach(add);SUR.forEach(([n])=>add(n));return out}
+/* لكل جزء: عدد آياته والمحفوظ منها */
+function juzStats(pid){const ay=(J(progKey(pid),{}).ay)||{},z=Array.from({length:31},()=>({t:0,m:0}));
+  SUR.forEach(([n,,c])=>{for(let i=1;i<=c;i++){let j=1;for(let k=SUR_JUZ.length-1;k>=0;k--){const [s,a]=SUR_JUZ[k];if(n>s||(n==s&&i>=a)){j=k+1;break}}z[j].t++;if(ay[n+':'+i]&&ay[n+':'+i].mem)z[j].m++}});return z}
+/* السورة المقترحة للبداية: سورة بدأها ولم يتمّها، وإلا أول سورة من الجزء التالي لمحفوظه، والفاتحة لمن لم يحفظ شيئاً */
+function suggestStart(pid){const P=prog(pid);if(!P.mem)return 1;
+  const st=P.surahs.filter(s=>s.m>0&&s.m<s.c);if(st.length)return st[st.length-1].n;
+  const fromStart=((P.S.prof||{}).prior||{}).d=='start';
+  const nx=fromStart?P.surahs.find(s=>s.m<s.c):P.surahs.slice().reverse().find(s=>s.m<s.c);if(!nx)return 1;
+  return fromStart?nx.n:(juzSur(surJuz(nx.n))[0]||nx.n)}
+/* السورة التي يحفظ منها الآن، وأول آية لم يحفظها */
+function nextSurah(pid,start){const S=J(progKey(pid),{}),ay=S.ay||{};start=start||(S.plan&&S.plan.start)||suggestStart(pid);
+  for(const n of planOrder(start)){const c=SUR[n-1][2];for(let i=1;i<=c;i++)if(!(ay[n+':'+i]&&ay[n+':'+i].mem))return{n,name:SUR[n-1][1],c,from:i}}return null}
+function planOf(pid){const S=J(progKey(pid),{}),p=S.plan||{},P=prog(pid),age=+((S.prof||{}).age)||0,one=[1,1,1,1,1,1,1];
+  const o={new:S.plan?(+p.new||0):(S.goal||5),cycle:+p.cycle||0,goal:+p.goal||0,start:+p.start||0,
+    days:{h:(p.days&&p.days.h)||one.slice(),t:(p.days&&p.days.t)||one.slice(),r:(p.days&&p.days.r)||one.slice()},
+    fahm:p.fahm==null?1:+p.fahm,remind:+p.remind||0,time:p.time||"",at:p.at||0};
+  if(!o.cycle){const r=+p.rev||0;o.cycle=r&&P.mem?CYCLES.reduce((b,c)=>Math.abs(c-P.mem/r)<Math.abs(b-P.mem/r)?c:b,30):(age&&age<=10?60:30)}
+  o.rev=planRev(P.mem,o);return o}
+/* آيات المراجعة في كل يوم مراجعة: المحفوظ ÷ أيام المراجعة في الدورة */
+function planRev(mem,o){if(!mem)return 0;const r=Math.max(1,(o.days&&o.days.r||[1]).filter(Boolean).length);return Math.max(1,Math.ceil(mem/(o.cycle*r/7)))}
+function savePlan(pid,pl){const S=J(progKey(pid),{}),P=prog(pid);const o=Object.assign({},planOf(pid),pl);o.rev=planRev(P.mem,o);
+  if(+o.new>0)S.goal=+o.new;S.plan=Object.assign({},o,{at:Date.now()});ls.set(progKey(pid),JSON.stringify(S));
+  const nx=nextSurah(pid,o.start);if(nx){const T=J(progKey(pid),{});T.surah=nx.n;ls.set(progKey(pid),JSON.stringify(T))}}
+function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
+function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
+/* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
+function who(){const ap=active(),s=session();
+  if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||({b:"b1",g:"g1"})[(l||ap).g]||'⭐',g:(l||ap).g||'',age:(l||ap).age||null,local:!!l}}
+  if(s)return{pid:'',name:String(s.user.name||'').split(' ')[0],av:ls.get('qa-acct-av')||'⭐',g:ls.get('qa-acct-g')||(J(progKey(''),{}).g)||'',acct:true};
+  return null}
+/* إضافة البريد لاحقاً: نتذكّر أي اسم يُنقل تقدّمه إلى الحساب، ويتمّ الدمج بعد الدخول (QA_CLOUD.sync) */
+function claim(id){if(id)ls.set('qa-claim',JSON.stringify({id,at:Date.now()}));else ls.del('qa-claim')}
+/* لقب التشجيع: «الحافظ أحمد» و«الحافظة سارة» */
+const hafiz=W=>W&&W.g=='b'?'الحافظ':W&&W.g=='g'?'الحافظة':'';
+function setG(W,g){if(!W)return;if(W.local)editLocal(W.pid,{g});else if(W.acct){ls.set('qa-acct-g',g);const S=J(progKey(''),{});S.g=g;ls.set(progKey(''),JSON.stringify(S))}}
+const ageText=a=>a?count(+a,['سنة واحدة','سنتان','سنوات','سنة']):'';
+return{CFG,NAMES,SUR,ls,J,today,num,esc,count,prog,progKey,session,kids,ageText,AV,locals,addLocal,editLocal,delLocal,active,use,who,claim,hafiz,setG,setPrior,planOf,savePlan,planOrder,juzStats,suggestStart,nextSurah,surJuz,planRev,CYCLES,
+  name(){return NAMES[0]||['اقرأ وارتقِ','','']}};
+})();
+
+</script>
+<script>
+{
+document.documentElement.dir="rtl";document.documentElement.lang="ar";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {esc,num,ls,J,count}=QA;
+const root=document.documentElement;
+/* ===== الإعدادات العامة: الاسم والاتجاه والوضع الليلي والخط ===== */
+const N=QA.name();$$(".nm").forEach(e=>e.textContent=N[0]);document.title="حسابي: "+N[0];
+document.body.dataset.dir="b";
+function setTheme(t){root.dataset.theme=t;ls.set("theme",t);const b=$("#theme");b.setAttribute("aria-pressed",t=="dark");b.setAttribute("aria-label",t=="dark"?"الوضع النهاري":"الوضع الليلي");b.title=b.getAttribute("aria-label")}
+$("#theme").onclick=()=>setTheme(root.dataset.theme=="dark"?"light":"dark");setTheme(root.dataset.theme=="dark"?"dark":"light");
+const FS=[.9,1,1.12,1.25,1.4];let fs=+(ls.get("fs")??1);if(!(fs in FS))fs=1;
+function setFs(i){fs=Math.max(0,Math.min(FS.length-1,i));root.style.setProperty("--fs",FS[fs]);ls.set("fs",fs);$("#fsDown").disabled=fs==0;$("#fsUp").disabled=fs==FS.length-1}
+$("#fsDown").onclick=()=>setFs(fs-1);$("#fsUp").onclick=()=>setFs(fs+1);setFs(fs);
+
+/* ===================================================================
+   الخادم التجريبي (DemoBackend)
+   يحاكي ما سيقوم به الخادم الحقيقي، ويحفظ كل شيء في localStorage.
+   كل دالة هنا يقابلها في Supabase ما هو مكتوب في التعليق، فيُستبدل
+   هذا الكائن وحده عند التفعيل دون تغيير الواجهة.
+   =================================================================== */
+const DB_KEY="qa-demo-db",SES_KEY="qa-session";
+const load=()=>Object.assign({users:{},tokens:{},kids:{},links:{},outbox:[]},J(DB_KEY,{}));
+const store=db=>ls.set(DB_KEY,JSON.stringify(db));
+const rid=(p)=>p+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(36).padStart(2,"0")).join("").slice(0,14);
+const normEmail=e=>String(e||"").trim().toLowerCase();
+const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const link=(k,v)=>QA.CFG.siteUrl+"account.html#"+k+"="+v;
+function mail(db,to,subject,body,href,label){db.outbox.unshift({id:rid("m"),to,subject,body,href,label,at:Date.now(),read:false})}
+const MIN=60e3,DAY=864e5;
+const API={
+  /* Supabase: auth.signInWithOtp({email, options:{data:{name,country,role,age}, emailRedirectTo}})
+     الحساب لا يُنشأ إلا بعد أن يضغط صاحبه الرابط في بريده. */
+  async signUp(d){const db=load(),email=normEmail(d.email);
+    if(Object.values(db.users).some(u=>u.email==email)){return this.requestLogin(email)}
+    const tok=rid("t");db.tokens[tok]={kind:"signup",email,data:{name:d.name.trim(),country:d.country,role:d.role,age:d.role=="learner"?+d.age:null},exp:Date.now()+15*MIN};
+    mail(db,email,"أكّد بريدك وادخل إلى «"+N[0]+"»",`السلام عليكم ${d.name.trim()}،\nاضغط الزر لتأكيد بريدك وإكمال إنشاء حسابك. الرابط صالح 15 دقيقة.\nإن لم تطلب ذلك فتجاهل الرسالة.`,link("verify",tok),"أكّد بريدي وادخل");
+    store(db);return{sent:email}},
+  /* Supabase: auth.signInWithOtp({email, options:{shouldCreateUser:false}})
+     لا نكشف إن كان البريد مسجّلاً: الرسالة على الشاشة واحدة في الحالتين. */
+  async requestLogin(e){const db=load(),email=normEmail(e),u=Object.values(db.users).find(u=>u.email==email);
+    if(u){const tok=rid("t");db.tokens[tok]={kind:"login",email,exp:Date.now()+15*MIN};mail(db,email,"رابط الدخول إلى «"+N[0]+"»",`السلام عليكم ${u.name}،\nاضغط الزر للدخول. الرابط صالح 15 دقيقة ولمرة واحدة.`,link("verify",tok),"ادخل الآن")}
+    else mail(db,email,"لا يوجد حساب بهذا البريد",`طلب أحدهم رابط دخول بهذا البريد، ولا يوجد حساب مسجّل به.\nيمكنك إنشاء حساب مجاناً، أو تجاهل الرسالة.`,QA.CFG.siteUrl+"account.html#signup","أنشئ حساباً");
+    store(db);return{sent:email}},
+  /* Supabase: يتمّ تلقائياً عند فتح الرابط (detectSessionInUrl)، ثم نُدرج صف profiles أول مرة */
+  async verify(tok){const db=load(),t=db.tokens[tok];delete db.tokens[tok];
+    if(!t||t.exp<Date.now()){store(db);throw new Error("انتهت صلاحية الرابط أو استُعمل من قبل. اطلب رابطاً جديداً.")}
+    let u=Object.values(db.users).find(u=>u.email==t.email);
+    if(!u&&t.kind=="signup"){u={id:rid("u"),email:t.email,...t.data,created:Date.now()};db.users[u.id]=u}
+    if(!u){store(db);throw new Error("لا يوجد حساب بهذا البريد.")}
+    store(db);ls.set(SES_KEY,JSON.stringify({uid:u.id}));return u},
+  me(){const s=QA.session();return s&&s.user},
+  /* Supabase: auth.signOut() */
+  async logout(){ls.del(SES_KEY);ls.del("qa-profile")},
+  /* Supabase: update profiles set ... where id = auth.uid() */
+  async updateMe(d){const db=load(),u=db.users[this.me().id];Object.assign(u,d);store(db);return u},
+  /* ملف طفل ليس له بريد، يملكه وليّ الأمر. Supabase: insert into children(parent_id,name,age) */
+  async addKid(name,age){const db=load(),me=this.me(),k={id:rid("k"),parent:me.id,name:name.trim(),age:+age||null,created:Date.now()};db.kids[k.id]=k;store(db);return k},
+  async deleteMe(){const db=load(),id=this.me().id;for(const k in db.kids)if(db.kids[k].parent==id){ls.del(QA.progKey(k));delete db.kids[k]}for(const l in db.links)if(db.links[l].parent==id||db.links[l].child==id)delete db.links[l];delete db.users[id];store(db);return{ok:true}},
+  async removeKid(id){const db=load();if(db.kids[id]?.parent==this.me().id){delete db.kids[id];store(db)}ls.del(QA.progKey(id))},
+  /* طلب ربط حساب ابن مسجّل. Supabase: Edge Function «request-link» تُنشئ صفاً في
+     parent_links(status='pending', token) وترسل بريد الموافقة إلى الابن عبر Resend. */
+  async requestLink(childEmail){const db=load(),me=this.me(),email=normEmail(childEmail);
+    if(email==me.email)throw new Error("هذا بريدك أنت. اكتب بريد ابنك أو ابنتك.");
+    const c=Object.values(db.users).find(u=>u.email==email);
+    if(c&&c.role=="parent")throw new Error("هذا البريد مسجّل لوليّ أمر، لا لمتعلّم.");
+    if(c&&Object.values(db.links).some(l=>l.parent==me.id&&l.child==c.id&&l.status!="declined"))throw new Error("أرسلت طلباً إلى هذا البريد من قبل.");
+    if(!c){mail(db,email,me.name+" يدعوك إلى «"+N[0]+"»",`السلام عليكم،\n${me.name} يدعوك إلى موقع «${N[0]}» لحفظ القرآن وفهمه.\nأنشئ حسابك أولاً، ثم يرسل لك طلب الربط.`,QA.CFG.siteUrl+"account.html#signup","أنشئ حسابي");store(db);return{invited:email}}
+    const l={id:rid("l"),parent:me.id,child:c.id,status:"pending",token:rid("a"),exp:Date.now()+7*DAY,created:Date.now()};db.links[l.id]=l;
+    mail(db,c.email,"طلب ربط من وليّ أمرك",`السلام عليكم ${c.name}،\n${me.name} (${me.email}) يطلب ربط حسابه بحسابك بصفته وليّ أمرك، ليتابع حفظك وفهمك.\nإن كان وليّ أمرك فعلاً فاضغط الزر وراجع الطلب. وإن لم تعرفه فتجاهل الرسالة، ولن يُربط شيء.`,link("approve",l.token),"راجع الطلب");
+    mail(db,me.email,"أرسلنا طلب الربط إلى "+c.name,`أرسلنا إلى بريد ${c.name} طلب الموافقة على الربط.\nسيصلك تأكيد حين يوافق، والطلب صالح سبعة أيام.`,null,null);
+    store(db);return{pending:c.name}},
+  /* صفحة الموافقة يفتحها الابن من بريده، ويكفي الرابط وحده دون دخول.
+     Supabase: Edge Function «answer-link» تتحقق من token وترسل تأكيداً إلى وليّ الأمر. */
+  peekLink(token){const db=load(),l=Object.values(db.links).find(l=>l.token==token);if(!l)return null;return{l,parent:db.users[l.parent],child:db.users[l.child]}},
+  async answerLink(token,yes){const db=load(),l=Object.values(db.links).find(l=>l.token==token);
+    if(!l||l.status!="pending")throw new Error("هذا الطلب أُجيب عنه من قبل أو أُلغي.");
+    if(l.exp<Date.now())throw new Error("انتهت صلاحية الطلب. اطلب من وليّ أمرك إرساله من جديد.");
+    l.status=yes?"approved":"declined";l.answered=Date.now();const p=db.users[l.parent],c=db.users[l.child];
+    mail(db,p.email,yes?"تمّ ربط حساب "+c.name+" بحسابك":c.name+" لم يوافق على الربط",yes?`السلام عليكم ${p.name}،\nوافق ${c.name} على ربط حسابه بحسابك، فصار تقدّمه يظهر في ملفات أبنائك.`:`السلام عليكم ${p.name}،\nلم يوافق صاحب البريد ${c.email} على طلب الربط، فلم يُربط شيء.`,QA.CFG.siteUrl+"account.html#parent",yes?"افتح ملفات أبنائي":"حسابي");
+    if(yes)mail(db,c.email,"رُبط حسابك بوليّ أمرك",`صار ${p.name} يرى تقدّمك في الحفظ والفهم. ويمكنك إلغاء الربط في أي وقت من صفحة حسابك.`,QA.CFG.siteUrl+"account.html","حسابي");
+    store(db);return l.status},
+  /* إلغاء الربط من أي الطرفين */
+  async unlink(id){const db=load(),me=this.me(),l=db.links[id];if(l&&(l.parent==me.id||l.child==me.id)){l.status="removed";store(db)}},
+  links(){const db=load(),me=this.me();return Object.values(db.links).filter(l=>(l.parent==me.id||l.child==me.id)&&l.status!="removed").map(l=>({...l,p:db.users[l.parent],c:db.users[l.child]}))},
+  outbox(){return load().outbox},
+  markRead(){const db=load();db.outbox.forEach(m=>m.read=true);store(db)},
+  reset(){ls.del(DB_KEY);ls.del(SES_KEY);ls.del("qa-profile")}
+};
+
+/* ===================================================================
+   الخادم الحقيقي (Supabase): يحلّ محلّ الدوال أعلاه حين يُضبط في qa_cloud.js.
+   الدخول برابط إلى البريد، والربط بموافقة الابن من داخل حسابه.
+   =================================================================== */
+const CLOUD=QA_CLOUD.on;
+const ERR={needs_guardian:"من هو دون 13 سنة لا يُنشأ له حساب وحده. يضيفه وليّ أمره ملفاً داخل حساب العائلة.",consent_required:"أكمل بيانات الموافقة أولاً.",guardian_email_required:"إضافة ملف طفل تحتاج إلى حساب وليّ أمر مفتوح برابط البريد. الدخول باسم المستخدم لا يكفي.",use_email_login:"هذا حساب بريد. ادخل برابط البريد من هذا الجهاز، ثم احذف الحساب.",not_parent:"طلب الربط متاح لحساب وليّ الأمر فقط.",self:"هذا بريدك أنت. اكتب بريد ابنك أو ابنتك.",is_parent:"هذا البريد مسجّل لوليّ أمر، لا لمتعلّم.",already_linked:"هذا الحساب مربوط بك من قبل.",already_pending:"أرسلت طلباً إلى هذا البريد، وهو ينتظر موافقته.",too_many:"أرسلت طلبات كثيرة اليوم. حاول غداً.",not_found:"لم نجد هذا الطلب. ربما أُلغي.",answered:"أُجيب عن هذا الطلب من قبل.",expired:"انتهت صلاحية الطلب. اطلب من وليّ أمرك إرساله من جديد."};
+const cerr=e=>{const m=String(e&&e.message||e||"");if(/[\u0600-\u06FF]/.test(m))return new Error(m);for(const k in ERR)if(m.includes(k))return new Error(ERR[k]);
+  if(/rate|security purposes|too many/i.test(m))return new Error("طلبت روابط كثيرة في وقت قصير. انتظر دقيقة ثم حاول.");
+  if(/fetch|network|Failed/i.test(m))return new Error("تعذّر الاتصال بالخادم. تحقّق من الإنترنت ثم أعد المحاولة.");return new Error("حدث خطأ، أعد المحاولة. ("+m.slice(0,80)+")")};
+const back=()=>QA.CFG.siteUrl+"account.html";
+/* طلب إضافة طفل ينتظر أن يفتح وليّ الأمر رابط بريده (على هذا الجهاز وحده، ساعة) */
+const KW="qa-kid-wait",kidWait=()=>{const x=QA.J(KW,null),u=API.me();return x&&u&&x.me==u.id&&Date.now()-x.at<36e5?x:null};
+/* هل دخل صاحب الجلسة برابط بريده في آخر 14 دقيقة؟ من رمز الجلسة نفسه، والخادم يعيد الفحص */
+async function freshMail(sb){try{const {data:{session}}=await sb.auth.getSession(),b=session.access_token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"),j=JSON.parse(atob(b));
+  return(j.amr||[]).some(x=>x&&["otp","magiclink","email/signup"].includes(x.method)&&Date.now()/1000-x.timestamp<14*60)}catch(e){return false}}
+if(CLOUD)Object.assign(API,{
+  async signUp(d){const sb=await QA_CLOUD.client(),email=normEmail(d.email);
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:back(),shouldCreateUser:true,data:{name:d.name.trim(),country:d.country,role:d.role,age:d.role=="learner"?+d.age:null}}});
+    if(error)throw cerr(error);return{sent:email}},
+  async requestLogin(e){const sb=await QA_CLOUD.client(),email=normEmail(e);
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:back(),shouldCreateUser:false}});
+    // لا نكشف إن كان البريد مسجّلاً: الشاشة واحدة في الحالتين
+    if(error&&/rate|security purposes|too many|fetch|network/i.test(error.message))throw cerr(error);return{sent:email}},
+  me(){const c=QA_CLOUD.cache();return c&&c.user},
+  async logout(){if(QA_CLOUD.isUname()){try{await QA_CLOUD.uLogout()}catch(e){}return}try{const sb=await QA_CLOUD.client();QA_CLOUD.flush();await sb.auth.signOut()}catch(e){}ls.del("qa-cache");ls.del("qa-profile")},
+  async updateMe(d){const sb=await QA_CLOUD.client(),me=this.me(),x={name:d.name.trim(),country:d.country};if("age"in d)x.age=d.age;
+    const {error}=await sb.from("profiles").update(x).eq("id",me.id);if(error)throw cerr(error);await QA_CLOUD.refresh();return this.me()},
+  /* ملف الطفل: لا يُرسل اسمه ولا عمره إلى الخادم إلا بعد إقرار مكتوب ودخول جديد برابط البريد (والخادم يتحقق من ذلك بنفسه).
+     إن لم يكن الدخول جديداً يُحفظ الطلب على هذا الجهاز ساعة، ويُرسل الرابط، ويُكمل صاحبه الموافقة بعد فتحه */
+  async addKid(name,age,c={}){const sb=await QA_CLOUD.client(),me=this.me(),row={name:name.trim(),age:+age||null};
+    if(!me.email||QA_CLOUD.isUname())throw new Error(ERR.guardian_email_required);
+    const ask=async()=>{localStorage.setItem(KW,JSON.stringify({...row,rel:c.rel,sig:c.sig,from:c.from||"",me:me.id,at:Date.now()}));
+      const {error}=await sb.auth.signInWithOtp({email:me.email,options:{emailRedirectTo:back(),shouldCreateUser:false}});if(error)throw cerr(error);
+      throw Object.assign(new Error(`بقيت خطوة واحدة: أرسلنا رابطاً إلى ${me.email}. افتحه من هذا الجهاز لتؤكد أنك أنت من وافق.`),{wait:1})};
+    if(!await freshMail(sb))await ask();
+    let {data,error}=await sb.from("children").insert({...row,consent_version:QA.CFG.consentVersion,consent_relation:c.rel,consent_signer:String(c.sig||"").trim()}).select().single();
+    if(error&&/fresh_login_required/.test(error.message))await ask();
+    if(error&&/PGRST204|consent_/.test(error.code+error.message)&&!/consent_required/.test(error.message))({data,error}=await sb.from("children").insert(row).select().single());   // الخادم قبل تشغيل child-consent-and-delete.sql
+    if(error)throw cerr(error);ls.del(KW);await QA_CLOUD.refresh();return data},
+  /* حذف الحساب وكل بياناته: child-consent-and-delete.sql */
+  async deleteMe(pin){const sb=await QA_CLOUD.client(),{data,error}=await sb.rpc("delete_my_account",{pin:pin||null});
+    if(error){if(/PGRST202|Could not find the function/.test(error.code+error.message))throw new Error("الحذف من هنا لم يُفعّل على الخادم بعد. اطلب حذف حسابك من «شاركنا فكرتك أو ملاحظتك» في صفحة المشاركة، واذكر بريدك أو اسم المستخدم دون الرمز السري.");throw cerr(error)}
+    return data},
+  async removeKid(id){const sb=await QA_CLOUD.client();const {error}=await sb.from("children").delete().eq("id",id);if(error)throw cerr(error);ls.del(QA.progKey(id));await QA_CLOUD.refresh()},
+  async requestLink(childEmail){const sb=await QA_CLOUD.client(),email=normEmail(childEmail);
+    if(email==this.me().email||email==String(this.me().username||"").toLowerCase())throw new Error(ERR.self);
+    const {data,error}=await sb.rpc("request_link",{child_email:email});if(error)throw cerr(error);await QA_CLOUD.refresh();
+    return data=="pending"?{msg:`أرسلنا الطلب. يراه صاحب ${email.includes("@")?"البريد":"الحساب"} ${esc(email)} في صفحة حسابه حين يدخل، ولا يتم الربط إلا بموافقته، ثم يظهر هنا.`}
+      :{msg:`لا يوجد حساب ${email.includes("@")?"بالبريد":"باسم المستخدم"} ${esc(email)}. ادعُه إلى إنشاء حساب من «${N[0]}»، ثم أرسل طلب الربط مرة أخرى.`}},
+  async answerById(id,yes){const sb=await QA_CLOUD.client();const {data,error}=await sb.rpc("answer_link",{link_id:id,approve:yes});if(error)throw cerr(error);await QA_CLOUD.refresh();return data},
+  async unlink(id){const sb=await QA_CLOUD.client();const {error}=await sb.rpc("unlink",{link_id:id});if(error)throw cerr(error);await QA_CLOUD.refresh()},
+  links(){const c=QA_CLOUD.cache();if(!c)return[];const me=c.user;
+    return c.links.map(l=>l.side=="parent"?{id:l.id,parent:me.id,child:l.other_id,status:l.status,p:me,c:{name:l.other_name||"حساب متعلّم",email:l.other_email}}
+      :{id:l.id,parent:l.other_id,child:me.id,status:l.status,p:{name:l.other_name,email:l.other_email},c:me})},
+  outbox(){return[]},markRead(){},reset(){}
+});
+
+/* اسم على الجهاز صار ملفاً في حساب وليّ أمره: يُنقل تقدّمه معه */
+function tookLocal(k,id){const st=ls.get(QA.progKey(id));if(st){ls.set(QA.progKey(k.id),st);ls.set(QA.progKey(id)+"-moved",st);ls.set(QA.progKey(id)+"-moved-merged","1")}
+  QA.delLocal(id);setProfile({id:k.id,name:k.name,age:k.age});if(CLOUD)QA_CLOUD.sync().catch(()=>{});flash=`أُضيف ${esc(k.name)} إلى أبنائك، ونُقل تقدّمه إلى حسابك.`}
+/* ===== موافقة وليّ الأمر ===== */
+const REL={father:"أبوه",mother:"أمّه",guardian:"وليّ أمره بحكم القانون"};
+const consentF=()=>`<div class="grid2"><label><span>صلتك بالطفل</span><select name="rel"><option value="">اختر</option>${Object.entries(REL).map(([k,v])=>`<option value="${k}">أنا ${v}</option>`).join("")}</select></label><label><span>اسمك الكامل</span><input type="text" name="sig" maxlength="80" autocomplete="name"></label></div>
+    <label class="chk"><input type="checkbox" name="consent"><span>أوافق على حفظ اسم الطفل وعمره وتقدّمه في الحفظ داخل حسابي. قرأت <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وأستطيع سحب موافقتي في أي وقت فيُحذف الملف.</span></label>${CLOUD?'<p class="muted" style="margin:0">بعد ذلك نرسل رابطاً إلى بريدك، لنتأكد أنك أنت من وافق لا طفل يستعمل جهازك. ولا يُحفظ شيء عن الطفل على الخادم قبل فتح الرابط.</p>':""}`;
+const consentErr=f=>!f.rel.value?"اختر صلتك بالطفل.":f.sig.value.trim().length<5?"اكتب اسمك الكامل.":!f.consent.checked?"ضع علامة الموافقة أولاً.":"";
+function waitCard(){const w=CLOUD&&kidWait();return w?`<div class="card" id="kidWait"><h3>أكمل الموافقة على ملف ${esc(w.name)}</h3><p style="margin:0">أنا ${esc(w.sig)}، ${REL[w.rel]||""}، أوافق على حفظ اسم <b>${esc(w.name)}</b> وعمره (${QA.ageText(w.age)}) وتقدّمه في الحفظ داخل حسابي.</p><p class="muted" id="kwNote" style="margin:8px 0 0"></p><div class="err" id="errW" role="alert"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" id="kwYes" disabled>أؤكد موافقتي</button><button class="btn o" type="button" id="kwNo">ألغِ الطلب</button></div></div>`:""}
+
+/* ===== البيانات المساعدة ===== */
+const COUNTRIES=["الإمارات","السعودية","الكويت","قطر","البحرين","عُمان","اليمن","العراق","سوريا","الأردن","فلسطين","لبنان","مصر","السودان","ليبيا","تونس","الجزائر","المغرب","موريتانيا","الصومال","جيبوتي","جزر القمر","تركيا","ماليزيا","إندونيسيا","باكستان","المملكة المتحدة","ألمانيا","فرنسا","الولايات المتحدة","كندا","أستراليا","بلد آخر"];
+const ROLE={learner:"متعلّم",parent:"وليّ أمر"};
+const ICON_MAIL=`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--tint)"/><rect x="16" y="22" width="40" height="28" rx="5" fill="var(--p)"/><path d="M19 26l17 13 17-13" stroke="var(--onp)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_OK=`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--tint)"/><path d="M22 37l9 9 19-20" stroke="var(--p)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const activeProfile=()=>J("qa-profile",null);
+function setProfile(p){if(p&&p.id)ls.set("qa-profile",JSON.stringify(p));else ls.del("qa-profile")}
+function progLine(P){return P.any?`${count(P.mem,["آية واحدة محفوظة","آيتان محفوظتان","آيات محفوظة","آية محفوظة"])}، و${count(P.full.length,["سورة كاملة","سورتان كاملتان","سور كاملة","سورة كاملة"])}`+(P.due?`، و${num(P.due)} للمراجعة`:""):"لم يبدأ الحفظ بعد"}
+function statsBox(P){return `<div class="stats"><div><b>${num(P.mem)}</b><span>آية محفوظة</span></div><div><b>${num(P.full.length)}</b><span>سورة كاملة</span></div><div><b>${num(P.due)}</b><span>للمراجعة اليوم</span></div><div><b>${num(P.streak)}</b><span>أيام متتالية</span></div></div>`}
+/* الأسماء على هذا الجهاز («ابدأ باسمك» في الرئيسية): بلا بريد، ويمكن لصاحبها أن يضيف بريده فيُنقل تقدّمه إلى حساب */
+function namesCard(u){const L=QA.locals(),ap=activeProfile();
+  if(!L.length)return u?"":`<div class="card" id="names"><h3>ابدأ باسمك دون بريد</h3><p class="muted" style="margin:0">اختر اسماً وصورة من الصفحة الرئيسية، ويُحفظ تقدّمك باسمك على هذا الجهاز. وإن أضفت بريدك لاحقاً نُقل تقدّمك كله إلى حسابك.</p><div class="acts"><a class="btn o" href="./#who">ابدأ باسمك</a></div></div>`;
+  return `<div class="card" id="names"><h3>الأسماء على هذا الجهاز</h3>
+  <p class="muted" style="margin:0">${u?"كل اسم ملف مستقل محفوظ على هذا الجهاز. يمكنك أن تنقل تقدّم أي اسم منها إلى حسابك، فيُدمج معه ولا يضيع منه شيء.":"كل اسم ملف مستقل محفوظ على هذا الجهاز. أضف بريداً لأي اسم، فيُنقل تقدّمه كاملاً إلى حساب يحفظه ويكمل منه على أي جهاز."}</p>
+  <div class="kids">${L.map(p=>{const P=QA.prog(p.id),on=ap&&ap.id==p.id;return `<div class="kid ${on?"on":""}"><div><b><span style="font-size:1.4rem">${QAV.html(p.av)}</span> ${QA.hafiz(p)?QA.hafiz(p)+" ":""}${esc(p.name)}</b><div class="st">${progLine(P)}</div></div>${on?'<span class="pill">يحفظ الآن</span>':""}
+    <div class="ka"><button class="btn s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:`<button class="btn o s" data-tokid="${p.id}">أضفه إلى أبنائي</button>`):`${CLOUD?`<a class="btn s" href="./#act=${p.id}"><i class=ic-globe></i> فعّل الدخول من أي جهاز</a>`:""}<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></div>`}).join("")}</div>
+  <form class="f" id="fToKid" hidden novalidate><p style="margin:0"><b id="tkName"></b></p><p class="muted" style="margin:0">يصير له ملف في حسابك، ويُنقل إليه تقدّمه كله، فيكمل من أي جهاز تدخل منه.</p>${consentF()}
+    <div class="err" id="errK" role="alert"></div><div class="acts" style="margin:0"><button class="btn s" type="submit">أضفه وانقل تقدّمه</button><button class="btn o s" type="button" id="tkNo">إلغاء</button></div></form>
+  <div class="acts"><a class="btn o s" href="./#who">أضف اسماً</a></div></div>`}
+function wireNames(){
+  const locked=id=>window.QAPIN&&QAPIN.has(id)&&(QA.active()||{}).id!=id;
+  const askPin=async id=>{const p=QA.locals().find(x=>x.id==id),v=prompt(`اكتب الرمز السري لـ ${p?p.name:""}`);if(v==null)return false;const r=await QAPIN.check(id,v.trim());if(!r.ok)alert(r.wait?`أخطأت عدة مرات. انتظر ${r.wait} ثانية.`:"الرمز غير صحيح.");return r.ok};
+  $$("[data-loc]").forEach(b=>b.onclick=()=>{if(locked(b.dataset.loc)){location.href="./#who";return}const p=QA.locals().find(x=>x.id==b.dataset.loc);if(p)QA.use({id:p.id,name:p.name,av:p.av,g:p.g,local:1});location.href="hifz.html#learn"});
+  $$("[data-ldel]").forEach(b=>b.onclick=async()=>{if(locked(b.dataset.ldel)&&!b.dataset.ok){if(!await askPin(b.dataset.ldel))return;b.dataset.ok=1}if(b.dataset.c){QA.delLocal(b.dataset.ldel);flash="حُذف الاسم وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
+  $$("[data-tokid]").forEach(b=>b.onclick=async()=>{const id=b.dataset.tokid,p=QA.locals().find(x=>x.id==id);if(!p)return;if(locked(id)&&!b.dataset.ok){if(!await askPin(id))return;b.dataset.ok=1}
+    const f=$("#fToKid");f.hidden=false;f.dataset.id=id;$("#tkName").textContent=`إضافة ${p.name} إلى أبنائك`;f.consent.checked=false;$("#errK").textContent="";f.scrollIntoView({block:"center"})});
+  if($("#tkNo"))$("#tkNo").onclick=()=>{$("#fToKid").hidden=true};
+  if($("#fToKid"))$("#fToKid").onsubmit=async e=>{e.preventDefault();const f=e.target,id=f.dataset.id,p=QA.locals().find(x=>x.id==id),bt=f.querySelector("[type=submit]");
+    const m=consentErr(f);if(m){$("#errK").textContent=m;return}bt.disabled=true;
+    try{const k=await API.addKid(p.name,p.age,{rel:f.rel.value,sig:f.sig.value,from:id});tookLocal(k,id);render()}
+    catch(x){if(x.wait){flash=esc(x.message);render();return}$("#errK").textContent=x.message;bt.disabled=false}};
+  $$("[data-move]").forEach(b=>b.onclick=async()=>{if(locked(b.dataset.move)&&!b.dataset.ok){if(!await askPin(b.dataset.move))return;b.dataset.ok=1}if(!b.dataset.c){b.dataset.c=1;b.textContent="يُدمج مع تقدّمك ويُزال الاسم. اضغط للتأكيد";return}
+    QA.claim(b.dataset.move);b.disabled=true;
+    try{if(CLOUD)await QA_CLOUD.sync();else localMove(b.dataset.move);flash="نُقل التقدّم إلى حسابك ودُمج معه.";}catch(x){flash=esc(x.message||"تعذّر النقل الآن، وسيتمّ عند المزامنة القادمة.")}render()});
+}
+/* النسخة التجريبية (بلا خادم): الدمج على الجهاز */
+function localMove(id){const k=QA.progKey,a=QA.J(k(id),null);if(a){const b=QA.J(k(""),{});const m=Object.assign({},b,a);m.ay=Object.assign({},b.ay||{},a.ay||{});ls.set(k(""),JSON.stringify(m))}QA.delLocal(id);QA.claim(null)}
+let flash="";
+function go(h){if(location.hash.slice(1)==h)render();else location.hash=h}
+
+/* ===== الشاشات ===== */
+const V={
+home(){const P=QA.prog("");return `
+<div class="card">
+  <h2>الحساب اختياري</h2>
+  <p class="muted">كل ما في الموقع متاح دون تسجيل: الحفظ والتسميع والمراجعة والتفسير. وتقدّمك محفوظ على هذا الجهاز.</p>
+  <div class="grid3">
+    <div class="why"><b>انقل تقدّمك</b><span>يُحفظ في حسابك فتكمل من أي جهاز.</span></div>
+    <div class="why"><b>تابع أبناءك</b><span>حساب واحد للعائلة وملف لكل طفل.</span></div>
+    <div class="why"><b>لا تفقد حفظك</b><span>إن ضاع الجهاز أو مُسح المتصفح بقي تقدّمك.</span></div>
+  </div>
+  <p class="muted" style="margin:0">لا كلمة مرور: ندخلك برابط يصل إلى بريدك.${CLOUD?" أو بلا بريد: اسم مستخدم ورمز سري من 6 أرقام، تدخل بهما من أي جهاز.":""}</p>
+  <div class="acts"><a class="btn" href="#signup">أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب</a>${CLOUD?`<a class="btn o" href="./#ulogin">الدخول باسم المستخدم</a>`:""}</div>
+</div>
+${QA.locals().length&&!P.any?"":`<div class="card"><h3>تقدّمك على هذا الجهاز</h3><p class="muted" style="margin:0">${progLine(P)}</p>${P.any?statsBox(P):`<div class="acts"><a class="btn o" href="hifz.html#learn">ابدأ الحفظ دون حساب</a></div>`}</div>`}
+${namesCard(null)}${P.any||QA.locals().length?V.mydata(null):""}`},
+claim(id){const p=QA.locals().find(x=>x.id==id);if(!p)return V.home();const P=QA.prog(id);return `
+<div class="card">
+  <h2><span style="font-size:1.6rem">${QAV.html(p.av)}</span> احفظ تقدّم ${esc(p.name)} في حساب</h2>
+  <p class="muted">${P.any?`${progLine(P)}. `:""}بعد أن تضغط رابط التأكيد في بريدك يُنقل هذا التقدّم كله إلى الحساب ويُدمج معه، فلا يضيع منه شيء، وتكمل من أي جهاز.</p>
+  <div class="acts"><a class="btn" href="#signup=claim">ليس لي حساب: أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب: ادخل</a></div>
+  <p class="muted" style="margin:0;font-size:.92rem">الصغير الذي لا بريد له يكفيه اسمه على هذا الجهاز، ويستطيع وليّ أمره أن يضيفه ملفاً في حساب العائلة.</p>
+</div>`},
+signup(role){const cp=role=="claim"&&QA.locals().find(x=>x.id==(QA.J("qa-claim",null)||{}).id);return `
+<div class="card">
+  <h2>أنشئ حساباً</h2>
+  <p class="muted">أربع معلومات فقط، ولا نطلب كلمة مرور.</p>${cp?`<div class="ok" style="margin-bottom:12px">${QAV.html(cp.av)} سيُنقل تقدّم ${esc(cp.name)} المحفوظ على هذا الجهاز إلى الحساب بعد تأكيد البريد.</div>`:""}
+  <form class="f" id="fSign" novalidate>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:8px">الحساب لـ</legend>
+      <div class="seg2"><label><input type="radio" name="role" value="learner" ${role!="parent"?"checked":""}><span>متعلّم (أحفظ لنفسي)</span></label><label><input type="radio" name="role" value="parent" ${role=="parent"?"checked":""}><span>وليّ أمر (أتابع أبنائي)</span></label></div>
+    </fieldset>
+    <div class="grid2">
+      <label><span>الاسم</span><input type="text" name="name" autocomplete="name" required maxlength="60" value="${cp?esc(cp.name):""}"></label>
+      <label><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" dir="ltr" required></label>
+      <label><span>البلد</span><select name="country" required><option value="">اختر البلد</option>${COUNTRIES.map(c=>`<option>${c}</option>`).join("")}</select></label>
+      <label id="ageWrap"><span>العمر</span><input type="number" name="age" min="13" max="120" inputmode="numeric"><div class="hint">الحساب لمن بلغ 13 سنة. والأصغر يضيفه وليّ أمره.</div></label>
+    </div>
+    <div class="ok" id="kidNote" hidden></div>
+    <p class="muted" style="margin:0;font-size:.9rem">نستعمل هذه البيانات لحفظ تقدّمك ومتابعة وليّ الأمر، ولا نبيعها ولا نعرض بها إعلانات. التفصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">أرسل رابط التأكيد</button>
+  </form>
+  <p class="muted" style="margin:14px 0 0">لديك حساب؟ <a href="#login">ادخل برابط إلى بريدك</a></p>
+  ${CLOUD?`<p class="muted" style="margin:8px 0 0">لا تريد بريداً؟ <a href="./#new">سجّل باسم مستخدم ورمز سري</a></p>`:""}
+</div>`},
+login(){return `
+<div class="card">
+  <h2>الدخول</h2>
+  <p class="muted">اكتب بريدك، ونرسل إليك رابطاً تدخل به دون كلمة مرور.</p>
+  <form class="f" id="fLogin" novalidate>
+    <label><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" dir="ltr" required></label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">أرسل رابط الدخول</button>
+  </form>
+  <p class="muted" style="margin:14px 0 0">ليس لك حساب؟ <a href="./#new">تسجيل جديد</a></p>
+  ${CLOUD?`<p class="muted" style="margin:8px 0 0">لك اسم مستخدم ورمز؟ <a href="./#ulogin">ادخل بهما</a></p>`:""}
+</div>`},
+sent(email){return `
+<div class="card big">${ICON_MAIL}
+  <h2>افتح بريدك</h2>
+  <p class="muted">أرسلنا رابطاً إلى <b dir="ltr">${esc(email)}</b>. اضغطه خلال 15 دقيقة لتدخل.</p>
+  <p class="muted" style="font-size:.92rem">لم يصل؟ انظر في مجلد الرسائل غير المرغوبة، أو <a href="#login">اطلب رابطاً جديداً</a>.</p>
+  ${CLOUD?`<p class="muted" style="font-size:.92rem">إن لم يكن لك حساب بهذا البريد فلن يصلك شيء، <a href="#signup">فأنشئ حساباً</a>.</p>`:`<div class="ok" style="text-align:start">في هذه النسخة التجريبية تجد الرسالة في «البريد التجريبي» أسفل الصفحة.</div>`}
+</div>`},
+/* نسخ احتياطية من التقدّم على هذا الجهاز (اسم نُقل إلى حساب، تقدّم زائر، تقدّم قبل الأسماء): تُعرض وتُدمج في الحساب بضغطة */
+backups(){const B=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^hifz-proto-v1(:l-.*-moved|-guest|-before-names)$/.test(k)){const S=J(k,null),n=S&&S.ay?Object.values(S.ay).filter(x=>x&&x.mem).length:0;if(n)B.push({k,n,done:!!ls.get(k+"-merged")})}}
+  if(!B.length)return"";
+  return `<div class="card" id="backups"><h3>تقدّم سابق على هذا الجهاز</h3><p class="muted" style="margin:0">وجدنا تقدّماً قديماً على هذا الجهاز. إن كان لك فأضفه إلى حسابك، ولن يُحذف منه شيء.</p>
+  <ul class="list">${B.map(b=>`<li><b>${count(b.n,["آية واحدة محفوظة","آيتان محفوظتان","آيات محفوظة","آية محفوظة"])}</b><span class="muted">${/moved/.test(b.k)?"اسم نُقل إلى حساب":/guest/.test(b.k)?"تقدّم بلا اسم على الجهاز":"تقدّم قبل الأسماء"}${b.done?" · دُمج من قبل":""}</span><span class="sp"><button class="btn s" data-bk="${esc(b.k)}">ادمجه في حسابي</button></span></li>`).join("")}</ul></div>`},
+/* الدخول من أي جهاز باسم مستخدم ورمز (2026-12-12): إضافته لحساب البريد، أو تغيير الرمز */
+ucard(u){return u.username?`
+<div class="card" id="upin"><h3><i class=ic-globe></i> الدخول من أي جهاز</h3>
+  <p class="muted" style="margin:0">اسم المستخدم: <b dir="auto">${esc(u.username)}</b>. ادخل به من الصفحة الرئيسية بزر «دخول» ثم «الدخول من أي جهاز»، مع رمزك السري.${u.email?" ويبقى الدخول بالبريد كما هو.":""}</p>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">غيّر رمزي السري</summary>
+  <form class="f" id="fPin" novalidate style="margin-top:10px"><div class="grid2">
+    <label><span>الرمز الحالي</span><input name="old" inputmode="numeric" maxlength="12" autocomplete="current-password" type="password" dir="ltr"></label>
+    <label><span>الرمز الجديد (6 أرقام)</span><input name="p1" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label>
+    <label><span>أعد كتابة الرمز الجديد</span><input name="p2" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label></div>
+    <div class="err" id="errP" role="alert"></div><button class="btn s" type="submit">غيّر الرمز</button></form></details>
+</div>`:`
+<div class="card" id="upin"><h3><i class=ic-globe></i> الدخول باسم مستخدم ورمز</h3>
+  <p class="muted" style="margin:0">أضف اسم مستخدم ورمزاً من 6 أرقام، فتدخل من أي جهاز دون انتظار رسالة البريد. يبقى الدخول بالبريد كما هو، ولا يتغيّر شيء في تقدّمك.</p>
+  <form class="f" id="fPin" novalidate style="margin-top:10px"><div class="grid2">
+    <label><span>اسم المستخدم</span><input name="u" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto"><div class="hint" id="uAv">من 3 إلى 20 حرفاً: حروف وأرقام و _ بلا مسافات.</div></label>
+    <label><span>الرمز السري (6 أرقام)</span><input name="p1" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label>
+    <label><span>أعد كتابة الرمز</span><input name="p2" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label></div>
+    <div class="err" id="errP" role="alert"></div><button class="btn s" type="submit">أضف اسم المستخدم</button></form>
+</div>`},
+urc(u,rc){return `<div class="card" id="upin"><h3>رمز الاسترداد</h3><p class="muted" style="margin:0">صار اسم مستخدمك <b dir="auto">${esc(u)}</b>. إن نسيت رمزك السري يوماً فتحت حسابك بهذا الرمز. اكتبه في ورقة واحتفظ به، فلن يظهر مرة أخرى.</p>
+  <div dir="ltr" style="margin:14px auto;max-width:380px;padding:14px;border:2.5px dashed var(--p);border-radius:12px;text-align:center;font:800 1.7rem 'IBM Plex Sans Arabic',monospace;letter-spacing:3px;color:var(--p)">${String(rc).replace(/(\d{4})(?=\d)/g,"$1 ")}</div>
+  <div class="acts"><button class="btn" id="rcOk">كتبته وحفظته</button></div></div>`},
+/* بياناتي: نسخة منها، وحذف الحساب */
+mydata(u){return `<div class="card" id="mydata"><h3>بياناتي</h3>
+  <p class="muted" style="margin:0">${u?"نزّل نسخة من بيانات حسابك وتقدّمك، أو احذف الحساب كله.":"تقدّمك محفوظ على هذا الجهاز وحده. نزّل نسخة منه تحتفظ بها، أو استرجع نسخة نزّلتها من قبل."} ما نحفظه ولماذا في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+  <div class="acts"><button class="btn o s" type="button" id="dlData">نزّل نسخة من بياناتي</button><label class="btn o s" style="cursor:pointer">استرجع نسخة<input type="file" id="upData" accept="application/json,.json" hidden></label>${u?`<button class="btn o s d" type="button" id="delAcc">احذف حسابي</button>`:""}</div>
+  <div class="err" id="errD" role="alert"></div>
+  ${u?`<form class="f" id="fDel" hidden novalidate><div class="err" style="display:block"><b>يُحذف حسابك نهائياً، ولا يمكن استرجاعه.</b> يُحذف الاسم والبريد أو اسم المستخدم، والتقدّم المحفوظ على الخادم${u.role=="parent"?"، وملفات أبنائك وتقدّمها":""}، وروابط العائلة. نزّل نسخة أولاً إن أردت.</div>
+    ${u.email?"":`<label><span>رمزك السري (6 أرقام)</span><input type="password" name="pin" inputmode="numeric" maxlength="12" dir="ltr" autocomplete="current-password"></label>`}
+    <label><span>اكتب كلمة «حذف» للتأكيد</span><input type="text" name="w" autocomplete="off"></label>
+    <div class="acts" style="margin:0"><button class="btn s d" type="submit">احذف حسابي نهائياً</button><button class="btn o s" type="button" id="delNo">تراجع</button></div></form>`:""}</div>`},
+error(msg){return `<div class="card"><h2>تعذّر ذلك</h2><p class="muted">${esc(msg)}</p><div class="acts"><a class="btn" href="#login">اطلب رابطاً جديداً</a><a class="btn o" href="./">الرئيسية</a></div></div>`},
+approve(token){const x=API.peekLink(token);
+  if(!x)return V.error("لم نجد هذا الطلب. ربما أُلغي.");
+  const {l,parent,child}=x;
+  if(l.status!="pending")return `<div class="card big">${ICON_OK}<h2>${l.status=="approved"?"الحساب مربوط":"أُجيب عن الطلب"}</h2><p class="muted">${l.status=="approved"?`حسابك مربوط بحساب ${esc(parent.name)}.`:"لم يُربط شيء."}</p><a class="btn o" href="#">حسابي</a></div>`;
+  return `
+<div class="card">
+  <h2>طلب ربط من وليّ أمرك</h2>
+  <p>السلام عليكم ${esc(child.name)}، يطلب <b>${esc(parent.name)}</b> <span class="muted" dir="ltr">(${esc(parent.email)})</span> ربط حسابه بحسابك بصفته وليّ أمرك.</p>
+  <div class="grid2" style="margin:14px 0">
+    <div class="why"><b>إذا وافقت يرى</b><span>ما حفظته، وما تحتاج مراجعته، وأيامك المتتالية.</span></div>
+    <div class="why"><b>ولا يستطيع</b><span>أن يغيّر بريدك أو يدخل حسابك. ويمكنك إلغاء الربط في أي وقت.</span></div>
+  </div>
+  <p class="muted">وافق فقط إن كان وليّ أمرك فعلاً. وإن لم تعرفه فاختر «لا أوافق».</p>
+  <div class="err" id="err" role="alert"></div>
+  <div class="acts"><button class="btn" id="yes">نعم، هو وليّ أمري</button><button class="btn o" id="no">لا أوافق</button></div>
+</div>`},
+dash(){const u=API.me(),links=API.links(),ap=activeProfile();
+  const head=`
+<div class="card">
+  ${flash?`<div class="ok" style="margin-bottom:14px">${flash}</div>`:""}
+  <div class="who"><div><h2>السلام عليكم، ${esc(u.name.split(" ")[0])}</h2><div class="meta">${ROLE[u.role]} · ${u.email?`<span dir="ltr">${esc(u.email)}</span>`:`اسم المستخدم: <b dir="auto">${esc(u.username||"")}</b>`} · ${esc(u.country||"")}${u.age?" · "+QA.ageText(u.age):""}</div></div>
+  <div class="acts" style="margin:0"><button class="btn o s" id="edit">تعديل بياناتي</button><button class="btn o s" id="out">خروج</button></div></div>
+  <form class="f" id="fEdit" hidden novalidate>
+    <div class="grid2">
+      <label><span>الاسم</span><input type="text" name="name" value="${esc(u.name)}" required maxlength="60"></label>
+      <label><span>البلد</span><select name="country">${COUNTRIES.map(c=>`<option ${c==u.country?"selected":""}>${c}</option>`).join("")}</select></label>
+      ${u.role=="learner"?`<label><span>العمر</span><input type="number" name="age" min="13" max="120" inputmode="numeric" value="${u.age||""}"></label>`:""}
+    </div>
+    <div class="err" id="err2" role="alert"></div>
+    <div class="acts" style="margin:0"><button class="btn s" type="submit">حفظ</button><button class="btn o s" type="button" id="cancelEdit">إلغاء</button></div>
+  </form>
+</div>
+<div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar-u-nu-latn",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>${CLOUD&&!u.pendingProfile?V.ucard(u):""}${V.backups()}${V.mydata(u)}`;
+  if(u.role=="learner"){const P=QA.prog(""),mine=links.filter(l=>l.child==u.id);
+    return head+`
+${namesCard(u)}
+<div class="card"><h3>تقدّمي</h3><p class="muted" style="margin:0">${progLine(P)}</p>${statsBox(P)}<div class="acts"><a class="btn" href="hifz.html#learn">واصل الحفظ</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div></div>
+<div class="card"><h3>وليّ الأمر</h3>
+  ${mine.length?`<ul class="list">${mine.map(l=>`<li><b>${esc(l.p.name)}</b><span class="muted" dir="ltr">${esc(l.p.email)}</span><span class="sp">${l.status=="approved"?`<span class="pill">مربوط</span> <button class="btn o s d" data-unlink="${l.id}">إلغاء الربط</button>`:l.status=="pending"?(CLOUD?`<span class="pill wait">يطلب الربط بصفته وليّ أمرك</span> <button class="btn s" data-ans="${l.id}" data-yes="1">نعم، هو وليّ أمري</button> <button class="btn o s" data-ans="${l.id}">لا أوافق</button>`:`<span class="pill wait">ينتظر موافقتك من بريدك</span>`):`<span class="pill no">رفضتَ الطلب</span>`}</span></li>`).join("")}</ul>`
+  :`<p class="muted" style="margin:0">لا يوجد وليّ أمر مربوط بحسابك. يستطيع وليّ أمرك أن يرسل إليك طلب ربط من حسابه، فيصلك بريد للموافقة.</p>`}
+</div>`}
+  const ks=QA.kids(),P0=QA.prog(""),mineL=links.filter(l=>l.parent==u.id&&l.status!="approved");
+  const kidCard=(k,i)=>{const P=QA.prog(k.id),on=ap&&ap.id==k.id;return `<div class="kid ${on?"on":""}"><div><b>${esc(k.name)}</b>${k.age?` <span class="muted">· ${QA.ageText(k.age)}</span>`:""} ${k.kind=="linked"?'<span class="pill">حساب مربوط</span>':'<span class="pill wait">${CLOUD?"ملف في حسابك":"ملف على هذا الجهاز"}</span>'}<div class="st">${progLine(P)}</div>${k.ok?`<div class="st">وافقتَ في ${new Date(k.ok).toLocaleDateString("ar-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}</div>`:""}</div>${on?'<span class="pill">يحفظ الآن</span>':""}
+    <div class="ka">${CLOUD&&k.kind=="linked"?`<span class="muted" style="font-size:.9rem">يحفظ من حسابه، وتقدّمه يصلك تلقائياً</span>`:`<button class="btn s" data-use="${k.id}">${on?"افتح المصحف باسمه":"ابدأ الحفظ باسمه"}</button>`}${k.kind=="local"?`<button class="btn o s d" data-del="${k.id}">${CLOUD?"اسحب الموافقة واحذف الملف":"احذف الملف"}</button>`:`<button class="btn o s d" data-unlink="${links.find(l=>l.child==k.id&&l.parent==u.id&&l.status=="approved")?.id}">إلغاء الربط</button>`}</div></div>`};
+  return head+waitCard()+`
+<div class="card" id="profiles"><h3>من يحفظ الآن على هذا الجهاز؟</h3>
+  <p class="muted" style="margin:0">اختر الملف قبل أن تفتح المصحف، فيُحفظ التقدّم باسم صاحبه.</p>
+  <div class="kids">
+    <div class="kid ${!ap?"on":""}"><div><b>أنا (${esc(u.name.split(" ")[0])})</b><div class="st">${progLine(P0)}</div></div>${!ap?'<span class="pill">يحفظ الآن</span>':""}<div class="ka"><button class="btn s" data-use="">${!ap?"افتح المصحف":"احفظ باسمي"}</button></div></div>
+    ${ks.map(kidCard).join("")}
+  </div>
+</div>
+${namesCard(u)}
+<div class="card" id="parent"><h3>أضف ابناً أو ابنة</h3>
+  <div class="tabs2" role="tablist"><button role="tab" aria-selected="true" data-t="new">طفل ليس له حساب</button><button role="tab" aria-selected="false" data-t="link">ابن له حساب</button></div>
+  <form class="f" id="fKid" novalidate>
+    <p class="muted" style="margin:0">ملف داخل حسابك، لا يحتاج بريداً. يناسب الصغار.</p>
+    <div class="grid2"><label><span>الاسم</span><input type="text" name="name" required maxlength="40"></label><label><span>العمر</span><input type="number" name="age" min="3" max="25" required></label></div>
+    ${consentF()}
+    <div class="err" id="err3" role="alert"></div><button class="btn" type="submit">أضف الملف</button>
+  </form>
+  <form class="f" id="fLink" hidden novalidate>
+    <p class="muted" style="margin:0">اكتب بريد حساب ابنك. نرسل إليه طلباً، ولا يتم الربط إلا بعد موافقته من بريده، ثم يصلك تأكيد.</p>
+    <label><span>${CLOUD?"بريد الابن أو الابنة، أو اسم المستخدم":"بريد الابن أو الابنة"}</span><input type="${CLOUD?"text":"email"}" name="email" dir="auto" autocapitalize="none" required></label>
+    <div class="err" id="err4" role="alert"></div><button class="btn" type="submit">أرسل طلب الربط</button>
+  </form>
+  ${mineL.length?`<h3 style="margin-top:18px">طلبات الربط</h3><ul class="list">${mineL.map(l=>`<li><b>${esc(l.c.name)}</b><span class="muted" dir="ltr">${esc(l.c.email)}</span><span class="sp">${l.status=="pending"?'<span class="pill wait">ينتظر موافقته</span>':'<span class="pill no">لم يوافق</span>'}</span></li>`).join("")}</ul>`:""}
+</div>`}
+};
+
+/* ===== التوجيه ===== */
+function render(){
+  const h=decodeURIComponent(location.hash.slice(1)),[k,v]=h.split("="),u=API.me(),el=$("#view");
+  if(k=="verify"){API.verify(v).then(u=>{flash=`دخلت بنجاح. أهلاً بك يا ${esc(u.name.split(" ")[0])}.`;history.replaceState(null,"","#");render();mailUI()}).catch(e=>{el.innerHTML=V.error(e.message);mailUI()});return}
+  if(k=="approve"&&CLOUD){go("");return}
+  if(k=="approve"){el.innerHTML=V.approve(v);const ans=yes=>API.answerLink(v,yes).then(s=>{el.innerHTML=`<div class="card big">${ICON_OK}<h2>${s=="approved"?"تمّ الربط":"لم يُربط شيء"}</h2><p class="muted">${s=="approved"?"أرسلنا تأكيداً إلى وليّ أمرك، وصار يرى تقدّمك.":"أبلغنا صاحب الطلب أنك لم توافق."}</p><a class="btn o" href="#">حسابي</a></div>`;mailUI()}).catch(e=>$("#err").textContent=e.message);
+    $("#yes")&&($("#yes").onclick=()=>ans(true));$("#no")&&($("#no").onclick=()=>ans(false));return}
+  if(k=="sent"){el.innerHTML=V.sent(v||"");return}
+  if(k=="claim"){if(u){go("names");return}if(window.QAPIN&&QAPIN.has(v)&&(QA.active()||{}).id!=v){el.innerHTML=`<div class="card"><h2>ادخل باسمك أولاً</h2><p class="muted">هذا الاسم له رمز سري. ادخل به من الرئيسية، ثم أضف بريدك.</p><div class="acts"><a class="btn" href="./#who">الدخول باسمي</a></div></div>`;return}if(QA.locals().some(x=>x.id==v))QA.claim(v);el.innerHTML=V.claim(v);return}
+  if(u&&(!k||k=="parent"||k=="profiles"||k=="names"||k=="login"||k=="signup")){el.innerHTML=V.dash();flash="";wireDash();wireNames();if(k=="parent"||k=="profiles"||k=="names")$("#"+k)?.scrollIntoView({block:"start"});return}
+  if(k=="signup"){el.innerHTML=V.signup(v);wireSign();return}
+  if(k=="login"){el.innerHTML=V.login();wireLogin();return}
+  if(k=="parent"){el.innerHTML=V.signup("parent");wireSign();return}
+  el.innerHTML=(flash?`<div class="card"><div class="ok">${flash}</div></div>`:"")+V.home();flash="";wireNames();wireData();if(k=="names")$("#names")?.scrollIntoView({block:"start"});
+}
+function wireSign(){const f=$("#fSign"),age=()=>{const r=f.role.value;$("#ageWrap").hidden=r!="learner";const a=+f.age.value;const kid=r=="learner"&&a>0&&a<QA.CFG.childAge;$("#kidNote").hidden=!kid;f.querySelector("[type=submit]").disabled=kid;if(kid)$("#kidNote").innerHTML=`<b>من هو دون 13 سنة يحفظ من غير حساب.</b> <a href="./#new">ابدأ باسمك على هذا الجهاز</a>، أو اطلب من وليّ أمرك أن ينشئ حساب العائلة ويضيفك إليه.`};
+  f.onchange=f.oninput=age;age();
+  f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));let m="";
+    if(!d.name.trim())m="اكتب الاسم.";else if(!okEmail(normEmail(d.email)))m="اكتب بريداً صحيحاً، مثل name@example.com";else if(!d.country)m="اختر البلد.";else if(d.role=="learner"&&!(+d.age>=4&&+d.age<=120))m="اكتب العمر بالأرقام.";else if(d.role=="learner"&&+d.age<QA.CFG.childAge)m=ERR.needs_guardian;
+    $("#err").textContent=m;if(m)return;if(d.role=="parent")QA.claim(null);const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.signUp(d);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
+function wireLogin(){const f=$("#fLogin");{let em="";try{em=sessionStorage.getItem("qa-login-email")||"";sessionStorage.removeItem("qa-login-email")}catch(_){}if(em){f.email.value=em;setTimeout(()=>f.requestSubmit(),0)}}f.onsubmit=async e=>{e.preventDefault();const em=normEmail(f.email.value);if(!okEmail(em)){$("#err").textContent="اكتب بريداً صحيحاً.";return}const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.requestLogin(em);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
+/* النسخة: كل ملفات التقدّم والدفتر على هذا الجهاز. لا يدخل فيها رمز سري ولا جلسة دخول */
+const DKEY=/^(hifz-proto-v1(:[\w-]+)?|qa-journal(:[\w-]+)?|qa-days(:[\w-]+)?|qa-locals|qa-halaqa)$/;
+function exportData(){const o={app:"iqra-wartaqi",v:1,at:new Date().toISOString(),data:{}},u=API.me();if(u)o.account={name:u.name,email:u.email||null,username:u.username||null,country:u.country||null,age:u.age||null,role:u.role,children:QA.kids().map(k=>({id:k.id,name:k.name,age:k.age}))};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(DKEY.test(k))o.data[k]=J(k,null)}return o}
+function importData(o){if(!o||o.app!="iqra-wartaqi"||!o.data||typeof o.data!="object")throw new Error("هذا الملف ليس نسخة من «اقرأ وارتقِ».");let n=0;
+  for(const k in o.data){const v=o.data[k];if(!DKEY.test(k)||v==null||typeof v!="object")continue;const cur=J(k,null);
+    if(/^hifz-proto/.test(k))ls.set(k,JSON.stringify(QA_CLOUD.merge(cur||{},v)));      // دمج: لا يُستبدل الأحدث
+    else if(k=="qa-locals"){const a=Array.isArray(cur)?cur:[];(Array.isArray(v)?v:[]).forEach(p=>{if(p&&typeof p.id=="string"&&typeof p.name=="string"&&!a.some(x=>x.id==p.id))a.push(p)});ls.set(k,JSON.stringify(a))}
+    else if(cur==null)ls.set(k,JSON.stringify(v));n++}
+  return n}
+function wireData(){const dl=$("#dlData");if(!dl)return;
+  dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(exportData(),null,1)],{type:"application/json"}));a.download="iqra-wartaqi-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+  $("#upData").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=importData(JSON.parse(await f.text()));if(CLOUD&&API.me())QA_CLOUD.sync().catch(()=>{});flash=n?"استُرجعت النسخة ودُمجت مع تقدّمك.":"لا تقدّم في هذا الملف.";render()}catch(x){$("#errD").textContent=/[\u0600-\u06FF]/.test(x.message)?x.message:"تعذّرت قراءة الملف."}};
+  const f=$("#fDel");if(!f)return;$("#delAcc").onclick=()=>{f.hidden=false;f.scrollIntoView({block:"center"})};$("#delNo").onclick=()=>{f.hidden=true;$("#errD").textContent=""};
+  f.onsubmit=async e=>{e.preventDefault();const er=$("#errD"),bt=f.querySelector("[type=submit]");if(f.w.value.trim()!="حذف"){er.textContent="اكتب كلمة «حذف» للتأكيد.";return}if(f.pin&&!f.pin.value.trim()){er.textContent="اكتب رمزك السري.";return}
+    bt.disabled=true;er.textContent="";
+    try{const kids=QA.kids().map(k=>k.id),r=await API.deleteMe(f.pin?QA_CLOUD.digits(f.pin.value):null);
+      if(r&&r.ok){QA_CLOUD.forgetAccount(kids);if(!CLOUD)ls.del(SES_KEY);flash="حُذف حسابك وبياناته من الخادم ومن هذا الجهاز.";history.replaceState(null,"","#");render();return}
+      er.textContent=r&&r.err=="locked"?`أخطأت عدة مرات. حاول بعد ${Math.ceil((r.wait||60)/60)} دقيقة.`:"الرمز السري غير صحيح."}catch(x){er.textContent=x.message}bt.disabled=false}}
+function wireDash(){wireData();
+  $("#out").onclick=async()=>{$("#out").disabled=true;await API.logout();flash="";go("")};
+  $$("[data-bk]").forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent="يُضاف إلى تقدّمك. اضغط للتأكيد";return}b.disabled=true;
+    const k=b.dataset.bk,src=J(k,null);if(src){ls.set(QA.progKey(""),JSON.stringify(QA_CLOUD.merge(J(QA.progKey(""),{}),src)));ls.set(k+"-merged","1")}
+    try{if(CLOUD)await QA_CLOUD.sync();flash="دُمج التقدّم في حسابك.";}catch(x){flash=esc(x.message||"دُمج على الجهاز، ويُرفع عند المزامنة القادمة.")}render()});
+  const fp=$("#fPin");if(fp)fp.onsubmit=async e=>{e.preventDefault();const f=e.target,er=$("#errP"),p1=QA_CLOUD.digits(f.p1.value),bt=f.querySelector("[type=submit]");
+    if(QA_CLOUD.weakPin(p1)){er.textContent="اختر رمزاً من 6 أرقام ليست متتالية ولا مكرّرة.";return}if(p1!==QA_CLOUD.digits(f.p2.value)){er.textContent="الرمزان الجديدان مختلفان.";return}
+    bt.disabled=true;er.textContent="";
+    try{if(f.u){const u=f.u.value.trim();if(u.length<3||/\s/.test(u)){er.textContent="اسم المستخدم من 3 إلى 20 حرفاً بلا مسافات.";bt.disabled=false;return}
+        const a=await QA_CLOUD.uAvailable(u);if(a!="ok"){er.textContent=a=="taken"?"هذا الاسم مأخوذ، فاختر غيره.":"اسم غير صالح: حروف وأرقام و _ أو نقطة فقط.";bt.disabled=false;return}
+        const rc=await QA_CLOUD.uRegister({u,pin:p1});$("#upin").outerHTML=V.urc(u,rc);$("#rcOk").onclick=()=>{flash="أُضيف اسم المستخدم. تستطيع الآن الدخول به من أي جهاز.";render()};return}
+      const r=await QA_CLOUD.uChange(f.old.value,p1);
+      if(r.ok){flash="تغيّر رمزك السري.";render();return}
+      er.textContent=r.err=="locked"?`أخطأت عدة مرات. حاول بعد ${Math.ceil((r.wait||60)/60)} دقيقة.`:"الرمز الحالي غير صحيح.";bt.disabled=false}
+    catch(x){er.textContent=x.message;bt.disabled=false}};
+  $("#edit").onclick=()=>{$("#fEdit").hidden=false;$("#edit").hidden=true};
+  $("#cancelEdit").onclick=()=>{$("#fEdit").hidden=true;$("#edit").hidden=false};
+  $("#fEdit").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!d.name.trim()){$("#err2").textContent="اكتب الاسم.";return}if("age"in d){d.age=+d.age||null;if(d.age!==(API.me().age||null)&&!(d.age>=QA.CFG.childAge&&d.age<=120)){$("#err2").textContent="اكتب العمر بالأرقام، من 13 فأكثر. ومن هو أصغر يضيفه وليّ أمره إلى حساب العائلة.";return}}try{await API.updateMe(d);flash="حُفظت بياناتك.";render()}catch(x){$("#err2").textContent=x.message}};
+  $$("[data-unlink]").forEach(b=>b.onclick=async()=>{if(b.dataset.c){try{await API.unlink(b.dataset.unlink)}catch(x){flash=esc(x.message);render();return}const ap=activeProfile();if(ap&&!QA.kids().some(k=>k.id==ap.id))setProfile(null);flash="أُلغي الربط.";render()}else{b.dataset.c=1;b.textContent="اضغط مرة أخرى للتأكيد"}});
+  $$("[data-ans]").forEach(b=>b.onclick=async()=>{try{const s=await API.answerById(b.dataset.ans,!!b.dataset.yes);flash=s=="approved"?"تمّ الربط. صار وليّ أمرك يرى تقدّمك، ويمكنك إلغاء الربط في أي وقت.":"لم يُربط شيء.";render()}catch(x){flash=esc(x.message);render()}});
+  $$("[data-use]").forEach(b=>b.onclick=()=>{const id=b.dataset.use,k=QA.kids().find(k=>k.id==id);setProfile(k?{id:k.id,name:k.name,age:k.age}:null);location.href="hifz.html#learn"});
+  $$("[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.c){try{await API.removeKid(b.dataset.del)}catch(x){flash=esc(x.message);render();return}if(activeProfile()?.id==b.dataset.del)setProfile(null);flash=CLOUD?"حُذف الملف وتقدّمه.":"حُذف الملف وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
+  const tb=$(".tabs2");if(!tb)return;
+  tb.onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;$$(".tabs2 button").forEach(x=>x.setAttribute("aria-selected",x==b));$("#fKid").hidden=b.dataset.t!="new";$("#fLink").hidden=b.dataset.t!="link"};
+  if($("#kidWait")){const w=kidWait();QA_CLOUD.client().then(freshMail).then(ok=>{$("#kwYes").disabled=!ok;$("#kwNote").textContent=ok?"تأكدنا من بريدك.":`افتح الرابط الذي وصل إلى ${API.me().email} من هذا الجهاز، فتعود إلى هذه الصفحة وتكمل.`}).catch(()=>{});
+    $("#kwNo").onclick=()=>{ls.del(KW);flash="أُلغي الطلب، ولم يُحفظ شيء على الخادم.";render()};
+    $("#kwYes").onclick=async()=>{$("#kwYes").disabled=true;try{const k=await API.addKid(w.name,w.age,w);if(w.from&&QA.locals().some(x=>x.id==w.from))tookLocal(k,w.from);else flash=`أُضيف ملف ${esc(k.name)}. اضغط «ابدأ الحفظ باسمه» قبل أن يبدأ الحفظ.`;render()}catch(x){$("#errW").textContent=x.message;$("#kwYes").disabled=false}}}
+  $("#fKid").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){$("#err3").textContent="اكتب اسم الطفل.";return}if(!(+f.age.value>=3)){$("#err3").textContent="اكتب العمر بالأرقام.";return}const m=consentErr(f);if(m){$("#err3").textContent=m;return}let k;try{k=await API.addKid(f.name.value,f.age.value,{rel:f.rel.value,sig:f.sig.value})}catch(x){if(x.wait){flash=esc(x.message);render();return}$("#err3").textContent=x.message;return}flash=`أُضيف ملف ${esc(k.name)}. اضغط «ابدأ الحفظ باسمه» قبل أن يبدأ الحفظ.`;render()};
+  $("#fLink").onsubmit=async e=>{e.preventDefault();const em=normEmail(e.target.email.value);if(!okEmail(em)&&!(CLOUD&&em.length>=3&&!em.includes("@"))){$("#err4").textContent=CLOUD?"اكتب بريداً صحيحاً أو اسم المستخدم.":"اكتب بريداً صحيحاً.";return}
+    try{const r=await API.requestLink(em);flash=r.msg?r.msg:r.pending?`أرسلنا طلب الموافقة إلى بريد ${esc(r.pending)}، وسيصلك تأكيد حين يوافق.`:`لا يوجد حساب بهذا البريد، فأرسلنا إليه دعوة للتسجيل. بعد تسجيله أرسل طلب الربط مرة أخرى.`;mailUI(true);render()}catch(x){$("#err4").textContent=x.message}};
+}
+/* ===== البريد التجريبي ===== */
+function mailUI(open){const ms=API.outbox(),unread=ms.filter(m=>!m.read).length;$("#mcount").textContent=num(unread);$("#mcount").hidden=!unread;
+  const box=$("#mbox");
+  box.innerHTML=`<h3>البريد التجريبي<button id="mclose" aria-label="إغلاق">×</button></h3><p class="muted" style="font-size:.88rem;margin:0">الرسائل التي كان الموقع سيرسلها. يظهر هنا بريد كل الحسابات التجريبية على هذا المتصفح.</p>`+
+    (ms.length?ms.map(m=>`<div class="mail"><div class="to">${esc(m.to)}</div><b>${esc(m.subject)}</b><p>${esc(m.body)}</p>${m.href?`<a class="btn s" href="${esc(m.href.replace(QA.CFG.siteUrl,""))}">${esc(m.label)}</a>`:""}</div>`).join(""):`<p class="muted">لا رسائل بعد.</p>`)+
+    `<div class="acts"><button class="btn o s d" id="mreset">مسح كل بيانات التجربة</button></div>`;
+  $("#mclose").onclick=()=>toggle(false);
+  $("#mreset").onclick=e=>{if(e.target.dataset.c){API.reset();toggle(false);mailUI();go("")}else{e.target.dataset.c=1;e.target.textContent="تُحذف الحسابات التجريبية والرسائل. اضغط للتأكيد"}};
+  box.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>toggle(false)));
+  if(open)toggle(true)}
+function toggle(o){$("#mbox").hidden=!o;$("#mbtn").setAttribute("aria-expanded",o);if(o){API.markRead();$("#mcount").hidden=true}}
+$("#mbtn").onclick=()=>{const o=$("#mbox").hidden;mailUI();toggle(o)};
+addEventListener("hashchange",render);
+if(!CLOUD){render();mailUI()}
+else{
+  $("#mbtn").hidden=true;$(".demo-note").hidden=true;
+  const h=location.hash,fromLink=/access_token=/.test(h),bad=/error_description=/.test(h);
+  let badMsg="";if(bad){const q=new URLSearchParams(h.slice(1));badMsg=/expired|invalid/i.test(q.get("error_code")+q.get("error_description"))?"انتهت صلاحية الرابط أو استُعمل من قبل. اطلب رابطاً جديداً.":q.get("error_description")||"تعذّر الدخول."}
+  $("#view").innerHTML=`<div class="card"><p class="muted" style="margin:0">لحظة…</p></div>`;
+  QA_CLOUD.client().then(sb=>sb.auth.getSession()).then(async()=>{
+    if(fromLink||bad)history.replaceState(null,"",location.pathname+location.search);
+    await QA_CLOUD.refresh();const u=API.me();
+    if(u&&fromLink)flash=`دخلت بنجاح. أهلاً بك يا ${esc(u.name.split(" ")[0])}.`;
+    if(bad){$("#view").innerHTML=V.error(badMsg);return}
+    render();
+    if(u)QA_CLOUD.sync().then(ch=>{if(ch||fromLink)render()}).catch(()=>{});
+  }).catch(e=>{if(bad||fromLink)$("#view").innerHTML=V.error(cerr(e).message);else render()});
+  QA_CLOUD.client().then(sb=>sb.auth.onAuthStateChange(ev=>{if(ev=="SIGNED_OUT"){ls.del("qa-cache")}})).catch(()=>{});
+}
+}
+</script>
+<script>(()=>{try{const J=k=>JSON.parse(localStorage.getItem(k)||"null");const p=J("qa-profile"),L=J("qa-locals")||[];
+let w=p&&p.id?(L.find(x=>x.id==p.id)||p):null;
+if(!w&&window.QA&&QA.who)w=QA.who();
+/* صاحب حساب (اسم مستخدم أو بريد): صفحة المصحف لا تحمّل QA، فنقرأ الحساب من ذاكرة الجهاز */
+if(!w){const C=J("qa-cache"),u=C&&C.user;let s=0;for(let i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))s=1;
+  if(s&&u&&u.name){const S=J("hifz-proto-v1")||{};w={name:u.name,g:localStorage.getItem("qa-acct-g")||S.g||"",av:localStorage.getItem("qa-acct-av")||S.av||"",acct:1}}}
+const e=document.getElementById("regX");if(e&&w&&w.name){const g=w.g=="b"?"الحافظ ":w.g=="g"?"الحافظة ":"";e.querySelector(".av").innerHTML=window.QAV?QAV.html(w.av||(w.g=="g"?"g1":w.g=="b"?"b1":"⭐")):(w.av||"⭐");e.querySelector(".tx").textContent=g+w.name;e.title="تبديل الاسم";document.getElementById("newX").hidden=true;const o=document.getElementById("outX");o.hidden=false;o.onclick=ev=>{if(p&&p.id){localStorage.removeItem("qa-profile")}else{ev.preventDefault();location.href="account.html"}}}}catch(_){}})()</script><script>(()=>{const $=id=>document.getElementById(id);
+const d=$("fsDown")||$("hbFsD"),u=$("fsUp")||$("hbFsU"),t=$("theme")||$("hbTheme");if(!d||!u||!t)return;
+const host=d.closest(".tools,.hb-tools");if(!host)return;
+const ic=p=>`<svg class="qi" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const w=document.createElement("span");w.className="qtools";
+w.innerHTML=`<a class="qib" href="search.html" aria-label="ابحث في القرآن" title="ابحث في القرآن">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>')}</a><button class="qib" type="button" aria-label="العرض والمساعدة: حجم الخط، والوضع الليلي، والتلميحات" title="العرض والمساعدة" aria-expanded="false" aria-controls="qPop">${ic('<path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-8 3.5 8M16 16.5h5"/>')}</button><div class="qpop" id="qPop" hidden><div class="qrow"><span>حجم الخط</span><span class="qfs"></span></div><div class="qrow"><span>الوضع الليلي</span><span class="qth"></span></div><div class="qrow" id="qHelpRow" hidden><span>التلميحات</span><span><button type="button" id="qHelp"></button></span></div><div class="qrow"><span>بلا إنترنت</span><span><button type="button" class="qoff">نزّل المصحف</button></span></div></div>`;
+const b=w.querySelector("button.qib"),pop=w.querySelector(".qpop");
+w.querySelector(".qfs").append(d,u);w.querySelector(".qth").append(t);
+{const o=w.querySelector(".qoff");if(!(false)||window.top!==window)o.closest(".qrow").remove();
+else{if(localStorage.getItem("qa-off"))o.textContent="✓ على جهازك";o.onclick=async()=>{o.disabled=true;let n=0,bad=0;const L=Array.from({length:114},(_,i)=>"q/"+String(i+1).padStart(3,"0")+".json").concat("q/mut.json");
+await navigator.serviceWorker.ready;const run=async()=>{while(L.length){const u=L.shift();try{const r=await fetch(u);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){bad++}o.textContent=Math.round(++n/115*100)+"%"}};
+await Promise.all([run(),run(),run(),run()]);o.disabled=false;if(bad)o.textContent="لم يكتمل، أعد المحاولة";else{o.textContent="✓ على جهازك";try{localStorage.setItem("qa-off","1")}catch(e){}}}}}
+/* التلميحات: في الصفحات التي فيها مكان لها فقط */
+if(window.QAHelp&&$("helpBar")){const r=w.querySelector("#qHelpRow"),h=r.querySelector("button"),s=()=>{const o=QAHelp.on();h.textContent=o?"ظاهرة":"مخفية";h.setAttribute("aria-pressed",o)};r.hidden=false;h.setAttribute("aria-label","التلميحات");h.onclick=()=>QAHelp.set(!QAHelp.on());document.addEventListener("qa-help",s);s()}
+host.querySelectorAll('a[href="#share"],.tgrp').forEach(x=>x.remove());
+host.prepend(w);
+if(window.QAW)QAW.badge();
+const open=o=>{pop.hidden=!o;b.setAttribute("aria-expanded",o)};
+b.onclick=e=>{e.stopPropagation();open(pop.hidden)};
+document.addEventListener("click",e=>{if(!w.contains(e.target))open(false)});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!pop.hidden){open(false);b.focus()}});
+})()</script><footer class="qfoot band"><div class="in">
+  <div class="about"><a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34c-4.4-2.7-9.8-3.5-15.6-2.6a.9.9 0 0 1-1-.9V15.6c0-.5.3-.9.8-1 6-1.1 11.4-.2 15.8 2.7z" class="bk" fill="#176b50"/><path d="M20 34c4.4-2.7 9.8-3.5 15.6-2.6a.9.9 0 0 0 1-.9V15.6c0-.5-.3-.9-.8-1-6-1.1-11.4-.2-15.8 2.7z" class="bk" fill="#176b50"/><path d="M20 17.6V33.6" stroke="#fffdf7" stroke-width="1.1" opacity=".7"/><path d="M7.4 19.4c3.5-.5 6.7 0 9.4 1.3M7.4 23.3c3.5-.5 6.7 0 9.4 1.3M7.4 27.2c3.5-.5 6.7 0 9.4 1.3M32.6 19.4c-3.5-.5-6.7 0-9.4 1.3M32.6 23.3c-3.5-.5-6.7 0-9.4 1.3M32.6 27.2c-3.5-.5-6.7 0-9.4 1.3" stroke="#fffdf7" stroke-width="1.1" stroke-linecap="round" opacity=".55" fill="none"/><path d="M20 17.4V8.6" stroke="#82966a" stroke-width="1.7" stroke-linecap="round"/><path d="M20 14.6c-.9-3.7-4.1-5.8-8.4-5.3.7 3.9 4.1 6.1 8.4 5.3z" fill="#82966a"/><path d="M20 12.2c.8-3.8 3.9-6.1 8.2-5.8-.5 4-3.9 6.5-8.2 5.8z" fill="#82966a"/><path d="M20 9.4c-1.7-1.6-1.9-4.1 0-6.6 1.9 2.5 1.7 5 0 6.6z" fill="#c6a45c"/></svg><span>اقرأ وارتقِ</span></a><p>«اقرأ وارتقِ ورتّل كما كنت ترتّل في الدنيا، فإنّ منزلتك عند آخر آية تقرؤها». رواه أبو داود والترمذي.</p></div>
+  <div><h4>تعلّم</h4><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#understand">افهم</a><a href="hifz.html#review">راجع</a></div>
+  <div><h4>للعائلة</h4><a href="./#family">لوليّ الأمر</a><a href="halaqa.html">لمعلّم القرآن</a><a href="account.html">حسابي</a><a href="./#daily">اختبر حفظك</a></div>
+  <div><h4>عن الموقع</h4><a href="./#share">شارك الموقع</a><a href="search.html">ابحث في القرآن</a><a href="./#ideas">اقترح فكرة أو أبلغ عن خطأ</a></div>
+  <div class="legal"><a href="privacy.html" style="display:inline;text-decoration:underline">الخصوصية وبيانات الأطفال</a> · النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد.</div>
+</div></footer>
+<style>
+:root{--fs-cap:.8125rem;--fs-sm:.875rem;--fs-body:1rem;--fs-h3:1.125rem;--fs-h2:1.375rem;--fs-h1:1.75rem;--fs-hero:2.25rem;--fs-ayah:1.75rem;--fs-ayahc:1.375rem}
+@media(min-width:761px){:root{--fs-body:1.0625rem;--fs-h3:1.25rem;--fs-h2:1.75rem;--fs-h1:2.25rem;--fs-hero:3.25rem;--fs-ayah:2.125rem;--fs-ayahc:1.625rem}}
+h1,h2,.hb-logo,.logo .nm{font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",sans-serif}
+h1{font-size:var(--fs-h1);line-height:1.25}
+h2{font-size:var(--fs-h2);line-height:1.3}
+h3{font-size:var(--fs-h3);line-height:1.4}
+.btn{line-height:1.4}
+.qt{font-size:var(--fs-ayah)}
+.qopts button{font-size:var(--fs-ayahc);line-height:2}
+.qq,.ayd{font-size:var(--fs-ayahc)}
+</style><style>:root[data-theme=dark] .qa-logo .bk{fill:#3f9b7a}</style><style>h1,h2,h3,.logo,.nm{font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",sans-serif!important;font-weight:700!important}
+/* هوية «بستان القرآن» (2026-12-28): آخر طبقة في التنسيق، لكل الصفحات. المقاييس والألوان في docs/IDENTITY.md.
+   القاعدة الأولى: نص المصحف بلا زخرفة خلفه، والنقش خفيف وفي الأطراف فقط. */
+:root{
+  --p:#176b50;--p2:#c6a45c;
+  --olive:#82966a;--olive-t:#51623a;--olive-s:#e9edda;
+  --gild:#c6a45c;--gold-t:#775713;--gold-s:#f5ebd0;
+  --earth:#78634c;--earth-s:#efe6d6;
+  --r-s:8px;--r-m:12px;--r-l:18px}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark]{
+  --p:#63c49d;--p2:#d3b673;
+  --olive:#9db083;--olive-t:#b7c89f;--olive-s:#263022;
+  --gild:#9c8145;--gold-t:#dcc285;--gold-s:#35301d;
+  --earth:#c3b79f;--earth-s:#2b2820}}@supports (color:light-dark(#000,#fff)){:root{
+  --p:light-dark(#176b50,#63c49d);--p2:light-dark(#c6a45c,#d3b673);
+  --olive:light-dark(#82966a,#9db083);--olive-t:light-dark(#51623a,#b7c89f);--olive-s:light-dark(#e9edda,#263022);
+  --gild:light-dark(#c6a45c,#9c8145);--gold-t:light-dark(#775713,#dcc285);--gold-s:light-dark(#f5ebd0,#35301d);
+  --earth:light-dark(#78634c,#c3b79f);--earth-s:light-dark(#efe6d6,#2b2820)}}
+.logo,.hb-logo{color:var(--p)!important}
+.qa-logo .lf,.qa-logo .st{color:var(--olive)}
+/* الترويسة: عاجية، وتحتها خيط ذهبي */
+.site,.homebar{border-bottom:0!important;box-shadow:inset 0 -1px 0 var(--line),inset 0 -3px 0 color-mix(in srgb,var(--gild) 26%,transparent)}
+.qnav a{border-radius:var(--r-m)}
+.qnav a[aria-current=page]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 22%,transparent)}
+.qtools .qib,.reg,.qpop button{border-radius:var(--r-m)!important}
+.qpts{border-radius:var(--r-m);border-color:color-mix(in srgb,var(--gild) 60%,var(--line));background:var(--gold-s)}
+/* الأزرار: شكل واحد في الموقع كله */
+body[data-dir=b] .btn,.btn{border-radius:var(--r-m)}
+body[data-dir=b] :is(.chip,.sbtn,.tool.one,.tgrp,.iform .rchip){border-radius:var(--r-m)}
+.btn:active,.chip:active{transform:translateY(1px)}
+:is(.btn,.chip,.tool,.reg,.qib,select,input,textarea,button,summary):focus-visible{outline:3px solid var(--gild)!important;outline-offset:2px}
+/* رأس القسم: ورقة صغيرة بدل الشارة */
+.eyebrow,body[data-dir=b] .eyebrow{background:none;padding:0;color:var(--olive-t);border-radius:0;margin-bottom:8px;font-size:var(--fs-sm,.9rem)}
+.eyebrow b{display:none!important}
+.eyebrow::before{content:"";width:1.15em;height:1.15em;flex:none;background:var(--olive);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M3 21C3 10 9 3 21 3c0 12-7 18-16 17l5-8-7 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M3 21C3 10 9 3 21 3c0 12-7 18-16 17l5-8-7 9z%22/%3E%3C/svg%3E") center/contain no-repeat}
+/* البطاقات: حدّ رقيق بلا ظلال */
+:is(.card,.dcard,.fc,.rep,.lvl,.iform,.setup,.qrc,.step,.tasks li,.pbox,.heat){border-radius:var(--r-l)!important;box-shadow:none!important}
+.card,.dcard,.fc{border-color:var(--line)}
+.ayd{border-radius:var(--r-m)}
+/* خلفية الأقسام: نقش ورقة ونجمة خفيف جداً، لا يمر خلف الآيات */
+.hero,.qfoot,footer.band,header.top{position:relative;isolation:isolate}
+.hero::before,.qfoot::before,footer.band::before,header.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--p);opacity:.042;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 132 132%22%3E%3Cpath transform=%22translate(66 66) rotate(0) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(45) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(90) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(135) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(180) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(225) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(270) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(315) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath d=%22M66 22v14M66 96v14M22 66h14M96 66h14%22 stroke=%22%23000%22 stroke-width=%221.2%22/%3E%3C/svg%3E") center top/132px;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 132 132%22%3E%3Cpath transform=%22translate(66 66) rotate(0) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(45) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(90) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(135) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(180) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(225) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(270) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(66 66) rotate(315) translate(0 -8)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 0) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 0) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(0 132) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(0) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(45) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(90) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(135) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(180) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(225) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(270) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath transform=%22translate(132 132) rotate(315) scale(.62)%22 d=%22M0 0C5 -6 5 -15 0 -22C-5 -15 -5 -6 0 0Z%22/%3E%3Cpath d=%22M66 22v14M66 96v14M22 66h14M96 66h14%22 stroke=%22%23000%22 stroke-width=%221.2%22/%3E%3C/svg%3E") center top/132px}
+:root[data-theme=dark] :is(.hero,.qfoot,footer.band,header.top)::before{opacity:.07}
+.qfoot,footer.band{background:var(--field)!important;border-top:3px solid color-mix(in srgb,var(--gild) 45%,var(--field))}
+/* الرئيسية: البستان. تلال من ألوان الهوية والنخلة واقفة عليها */
+.hero{overflow:hidden;padding-bottom:0!important}
+.hills{position:absolute;inset-inline:0;bottom:0;height:clamp(110px,16vw,210px);z-index:-1;pointer-events:none}
+.hills i{position:absolute;inset:0;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important}
+.hills i:nth-child(1){background:color-mix(in srgb,var(--olive) 26%,var(--field));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 120C180 40 330 30 520 84S900 150 1090 70s260-40 350-10V210H0Z%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 120C180 40 330 30 520 84S900 150 1090 70s260-40 350-10V210H0Z%22/%3E%3C/svg%3E")}
+.hills i:nth-child(2){background:color-mix(in srgb,var(--olive) 46%,var(--field));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 170C160 110 300 96 470 132s330 50 560-8 300-44 410-14V210H0Z%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 170C160 110 300 96 470 132s330 50 560-8 300-44 410-14V210H0Z%22/%3E%3C/svg%3E")}
+.hills i:nth-child(3){background:color-mix(in srgb,var(--p) 58%,var(--field));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 200c240-40 420-44 700-24s520-20 740-14v48H0Z%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 210%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 200c240-40 420-44 700-24s520-20 740-14v48H0Z%22/%3E%3C/svg%3E")}
+.hero .in{align-items:end}
+.hero .in>div:first-child{padding-bottom:clamp(120px,15vw,200px);align-self:center}
+.hero .hname{color:var(--gold-t)!important;font-size:1.35rem!important}
+.hero h1.tag{color:var(--p)!important;text-wrap:balance}
+body.known .hero h1.tag{color:var(--ink)!important}
+.hero .pic.mini{background:none!important;border:0!important;box-shadow:none!important;min-height:0;padding:0 0 26px;max-width:380px;width:100%;margin-inline:auto;align-self:end}
+.hero .pic.mini #miniTree svg{width:100%;height:auto;max-height:390px;display:block}
+.hero .pic.mini .mlink{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 16px;color:var(--p);font-weight:700}
+.factb{padding-block:26px 0!important}.facts{border-radius:var(--r-l)!important;margin:0!important;border-color:var(--line)}
+@media(max-width:760px){.hero .in>div:first-child{padding-bottom:0}.hero .pic.mini{max-width:270px;padding-bottom:16px}}
+body.known .hero .in>div:first-child{padding-bottom:clamp(60px,8vw,110px)}
+@media(max-width:760px){body.known .hero .in>div:first-child{padding-bottom:0}}
+.acts .btn{min-height:3.4rem;padding-inline:1.7rem}
+/* لصاحب الاسم: الترحيب أولاً */
+body.named .hero :is(.hname,h1.tag){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.named .hero .in>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+body.named .hero .hello{order:-1;font:700 clamp(1.6rem,1.3rem + 1.6vw,2.4rem)/1.4 "Noto Naskh Arabic",serif;color:var(--p);margin:0;gap:14px}
+body.named .hero .hello .av,body.named .hero .hello .av svg{width:64px;height:64px}
+body.named .hero .acts{margin:14px 0}
+/* خطوات التعلّم ومهام اليوم: لون لكل فعل */
+.step{border-top:4px solid var(--k,var(--p))}
+.step:nth-child(1),.tasks li:nth-child(1){--k:var(--p);--ks:var(--tint)}.step:nth-child(2),.tasks li:nth-child(2){--k:var(--gild);--ks:var(--gold-s)}
+.step:nth-child(3),.tasks li:nth-child(3){--k:var(--olive);--ks:var(--olive-s)}.step:nth-child(4),.tasks li:nth-child(4){--k:var(--earth);--ks:var(--earth-s)}
+.step::before{color:var(--earth);opacity:.55}
+.tasks li{border-top:4px solid var(--k)!important}
+.tasks .pts{background:var(--ks);color:var(--ink);border-radius:var(--r-s)}
+.streak span{border-radius:50%!important;border-width:1.5px}
+
+.streak span.on{background:var(--olive)!important;border-color:var(--olive)!important;color:#1c2413!important}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] .streak span.on{color:#141b16!important}}@supports (color:light-dark(#000,#fff)){.streak span.on{color:light-dark(#1c2413,#141b16)!important}}
+.streak span.now{border-color:var(--gild)!important;color:var(--gold-t)!important;border-style:dashed}
+.wal{border-radius:var(--r-m)}
+/* الأهداف */
+.goals{display:grid;gap:10px;margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--card)}
+.goals h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font-size:1.15rem}.goals h3 small{font:500 var(--fs-sm,.9rem) "IBM Plex Sans Arabic",sans-serif;color:var(--soft)}
+.goals .g{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:12px;align-items:center;font-size:var(--fs-sm,.95rem)}
+.goals .g i{display:block;height:10px;border-radius:99px;background:var(--earth-s);overflow:hidden}.goals .g i b{display:block;height:100%;border-radius:99px;background:var(--p)}.goals .g.o i b{background:var(--olive)}.goals .g.y i b{background:var(--gild)}
+.goals .g em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.goals p{margin:0;color:var(--soft);font-size:var(--fs-sm,.9rem)}
+@media(max-width:480px){.goals .g{grid-template-columns:minmax(0,1fr) auto}.goals .g i{grid-column:1/-1;grid-row:2}}
+/* بستاني: لكل سورة نبتة */
+.garden{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px 10px;padding:18px 14px 10px;border-radius:var(--r-l);border:1px solid var(--line);background:linear-gradient(var(--card),var(--card) 40%,var(--olive-s))}
+.gp{display:grid;justify-items:center;text-align:center;text-decoration:none;color:var(--ink);padding:6px 4px 10px;border-radius:var(--r-m);line-height:1.35}
+.gp:hover{background:color-mix(in srgb,var(--p) 7%,transparent)}
+.gp svg{width:78px;height:88px}
+.gp b{font-size:var(--fs-body,1rem)}.gp small{color:var(--soft);font-size:var(--fs-cap,.8rem)}
+.gp.dry small{color:var(--gold-t);font-weight:700}
+.gkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;color:var(--soft);font-size:var(--fs-sm,.9rem)}
+.gkey li{display:inline-flex;align-items:center;gap:6px}.gkey svg{width:26px;height:30px}
+.gmore{margin-top:10px}
+/* المصحف: إطار هادئ وزوايا نباتية، والنص على ورقة صافية */
+header.top{background:var(--green2)!important;border-bottom:1px solid var(--line)}
+header.top h1{font-size:clamp(24px,3.4vw,32px)}
+.stat{border-radius:var(--r-m)!important}
+.mushaf{border:1.5px solid var(--gild)!important;box-shadow:none!important;border-radius:var(--r-l)!important;padding:7px!important;position:relative}
+.mushaf .in{border:1px solid color-mix(in srgb,var(--gild) 55%,transparent)!important;border-radius:12px!important;position:relative;padding-top:0!important}
+.mushaf .in::before,.mushaf .in::after{content:"";position:absolute;bottom:7px;width:34px;height:34px;pointer-events:none;background:var(--gild);opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M38 38C24 38 10 34 4 20c12 0 22 5 28 13C27 23 27 12 34 2c5 11 6 24 4 36z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M38 38C24 38 10 34 4 20c12 0 22 5 28 13C27 23 27 12 34 2c5 11 6 24 4 36z%22/%3E%3C/svg%3E") center/contain no-repeat}
+.mushaf .in::before{right:7px}.mushaf .in::after{left:7px;transform:scaleX(-1)}
+.sname{margin:0 0 10px!important}
+.sname span{border:1px solid color-mix(in srgb,var(--gild) 70%,transparent)!important;border-top:0!important;border-radius:0 0 16px 16px!important;background:var(--green2)!important;color:var(--green)!important;padding:7px 34px 9px!important;font:700 19px/1.4 "Noto Naskh Arabic",serif!important;position:relative}
+.tjbar{border-top:1px solid color-mix(in srgb,var(--gild) 40%,transparent)!important;padding-bottom:22px}
+.tjbtn{border-radius:var(--r-m)!important}
+.num{color:var(--gold-t)!important}
+.box{border-radius:var(--r-l)!important;background:var(--panel)}
+.btn.gold{background:var(--gold-s)!important;border-color:var(--gild)!important;color:var(--ink)!important}
+.bar nav.tabs,.bar nav.tabs button{border-radius:var(--r-m)!important}
+.bar nav.tabs .tmap{border-radius:var(--r-m)!important}
+.bar .setb{border-radius:var(--r-m)!important}
+.note{border-radius:var(--r-m)!important;background:var(--gold-s)!important;border-inline-start:0!important;border:1px solid color-mix(in srgb,var(--gild) 40%,transparent)}
+/* الشريط السفلي في الهاتف */
+@media(max-width:760px){.qnav{background:var(--card,var(--panel))!important;border-top:1px solid var(--line)!important;box-shadow:none!important}}
+/* ===== واجهة واحدة لكل الأعمار (2026-12-28) =====
+   لا شيء هنا يتغيّر بحسب العمر. الأزرار مريحة لأصغر مستخدم، والتفاصيل مطوية لمن يطلبها. */
+.btn{min-height:48px;font-size:var(--fs-body,1rem)}.btn.sm{min-height:44px}#pAll,#pLoc,#pSet,button.lnk,#goalSel{min-height:44px!important}
+.bar nav.tabs button,.stages button{min-height:48px}
+.bar :is(select,input),.setp select,.tjbtn{min-height:48px}
+/* «يومك»: أربعة أفعال مصوّرة بأسماء أوضاع المصحف نفسها وترتيبها */
+.tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.tasks li{display:grid;background:var(--card);border:1.5px solid var(--line)}
+.tasks li:hover{border-color:var(--k)}
+.tasks li.first{border-color:var(--k);box-shadow:0 0 0 3px var(--ks)!important}
+.tasks a{display:grid;grid-template:"pic" auto "tx" 1fr "pts" auto/minmax(0,1fr);justify-items:center;text-align:center;gap:6px;padding:14px 12px 16px;color:var(--ink);text-decoration:none}
+.tasks svg{grid-area:pic;width:104px;height:96px}
+.tasks .tx{grid-area:tx}
+.tasks b{display:block;font:700 1.5rem/1.4 "Noto Naskh Arabic",serif;color:var(--p)}
+.tasks .tx span{display:block;font-weight:600}
+.tasks small{display:block;color:var(--soft);font-size:var(--fs-sm,.9rem)}
+.tasks .pts{grid-area:pts;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 14px}
+.tasks .done .pts{background:var(--p);color:var(--onp)}
+.tasks .first .pts{background:var(--k);color:var(--kt,var(--onp))}
+.tasks li:nth-child(1){--kt:var(--onp)}
+.tasks li:nth-child(4){--kt:#fffdf7}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] .tasks li:nth-child(4){--kt:#1f241c}}@supports (color:light-dark(#000,#fff)){.tasks li:nth-child(4){--kt:light-dark(#fffdf7,#1f241c)}}
+.tasks .lock svg{opacity:.55}
+.tprog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 28px;align-items:start}.tprog .goals{margin-top:0}
+.today .streak{margin-top:0}.today .setup{max-width:none}
+@media(max-width:860px){.tprog{grid-template-columns:minmax(0,1fr)}.tasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:620px){.tasks{grid-template-columns:minmax(0,1fr);gap:10px}.tasks a{grid-template:"pic tx pts" auto/84px minmax(0,1fr) auto;justify-items:start;text-align:start;align-items:center;gap:0 14px;padding:10px 14px;min-height:104px}.tasks svg{width:84px;height:78px}.tasks b{font-size:1.4rem}}
+/* النبات بجانب النخلة في رأس الرئيسية، وعلى الهاتف في «تقدّمي» وحدها */
+.hplants{display:flex;gap:6px;margin-top:auto}.hplants:empty{display:none}
+.hplants .gp svg{width:74px;height:84px}
+.hplants :is(b,small){background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:8px;padding:1px 9px}
+body.named .hero .in{align-items:stretch}body.named .hero .in>div:first-child{align-self:stretch;padding:14px 0 22px}
+/* على الهاتف: التحية والنخلة في سطر واحد، لتظهر الأفعال دون تمرير طويل */
+@media(max-width:760px){.hplants{display:none}body.named .hero{padding-top:14px!important}body.named .hero .in{grid-template-columns:minmax(0,1fr) 108px;gap:10px}body.named .hero .in>div:first-child{padding:0 0 26px}body.named .hero #miniH{display:none}body.named .hero .pic.mini{padding:0 0 12px;align-self:end}body.named .hero .pic.mini .mlink{font-size:var(--fs-cap,.8rem);padding:2px 6px}
+  body.named .hero .hello{gap:10px;font-size:1.45rem}body.named .hero .hello .av,body.named .hero .hello .av svg{width:52px;height:52px}body.named .hills{height:90px}}
+@media(max-width:480px){.streak{gap:4px}.streak span{flex:1;width:auto!important;border-radius:var(--r-m)!important;font-size:.75rem}}
+/* التلميحات الاختيارية (help.js) ورسالة الأهل */
+.helpbar,.fvoice{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;background:var(--gold-s);border:1.5px solid var(--gild);border-radius:var(--r-l);padding:8px 16px;font-weight:600;line-height:1.7}
+.helpbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;margin:0 0 14px}.helpbar[hidden]{display:none}.today .helpbar{margin:0}.helpbar small{grid-column:1/-1;order:3}
+.fvoice span{flex:1;min-width:min(100%,13em)}@media(max-width:620px){.helpbar{grid-template-columns:minmax(0,1fr) auto}.helpbar span{grid-row:1/span 2}.helpbar .saybtn{justify-self:center}.helpbar .helpx{grid-column:2}}.helpbar small:empty{display:none}.helpbar small{color:var(--earth)}
+.saybtn{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--gild);background:var(--card,var(--panel));color:var(--ink);cursor:pointer;flex:none}
+.saybtn svg{width:26px;height:26px}
+.helpx{min-height:44px;padding:0 10px;border:0;background:none;color:var(--ink);font:600 var(--fs-sm,.9rem) "IBM Plex Sans Arabic",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* المصحف: ما يحتاجه الجميع ظاهر، والبقية مطوية */
+.aopt{margin-top:8px}:is(.aopt,.tjk)>summary{cursor:pointer;color:var(--earth);font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+:is(.aopt,.tjk)>summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}:is(.aopt,.tjk)[open]>summary::before{transform:rotate(-135deg) translate(-2px)}
+@media(prefers-reduced-motion:no-preference){.tasks svg .sway{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}}
+@media print{.hills,.hero::before,.helpbar{display:none!important}}
+
+.vc{border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel,var(--card));padding:8px 12px}
+.rsbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--olive-s);border:1px solid var(--olive);border-radius:var(--r-m);padding:8px 14px;margin:0 0 14px;font-weight:600}.rsbar span{flex:1;min-width:12em}
+.btn.nudge{border-color:var(--gild);box-shadow:0 0 0 4px var(--gold-s)}
+.w.cue{color:var(--gold-t)}
+.stab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:0 0 12px}.stab b{font:700 2.3rem/1 "Noto Naskh Arabic",serif;color:var(--green)}
+.fam2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}@media(max-width:860px){.fam2{grid-template-columns:minmax(0,1fr)}}
+.fbar{height:16px;border-radius:99px;background:var(--earth-s);overflow:hidden;display:flex;margin:10px 0}.fbar i{display:block;height:100%}
+.fmem{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}.fmem li{display:flex;align-items:center;gap:8px}.fmem i{width:12px;height:12px;border-radius:50%}
+.vlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.vlist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.vlist li>b{flex:1;min-width:6em}
+.vf{display:grid;gap:12px}.vf label{display:grid;gap:4px;font-weight:600}.vf input,.vf select,#famPer{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-s);padding:9px 12px;min-height:44px;max-width:100%}
+.badge{opacity:1!important;filter:none!important}.badge:not(.on){background:var(--earth-s);border-style:dashed}.badge:not(.on)>*{color:var(--earth)!important}
+#repWeek{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#repWeek h3{margin:0 0 6px;font-size:1.15rem}#repWeek ul{margin:0 0 8px;padding-inline-start:1.2em;line-height:1.9}#repWeek p{margin:0 0 10px}
+i[class^=ic-]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}.ic-globe{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17'/%3E%3C/svg%3E")}.ic-mail{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6h17v12.5h-17zM3.5 7l8.5 6.5L20.5 7'/%3E%3C/svg%3E")}</style><script>(()=>{if(false&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+const b=document.createElement("div");b.className="netoff";b.setAttribute("role","status");b.hidden=true;b.textContent="لا إنترنت الآن. القراءة والمراجعة تعملان، ويُحفظ تقدّمك على الجهاز. الاستماع والتسميع الآلي يحتاجان إلى الإنترنت.";document.body.append(b);
+const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script></body></html>
