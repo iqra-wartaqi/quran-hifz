@@ -1,16 +1,16 @@
 /* نقاطي ومتجري (2026-12-14): نقاط يومية تُصرف في متجر صغير، بلا مال ولا إعلانات.
    كل شيء في ملف التقدّم نفسه S.w (hifz-proto-v1[:id])، فينتقل مع المزامنة:
-     d:{يوم:{l:دخل (قديم)، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:أتمّ «افهم»، m:آيات أتقنها، z:لا مستحق باقٍ، v:2 القاعدة الجديدة}}
+     d:{يوم:{l:دخل (قديم)، g:آيات قيّمها، h:أتمّ حفظ اليوم، n:أنهى المراجعة القريبة، r:أنهى البعيدة، f:قرأ التفسير (قديم، حُذف «افهم» 2027-01-01)، m:آيات أتقنها، z:لا مستحق باقٍ، v:2 القاعدة الجديدة}}
      sb:{سورة:يوم أتمّها}   own:{قطعة:يوم شرائها}   eq:{bg:لون صفحة المصحف}   rest:1 = يوم راحة أسبوعي (إن فُعّل في الموقع)
    الرصيد لا يُخزَّن بل يُحسب من السجل، فلا يتعارض بين جهازين ولا يُعبث به برقم واحد. */
 /* قاعدة 2026-12-28 (بتكليف صاحب الموقع: المكافأة لا ترتبط بفتح الموقع، والمراجعة أهم من الدخول):
      - لا نقاط للدخول. أيام ما قبل القاعدة (بلا v) تُحسب كما كانت، فلا ينقص رصيد أحد.
-     - المراجعة المستحقة إن اكتملت 10، والحفظ الجديد 5، و«افهم» 5، وكل آية تبلغ الإتقان 3 (مرة واحدة في عمرها).
+     - المراجعة المستحقة إن اكتملت 10، والحفظ الجديد 5، وكل آية تبلغ الإتقان 3 (مرة واحدة في عمرها).
      - المضاعف لا يعمل في يوم بقيت فيه مراجعة مستحقة (z:1 = لم يبق شيء). */
 window.QAW=(()=>{
 const CFG={
   login:5,         // للأيام القديمة فقط
-  task:5,          // حفظ اليوم، وقراءة التفسير
+  task:5,          // حفظ اليوم (وقراءة التفسير في الأيام القديمة)
   review:10,       // إنهاء المراجعة القريبة، ومثلها البعيدة
   master:3,        // آية بلغت الإتقان
   surah:20,        // إتمام سورة: 20 + عدد آياتها، مرة واحدة لكل سورة
@@ -48,7 +48,6 @@ function onGrade(S,o){const t=today(),x=day(S,t),ay=S.ay||{};x.v=2;x.g=(x.g||0)+
   if(o.due){let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t&&((y.b<=3)==!!o.near))left++}if(!left)x[o.near?'n':'r']=1}
   {let left=0;for(const k in ay){const y=ay[k];if(y.b&&y.due<=t)left++}if(left)delete x.z;else x.z=1}
   if(o.c&&!W(S).sb[o.s]){let all=true;for(let i=1;i<=o.c;i++){const y=ay[o.s+':'+i];if(!(y&&y.mem&&!y.prior)){all=false;break}}if(all)S.w.sb[o.s]=t}}
-function onQuiz(S){const x=day(S,today());x.v=2;x.f=1;let left=0;for(const k in S.ay||{}){const y=S.ay[k];if(y.b&&y.due<=today())left++}if(!left)x.z=1}
 /* الحساب كله من السجل */
 function calc(S,counts){counts=counts||CNT;const w=W(S),t=today(),days=Object.keys(w.d).map(Number).filter(n=>n>0&&n<=t).sort((a,b)=>a-b);
   let earned=0,streak=0,frozen=false,lastRest=-99,hist=[];
@@ -87,4 +86,4 @@ function badge(){const host=document.querySelector(".qtools");if(!host)return;le
   b.setAttribute("aria-label",`رصيدك ${c.bal} نقطة${c.frozen?"، مجمّدة":""}. افتح المتجر`);
   b.innerHTML=(c.frozen?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e0b44c"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2 .6 2.9-2.7-1.5-2.7 1.5.6-2.9-2.2-2 3-.4z" fill="#fff"/></svg>')+`<b>${c.bal}</b>`}
 addEventListener("storage",e=>{if(!e.key||/^(hifz-proto-v1|qa-profile)/.test(e.key))badge()});
-return{badge,CFG,ITEMS,item,today,onGrade,onQuiz,calc,buy,merge,bg,W}})();
+return{badge,CFG,ITEMS,item,today,onGrade,calc,buy,merge,bg,W}})();

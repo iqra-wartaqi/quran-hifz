@@ -27,7 +27,7 @@ def css(q): return d.find_element(By.CSS_SELECTOR, q)
 def seed():
     go('privacy.html'); js("""localStorage.clear();const x=QA.addLocal('تجربة','b1','b',{age:30}),y=QA.addLocal('طفل','b1','b',{age:6}),t=QA.today(),k=QA.progKey(x.id),S={surah:112,goal:5,ay:{},dy:{}};for(let i=1;i<7;i++)S.ay['114:'+i]={mem:1,b:2,due:t,cd:[t-2],lg:t-2,f1:1};S.dy[t]={r:3,c:3,n:1};localStorage.setItem(k,JSON.stringify(S));QA.use({id:x.id,name:x.name,av:x.av,g:x.g,local:1})""")
 def pages():
-    for u in ['index.html', 'index.html#progress', 'index.html#family', 'hifz.html?s=112', 'hifz.html?s=2', 'hifz.html#review', 'hifz.html#progress', 'hifz.html?s=1#understand', 'account.html#signup', 'search.html', 'privacy.html', 'halaqa.html', 'volunteer.html', '404.html']:
+    for u in ['index.html', 'index.html#progress', 'index.html#family', 'hifz.html?s=112', 'hifz.html?s=2', 'hifz.html#review', 'hifz.html#progress', 'hifz.html?s=1#read', 'account.html#signup', 'search.html', 'privacy.html', 'halaqa.html', 'volunteer.html', '404.html']:
         go(u, .9); assert not js('return __e'), (u, js('return __e'))
         assert js('return document.documentElement.scrollWidth-innerWidth') <= 1, u + ' يتجاوز العرض'
         assert js('return document.body.innerText.trim().length') > 80, u + ' فارغة'

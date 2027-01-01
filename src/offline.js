@@ -5,7 +5,7 @@
    qa-off: أراد صاحب الجهاز التنزيل. qa-off-run (للجلسة): تنزيل جارٍ، يُستأنف عند الانتقال بين الصفحات. */
 window.QAOff=(()=>{
 const DL="/*MB_DL*/",DISK="/*MB_DISK*/",BASE=new URL("./",document.baseURI).href;
-const FILES=Array.from({length:114},(_,i)=>"q/"+String(i+1).padStart(3,"0")+".json").concat("q/mut.json","quran.json"),N=FILES.length;
+const FILES=Array.from({length:114},(_,i)=>"q/"+String(i+1).padStart(3,"0")+".json").concat("q/mut.json","quran.json","fonts/kfgqpc-hafs-v3.ttf"),N=FILES.length;
 const ls=(s,k,v)=>{try{if(v===undefined)return s.getItem(k);v===null?s.removeItem(k):s.setItem(k,v)}catch(e){return null}};
 let btn,dlg,run=null,have=null,err="",gone=false;
 /* اسم مخزن السور من عامل الخدمة العامل الآن */
@@ -17,7 +17,7 @@ async function check(){try{have=N-(await missing())[1].length}catch(e){have=null
 async function start(){if(run)return;const me=run=new AbortController();let net=false;err="";gone=false;ls(localStorage,"qa-off","1");ls(sessionStorage,"qa-off-run","1");draw();
   try{const [c,L]=await missing();have=N-L.length;draw();
     const one=async()=>{while(L.length&&!me.signal.aborted){const f=L.shift(),r=await fetch(BASE+f+"?dl",{cache:"no-cache",signal:me.signal});
-      if(!r.ok||!/json/.test(r.headers.get("content-type")||""))throw Error("net");   // شبكة عامة قد تردّ بصفحة دخول بدل الملف
+      if(!r.ok||/html/.test(r.headers.get("content-type")||"html"))throw Error("net");   // شبكة عامة قد تردّ بصفحة دخول بدل الملف
       await c.put(BASE+f,r);if(!me.signal.aborted){have++;draw()}}};
     /* ننتظر الأربعة كلها ولو فشل أحدها، فلا يُكتب ملف بعد إعلان النتيجة */
     const R=await Promise.allSettled([one(),one(),one(),one()].map(p=>p.catch(e=>{L.length=0;throw e}))),x=R.find(r=>r.status=="rejected");if(x)throw x.reason;
@@ -39,7 +39,7 @@ function draw(){const want=ls(localStorage,"qa-off"),pc=Math.floor((have||0)/N*1
   const A=run?[["no","إلغاء"]]:full?[["rm","احذف من الجهاز"]]:[["go",have&&want?"أكمل التنزيل":"ابدأ التنزيل"]].concat(have&&want?[["rm","احذف ما نزل"]]:[]),k=A.map(a=>a[0]+a[1]).join();
   const b=q(".of-b");if(b.dataset.k!==k){const f=b.contains(document.activeElement);b.dataset.k=k;b.innerHTML=A.map(([o,t])=>`<button type="button" data-o="${o}"${o=="go"?' class="pri"':""}>${t}</button>`).join("");if(f)b.firstElementChild.focus()}}
 function open(){if(!dlg){dlg=document.createElement("dialog");dlg.className="ofd";dlg.setAttribute("aria-labelledby","ofT");
-  dlg.innerHTML=`<button type="button" class="of-x" data-o="x" aria-label="إغلاق">×</button><h2 id="ofT">القرآن بلا إنترنت</h2><div class="of-i"><p>نزّل القرآن كاملاً مرة واحدة، فتفتح كل سورة وتفسيرها، ويعمل البحث، ولو انقطع الإنترنت.</p><p><b>الحجم:</b> تنزيل نحو ${DL} ميغابايت، ويشغل نحو ${DISK} ميغابايت من الجهاز.</p><p>أصوات القرّاء والتسميع الصوتي لا يشملها التنزيل، وتبقى محتاجة إلى الإنترنت.</p></div><p class="of-m"></p><div class="of-p"><progress max="${N}" value="0" aria-label="تقدّم التنزيل"></progress><span class="of-n"></span></div><p class="of-s" role="status"></p><div class="of-b"></div>`;
+  dlg.innerHTML=`<button type="button" class="of-x" data-o="x" aria-label="إغلاق">×</button><h2 id="ofT">القرآن بلا إنترنت</h2><div class="of-i"><p>نزّل القرآن كاملاً مرة واحدة، فتفتح صفحات المصحف وكل سورة وتفسيرها، ويعمل البحث، ولو انقطع الإنترنت.</p><p><b>الحجم:</b> تنزيل نحو ${DL} ميغابايت، ويشغل نحو ${DISK} ميغابايت من الجهاز.</p><p>أصوات القرّاء والتسميع الصوتي لا يشملها التنزيل، وتبقى محتاجة إلى الإنترنت.</p></div><p class="of-m"></p><div class="of-p"><progress max="${N}" value="0" aria-label="تقدّم التنزيل"></progress><span class="of-n"></span></div><p class="of-s" role="status"></p><div class="of-b"></div>`;
   dlg.onclick=e=>{const o=e.target===dlg?"x":e.target.dataset&&e.target.dataset.o;if(o)({x:()=>dlg.close(),go:start,no:stop,rm:del})[o]()};document.body.append(dlg)}
   gone=false;dlg.showModal();draw();if(!run)check()}
 function bind(b){if(!("serviceWorker"in navigator)||!("caches"in window)||!window.HTMLDialogElement||window.top!==window){b.closest(".qrow").remove();return}

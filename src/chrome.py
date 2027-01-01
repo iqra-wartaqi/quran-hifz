@@ -45,7 +45,7 @@ def inject(html, cur=''):
     return html
 
 # ===== التنقل الموحّد (الدفعة 3، 2026-12-13): 4 أقسام + حسابي، وعلى الجوال شريط سفلي ثابت =====
-# أيقونات SVG خطية بلون النص بدل الإيموجي. الأفعال الأربعة (احفظ، سمّع، افهم، راجع) أوضاع داخل المصحف.
+# أيقونات SVG خطية بلون النص بدل الإيموجي. الأفعال الأربعة (اقرأ، احفظ، سمّع، راجع) أوضاع داخل المصحف.
 ICONS = {
     'home': '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     'mushaf': '<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/>',
@@ -133,7 +133,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!pop.hidden){open(fa
 # تنزيل القرآن للعمل بلا إنترنت (offline.js): الحجم يُحسب من الملفات نفسها عند البناء
 def _offline():
     import gzip, os
-    fs = ['q/' + x for x in sorted(os.listdir('q')) if x[0] in '01' or x == 'mut.json'] + ['quran_search.json']
+    fs = ['q/' + x for x in sorted(os.listdir('q')) if x[0] in '01' or x == 'mut.json'] + ['quran_search.json', '../fonts/kfgqpc-hafs-v3.ttf']
     d = [open(f, 'rb').read() for f in fs]
     mb = lambda n: f'{n / 1e6:.1f}'
     return (open('offline.js').read().replace('/*MB_DL*/', mb(sum(len(gzip.compress(x, 6)) for x in d))).replace('/*MB_DISK*/', mb(sum(map(len, d)))))
@@ -144,7 +144,7 @@ NAV_JS = '<script>' + _offline() + '</script>' + NAV_JS
 # نفس أقسام تذييل الرئيسية، بروابط تعمل من أي صفحة.
 FOOTER = '''<footer class="qfoot band"><div class="in">
   <div class="about"><a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33c-4.5-2.6-10-3.2-16-2V14.5c6-1.4 11.5-.6 16 2.2z" class="bk" fill="#177a41"/><path d="M20 33c4.5-2.6 10-3.2 16-2V14.5c-6-1.4-11.5-.6-16 2.2z" class="bk" fill="#177a41"/><path d="M20 16.7V33" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M7.5 19.5c3.5-.6 6.8-.2 9.5 1M7.5 23.5c3.5-.6 6.8-.2 9.5 1M32.5 19.5c-3.5-.6-6.8-.2-9.5 1M32.5 23.5c-3.5-.6-6.8-.2-9.5 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5" fill="none"/><path d="M20 16.5V9" stroke="#3fae6a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 11.5c-1-3.6-4-5.6-7.6-5.2.6 3.6 3.8 5.8 7.6 5.2z" fill="#3fae6a"/><path d="M20 9.5c.8-3.6 3.6-5.8 7.2-5.6-.4 3.6-3.4 6-7.2 5.6z" fill="#3fae6a"/></svg><span>اقرأ وارتقِ</span></a><p>«اقرأ وارتقِ ورتّل كما كنت ترتّل في الدنيا، فإنّ منزلتك عند آخر آية تقرؤها». رواه أبو داود والترمذي.</p></div>
-  <div><h4>تعلّم</h4><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#understand">افهم</a><a href="hifz.html#review">راجع</a></div>
+  <div><h4>تعلّم</h4><a href="hifz.html#read">اقرأ</a><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#review">راجع</a></div>
   <div><h4>للعائلة</h4><a href="./#family">لوليّ الأمر</a><a href="halaqa.html">لمعلّم القرآن</a><a href="account.html">حسابي</a><a href="./#daily">اختبر حفظك</a></div>
   <div><h4>عن الموقع</h4><a href="./#share">شارك الموقع</a><a class="inst" href="install.html">ثبّت التطبيق</a><a href="search.html">ابحث في القرآن</a><a href="./#ideas">اقترح فكرة أو أبلغ عن خطأ</a></div>
   <div class="legal">النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد.</div>

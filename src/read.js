@@ -1,0 +1,95 @@
+/* ===== اقرأ: المصحف صفحةً صفحة بأسطر مصحف المدينة (604)، أو السورة كلها متصلة. للقراءة وحدها: لا إخفاء ولا تسميع، ولا يُكتب شيء في سجل الحفظ.
+   RL (mushaf_lines.json): سلسلة لكل صفحة، وحرف لكل سطر: S اسم السورة، B البسملة، وغيرهما عدد كلمات السطر بالأساس 36. النص نفسه من q/ كما هو.
+   RD (qa-read، على هذا الجهاز): v طريقة العرض، وs:a آخر موضع. */
+const RL=/*LINES*/[],RW=18,RDK='qa-read'+(PROF&&PROF.id?':'+PROF.id:'');
+let RD={v:'page',s:0,a:1},rdPick=false,rdSeq=0,rdNow=[];
+try{const o=JSON.parse(localStorage.getItem(RDK)||'null');if(o&&MI[o.s]&&o.a>=1&&o.a<=MI[o.s][2])RD={v:o.v==='flow'?'flow':'page',s:o.s,a:o.a}}catch(e){}
+const rdSave=()=>{try{localStorage.setItem(RDK,JSON.stringify({...RD,p:rdP()}))}catch(e){}};
+const rdOn=()=>!$('#tab-read').hidden,rdWide=()=>matchMedia('(min-width:1000px)').matches;
+const rdP=()=>placeIn(PAGES,RD.s,RD.a),rdSpread=p=>rdWide()?(p%2?[p,p+1]:[p-1,p]):[p];
+/* رسم الكلمة بترميز خط المجمع نفسه، للعرض وحده (ملفات النص كما هي): الألف الخنجرية بلا تطويل قبلها، وهمزة البقرة 72 فوق الألف الصغيرة كما في المصحف.
+   بعد هذا طابق النص ملف المجمع hafs-3.0 كلمةً كلمة (2027-01-01)، إلا فصل كلمة أو وصلها وترميز همزة في 15:7 و35:43 */
+const rdW=(s,a,i,w)=>wHtml(s,a,i,s===2&&a===72?w.replace('\u0640\u0670\u200C\u0654','\u0670\u0621'):w).replace(/\u0640(?=(?:<[^>]*>)*\u0670)/g,'');
+const amk=a=>`<span class="amk" role="button" tabindex="0" aria-label="الآية ${a}: التفسير">\u06DD<b${a>99?' class="n3"':''}>${a}</b></span>`;
+const rsh=s=>`<div class="rsh" data-sh="${s}"><small>${MI[s][3]}</small><b>سورة ${esc(MI[s][1])}</b><small>${MI[s][2]} ${MI[s][2]>10?'آية':'آيات'}</small></div>`;
+function rdPage(p){const q=[],starts=[],ends=new Set();
+  for(const [s,f,t] of pageParts(p)){if(f===1)starts.push(s);for(let a=f;a<=t;a++){const w=words(QD[s].v[a-1]);w.forEach((x,i)=>q.push([s,a,rdW(s,a,i,x)+(i===w.length-1?'\u00A0'+amk(a):'')]));if(a===cntOf(s))ends.add(q.length)}}
+  let n=0,h=0;const L=[...RL[p-1]].map(c=>{
+    if(c==='S')return `<div class="ln h">${rsh(starts[h++])}</div>`;if(c==='B')return `<div class="ln c"><span class="lt">${esc(BASM)}</span></div>`;
+    const W=q.slice(n,n+=parseInt(c,36));let o='',k='';for(const [s,a,x] of W){const y=s+':'+a;if(y!==k){o+=(k?'</span> ':'')+`<span class="ra" data-k="${y}">`;k=y}else o+=' ';o+=x}
+    return `<div class="ln${p<3?' c':''}"${ends.has(n)?' data-e':''}><span class="lt">${o}</span></span></div>`});
+  const [s0,a0]=PAGES[p-1];
+  return `<div class="rpage" data-p="${p}" role="group" aria-label="الصفحة ${p}"><div class="rhd"><span>سورة ${esc(nameOf(s0))}</span><span>الجزء ${placeIn(JUZ,s0,a0)}</span></div><div class="rls${p<3?' mid':''}">${L.join('')}</div><div class="rft">${p}</div></div>`}
+/* ضبط السطر على عرض الصفحة: بالمسافات بين الكلمات، ثم بتضييق يسير إن زاد. القياس بوحدة em فلا يعاد عند تغيّر حجم الشاشة */
+function rdFit(){const L=$$('#rdBook .ln:not(.h)').map(l=>[l,l.firstElementChild]);for(const [,t] of L)t.style.cssText='';
+  for(const [l,t,e] of L.map(([l,t])=>[l,t,t.getBoundingClientRect().width/l.getBoundingClientRect().width*RW])){
+    if(!(e>0))continue;const g=(t.textContent.match(/[ \u00A0]/g)||[]).length;
+    if(l.classList.contains('c')||l.hasAttribute('data-e')&&e<11){l.classList.add('c');continue}
+    const d=Math.max(-.1,(RW-e)/(g||1)),x=e+d*g;t.style.wordSpacing=d.toFixed(4)+'em';if(x>RW+.01)t.style.transform=`scaleX(${(RW/x).toFixed(4)})`}}
+let rdFont;const rdFontReady=()=>rdFont=rdFont||Promise.race([document.fonts?document.fonts.load('20px "KFGQPC Hafs"','\u0628\u06DD').catch(()=>{}):0,new Promise(r=>setTimeout(r,4000))]);
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>{if(rdOn()&&RD.v==='page'&&rdNow.length)rdFit()});
+function rdFlow(s){const P=[];for(let a=1;a<=cntOf(s);a++){const p=placeIn(PAGES,s,a);if(!P.length||P[P.length-1][0]!==p)P.push([p,[]]);P[P.length-1][1].push(`<span class="ra" data-k="${s}:${a}">${words(QD[s].v[a-1]).map((w,i)=>rdW(s,a,i,w)).join(' ')}\u00A0${amk(a)}</span>`)}
+  return `<div class="rflow">${rsh(s)}${s===1||s===9?'':`<div class="rbm">${esc(BASM)}</div>`}${P.map(([p,x])=>`<div class="rpg" data-p="${p}">${x.join(' ')}</div><div class="rsep">الصفحة ${p}</div>`).join('')}</div>`}
+/* o.a=آية تُبرز، o.dir=اتجاه التقليب، o.keep=لا تمرير */
+async function rdOpen(s,a,o){o=o||{};const my=++rdSeq;goSeq++;$('#surah').disabled=false;const flow=RD.v==='flow',ps=flow?[]:rdSpread(placeIn(PAGES,s,a)),need=flow?[s]:[...new Set(ps.flatMap(p=>pageParts(p).map(x=>x[0])))];
+  if(need.some(n=>!QD[n]))loadMsg('جارٍ تحميل سورة '+nameOf(need.find(n=>!QD[n]))+'…');
+  try{await Promise.all([rdFontReady(),...need.map(ensure)])}catch(e){if(my===rdSeq&&rdOn()){loadMsg('تعذّر تحميل الصفحة. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.');if(RD.s)$('#surah').value=RD.s}return}
+  if(my!==rdSeq||!rdOn())return;loadMsg('');RD.s=s;RD.a=a;rdSave();rdNow=ps;tfClose();
+  $('#rdBook').innerHTML=flow?rdFlow(s):`<div class="rdin${ps.length>1?' two':''}${o.dir?o.dir>0?' nx':' pv':''}">${ps.map(rdPage).join('')}</div>`;
+  if(!flow)rdFit();rdBar();
+  const at=x=>{const e=document.querySelector(x);if(e)e.scrollIntoView({block:'center'});return e};
+  if(!o.keep){if(flow&&a>1){at(`#rdBook [data-k="${s}:${a}"]`);requestAnimationFrame(()=>at(`#rdBook [data-k="${s}:${a}"]`))}
+    else{$('#rdBook').scrollIntoView({block:'start'});if(!flow&&a===1){const e=document.querySelector(`#rdBook [data-sh="${s}"]`);if(e&&e.getBoundingClientRect().bottom>innerHeight-170)e.scrollIntoView({block:'center'})}}}
+  if(o.tf)tfOpen(s,a);
+  if(o.flash)$$(`#rdBook [data-k="${s}:${a}"]`).forEach((e,i)=>{if(!i&&!flow)e.scrollIntoView({block:'nearest'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),2200)});
+  /* الصفحتان التاليتان والسابقة جاهزة قبل التقليب */
+  if(!flow)for(const p of [ps[ps.length-1]+1,ps[0]-1])if(p>=1&&p<=604)pageParts(p).forEach(x=>ensure(x[0]).catch(()=>{}))}
+function rdBar(){const f=RD.v==='flow',b=rdNow[0],e=rdNow[rdNow.length-1],lo=f?RD.s<=1:b<=1,hi=f?RD.s>=114:e>=604;
+  $('#rdPrev').textContent=f?'السورة السابقة':'الصفحة السابقة';$('#rdNext').textContent=f?'السورة التالية':'الصفحة التالية';$('#rdPrev').disabled=lo;$('#rdNext').disabled=hi;
+  $('#rdNo').textContent=f?`سورة ${nameOf(RD.s)}`:`${rdNow.length>1?`${b} و${e}`:b} من 604`;
+  $('#rdN').hidden=f;$('#rdSp').disabled=RD.s<=1;$('#rdSn').disabled=RD.s>=114;
+  $('#surah').value=RD.s;$$('#rdV button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.rv===RD.v));tjBar('#rdTj',()=>rdOpen(RD.s,RD.a,{keep:1}));jumpInfo()}
+function rdGoPage(p){p=Math.max(1,Math.min(604,Math.round(+p)||1));rdPick=true;return rdOpen(PAGES[p-1][0],PAGES[p-1][1])}
+function rdTurn(d){if(RD.v==='flow'){const s=RD.s+d;if(MI[s])rdSurah(s);return}
+  if(!rdNow.length)return;const p=d>0?rdNow[rdNow.length-1]+1:rdNow[0]-1;if(p<1||p>604)return;const [s,a]=PAGES[p-1];rdPick=true;rdOpen(s,a,{dir:d})}
+function rdSurah(s){rdPick=true;rdOpen(s,1)}
+function rdShow(){rdPick=false;const s=RD.s||S.surah;rdOpen(s,RD.s?RD.a:1)}
+/* الخروج من القراءة: من اختار سورة أو قلّب إليها ينتقل بها، ومن ألقى نظرة يعود إلى سورته كما تركها */
+function rdLeave(n){const s=rdPick?RD.s:S.surah,a=rdPick?RD.a:0;rdPick=false;$('#surah').value=S.surah;loadMsg('');tfClose();rdSeq++;
+  if(n==='test'&&inReview())return tab(n);if(n==='review'||n==='progress'){tab(n);if(!QD[S.surah])goSurah(S.surah);return}
+  if(s===S.surah&&QD[s])return tab(n);tab(n);goSurah(s,n,a>1?a:0)}
+$('#rdPrev').onclick=()=>rdTurn(-1);$('#rdNext').onclick=()=>rdTurn(1);$('#rdSp').onclick=()=>rdSurah(RD.s-1);$('#rdSn').onclick=()=>rdSurah(RD.s+1);
+$('#rdV').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.rv===RD.v)return;RD.v=b.dataset.rv;rdOpen(RD.s,RD.a)};
+/* ===== التفسير عند الضغط على الآية: لوح أسفل الشاشة.
+   TFS قائمة الكتب: يُضاف كتاب ثانٍ بسطر هنا، فيظهر زرّا الاختيار وحدهما. get تعيد [من آية، إلى آية، النص] أو وعداً به */
+const TFS=[{id:'muy',n:'التفسير الميسّر',src:'التفسير الميسّر، مجمع الملك فهد لطباعة المصحف الشريف',get:(s,a)=>ensure(s).then(q=>q.t.find(([f,t])=>a>=f&&a<=t))}];
+let tfAt=null,tfId=TFS[0].id,tfSeq=0;
+const tfMark=()=>$$('#rdBook .ra').forEach(e=>e.classList.toggle('sel',!!tfAt&&e.dataset.k===tfAt.join(':')));
+function tfClose(back){if(!tfAt)return;const k=tfAt.join(':');tfAt=null;tfSeq++;$('#tfp').hidden=true;tfMark();if(back){const b=document.querySelector(`#rdBook [data-k="${k}"] .amk`);if(b)b.focus({preventScroll:true})}}
+async function tfOpen(s,a,focus){const my=++tfSeq,B=TFS.find(x=>x.id===tfId)||TFS[0];tfAt=[s,a];tfMark();
+  let g=null;try{g=await B.get(s,a)}catch(e){}if(my!==tfSeq)return;
+  $('#tfH').textContent=`سورة ${nameOf(s)}، الآية ${a}`;$('#tfT').textContent=g?g[2]:'تعذّر تحميل التفسير. تأكّد من الاتصال بالإنترنت.';$('#tfT').scrollTop=0;
+  $('#tfC').textContent=(g&&g[0]!==g[1]?`تفسير الآيات ${g[0]} إلى ${g[1]} معاً. `:'')+'المصدر: '+B.src+'.';
+  $('#tfSrc').hidden=TFS.length<2;$('#tfSrc').innerHTML=TFS.length<2?'':TFS.map(x=>`<button type="button" data-tf="${x.id}" aria-pressed="${x===B}">${x.n}</button>`).join('');
+  $('#tfP').disabled=s===1&&a===1;$('#tfN').disabled=s===114&&a===6;$('#tfp').hidden=false;if(focus)$('#tfX').focus({preventScroll:true});
+  /* الآية المختارة تبقى ظاهرة فوق اللوح */
+  const e=[...document.querySelectorAll(`#rdBook [data-k="${s}:${a}"]`)].pop();if(e){const over=e.getBoundingClientRect().bottom+12-$('#tfp').getBoundingClientRect().top;if(over>0)scrollBy({top:over,behavior:'auto'});else if(e.getBoundingClientRect().top<70)e.scrollIntoView({block:'center'})}}
+async function tfStep(d){if(!tfAt)return;let [s,a]=tfAt;a+=d;if(a<1){s--;if(!MI[s])return;a=cntOf(s)}else if(a>cntOf(s)){s++;a=1;if(!MI[s])return}
+  if(!document.querySelector(`#rdBook [data-k="${s}:${a}"]`)){rdPick=true;return rdOpen(s,a,{dir:RD.v==='page'?d:0,keep:1,tf:1})}tfOpen(s,a)}
+$('#tfX').onclick=()=>tfClose(1);$('#tfP').onclick=()=>tfStep(-1);$('#tfN').onclick=()=>tfStep(1);
+$('#tfSrc').onclick=e=>{const b=e.target.closest('[data-tf]');if(b&&tfAt){tfId=b.dataset.tf;tfOpen(...tfAt)}};
+const tfTap=(t,f)=>{const r=t.closest('.ra');if(!r)return tfClose();const [s,a]=r.dataset.k.split(':').map(Number);if(tfAt&&tfAt[0]===s&&tfAt[1]===a)tfClose();else tfOpen(s,a,f)};
+$('#rdBook').onclick=e=>{if(!String(getSelection()))tfTap(e.target)};
+document.addEventListener('click',e=>{if(tfAt&&!e.target.closest('#rdBook,#tfp'))tfClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tfAt)tfClose(1);else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#rdBook .amk')){e.preventDefault();tfTap(e.target,1)}});
+/* التقليب كالمصحف: الصفحة التالية عن اليسار، فالسحب إلى اليمين يأتي بها، والسهم الأيسر كذلك */
+{let x0=0,y0=0,on=false;const B=$('#rdBook');
+B.addEventListener('touchstart',e=>{const t=e.touches[0];on=e.touches.length===1&&RD.v==='page'&&!(window.visualViewport&&visualViewport.scale>1.05);x0=t.clientX;y0=t.clientY},{passive:true});
+B.addEventListener('touchmove',e=>{if(e.touches.length>1)on=false;const i=B.firstElementChild,d=e.touches[0].clientX-x0;if(on&&i&&Math.abs(d)>12&&Math.abs(d)>1.5*Math.abs(e.touches[0].clientY-y0))i.style.transform=`translateX(${d*.5}px)`},{passive:true});
+B.addEventListener('touchend',e=>{const i=B.firstElementChild;if(i)i.style.transform='';if(!on)return;on=false;const t=e.changedTouches[0],d=t.clientX-x0;if(Math.abs(d)>45&&Math.abs(d)>1.5*Math.abs(t.clientY-y0))rdTurn(d>0?1:-1)},{passive:true});
+B.addEventListener('touchcancel',()=>{on=false;const i=B.firstElementChild;if(i)i.style.transform=''})}
+document.addEventListener('keydown',e=>{if(!rdOn()||RD.v!=='page'||e.ctrlKey||e.altKey||e.metaKey||!/^Arrow(Left|Right)$/.test(e.key)||e.target.closest('input,select,textarea,dialog,[role=tablist]'))return;e.preventDefault();rdTurn(e.key==='ArrowLeft'?1:-1)});
+/* في السورة المتصلة: آخر آية بلغها أعلى الشاشة */
+{let t=0;addEventListener('scroll',()=>{if(t||!rdOn()||RD.v!=='flow')return;t=setTimeout(()=>{t=0;if(!rdOn()||RD.v!=='flow')return;let g;for(const x of $$('#rdBook .rpg')){if(x.getBoundingClientRect().top>150)break;g=x}
+  let k=g?0:1;if(g)for(const x of g.querySelectorAll('.ra')){if(x.getBoundingClientRect().top>150)break;k=+x.dataset.k.split(':')[1]}if(k&&k!==RD.a){RD.a=k;rdSave();jumpInfo()}},300)},{passive:true})}
+{let w=rdWide();addEventListener('resize',()=>{if(w===rdWide())return;w=rdWide();if(rdOn()&&RD.v==='page')rdOpen(RD.s,RD.a,{keep:1})})}
