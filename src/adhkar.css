@@ -12,3 +12,4 @@
 .azs{margin-top:14px;border-top:1px solid var(--line)}.azs summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--p);font-weight:700}.azs p{margin:0 0 8px;line-height:1.9}.azp{color:var(--soft)}
 #azBody>.azc+.azc{margin-top:26px;padding-top:26px;border-top:2px solid var(--line)}
 .azend{text-align:center;padding:24px 0;font-weight:700;font-size:1.15rem}.azk .chip:disabled{opacity:.45;cursor:default}
+.azdn{text-align:center;color:var(--soft);margin:4px 0 0}

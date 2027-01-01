@@ -26,9 +26,9 @@ function text(x){
 }
 function card(x,j){
   const g=got(x),ok=g>=x.n;
-  return`<article class="azc${ok?' ok':''}" data-i="${j}">${text(x)}${x.r?`<p class="azr">${x.r}</p>`:''}
-  <div class="azdo"><button class="btn" type="button" data-az="go"${ok?' aria-disabled="true"':''}>${ok?'تمّ':x.n===1?'قرأته':`قرأته <b>${g} من ${x.n}</b>`}</button>${!ok&&x.n>4?'<button class="chip" type="button" data-az="fill">أتممت العدد</button>':''}${g?'<button class="chip" type="button" data-az="zero">أعد العدّ</button>':''}</div>
-  <details class="azs"><summary>${x.fadl?'الفضل والمصدر':'المصدر'}</summary>${x.fadl?`<p>${QA.esc(x.fadl)}</p>`:''}${x.gl?`<p>${QA.esc(x.gl)}</p>`:''}<p><b>التخريج:</b> ${QA.esc(x.src)}</p>${x.weak?`<p>${QA.esc(x.weak)}</p>`:''}<p class="azp">حصن المسلم، سعيد بن وهف القحطاني، ص ${x.pg}</p></details></article>`;
+  return`<article class="azc${ok?' ok':''}" data-i="${j}">${text(x)}${x.r?`<p class="azr">${x.r}</p>`:''}${x.dn?`<p class="azdn">${x.dn}</p>`:''}
+  <div class="azdo"><button class="btn" type="button" data-az="go"${ok?' aria-disabled="true"':''}>${ok?(x.day?'تمّ لهذا اليوم':'تمّ'):x.n===1?'قرأته':`قرأته <b>${g} من ${x.n}</b>`}</button>${!ok&&x.n>4?'<button class="chip" type="button" data-az="fill">أتممت العدد</button>':''}${g?'<button class="chip" type="button" data-az="zero">أعد العدّ</button>':''}</div>
+  <details class="azs"><summary>${x.fadl?'الفضل والمصدر':'المصدر'}</summary>${x.fadl?`<p>${QA.esc(x.fadl)}</p>`:''}${x.gl?`<p>${QA.esc(x.gl)}</p>`:''}${x.hk?`<p><b>الحكم:</b> ${QA.esc(x.hk)}</p>`:''}<p><b>التخريج:</b> ${QA.esc(x.src)}</p>${x.weak?`<p>${QA.esc(x.weak)} (شرح حصن المسلم، ص ${x.wpg})</p>`:''}${(x.nt||[]).concat(cur==='e'&&x.ev||[]).map(t=>`<p class="azp">${QA.esc(t)}</p>`).join('')}<p class="azp">حصن المسلم، سعيد بن وهف القحطاني، ص ${x.pg}</p></details></article>`;
 }
 function draw(){
   const L=list(),s=load(),n=L.filter(x=>got(x,s)>=x.n).length;

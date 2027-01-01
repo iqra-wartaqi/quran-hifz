@@ -67,7 +67,6 @@ def _ayat(s, a, b):
 AZK = json.load(open('adhkar.json'))
 for x in AZK:
     if 'q' in x: x['q'] = [_ayat(*q) for q in x['q']]
-    for k in ('ev', 'wpg'): x.pop(k, None)  # للمراجعة فقط
 assert home.count('/*AZKAR*/[]') == 1
 home = home.replace('</style>', open('adhkar.css').read() + '</style>', 1)
 home = home.replace('/*AZKAR*/[]', J(AZK))

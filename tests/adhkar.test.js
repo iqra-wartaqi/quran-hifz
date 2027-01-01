@@ -13,3 +13,6 @@ test('ما يبدأ بـ«أصبح» له صيغة مساء، وصيغ المس�
   assert.equal(e[78],'اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير');assert(e[80].startsWith('اللهم إني أمسيت أشهدك'));assert(e[81].startsWith('اللهم ما أمسى بي من نعمة'));
   assert.equal(e[89],'أمسينا وأمسى الملك لله رب العالمين اللهم إني أسألك خير هذه الليلة فتحها ونصرها ونورها وبركتها وهداها وأعوذ بك من شر ما فيها وشر ما بعدها');assert(e[90].startsWith('أمسينا على فطرة الإسلام'));
   for(const k of [77,80,81,90]){const t=bare(A.find(x=>x.id==k).t);assert.equal(t.split(' ').length,e[k].split(' ').length,k)}});
+test('الأذكار المختلف في حكمها: كل قول منسوب إلى صاحبه، والاسم وارد في المصدر',()=>{const w=A.filter(x=>x.weak);assert.deepEqual(w.map(x=>x.id),[80,81,82,83,87,89]);
+  for(const x of w){assert(/وضعّفه الألباني\.$/.test(x.hk),x.id);const who=/الأرناؤوط/.test(x.hk)?'الأرناؤوط':'ابن باز';assert(x.hk.includes(who)&&x.src.includes(who),x.id);assert(x.weak.includes('الألباني'))}
+  assert(A.every(x=>!x.hk||x.weak))});
