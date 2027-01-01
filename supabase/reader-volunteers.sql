@@ -14,7 +14,9 @@
 create table if not exists public.reader_admins(email text primary key);
 alter table public.reader_admins enable row level security;
 revoke all on public.reader_admins from anon, authenticated;
-insert into public.reader_admins(email) values ('dr.abdulhafizjumah@gmail.com') on conflict do nothing;
+-- بريد المدير لا يُكتب في هذا المستودع لأنه عام. أضفه مرة واحدة من SQL Editor بعد تشغيل الملف:
+--   insert into public.reader_admins(email) values ('<بريد المدير>') on conflict do nothing;
+-- (قاعدة الموقع القائمة فيها البريد من قبل، فلا تحتاج شيئاً)
 
 create or replace function public.is_reader_admin() returns boolean
 language sql stable security definer set search_path = '' as $$

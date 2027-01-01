@@ -1,0 +1,9 @@
+{
+  "name": "quran-hifz",
+  "private": true,
+  "scripts": {
+    "build": "cd src && python3 make.py",
+    "test": "node --test tests/*.test.js",
+    "e2e": "node tests/e2e.js"
+  }
+}

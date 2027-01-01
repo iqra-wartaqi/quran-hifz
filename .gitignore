@@ -1,0 +1,6 @@
+__pycache__/
+node_modules/
+src/hifz.html
+src/hifz-standalone.html
+src/record.html
+src/items_ref.json

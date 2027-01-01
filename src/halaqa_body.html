@@ -1,0 +1,36 @@
+<style>
+.pg h1{margin:0 0 6px}.pg .muted{color:var(--soft)}.pg [hidden]{display:none!important}
+.hq-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.hq-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.hq-tabs button,.hq-seg button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:700 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.hq-tabs button[aria-selected=true],.hq-seg button[aria-pressed=true]{background:var(--p);color:var(--onp);border-color:var(--p)}
+.hq-seg{display:inline-flex;gap:6px;flex-wrap:wrap}.hq-seg button{min-height:40px;padding:0 12px;font-size:.92rem}
+.hq-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+.hq-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hq-list>li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+.hq-list b.nm2{font-size:1.1rem}.hq-list small{display:block;color:var(--soft);line-height:1.7}
+.hq-list .do{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hq-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.hq-f label{display:grid;gap:5px;font-weight:700;font-size:.95rem}
+.pg input[type=text],.pg input[type=number],.pg input[type=date],.pg select,.pg textarea{font:500 1.05rem "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;min-height:46px;width:100%;box-sizing:border-box}
+.pg .btn{border-radius:8px}.pg .btn.o{background:transparent;color:var(--p);border:1.5px solid var(--p)}.pg .btn.s{min-height:42px;padding:0 14px;font-size:.95rem}.pg .btn.d{color:var(--acc);border-color:var(--acc)}
+.hq-q{font-family:"Amiri Quran",serif;font-size:clamp(1.5rem,1.2rem + 1.6vw,2.1rem);line-height:2.5;text-align:center;padding:10px 4px}
+.hq-q .w{cursor:pointer;border-radius:6px;padding:0 3px}.hq-q .w:focus-visible{outline:2px solid var(--p)}
+.hq-q .km{background:#f7cfc9;color:#7d1a10}.hq-q .kh{background:#fbe3b5;color:#6b4300}.hq-q .kj{background:#d6e6f8;color:#173f6e}
+.hq-q .n{font-size:.75em;color:var(--p);cursor:pointer;padding:0 4px;white-space:nowrap}.hq-q .n.fg{background:#f7cfc9;border-radius:6px;color:#7d1a10}
+.hq-key span{display:inline-block;padding:2px 10px;border-radius:6px;margin-inline-end:6px;font-size:.92rem}
+.hq-t{width:100%;border-collapse:collapse}.hq-t th,.hq-t td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}.hq-t th{background:var(--field)}
+.hq-idle{background:var(--gold-s);color:var(--gold-t);border-radius:6px;padding:1px 8px;font-size:.88rem;font-weight:700}.hq-sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 12px;max-width:420px}
+.hq-msg{min-height:1.5em;font-weight:700;color:var(--p)}.hq-msg.bad{color:var(--acc)}
+.hq-note{background:var(--tint);border-radius:8px;padding:12px 16px;line-height:1.8}
+.hq-code{direction:ltr;word-break:break-all;font-size:.85rem;background:var(--field);padding:10px;border-radius:8px;max-height:90px;overflow:auto}
+@media(max-width:560px){.hq-list>li{grid-template-columns:minmax(0,1fr)}.hq-list .do{justify-content:flex-start}.hq-wrap{overflow-x:auto}}
+@media print{.site,.qfoot,.qnav,.hq-tabs,.hq-bar,.netoff,.noprint{display:none!important}body{background:#fff}.hq-card{border:0;padding:0}}
+</style>
+<div id="hq">
+  <h1>حلقتي</h1>
+  <p class="muted" style="margin:0">للمعلّم والمعلّمة: سجّل الحضور، واستمع إلى طلابك كلمة كلمة، وحدّد الواجب، واطبع التقرير.</p>
+  <div class="hq-tabs noprint" role="tablist"><button role="tab" data-tab2="day" aria-selected="true">اليوم</button><button role="tab" data-tab2="rep" aria-selected="false">التقارير</button><button role="tab" data-tab2="set" aria-selected="false">الطلاب والنسخ</button></div>
+  <p class="hq-msg" id="hqMsg" role="status"></p>
+  <div id="hqV"></div>
+</div>

@@ -1,0 +1,67 @@
+/* ===== الألوان: غيّر القيم هنا فقط بعد اعتماد الاسم =====
+   كل لون له قيمتان: (الوضع النهاري، الوضع الليلي)
+   --p اللون الرئيسي · --p2 الثانوي · --acc لون التنبيه والميكروفون
+   --field خلفية الأقسام الملوّنة · --field2 خلفية فاتحة ثانية */
+:root{
+  --bg:light-dark(#f8f5eb,#141b16);--ink:light-dark(#2b2a22,#f1ecdd);--soft:light-dark(#6b5843,#c3b79f);--line:light-dark(#e2d9c3,#37423a);
+  --p:light-dark(#176b50,#63c49d);--p2:light-dark(#c6a45c,#d3b673);--acc:light-dark(#b3321f,#ff9280);
+  --field:light-dark(#edefdd,#19221b);--field2:light-dark(#f3ecd9,#1f241c);--card:light-dark(#fffdf7,#1d2620);--tint:light-dark(#dfe9d9,#25382d);
+  --onp:light-dark(#fffdf7,#10201a);
+  --dfont:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;--r:22px;--fs:1;
+  color-scheme:light}
+body[data-dir=b]{
+  --bg:light-dark(#f8f5eb,#141b16);--ink:light-dark(#2b2a22,#f1ecdd);--soft:light-dark(#6b5843,#c3b79f);--line:light-dark(#e2d9c3,#37423a);
+  --p:light-dark(#176b50,#63c49d);--p2:light-dark(#c6a45c,#d3b673);--acc:light-dark(#b3321f,#ff9280);
+  --field:light-dark(#edefdd,#19221b);--field2:light-dark(#f3ecd9,#1f241c);--card:light-dark(#fffdf7,#1d2620);--tint:light-dark(#dfe9d9,#25382d);
+  --onp:light-dark(#fffdf7,#10201a);
+  --dfont:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--r:8px}
+:root[data-theme=dark]{color-scheme:dark}
+/* ===== الأساس ===== */
+html{font-size:calc(100% * var(--fs))}
+*{box-sizing:border-box;min-width:0}
+body{direction:rtl;background:var(--bg);color:var(--ink);font:1rem/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;margin:0;transition:background .25s,color .25s}
+.band{padding-block:clamp(44px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin-inline:auto}
+h1,h2,h3{font-family:var(--dfont);line-height:1.2;margin:0;letter-spacing:0}
+h2{font-size:clamp(1.65rem,1.2rem + 1.6vw,2.3rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .6em}
+a{color:inherit}
+.q{font-family:"Amiri Quran",serif;font-size:clamp(1.5rem,1.2rem + 1vw,1.9rem);line-height:2.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3rem;padding:0 1.4rem;border-radius:999px;border:2px solid var(--p);background:var(--p);color:var(--onp);font:700 1.05rem/1 "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--p)}
+.btn:hover{filter:brightness(1.08)}
+:is(.btn,.chip,.tool,.qz button,a):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body[data-dir=b] .btn{border-radius:6px}
+/* رأس كل قسم: شارة، عنوان، تمهيد */
+.shead{max-width:40em;margin-bottom:clamp(22px,3vw,36px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;color:var(--p);background:var(--tint);border-radius:999px;padding:4px 14px 4px 6px;margin-bottom:12px}
+.eyebrow b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--p);color:var(--onp);font-size:.85rem}
+body[data-dir=b] .eyebrow,body[data-dir=b] .eyebrow b{border-radius:4px}
+.lead{color:var(--soft);font-size:1.08rem;margin-top:10px}
+.alt{background:var(--field)}
+.alt2{background:var(--field2)}
+
+/* ===== شريط التنقل ===== */
+.site{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px!important}
+.site .in{display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--dfont);font-size:1.55rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.logo svg{width:36px;height:36px;flex:none}
+.links{display:flex;gap:4px;margin-inline-start:auto;font-weight:500}
+.links a{text-decoration:none;color:var(--soft);padding:6px 12px;border-radius:999px}
+.links a:hover{color:var(--p);background:var(--tint)}
+.tools{display:flex;align-items:center;gap:6px;margin-inline-start:8px}
+.links+.tools{margin-inline-start:8px}
+.tgrp{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.tool{display:grid;place-items:center;min-width:44px;height:44px;padding:0 8px;background:var(--card);border:0;color:var(--ink);font:700 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tool:hover{background:var(--tint)}
+.tool:disabled{opacity:.35;cursor:default;background:var(--card)}
+.tool svg{width:20px;height:20px}
+.tool.one{border:1.5px solid var(--line);border-radius:999px}
+.tgrp .tool+.tool{border-inline-start:1.5px solid var(--line)}
+.tool{white-space:nowrap}
+body[data-dir=b] .tgrp,body[data-dir=b] .tool.one{border-radius:6px}
+.site .btn{min-height:44px;padding:0 1.1rem}
+.ic-sun{display:none}
+:root[data-theme=dark] .ic-sun{display:block}:root[data-theme=dark] .ic-moon{display:none}
+

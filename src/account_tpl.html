@@ -1,0 +1,570 @@
+<title>حسابي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const f=[.9,1,1.12,1.25,1.4][+(localStorage.getItem("fs")??1)];if(f)document.documentElement.style.setProperty("--fs",f)}catch(e){}</script>
+<style>
+/*BASECSS*/
+/* ===== صفحة الحساب ===== */
+[hidden]{display:none!important}
+.demo-note{background:var(--field2);border-bottom:1px solid var(--line);font-size:.92rem;color:var(--soft);padding-block:10px!important}
+.demo-note b{color:var(--ink)}
+main.band{padding-block:clamp(28px,5vw,56px)}
+main .in{max-width:860px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px);box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent);margin-bottom:18px}
+.card h2{font-size:clamp(1.35rem,1.1rem + 1vw,1.8rem);margin-bottom:6px}
+.card h3{margin-bottom:6px}
+.muted{color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.why{background:var(--field);border-radius:14px;padding:14px}
+.why b{display:block;margin-bottom:2px}
+.why span{color:var(--soft);font-size:.92rem}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+form.f{display:grid;gap:14px;margin-top:14px}
+.f label>span{font-weight:700;font-size:.95rem;margin-bottom:6px;display:block}
+.f label>span small{font-weight:400;color:var(--soft)}
+.f input[type=text],.f input[type=email],.f input[type=number],.f select{width:100%;font:1rem "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px}
+.f :is(input,select):focus{outline:2px solid var(--p);border-color:var(--p)}
+.f .hint{font-size:.88rem;color:var(--soft);margin-top:4px}
+.f .btn{justify-self:start}
+.seg2{display:flex;flex-wrap:wrap;gap:8px}
+.seg2 input{position:absolute;opacity:0;pointer-events:none}
+.seg2 label{display:block}
+.seg2 span{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 1.1rem;border:2px solid var(--line);border-radius:999px;cursor:pointer;font-weight:700}
+.seg2 input:checked+span{border-color:var(--p);background:var(--p);color:var(--onp)}
+.seg2 input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+body[data-dir=b] .seg2 span{border-radius:6px}
+.err{color:var(--acc);font-weight:700;min-height:1.4em;font-size:.95rem}
+.ok{background:color-mix(in srgb,var(--p) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--p) 40%,var(--line));border-radius:14px;padding:12px 14px}
+.big{display:grid;place-items:center;text-align:center;padding-block:10px}
+.big svg{width:72px;height:72px;margin-bottom:8px}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--tint);color:var(--p);white-space:nowrap}
+.pill.wait{background:var(--field2);color:color-mix(in srgb,var(--p2) 60%,var(--ink))}
+.pill.no{background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}
+.who{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.who .meta{color:var(--soft);font-size:.92rem}
+.kids{display:grid;gap:12px;margin-top:12px}
+.kid{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.kid.on{border-color:var(--p);box-shadow:0 0 0 2px color-mix(in srgb,var(--p) 25%,transparent)}
+.kid b{font-size:1.08rem}
+.kid .st{color:var(--soft);font-size:.9rem}
+.kid .ka{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.kid .ka .btn{min-height:2.6rem;padding:0 1rem;font-size:.95rem}
+.btn.s{min-height:2.6rem;padding:0 1rem;font-size:.95rem}
+.btn.d{border-color:var(--acc);color:var(--acc);background:transparent}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.tabs2 button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;padding:0 1rem;font:700 .95rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tabs2 button[aria-selected=true]{border-color:var(--p);color:var(--p);background:var(--tint)}
+body[data-dir=b] .tabs2 button{border-radius:6px}
+.list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.list li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:var(--field);border-radius:12px;padding:10px 14px}
+.list li .sp{margin-inline-start:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;text-align:center}
+.stats div{background:var(--field2);border-radius:12px;padding:10px 4px}
+.stats b{display:block;font-size:1.4rem;color:var(--p);font-family:var(--dfont)}
+.stats span{font-size:.82rem;color:var(--soft)}
+/* البريد التجريبي */
+.mbtn{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;min-height:48px;padding:0 18px;font:700 .95rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.mbtn i{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;min-width:1.6em;padding:0 6px;font-size:.85rem}
+.mbox{position:fixed;inset-inline-start:16px;bottom:76px;z-index:9;width:min(420px,calc(100vw - 32px));max-height:min(70vh,620px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:16px}
+.mbox h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mbox h3 button{background:none;border:0;color:var(--soft);font-size:1.4rem;cursor:pointer;min-width:40px;min-height:40px}
+.mail{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;font-size:.93rem}
+.mail .to{color:var(--soft);font-size:.82rem;direction:ltr;text-align:end}
+.mail b{display:block;margin:2px 0 4px}
+.mail p{margin:0 0 8px;color:var(--soft);white-space:pre-line}
+.mail .btn{min-height:2.5rem;font-size:.92rem;padding:0 1rem}
+@media(max-width:760px){.site .links{display:none}.site .tools{margin-inline-start:auto}}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.site .btn{display:none}.logo{font-size:1.3rem}}
+</style>
+
+<nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
+  <a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33c-4.5-2.6-10-3.2-16-2V14.5c6-1.4 11.5-.6 16 2.2z" class="bk" fill="#177a41"/><path d="M20 33c4.5-2.6 10-3.2 16-2V14.5c-6-1.4-11.5-.6-16 2.2z" class="bk" fill="#177a41"/><path d="M20 16.7V33" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M7.5 19.5c3.5-.6 6.8-.2 9.5 1M7.5 23.5c3.5-.6 6.8-.2 9.5 1M32.5 19.5c-3.5-.6-6.8-.2-9.5 1M32.5 23.5c-3.5-.6-6.8-.2-9.5 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5" fill="none"/><path d="M20 16.5V9" stroke="#3fae6a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 11.5c-1-3.6-4-5.6-7.6-5.2.6 3.6 3.8 5.8 7.6 5.2z" fill="#3fae6a"/><path d="M20 9.5c.8-3.6 3.6-5.8 7.2-5.6-.4 3.6-3.4 6-7.2 5.6z" fill="#3fae6a"/></svg><span class="nm"></span></a>
+  <div class="links"><a href="./">الرئيسية</a><a href="hifz.html">المصحف</a><a href="search.html">البحث</a></div>
+  <div class="tools">
+    <span class="tgrp" role="group" aria-label="حجم الخط"><button class="tool" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="tool" id="fsUp" aria-label="تكبير الخط">أ+</button></span>
+    <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <a class="btn" href="hifz.html">افتح المصحف</a>
+</div></nav>
+<div class="demo-note band"><div class="in"><b>نسخة تجريبية:</b> الحسابات هنا تُحفظ في هذا المتصفح فقط، ورسائل البريد لا تُرسل فعلاً بل تظهر في «البريد التجريبي» أسفل الصفحة. تعمل الحسابات الحقيقية بعد ربط الموقع بخادم مجاني.</div></div>
+
+<main class="band"><div class="in" id="view" aria-live="polite"></div></main>
+
+<button class="mbtn" id="mbtn" aria-expanded="false"><i class=ic-mail></i> البريد التجريبي <i id="mcount">٠</i></button>
+<div class="mbox" id="mbox" hidden role="dialog" aria-label="البريد التجريبي"></div>
+
+<script>
+/*COMMON*/
+</script>
+<script>
+{
+document.documentElement.dir="rtl";document.documentElement.lang="ar";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {esc,num,ls,J,count}=QA;
+const root=document.documentElement;
+/* ===== الإعدادات العامة: الاسم والاتجاه والوضع الليلي والخط ===== */
+const N=QA.name();$$(".nm").forEach(e=>e.textContent=N[0]);document.title="حسابي: "+N[0];
+document.body.dataset.dir=ls.get("dir")||"a";
+function setTheme(t){root.dataset.theme=t;ls.set("theme",t);const b=$("#theme");b.setAttribute("aria-pressed",t=="dark");b.setAttribute("aria-label",t=="dark"?"الوضع النهاري":"الوضع الليلي");b.title=b.getAttribute("aria-label")}
+$("#theme").onclick=()=>setTheme(root.dataset.theme=="dark"?"light":"dark");setTheme(root.dataset.theme=="dark"?"dark":"light");
+const FS=[.9,1,1.12,1.25,1.4];let fs=+(ls.get("fs")??1);if(!(fs in FS))fs=1;
+function setFs(i){fs=Math.max(0,Math.min(FS.length-1,i));root.style.setProperty("--fs",FS[fs]);ls.set("fs",fs);$("#fsDown").disabled=fs==0;$("#fsUp").disabled=fs==FS.length-1}
+$("#fsDown").onclick=()=>setFs(fs-1);$("#fsUp").onclick=()=>setFs(fs+1);setFs(fs);
+
+/* ===================================================================
+   الخادم التجريبي (DemoBackend)
+   يحاكي ما سيقوم به الخادم الحقيقي، ويحفظ كل شيء في localStorage.
+   كل دالة هنا يقابلها في Supabase ما هو مكتوب في التعليق، فيُستبدل
+   هذا الكائن وحده عند التفعيل دون تغيير الواجهة.
+   =================================================================== */
+const DB_KEY="qa-demo-db",SES_KEY="qa-session";
+const load=()=>Object.assign({users:{},tokens:{},kids:{},links:{},outbox:[]},J(DB_KEY,{}));
+const store=db=>ls.set(DB_KEY,JSON.stringify(db));
+const rid=(p)=>p+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(36).padStart(2,"0")).join("").slice(0,14);
+const normEmail=e=>String(e||"").trim().toLowerCase();
+const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const link=(k,v)=>QA.CFG.siteUrl+"account.html#"+k+"="+v;
+function mail(db,to,subject,body,href,label){db.outbox.unshift({id:rid("m"),to,subject,body,href,label,at:Date.now(),read:false})}
+const MIN=60e3,DAY=864e5;
+const API={
+  /* Supabase: auth.signInWithOtp({email, options:{data:{name,country,role,age}, emailRedirectTo}})
+     الحساب لا يُنشأ إلا بعد أن يضغط صاحبه الرابط في بريده. */
+  async signUp(d){const db=load(),email=normEmail(d.email);
+    if(Object.values(db.users).some(u=>u.email==email)){return this.requestLogin(email)}
+    const tok=rid("t");db.tokens[tok]={kind:"signup",email,data:{name:d.name.trim(),country:d.country,role:d.role,age:d.role=="learner"?+d.age:null},exp:Date.now()+15*MIN};
+    mail(db,email,"أكّد بريدك وادخل إلى «"+N[0]+"»",`السلام عليكم ${d.name.trim()}،\nاضغط الزر لتأكيد بريدك وإكمال إنشاء حسابك. الرابط صالح ١٥ دقيقة.\nإن لم تطلب ذلك فتجاهل الرسالة.`,link("verify",tok),"أكّد بريدي وادخل");
+    store(db);return{sent:email}},
+  /* Supabase: auth.signInWithOtp({email, options:{shouldCreateUser:false}})
+     لا نكشف إن كان البريد مسجّلاً: الرسالة على الشاشة واحدة في الحالتين. */
+  async requestLogin(e){const db=load(),email=normEmail(e),u=Object.values(db.users).find(u=>u.email==email);
+    if(u){const tok=rid("t");db.tokens[tok]={kind:"login",email,exp:Date.now()+15*MIN};mail(db,email,"رابط الدخول إلى «"+N[0]+"»",`السلام عليكم ${u.name}،\nاضغط الزر للدخول. الرابط صالح ١٥ دقيقة ولمرة واحدة.`,link("verify",tok),"ادخل الآن")}
+    else mail(db,email,"لا يوجد حساب بهذا البريد",`طلب أحدهم رابط دخول بهذا البريد، ولا يوجد حساب مسجّل به.\nيمكنك إنشاء حساب مجاناً، أو تجاهل الرسالة.`,QA.CFG.siteUrl+"account.html#signup","أنشئ حساباً");
+    store(db);return{sent:email}},
+  /* Supabase: يتمّ تلقائياً عند فتح الرابط (detectSessionInUrl)، ثم نُدرج صف profiles أول مرة */
+  async verify(tok){const db=load(),t=db.tokens[tok];delete db.tokens[tok];
+    if(!t||t.exp<Date.now()){store(db);throw new Error("انتهت صلاحية الرابط أو استُعمل من قبل. اطلب رابطاً جديداً.")}
+    let u=Object.values(db.users).find(u=>u.email==t.email);
+    if(!u&&t.kind=="signup"){u={id:rid("u"),email:t.email,...t.data,created:Date.now()};db.users[u.id]=u}
+    if(!u){store(db);throw new Error("لا يوجد حساب بهذا البريد.")}
+    store(db);ls.set(SES_KEY,JSON.stringify({uid:u.id}));return u},
+  me(){const s=QA.session();return s&&s.user},
+  /* Supabase: auth.signOut() */
+  async logout(){ls.del(SES_KEY);ls.del("qa-profile")},
+  /* Supabase: update profiles set ... where id = auth.uid() */
+  async updateMe(d){const db=load(),u=db.users[this.me().id];Object.assign(u,d);store(db);return u},
+  /* ملف طفل ليس له بريد، يملكه وليّ الأمر. Supabase: insert into children(parent_id,name,age) */
+  async addKid(name,age){const db=load(),me=this.me(),k={id:rid("k"),parent:me.id,name:name.trim(),age:+age||null,created:Date.now()};db.kids[k.id]=k;store(db);return k},
+  async deleteMe(){const db=load(),id=this.me().id;for(const k in db.kids)if(db.kids[k].parent==id){ls.del(QA.progKey(k));delete db.kids[k]}for(const l in db.links)if(db.links[l].parent==id||db.links[l].child==id)delete db.links[l];delete db.users[id];store(db);return{ok:true}},
+  async removeKid(id){const db=load();if(db.kids[id]?.parent==this.me().id){delete db.kids[id];store(db)}ls.del(QA.progKey(id))},
+  /* طلب ربط حساب ابن مسجّل. Supabase: Edge Function «request-link» تُنشئ صفاً في
+     parent_links(status='pending', token) وترسل بريد الموافقة إلى الابن عبر Resend. */
+  async requestLink(childEmail){const db=load(),me=this.me(),email=normEmail(childEmail);
+    if(email==me.email)throw new Error("هذا بريدك أنت. اكتب بريد ابنك أو ابنتك.");
+    const c=Object.values(db.users).find(u=>u.email==email);
+    if(c&&c.role=="parent")throw new Error("هذا البريد مسجّل لوليّ أمر، لا لمتعلّم.");
+    if(c&&Object.values(db.links).some(l=>l.parent==me.id&&l.child==c.id&&l.status!="declined"))throw new Error("أرسلت طلباً إلى هذا البريد من قبل.");
+    if(!c){mail(db,email,me.name+" يدعوك إلى «"+N[0]+"»",`السلام عليكم،\n${me.name} يدعوك إلى موقع «${N[0]}» لحفظ القرآن وفهمه.\nأنشئ حسابك أولاً، ثم يرسل لك طلب الربط.`,QA.CFG.siteUrl+"account.html#signup","أنشئ حسابي");store(db);return{invited:email}}
+    const l={id:rid("l"),parent:me.id,child:c.id,status:"pending",token:rid("a"),exp:Date.now()+7*DAY,created:Date.now()};db.links[l.id]=l;
+    mail(db,c.email,"طلب ربط من وليّ أمرك",`السلام عليكم ${c.name}،\n${me.name} (${me.email}) يطلب ربط حسابه بحسابك بصفته وليّ أمرك، ليتابع حفظك وفهمك.\nإن كان وليّ أمرك فعلاً فاضغط الزر وراجع الطلب. وإن لم تعرفه فتجاهل الرسالة، ولن يُربط شيء.`,link("approve",l.token),"راجع الطلب");
+    mail(db,me.email,"أرسلنا طلب الربط إلى "+c.name,`أرسلنا إلى بريد ${c.name} طلب الموافقة على الربط.\nسيصلك تأكيد حين يوافق، والطلب صالح سبعة أيام.`,null,null);
+    store(db);return{pending:c.name}},
+  /* صفحة الموافقة يفتحها الابن من بريده، ويكفي الرابط وحده دون دخول.
+     Supabase: Edge Function «answer-link» تتحقق من token وترسل تأكيداً إلى وليّ الأمر. */
+  peekLink(token){const db=load(),l=Object.values(db.links).find(l=>l.token==token);if(!l)return null;return{l,parent:db.users[l.parent],child:db.users[l.child]}},
+  async answerLink(token,yes){const db=load(),l=Object.values(db.links).find(l=>l.token==token);
+    if(!l||l.status!="pending")throw new Error("هذا الطلب أُجيب عنه من قبل أو أُلغي.");
+    if(l.exp<Date.now())throw new Error("انتهت صلاحية الطلب. اطلب من وليّ أمرك إرساله من جديد.");
+    l.status=yes?"approved":"declined";l.answered=Date.now();const p=db.users[l.parent],c=db.users[l.child];
+    mail(db,p.email,yes?"تمّ ربط حساب "+c.name+" بحسابك":c.name+" لم يوافق على الربط",yes?`السلام عليكم ${p.name}،\nوافق ${c.name} على ربط حسابه بحسابك، فصار تقدّمه يظهر في ملفات أبنائك.`:`السلام عليكم ${p.name}،\nلم يوافق صاحب البريد ${c.email} على طلب الربط، فلم يُربط شيء.`,QA.CFG.siteUrl+"account.html#parent",yes?"افتح ملفات أبنائي":"حسابي");
+    if(yes)mail(db,c.email,"رُبط حسابك بوليّ أمرك",`صار ${p.name} يرى تقدّمك في الحفظ والفهم. ويمكنك إلغاء الربط في أي وقت من صفحة حسابك.`,QA.CFG.siteUrl+"account.html","حسابي");
+    store(db);return l.status},
+  /* إلغاء الربط من أي الطرفين */
+  async unlink(id){const db=load(),me=this.me(),l=db.links[id];if(l&&(l.parent==me.id||l.child==me.id)){l.status="removed";store(db)}},
+  links(){const db=load(),me=this.me();return Object.values(db.links).filter(l=>(l.parent==me.id||l.child==me.id)&&l.status!="removed").map(l=>({...l,p:db.users[l.parent],c:db.users[l.child]}))},
+  outbox(){return load().outbox},
+  markRead(){const db=load();db.outbox.forEach(m=>m.read=true);store(db)},
+  reset(){ls.del(DB_KEY);ls.del(SES_KEY);ls.del("qa-profile")}
+};
+
+/* ===================================================================
+   الخادم الحقيقي (Supabase): يحلّ محلّ الدوال أعلاه حين يُضبط في qa_cloud.js.
+   الدخول برابط إلى البريد، والربط بموافقة الابن من داخل حسابه.
+   =================================================================== */
+const CLOUD=QA_CLOUD.on;
+const ERR={needs_guardian:"من هو دون 13 سنة لا يُنشأ له حساب وحده. يضيفه وليّ أمره ملفاً داخل حساب العائلة.",consent_required:"أكمل بيانات الموافقة أولاً.",guardian_email_required:"إضافة ملف طفل تحتاج إلى حساب وليّ أمر مفتوح برابط البريد. الدخول باسم المستخدم لا يكفي.",use_email_login:"هذا حساب بريد. ادخل برابط البريد من هذا الجهاز، ثم احذف الحساب.",not_parent:"طلب الربط متاح لحساب وليّ الأمر فقط.",self:"هذا بريدك أنت. اكتب بريد ابنك أو ابنتك.",is_parent:"هذا البريد مسجّل لوليّ أمر، لا لمتعلّم.",already_linked:"هذا الحساب مربوط بك من قبل.",already_pending:"أرسلت طلباً إلى هذا البريد، وهو ينتظر موافقته.",too_many:"أرسلت طلبات كثيرة اليوم. حاول غداً.",not_found:"لم نجد هذا الطلب. ربما أُلغي.",answered:"أُجيب عن هذا الطلب من قبل.",expired:"انتهت صلاحية الطلب. اطلب من وليّ أمرك إرساله من جديد."};
+const cerr=e=>{const m=String(e&&e.message||e||"");if(/[\u0600-\u06FF]/.test(m))return new Error(m);for(const k in ERR)if(m.includes(k))return new Error(ERR[k]);
+  if(/rate|security purposes|too many/i.test(m))return new Error("طلبت روابط كثيرة في وقت قصير. انتظر دقيقة ثم حاول.");
+  if(/fetch|network|Failed/i.test(m))return new Error("تعذّر الاتصال بالخادم. تحقّق من الإنترنت ثم أعد المحاولة.");return new Error("حدث خطأ، أعد المحاولة. ("+m.slice(0,80)+")")};
+const back=()=>QA.CFG.siteUrl+"account.html";
+/* طلب إضافة طفل ينتظر أن يفتح وليّ الأمر رابط بريده (على هذا الجهاز وحده، ساعة) */
+const KW="qa-kid-wait",kidWait=()=>{const x=QA.J(KW,null),u=API.me();return x&&u&&x.me==u.id&&Date.now()-x.at<36e5?x:null};
+/* هل دخل صاحب الجلسة برابط بريده في آخر 14 دقيقة؟ من رمز الجلسة نفسه، والخادم يعيد الفحص */
+async function freshMail(sb){try{const {data:{session}}=await sb.auth.getSession(),b=session.access_token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"),j=JSON.parse(atob(b));
+  return(j.amr||[]).some(x=>x&&["otp","magiclink","email/signup"].includes(x.method)&&Date.now()/1000-x.timestamp<14*60)}catch(e){return false}}
+if(CLOUD)Object.assign(API,{
+  async signUp(d){const sb=await QA_CLOUD.client(),email=normEmail(d.email);
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:back(),shouldCreateUser:true,data:{name:d.name.trim(),country:d.country,role:d.role,age:d.role=="learner"?+d.age:null}}});
+    if(error)throw cerr(error);return{sent:email}},
+  async requestLogin(e){const sb=await QA_CLOUD.client(),email=normEmail(e);
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:back(),shouldCreateUser:false}});
+    // لا نكشف إن كان البريد مسجّلاً: الشاشة واحدة في الحالتين
+    if(error&&/rate|security purposes|too many|fetch|network/i.test(error.message))throw cerr(error);return{sent:email}},
+  me(){const c=QA_CLOUD.cache();return c&&c.user},
+  async logout(){if(QA_CLOUD.isUname()){try{await QA_CLOUD.uLogout()}catch(e){}return}try{const sb=await QA_CLOUD.client();QA_CLOUD.flush();await sb.auth.signOut()}catch(e){}ls.del("qa-cache");ls.del("qa-profile")},
+  async updateMe(d){const sb=await QA_CLOUD.client(),me=this.me(),x={name:d.name.trim(),country:d.country};if("age"in d)x.age=d.age;
+    const {error}=await sb.from("profiles").update(x).eq("id",me.id);if(error)throw cerr(error);await QA_CLOUD.refresh();return this.me()},
+  /* ملف الطفل: لا يُرسل اسمه ولا عمره إلى الخادم إلا بعد إقرار مكتوب ودخول جديد برابط البريد (والخادم يتحقق من ذلك بنفسه).
+     إن لم يكن الدخول جديداً يُحفظ الطلب على هذا الجهاز ساعة، ويُرسل الرابط، ويُكمل صاحبه الموافقة بعد فتحه */
+  async addKid(name,age,c={}){const sb=await QA_CLOUD.client(),me=this.me(),row={name:name.trim(),age:+age||null};
+    if(!me.email||QA_CLOUD.isUname())throw new Error(ERR.guardian_email_required);
+    const ask=async()=>{localStorage.setItem(KW,JSON.stringify({...row,rel:c.rel,sig:c.sig,from:c.from||"",me:me.id,at:Date.now()}));
+      const {error}=await sb.auth.signInWithOtp({email:me.email,options:{emailRedirectTo:back(),shouldCreateUser:false}});if(error)throw cerr(error);
+      throw Object.assign(new Error(`بقيت خطوة واحدة: أرسلنا رابطاً إلى ${me.email}. افتحه من هذا الجهاز لتؤكد أنك أنت من وافق.`),{wait:1})};
+    if(!await freshMail(sb))await ask();
+    let {data,error}=await sb.from("children").insert({...row,consent_version:QA.CFG.consentVersion,consent_relation:c.rel,consent_signer:String(c.sig||"").trim()}).select().single();
+    if(error&&/fresh_login_required/.test(error.message))await ask();
+    if(error&&/PGRST204|consent_/.test(error.code+error.message)&&!/consent_required/.test(error.message))({data,error}=await sb.from("children").insert(row).select().single());   // الخادم قبل تشغيل child-consent-and-delete.sql
+    if(error)throw cerr(error);ls.del(KW);await QA_CLOUD.refresh();return data},
+  /* حذف الحساب وكل بياناته: child-consent-and-delete.sql */
+  async deleteMe(pin){const sb=await QA_CLOUD.client(),{data,error}=await sb.rpc("delete_my_account",{pin:pin||null});
+    if(error){if(/PGRST202|Could not find the function/.test(error.code+error.message))throw new Error("الحذف من هنا لم يُفعّل على الخادم بعد. اطلب حذف حسابك من «شاركنا فكرتك أو ملاحظتك» في صفحة المشاركة، واذكر بريدك أو اسم المستخدم دون الرمز السري.");throw cerr(error)}
+    return data},
+  async removeKid(id){const sb=await QA_CLOUD.client();const {error}=await sb.from("children").delete().eq("id",id);if(error)throw cerr(error);ls.del(QA.progKey(id));await QA_CLOUD.refresh()},
+  async requestLink(childEmail){const sb=await QA_CLOUD.client(),email=normEmail(childEmail);
+    if(email==this.me().email||email==String(this.me().username||"").toLowerCase())throw new Error(ERR.self);
+    const {data,error}=await sb.rpc("request_link",{child_email:email});if(error)throw cerr(error);await QA_CLOUD.refresh();
+    return data=="pending"?{msg:`أرسلنا الطلب. يراه صاحب ${email.includes("@")?"البريد":"الحساب"} ${esc(email)} في صفحة حسابه حين يدخل، ولا يتم الربط إلا بموافقته، ثم يظهر هنا.`}
+      :{msg:`لا يوجد حساب ${email.includes("@")?"بالبريد":"باسم المستخدم"} ${esc(email)}. ادعُه إلى إنشاء حساب من «${N[0]}»، ثم أرسل طلب الربط مرة أخرى.`}},
+  async answerById(id,yes){const sb=await QA_CLOUD.client();const {data,error}=await sb.rpc("answer_link",{link_id:id,approve:yes});if(error)throw cerr(error);await QA_CLOUD.refresh();return data},
+  async unlink(id){const sb=await QA_CLOUD.client();const {error}=await sb.rpc("unlink",{link_id:id});if(error)throw cerr(error);await QA_CLOUD.refresh()},
+  links(){const c=QA_CLOUD.cache();if(!c)return[];const me=c.user;
+    return c.links.map(l=>l.side=="parent"?{id:l.id,parent:me.id,child:l.other_id,status:l.status,p:me,c:{name:l.other_name||"حساب متعلّم",email:l.other_email}}
+      :{id:l.id,parent:l.other_id,child:me.id,status:l.status,p:{name:l.other_name,email:l.other_email},c:me})},
+  outbox(){return[]},markRead(){},reset(){}
+});
+
+/* اسم على الجهاز صار ملفاً في حساب وليّ أمره: يُنقل تقدّمه معه */
+function tookLocal(k,id){const st=ls.get(QA.progKey(id));if(st){ls.set(QA.progKey(k.id),st);ls.set(QA.progKey(id)+"-moved",st);ls.set(QA.progKey(id)+"-moved-merged","1")}
+  QA.delLocal(id);setProfile({id:k.id,name:k.name,age:k.age});if(CLOUD)QA_CLOUD.sync().catch(()=>{});flash=`أُضيف ${esc(k.name)} إلى أبنائك، ونُقل تقدّمه إلى حسابك.`}
+/* ===== موافقة وليّ الأمر ===== */
+const REL={father:"أبوه",mother:"أمّه",guardian:"وليّ أمره بحكم القانون"};
+const consentF=()=>`<div class="grid2"><label><span>صلتك بالطفل</span><select name="rel"><option value="">اختر</option>${Object.entries(REL).map(([k,v])=>`<option value="${k}">أنا ${v}</option>`).join("")}</select></label><label><span>اسمك الكامل</span><input type="text" name="sig" maxlength="80" autocomplete="name"></label></div>
+    <label class="chk"><input type="checkbox" name="consent"><span>أوافق على حفظ اسم الطفل وعمره وتقدّمه في الحفظ داخل حسابي. قرأت <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وأستطيع سحب موافقتي في أي وقت فيُحذف الملف.</span></label>${CLOUD?'<p class="muted" style="margin:0">بعد ذلك نرسل رابطاً إلى بريدك، لنتأكد أنك أنت من وافق لا طفل يستعمل جهازك. ولا يُحفظ شيء عن الطفل على الخادم قبل فتح الرابط.</p>':""}`;
+const consentErr=f=>!f.rel.value?"اختر صلتك بالطفل.":f.sig.value.trim().length<5?"اكتب اسمك الكامل.":!f.consent.checked?"ضع علامة الموافقة أولاً.":"";
+function waitCard(){const w=CLOUD&&kidWait();return w?`<div class="card" id="kidWait"><h3>أكمل الموافقة على ملف ${esc(w.name)}</h3><p style="margin:0">أنا ${esc(w.sig)}، ${REL[w.rel]||""}، أوافق على حفظ اسم <b>${esc(w.name)}</b> وعمره (${QA.ageText(w.age)}) وتقدّمه في الحفظ داخل حسابي.</p><p class="muted" id="kwNote" style="margin:8px 0 0"></p><div class="err" id="errW" role="alert"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" id="kwYes" disabled>أؤكد موافقتي</button><button class="btn o" type="button" id="kwNo">ألغِ الطلب</button></div></div>`:""}
+
+/* ===== البيانات المساعدة ===== */
+const COUNTRIES=["الإمارات","السعودية","الكويت","قطر","البحرين","عُمان","اليمن","العراق","سوريا","الأردن","فلسطين","لبنان","مصر","السودان","ليبيا","تونس","الجزائر","المغرب","موريتانيا","الصومال","جيبوتي","جزر القمر","تركيا","ماليزيا","إندونيسيا","باكستان","المملكة المتحدة","ألمانيا","فرنسا","الولايات المتحدة","كندا","أستراليا","بلد آخر"];
+const ROLE={learner:"متعلّم",parent:"وليّ أمر"};
+const ICON_MAIL=`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--tint)"/><rect x="16" y="22" width="40" height="28" rx="5" fill="var(--p)"/><path d="M19 26l17 13 17-13" stroke="var(--onp)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_OK=`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--tint)"/><path d="M22 37l9 9 19-20" stroke="var(--p)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const activeProfile=()=>J("qa-profile",null);
+function setProfile(p){if(p&&p.id)ls.set("qa-profile",JSON.stringify(p));else ls.del("qa-profile")}
+function progLine(P){return P.any?`${count(P.mem,["آية واحدة محفوظة","آيتان محفوظتان","آيات محفوظة","آية محفوظة"])}، و${count(P.full.length,["سورة كاملة","سورتان كاملتان","سور كاملة","سورة كاملة"])}`+(P.due?`، و${num(P.due)} للمراجعة`:""):"لم يبدأ الحفظ بعد"}
+function statsBox(P){return `<div class="stats"><div><b>${num(P.mem)}</b><span>آية محفوظة</span></div><div><b>${num(P.full.length)}</b><span>سورة كاملة</span></div><div><b>${num(P.due)}</b><span>للمراجعة اليوم</span></div><div><b>${num(P.streak)}</b><span>أيام متتالية</span></div></div>`}
+/* الأسماء على هذا الجهاز («ابدأ باسمك» في الرئيسية): بلا بريد، ويمكن لصاحبها أن يضيف بريده فيُنقل تقدّمه إلى حساب */
+function namesCard(u){const L=QA.locals(),ap=activeProfile();
+  if(!L.length)return u?"":`<div class="card" id="names"><h3>ابدأ باسمك دون بريد</h3><p class="muted" style="margin:0">اختر اسماً وصورة من الصفحة الرئيسية، ويُحفظ تقدّمك باسمك على هذا الجهاز. وإن أضفت بريدك لاحقاً نُقل تقدّمك كله إلى حسابك.</p><div class="acts"><a class="btn o" href="./#who">ابدأ باسمك</a></div></div>`;
+  return `<div class="card" id="names"><h3>الأسماء على هذا الجهاز</h3>
+  <p class="muted" style="margin:0">${u?"كل اسم ملف مستقل محفوظ على هذا الجهاز. يمكنك أن تنقل تقدّم أي اسم منها إلى حسابك، فيُدمج معه ولا يضيع منه شيء.":"كل اسم ملف مستقل محفوظ على هذا الجهاز. أضف بريداً لأي اسم، فيُنقل تقدّمه كاملاً إلى حساب يحفظه ويكمل منه على أي جهاز."}</p>
+  <div class="kids">${L.map(p=>{const P=QA.prog(p.id),on=ap&&ap.id==p.id;return `<div class="kid ${on?"on":""}"><div><b><span style="font-size:1.4rem">${QAV.html(p.av)}</span> ${QA.hafiz(p)?QA.hafiz(p)+" ":""}${esc(p.name)}</b><div class="st">${progLine(P)}</div></div>${on?'<span class="pill">يحفظ الآن</span>':""}
+    <div class="ka"><button class="btn s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:`<button class="btn o s" data-tokid="${p.id}">أضفه إلى أبنائي</button>`):`${CLOUD?`<a class="btn s" href="./#act=${p.id}"><i class=ic-globe></i> فعّل الدخول من أي جهاز</a>`:""}<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></div>`}).join("")}</div>
+  <form class="f" id="fToKid" hidden novalidate><p style="margin:0"><b id="tkName"></b></p><p class="muted" style="margin:0">يصير له ملف في حسابك، ويُنقل إليه تقدّمه كله، فيكمل من أي جهاز تدخل منه.</p>${consentF()}
+    <div class="err" id="errK" role="alert"></div><div class="acts" style="margin:0"><button class="btn s" type="submit">أضفه وانقل تقدّمه</button><button class="btn o s" type="button" id="tkNo">إلغاء</button></div></form>
+  <div class="acts"><a class="btn o s" href="./#who">أضف اسماً</a></div></div>`}
+function wireNames(){
+  const locked=id=>window.QAPIN&&QAPIN.has(id)&&(QA.active()||{}).id!=id;
+  const askPin=async id=>{const p=QA.locals().find(x=>x.id==id),v=prompt(`اكتب الرمز السري لـ ${p?p.name:""}`);if(v==null)return false;const r=await QAPIN.check(id,v.trim());if(!r.ok)alert(r.wait?`أخطأت عدة مرات. انتظر ${r.wait} ثانية.`:"الرمز غير صحيح.");return r.ok};
+  $$("[data-loc]").forEach(b=>b.onclick=()=>{if(locked(b.dataset.loc)){location.href="./#who";return}const p=QA.locals().find(x=>x.id==b.dataset.loc);if(p)QA.use({id:p.id,name:p.name,av:p.av,g:p.g,local:1});location.href="hifz.html#learn"});
+  $$("[data-ldel]").forEach(b=>b.onclick=async()=>{if(locked(b.dataset.ldel)&&!b.dataset.ok){if(!await askPin(b.dataset.ldel))return;b.dataset.ok=1}if(b.dataset.c){QA.delLocal(b.dataset.ldel);flash="حُذف الاسم وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
+  $$("[data-tokid]").forEach(b=>b.onclick=async()=>{const id=b.dataset.tokid,p=QA.locals().find(x=>x.id==id);if(!p)return;if(locked(id)&&!b.dataset.ok){if(!await askPin(id))return;b.dataset.ok=1}
+    const f=$("#fToKid");f.hidden=false;f.dataset.id=id;$("#tkName").textContent=`إضافة ${p.name} إلى أبنائك`;f.consent.checked=false;$("#errK").textContent="";f.scrollIntoView({block:"center"})});
+  if($("#tkNo"))$("#tkNo").onclick=()=>{$("#fToKid").hidden=true};
+  if($("#fToKid"))$("#fToKid").onsubmit=async e=>{e.preventDefault();const f=e.target,id=f.dataset.id,p=QA.locals().find(x=>x.id==id),bt=f.querySelector("[type=submit]");
+    const m=consentErr(f);if(m){$("#errK").textContent=m;return}bt.disabled=true;
+    try{const k=await API.addKid(p.name,p.age,{rel:f.rel.value,sig:f.sig.value,from:id});tookLocal(k,id);render()}
+    catch(x){if(x.wait){flash=esc(x.message);render();return}$("#errK").textContent=x.message;bt.disabled=false}};
+  $$("[data-move]").forEach(b=>b.onclick=async()=>{if(locked(b.dataset.move)&&!b.dataset.ok){if(!await askPin(b.dataset.move))return;b.dataset.ok=1}if(!b.dataset.c){b.dataset.c=1;b.textContent="يُدمج مع تقدّمك ويُزال الاسم. اضغط للتأكيد";return}
+    QA.claim(b.dataset.move);b.disabled=true;
+    try{if(CLOUD)await QA_CLOUD.sync();else localMove(b.dataset.move);flash="نُقل التقدّم إلى حسابك ودُمج معه.";}catch(x){flash=esc(x.message||"تعذّر النقل الآن، وسيتمّ عند المزامنة القادمة.")}render()});
+}
+/* النسخة التجريبية (بلا خادم): الدمج على الجهاز */
+function localMove(id){const k=QA.progKey,a=QA.J(k(id),null);if(a){const b=QA.J(k(""),{});const m=Object.assign({},b,a);m.ay=Object.assign({},b.ay||{},a.ay||{});ls.set(k(""),JSON.stringify(m))}QA.delLocal(id);QA.claim(null)}
+let flash="";
+function go(h){if(location.hash.slice(1)==h)render();else location.hash=h}
+
+/* ===== الشاشات ===== */
+const V={
+home(){const P=QA.prog("");return `
+<div class="card">
+  <h2>الحساب اختياري</h2>
+  <p class="muted">كل ما في الموقع متاح دون تسجيل: الحفظ والتسميع والمراجعة والتفسير. وتقدّمك محفوظ على هذا الجهاز.</p>
+  <div class="grid3">
+    <div class="why"><b>انقل تقدّمك</b><span>يُحفظ في حسابك فتكمل من أي جهاز.</span></div>
+    <div class="why"><b>تابع أبناءك</b><span>حساب واحد للعائلة وملف لكل طفل.</span></div>
+    <div class="why"><b>لا تفقد حفظك</b><span>إن ضاع الجهاز أو مُسح المتصفح بقي تقدّمك.</span></div>
+  </div>
+  <p class="muted" style="margin:0">لا كلمة مرور: ندخلك برابط يصل إلى بريدك.${CLOUD?" أو بلا بريد: اسم مستخدم ورمز سري من 6 أرقام، تدخل بهما من أي جهاز.":""}</p>
+  <div class="acts"><a class="btn" href="#signup">أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب</a>${CLOUD?`<a class="btn o" href="./#ulogin">الدخول باسم المستخدم</a>`:""}</div>
+</div>
+${QA.locals().length&&!P.any?"":`<div class="card"><h3>تقدّمك على هذا الجهاز</h3><p class="muted" style="margin:0">${progLine(P)}</p>${P.any?statsBox(P):`<div class="acts"><a class="btn o" href="hifz.html#learn">ابدأ الحفظ دون حساب</a></div>`}</div>`}
+${namesCard(null)}${P.any||QA.locals().length?V.mydata(null):""}`},
+claim(id){const p=QA.locals().find(x=>x.id==id);if(!p)return V.home();const P=QA.prog(id);return `
+<div class="card">
+  <h2><span style="font-size:1.6rem">${QAV.html(p.av)}</span> احفظ تقدّم ${esc(p.name)} في حساب</h2>
+  <p class="muted">${P.any?`${progLine(P)}. `:""}بعد أن تضغط رابط التأكيد في بريدك يُنقل هذا التقدّم كله إلى الحساب ويُدمج معه، فلا يضيع منه شيء، وتكمل من أي جهاز.</p>
+  <div class="acts"><a class="btn" href="#signup=claim">ليس لي حساب: أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب: ادخل</a></div>
+  <p class="muted" style="margin:0;font-size:.92rem">الصغير الذي لا بريد له يكفيه اسمه على هذا الجهاز، ويستطيع وليّ أمره أن يضيفه ملفاً في حساب العائلة.</p>
+</div>`},
+signup(role){const cp=role=="claim"&&QA.locals().find(x=>x.id==(QA.J("qa-claim",null)||{}).id);return `
+<div class="card">
+  <h2>أنشئ حساباً</h2>
+  <p class="muted">أربع معلومات فقط، ولا نطلب كلمة مرور.</p>${cp?`<div class="ok" style="margin-bottom:12px">${QAV.html(cp.av)} سيُنقل تقدّم ${esc(cp.name)} المحفوظ على هذا الجهاز إلى الحساب بعد تأكيد البريد.</div>`:""}
+  <form class="f" id="fSign" novalidate>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:8px">الحساب لـ</legend>
+      <div class="seg2"><label><input type="radio" name="role" value="learner" ${role!="parent"?"checked":""}><span>متعلّم (أحفظ لنفسي)</span></label><label><input type="radio" name="role" value="parent" ${role=="parent"?"checked":""}><span>وليّ أمر (أتابع أبنائي)</span></label></div>
+    </fieldset>
+    <div class="grid2">
+      <label><span>الاسم</span><input type="text" name="name" autocomplete="name" required maxlength="60" value="${cp?esc(cp.name):""}"></label>
+      <label><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" dir="ltr" required></label>
+      <label><span>البلد</span><select name="country" required><option value="">اختر البلد</option>${COUNTRIES.map(c=>`<option>${c}</option>`).join("")}</select></label>
+      <label id="ageWrap"><span>العمر</span><input type="number" name="age" min="13" max="120" inputmode="numeric"><div class="hint">الحساب لمن بلغ 13 سنة. والأصغر يضيفه وليّ أمره.</div></label>
+    </div>
+    <div class="ok" id="kidNote" hidden></div>
+    <p class="muted" style="margin:0;font-size:.9rem">نستعمل هذه البيانات لحفظ تقدّمك ومتابعة وليّ الأمر، ولا نبيعها ولا نعرض بها إعلانات. التفصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">أرسل رابط التأكيد</button>
+  </form>
+  <p class="muted" style="margin:14px 0 0">لديك حساب؟ <a href="#login">ادخل برابط إلى بريدك</a></p>
+  ${CLOUD?`<p class="muted" style="margin:8px 0 0">لا تريد بريداً؟ <a href="./#new">سجّل باسم مستخدم ورمز سري</a></p>`:""}
+</div>`},
+login(){return `
+<div class="card">
+  <h2>الدخول</h2>
+  <p class="muted">اكتب بريدك، ونرسل إليك رابطاً تدخل به دون كلمة مرور.</p>
+  <form class="f" id="fLogin" novalidate>
+    <label><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" dir="ltr" required></label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">أرسل رابط الدخول</button>
+  </form>
+  <p class="muted" style="margin:14px 0 0">ليس لك حساب؟ <a href="./#new">تسجيل جديد</a></p>
+  ${CLOUD?`<p class="muted" style="margin:8px 0 0">لك اسم مستخدم ورمز؟ <a href="./#ulogin">ادخل بهما</a></p>`:""}
+</div>`},
+sent(email){return `
+<div class="card big">${ICON_MAIL}
+  <h2>افتح بريدك</h2>
+  <p class="muted">أرسلنا رابطاً إلى <b dir="ltr">${esc(email)}</b>. اضغطه خلال ١٥ دقيقة لتدخل.</p>
+  <p class="muted" style="font-size:.92rem">لم يصل؟ انظر في مجلد الرسائل غير المرغوبة، أو <a href="#login">اطلب رابطاً جديداً</a>.</p>
+  ${CLOUD?`<p class="muted" style="font-size:.92rem">إن لم يكن لك حساب بهذا البريد فلن يصلك شيء، <a href="#signup">فأنشئ حساباً</a>.</p>`:`<div class="ok" style="text-align:start">في هذه النسخة التجريبية تجد الرسالة في «البريد التجريبي» أسفل الصفحة.</div>`}
+</div>`},
+/* نسخ احتياطية من التقدّم على هذا الجهاز (اسم نُقل إلى حساب، تقدّم زائر، تقدّم قبل الأسماء): تُعرض وتُدمج في الحساب بضغطة */
+backups(){const B=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^hifz-proto-v1(:l-.*-moved|-guest|-before-names)$/.test(k)){const S=J(k,null),n=S&&S.ay?Object.values(S.ay).filter(x=>x&&x.mem).length:0;if(n)B.push({k,n,done:!!ls.get(k+"-merged")})}}
+  if(!B.length)return"";
+  return `<div class="card" id="backups"><h3>تقدّم سابق على هذا الجهاز</h3><p class="muted" style="margin:0">وجدنا تقدّماً قديماً على هذا الجهاز. إن كان لك فأضفه إلى حسابك، ولن يُحذف منه شيء.</p>
+  <ul class="list">${B.map(b=>`<li><b>${count(b.n,["آية واحدة محفوظة","آيتان محفوظتان","آيات محفوظة","آية محفوظة"])}</b><span class="muted">${/moved/.test(b.k)?"اسم نُقل إلى حساب":/guest/.test(b.k)?"تقدّم بلا اسم على الجهاز":"تقدّم قبل الأسماء"}${b.done?" · دُمج من قبل":""}</span><span class="sp"><button class="btn s" data-bk="${esc(b.k)}">ادمجه في حسابي</button></span></li>`).join("")}</ul></div>`},
+/* الدخول من أي جهاز باسم مستخدم ورمز (2026-12-12): إضافته لحساب البريد، أو تغيير الرمز */
+ucard(u){return u.username?`
+<div class="card" id="upin"><h3><i class=ic-globe></i> الدخول من أي جهاز</h3>
+  <p class="muted" style="margin:0">اسم المستخدم: <b dir="auto">${esc(u.username)}</b>. ادخل به من الصفحة الرئيسية بزر «دخول» ثم «الدخول من أي جهاز»، مع رمزك السري.${u.email?" ويبقى الدخول بالبريد كما هو.":""}</p>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">غيّر رمزي السري</summary>
+  <form class="f" id="fPin" novalidate style="margin-top:10px"><div class="grid2">
+    <label><span>الرمز الحالي</span><input name="old" inputmode="numeric" maxlength="12" autocomplete="current-password" type="password" dir="ltr"></label>
+    <label><span>الرمز الجديد (6 أرقام)</span><input name="p1" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label>
+    <label><span>أعد كتابة الرمز الجديد</span><input name="p2" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label></div>
+    <div class="err" id="errP" role="alert"></div><button class="btn s" type="submit">غيّر الرمز</button></form></details>
+</div>`:`
+<div class="card" id="upin"><h3><i class=ic-globe></i> الدخول باسم مستخدم ورمز</h3>
+  <p class="muted" style="margin:0">أضف اسم مستخدم ورمزاً من 6 أرقام، فتدخل من أي جهاز دون انتظار رسالة البريد. يبقى الدخول بالبريد كما هو، ولا يتغيّر شيء في تقدّمك.</p>
+  <form class="f" id="fPin" novalidate style="margin-top:10px"><div class="grid2">
+    <label><span>اسم المستخدم</span><input name="u" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto"><div class="hint" id="uAv">من 3 إلى 20 حرفاً: حروف وأرقام و _ بلا مسافات.</div></label>
+    <label><span>الرمز السري (6 أرقام)</span><input name="p1" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label>
+    <label><span>أعد كتابة الرمز</span><input name="p2" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label></div>
+    <div class="err" id="errP" role="alert"></div><button class="btn s" type="submit">أضف اسم المستخدم</button></form>
+</div>`},
+urc(u,rc){return `<div class="card" id="upin"><h3>رمز الاسترداد</h3><p class="muted" style="margin:0">صار اسم مستخدمك <b dir="auto">${esc(u)}</b>. إن نسيت رمزك السري يوماً فتحت حسابك بهذا الرمز. اكتبه في ورقة واحتفظ به، فلن يظهر مرة أخرى.</p>
+  <div dir="ltr" style="margin:14px auto;max-width:380px;padding:14px;border:2.5px dashed var(--p);border-radius:16px;text-align:center;font:800 1.7rem 'IBM Plex Sans Arabic',monospace;letter-spacing:3px;color:var(--p)">${String(rc).replace(/(\d{4})(?=\d)/g,"$1 ")}</div>
+  <div class="acts"><button class="btn" id="rcOk">كتبته وحفظته</button></div></div>`},
+/* بياناتي: نسخة منها، وحذف الحساب */
+mydata(u){return `<div class="card" id="mydata"><h3>بياناتي</h3>
+  <p class="muted" style="margin:0">${u?"نزّل نسخة من بيانات حسابك وتقدّمك، أو احذف الحساب كله.":"تقدّمك محفوظ على هذا الجهاز وحده. نزّل نسخة منه تحتفظ بها، أو استرجع نسخة نزّلتها من قبل."} ما نحفظه ولماذا في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+  <div class="acts"><button class="btn o s" type="button" id="dlData">نزّل نسخة من بياناتي</button><label class="btn o s" style="cursor:pointer">استرجع نسخة<input type="file" id="upData" accept="application/json,.json" hidden></label>${u?`<button class="btn o s d" type="button" id="delAcc">احذف حسابي</button>`:""}</div>
+  <div class="err" id="errD" role="alert"></div>
+  ${u?`<form class="f" id="fDel" hidden novalidate><div class="err" style="display:block"><b>يُحذف حسابك نهائياً، ولا يمكن استرجاعه.</b> يُحذف الاسم والبريد أو اسم المستخدم، والتقدّم المحفوظ على الخادم${u.role=="parent"?"، وملفات أبنائك وتقدّمها":""}، وروابط العائلة. نزّل نسخة أولاً إن أردت.</div>
+    ${u.email?"":`<label><span>رمزك السري (6 أرقام)</span><input type="password" name="pin" inputmode="numeric" maxlength="12" dir="ltr" autocomplete="current-password"></label>`}
+    <label><span>اكتب كلمة «حذف» للتأكيد</span><input type="text" name="w" autocomplete="off"></label>
+    <div class="acts" style="margin:0"><button class="btn s d" type="submit">احذف حسابي نهائياً</button><button class="btn o s" type="button" id="delNo">تراجع</button></div></form>`:""}</div>`},
+error(msg){return `<div class="card"><h2>تعذّر ذلك</h2><p class="muted">${esc(msg)}</p><div class="acts"><a class="btn" href="#login">اطلب رابطاً جديداً</a><a class="btn o" href="./">الرئيسية</a></div></div>`},
+approve(token){const x=API.peekLink(token);
+  if(!x)return V.error("لم نجد هذا الطلب. ربما أُلغي.");
+  const {l,parent,child}=x;
+  if(l.status!="pending")return `<div class="card big">${ICON_OK}<h2>${l.status=="approved"?"الحساب مربوط":"أُجيب عن الطلب"}</h2><p class="muted">${l.status=="approved"?`حسابك مربوط بحساب ${esc(parent.name)}.`:"لم يُربط شيء."}</p><a class="btn o" href="#">حسابي</a></div>`;
+  return `
+<div class="card">
+  <h2>طلب ربط من وليّ أمرك</h2>
+  <p>السلام عليكم ${esc(child.name)}، يطلب <b>${esc(parent.name)}</b> <span class="muted" dir="ltr">(${esc(parent.email)})</span> ربط حسابه بحسابك بصفته وليّ أمرك.</p>
+  <div class="grid2" style="margin:14px 0">
+    <div class="why"><b>إذا وافقت يرى</b><span>ما حفظته، وما تحتاج مراجعته، وأيامك المتتالية.</span></div>
+    <div class="why"><b>ولا يستطيع</b><span>أن يغيّر بريدك أو يدخل حسابك. ويمكنك إلغاء الربط في أي وقت.</span></div>
+  </div>
+  <p class="muted">وافق فقط إن كان وليّ أمرك فعلاً. وإن لم تعرفه فاختر «لا أوافق».</p>
+  <div class="err" id="err" role="alert"></div>
+  <div class="acts"><button class="btn" id="yes">نعم، هو وليّ أمري</button><button class="btn o" id="no">لا أوافق</button></div>
+</div>`},
+dash(){const u=API.me(),links=API.links(),ap=activeProfile();
+  const head=`
+<div class="card">
+  ${flash?`<div class="ok" style="margin-bottom:14px">${flash}</div>`:""}
+  <div class="who"><div><h2>السلام عليكم، ${esc(u.name.split(" ")[0])}</h2><div class="meta">${ROLE[u.role]} · ${u.email?`<span dir="ltr">${esc(u.email)}</span>`:`اسم المستخدم: <b dir="auto">${esc(u.username||"")}</b>`} · ${esc(u.country||"")}${u.age?" · "+QA.ageText(u.age):""}</div></div>
+  <div class="acts" style="margin:0"><button class="btn o s" id="edit">تعديل بياناتي</button><button class="btn o s" id="out">خروج</button></div></div>
+  <form class="f" id="fEdit" hidden novalidate>
+    <div class="grid2">
+      <label><span>الاسم</span><input type="text" name="name" value="${esc(u.name)}" required maxlength="60"></label>
+      <label><span>البلد</span><select name="country">${COUNTRIES.map(c=>`<option ${c==u.country?"selected":""}>${c}</option>`).join("")}</select></label>
+      ${u.role=="learner"?`<label><span>العمر</span><input type="number" name="age" min="13" max="120" inputmode="numeric" value="${u.age||""}"></label>`:""}
+    </div>
+    <div class="err" id="err2" role="alert"></div>
+    <div class="acts" style="margin:0"><button class="btn s" type="submit">حفظ</button><button class="btn o s" type="button" id="cancelEdit">إلغاء</button></div>
+  </form>
+</div>
+<div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar-u-nu-latn",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>${CLOUD&&!u.pendingProfile?V.ucard(u):""}${V.backups()}${V.mydata(u)}`;
+  if(u.role=="learner"){const P=QA.prog(""),mine=links.filter(l=>l.child==u.id);
+    return head+`
+${namesCard(u)}
+<div class="card"><h3>تقدّمي</h3><p class="muted" style="margin:0">${progLine(P)}</p>${statsBox(P)}<div class="acts"><a class="btn" href="hifz.html#learn">واصل الحفظ</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div></div>
+<div class="card"><h3>وليّ الأمر</h3>
+  ${mine.length?`<ul class="list">${mine.map(l=>`<li><b>${esc(l.p.name)}</b><span class="muted" dir="ltr">${esc(l.p.email)}</span><span class="sp">${l.status=="approved"?`<span class="pill">مربوط</span> <button class="btn o s d" data-unlink="${l.id}">إلغاء الربط</button>`:l.status=="pending"?(CLOUD?`<span class="pill wait">يطلب الربط بصفته وليّ أمرك</span> <button class="btn s" data-ans="${l.id}" data-yes="1">نعم، هو وليّ أمري</button> <button class="btn o s" data-ans="${l.id}">لا أوافق</button>`:`<span class="pill wait">ينتظر موافقتك من بريدك</span>`):`<span class="pill no">رفضتَ الطلب</span>`}</span></li>`).join("")}</ul>`
+  :`<p class="muted" style="margin:0">لا يوجد وليّ أمر مربوط بحسابك. يستطيع وليّ أمرك أن يرسل إليك طلب ربط من حسابه، فيصلك بريد للموافقة.</p>`}
+</div>`}
+  const ks=QA.kids(),P0=QA.prog(""),mineL=links.filter(l=>l.parent==u.id&&l.status!="approved");
+  const kidCard=(k,i)=>{const P=QA.prog(k.id),on=ap&&ap.id==k.id;return `<div class="kid ${on?"on":""}"><div><b>${esc(k.name)}</b>${k.age?` <span class="muted">· ${QA.ageText(k.age)}</span>`:""} ${k.kind=="linked"?'<span class="pill">حساب مربوط</span>':'<span class="pill wait">${CLOUD?"ملف في حسابك":"ملف على هذا الجهاز"}</span>'}<div class="st">${progLine(P)}</div>${k.ok?`<div class="st">وافقتَ في ${new Date(k.ok).toLocaleDateString("ar-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}</div>`:""}</div>${on?'<span class="pill">يحفظ الآن</span>':""}
+    <div class="ka">${CLOUD&&k.kind=="linked"?`<span class="muted" style="font-size:.9rem">يحفظ من حسابه، وتقدّمه يصلك تلقائياً</span>`:`<button class="btn s" data-use="${k.id}">${on?"افتح المصحف باسمه":"ابدأ الحفظ باسمه"}</button>`}${k.kind=="local"?`<button class="btn o s d" data-del="${k.id}">${CLOUD?"اسحب الموافقة واحذف الملف":"احذف الملف"}</button>`:`<button class="btn o s d" data-unlink="${links.find(l=>l.child==k.id&&l.parent==u.id&&l.status=="approved")?.id}">إلغاء الربط</button>`}</div></div>`};
+  return head+waitCard()+`
+<div class="card" id="profiles"><h3>من يحفظ الآن على هذا الجهاز؟</h3>
+  <p class="muted" style="margin:0">اختر الملف قبل أن تفتح المصحف، فيُحفظ التقدّم باسم صاحبه.</p>
+  <div class="kids">
+    <div class="kid ${!ap?"on":""}"><div><b>أنا (${esc(u.name.split(" ")[0])})</b><div class="st">${progLine(P0)}</div></div>${!ap?'<span class="pill">يحفظ الآن</span>':""}<div class="ka"><button class="btn s" data-use="">${!ap?"افتح المصحف":"احفظ باسمي"}</button></div></div>
+    ${ks.map(kidCard).join("")}
+  </div>
+</div>
+${namesCard(u)}
+<div class="card" id="parent"><h3>أضف ابناً أو ابنة</h3>
+  <div class="tabs2" role="tablist"><button role="tab" aria-selected="true" data-t="new">طفل ليس له حساب</button><button role="tab" aria-selected="false" data-t="link">ابن له حساب</button></div>
+  <form class="f" id="fKid" novalidate>
+    <p class="muted" style="margin:0">ملف داخل حسابك، لا يحتاج بريداً. يناسب الصغار.</p>
+    <div class="grid2"><label><span>الاسم</span><input type="text" name="name" required maxlength="40"></label><label><span>العمر</span><input type="number" name="age" min="3" max="25" required></label></div>
+    ${consentF()}
+    <div class="err" id="err3" role="alert"></div><button class="btn" type="submit">أضف الملف</button>
+  </form>
+  <form class="f" id="fLink" hidden novalidate>
+    <p class="muted" style="margin:0">اكتب بريد حساب ابنك. نرسل إليه طلباً، ولا يتم الربط إلا بعد موافقته من بريده، ثم يصلك تأكيد.</p>
+    <label><span>${CLOUD?"بريد الابن أو الابنة، أو اسم المستخدم":"بريد الابن أو الابنة"}</span><input type="${CLOUD?"text":"email"}" name="email" dir="auto" autocapitalize="none" required></label>
+    <div class="err" id="err4" role="alert"></div><button class="btn" type="submit">أرسل طلب الربط</button>
+  </form>
+  ${mineL.length?`<h3 style="margin-top:18px">طلبات الربط</h3><ul class="list">${mineL.map(l=>`<li><b>${esc(l.c.name)}</b><span class="muted" dir="ltr">${esc(l.c.email)}</span><span class="sp">${l.status=="pending"?'<span class="pill wait">ينتظر موافقته</span>':'<span class="pill no">لم يوافق</span>'}</span></li>`).join("")}</ul>`:""}
+</div>`}
+};
+
+/* ===== التوجيه ===== */
+function render(){
+  const h=decodeURIComponent(location.hash.slice(1)),[k,v]=h.split("="),u=API.me(),el=$("#view");
+  if(k=="verify"){API.verify(v).then(u=>{flash=`دخلت بنجاح. أهلاً بك يا ${esc(u.name.split(" ")[0])}.`;history.replaceState(null,"","#");render();mailUI()}).catch(e=>{el.innerHTML=V.error(e.message);mailUI()});return}
+  if(k=="approve"&&CLOUD){go("");return}
+  if(k=="approve"){el.innerHTML=V.approve(v);const ans=yes=>API.answerLink(v,yes).then(s=>{el.innerHTML=`<div class="card big">${ICON_OK}<h2>${s=="approved"?"تمّ الربط":"لم يُربط شيء"}</h2><p class="muted">${s=="approved"?"أرسلنا تأكيداً إلى وليّ أمرك، وصار يرى تقدّمك.":"أبلغنا صاحب الطلب أنك لم توافق."}</p><a class="btn o" href="#">حسابي</a></div>`;mailUI()}).catch(e=>$("#err").textContent=e.message);
+    $("#yes")&&($("#yes").onclick=()=>ans(true));$("#no")&&($("#no").onclick=()=>ans(false));return}
+  if(k=="sent"){el.innerHTML=V.sent(v||"");return}
+  if(k=="claim"){if(u){go("names");return}if(window.QAPIN&&QAPIN.has(v)&&(QA.active()||{}).id!=v){el.innerHTML=`<div class="card"><h2>ادخل باسمك أولاً</h2><p class="muted">هذا الاسم له رمز سري. ادخل به من الرئيسية، ثم أضف بريدك.</p><div class="acts"><a class="btn" href="./#who">الدخول باسمي</a></div></div>`;return}if(QA.locals().some(x=>x.id==v))QA.claim(v);el.innerHTML=V.claim(v);return}
+  if(u&&(!k||k=="parent"||k=="profiles"||k=="names"||k=="login"||k=="signup")){el.innerHTML=V.dash();flash="";wireDash();wireNames();if(k=="parent"||k=="profiles"||k=="names")$("#"+k)?.scrollIntoView({block:"start"});return}
+  if(k=="signup"){el.innerHTML=V.signup(v);wireSign();return}
+  if(k=="login"){el.innerHTML=V.login();wireLogin();return}
+  if(k=="parent"){el.innerHTML=V.signup("parent");wireSign();return}
+  el.innerHTML=(flash?`<div class="card"><div class="ok">${flash}</div></div>`:"")+V.home();flash="";wireNames();wireData();if(k=="names")$("#names")?.scrollIntoView({block:"start"});
+}
+function wireSign(){const f=$("#fSign"),age=()=>{const r=f.role.value;$("#ageWrap").hidden=r!="learner";const a=+f.age.value;const kid=r=="learner"&&a>0&&a<QA.CFG.childAge;$("#kidNote").hidden=!kid;f.querySelector("[type=submit]").disabled=kid;if(kid)$("#kidNote").innerHTML=`<b>من هو دون 13 سنة يحفظ من غير حساب.</b> <a href="./#new">ابدأ باسمك على هذا الجهاز</a>، أو اطلب من وليّ أمرك أن ينشئ حساب العائلة ويضيفك إليه.`};
+  f.onchange=f.oninput=age;age();
+  f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));let m="";
+    if(!d.name.trim())m="اكتب الاسم.";else if(!okEmail(normEmail(d.email)))m="اكتب بريداً صحيحاً، مثل name@example.com";else if(!d.country)m="اختر البلد.";else if(d.role=="learner"&&!(+d.age>=4&&+d.age<=120))m="اكتب العمر بالأرقام.";else if(d.role=="learner"&&+d.age<QA.CFG.childAge)m=ERR.needs_guardian;
+    $("#err").textContent=m;if(m)return;if(d.role=="parent")QA.claim(null);const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.signUp(d);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
+function wireLogin(){const f=$("#fLogin");{let em="";try{em=sessionStorage.getItem("qa-login-email")||"";sessionStorage.removeItem("qa-login-email")}catch(_){}if(em){f.email.value=em;setTimeout(()=>f.requestSubmit(),0)}}f.onsubmit=async e=>{e.preventDefault();const em=normEmail(f.email.value);if(!okEmail(em)){$("#err").textContent="اكتب بريداً صحيحاً.";return}const bt=f.querySelector("[type=submit]");bt.disabled=true;try{const r=await API.requestLogin(em);mailUI(true);go("sent="+r.sent)}catch(x){$("#err").textContent=x.message;bt.disabled=false}}}
+/* النسخة: كل ملفات التقدّم والدفتر على هذا الجهاز. لا يدخل فيها رمز سري ولا جلسة دخول */
+const DKEY=/^(hifz-proto-v1(:[\w-]+)?|qa-journal(:[\w-]+)?|qa-days(:[\w-]+)?|qa-locals|qa-halaqa)$/;
+function exportData(){const o={app:"iqra-wartaqi",v:1,at:new Date().toISOString(),data:{}},u=API.me();if(u)o.account={name:u.name,email:u.email||null,username:u.username||null,country:u.country||null,age:u.age||null,role:u.role,children:QA.kids().map(k=>({id:k.id,name:k.name,age:k.age}))};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(DKEY.test(k))o.data[k]=J(k,null)}return o}
+function importData(o){if(!o||o.app!="iqra-wartaqi"||!o.data||typeof o.data!="object")throw new Error("هذا الملف ليس نسخة من «اقرأ وارتقِ».");let n=0;
+  for(const k in o.data){const v=o.data[k];if(!DKEY.test(k)||v==null||typeof v!="object")continue;const cur=J(k,null);
+    if(/^hifz-proto/.test(k))ls.set(k,JSON.stringify(QA_CLOUD.merge(cur||{},v)));      // دمج: لا يُستبدل الأحدث
+    else if(k=="qa-locals"){const a=Array.isArray(cur)?cur:[];(Array.isArray(v)?v:[]).forEach(p=>{if(p&&typeof p.id=="string"&&typeof p.name=="string"&&!a.some(x=>x.id==p.id))a.push(p)});ls.set(k,JSON.stringify(a))}
+    else if(cur==null)ls.set(k,JSON.stringify(v));n++}
+  return n}
+function wireData(){const dl=$("#dlData");if(!dl)return;
+  dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(exportData(),null,1)],{type:"application/json"}));a.download="iqra-wartaqi-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+  $("#upData").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=importData(JSON.parse(await f.text()));if(CLOUD&&API.me())QA_CLOUD.sync().catch(()=>{});flash=n?"استُرجعت النسخة ودُمجت مع تقدّمك.":"لا تقدّم في هذا الملف.";render()}catch(x){$("#errD").textContent=/[\u0600-\u06FF]/.test(x.message)?x.message:"تعذّرت قراءة الملف."}};
+  const f=$("#fDel");if(!f)return;$("#delAcc").onclick=()=>{f.hidden=false;f.scrollIntoView({block:"center"})};$("#delNo").onclick=()=>{f.hidden=true;$("#errD").textContent=""};
+  f.onsubmit=async e=>{e.preventDefault();const er=$("#errD"),bt=f.querySelector("[type=submit]");if(f.w.value.trim()!="حذف"){er.textContent="اكتب كلمة «حذف» للتأكيد.";return}if(f.pin&&!f.pin.value.trim()){er.textContent="اكتب رمزك السري.";return}
+    bt.disabled=true;er.textContent="";
+    try{const kids=QA.kids().map(k=>k.id),r=await API.deleteMe(f.pin?QA_CLOUD.digits(f.pin.value):null);
+      if(r&&r.ok){QA_CLOUD.forgetAccount(kids);if(!CLOUD)ls.del(SES_KEY);flash="حُذف حسابك وبياناته من الخادم ومن هذا الجهاز.";history.replaceState(null,"","#");render();return}
+      er.textContent=r&&r.err=="locked"?`أخطأت عدة مرات. حاول بعد ${Math.ceil((r.wait||60)/60)} دقيقة.`:"الرمز السري غير صحيح."}catch(x){er.textContent=x.message}bt.disabled=false}}
+function wireDash(){wireData();
+  $("#out").onclick=async()=>{$("#out").disabled=true;await API.logout();flash="";go("")};
+  $$("[data-bk]").forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent="يُضاف إلى تقدّمك. اضغط للتأكيد";return}b.disabled=true;
+    const k=b.dataset.bk,src=J(k,null);if(src){ls.set(QA.progKey(""),JSON.stringify(QA_CLOUD.merge(J(QA.progKey(""),{}),src)));ls.set(k+"-merged","1")}
+    try{if(CLOUD)await QA_CLOUD.sync();flash="دُمج التقدّم في حسابك.";}catch(x){flash=esc(x.message||"دُمج على الجهاز، ويُرفع عند المزامنة القادمة.")}render()});
+  const fp=$("#fPin");if(fp)fp.onsubmit=async e=>{e.preventDefault();const f=e.target,er=$("#errP"),p1=QA_CLOUD.digits(f.p1.value),bt=f.querySelector("[type=submit]");
+    if(QA_CLOUD.weakPin(p1)){er.textContent="اختر رمزاً من 6 أرقام ليست متتالية ولا مكرّرة.";return}if(p1!==QA_CLOUD.digits(f.p2.value)){er.textContent="الرمزان الجديدان مختلفان.";return}
+    bt.disabled=true;er.textContent="";
+    try{if(f.u){const u=f.u.value.trim();if(u.length<3||/\s/.test(u)){er.textContent="اسم المستخدم من 3 إلى 20 حرفاً بلا مسافات.";bt.disabled=false;return}
+        const a=await QA_CLOUD.uAvailable(u);if(a!="ok"){er.textContent=a=="taken"?"هذا الاسم مأخوذ، فاختر غيره.":"اسم غير صالح: حروف وأرقام و _ أو نقطة فقط.";bt.disabled=false;return}
+        const rc=await QA_CLOUD.uRegister({u,pin:p1});$("#upin").outerHTML=V.urc(u,rc);$("#rcOk").onclick=()=>{flash="أُضيف اسم المستخدم. تستطيع الآن الدخول به من أي جهاز.";render()};return}
+      const r=await QA_CLOUD.uChange(f.old.value,p1);
+      if(r.ok){flash="تغيّر رمزك السري.";render();return}
+      er.textContent=r.err=="locked"?`أخطأت عدة مرات. حاول بعد ${Math.ceil((r.wait||60)/60)} دقيقة.`:"الرمز الحالي غير صحيح.";bt.disabled=false}
+    catch(x){er.textContent=x.message;bt.disabled=false}};
+  $("#edit").onclick=()=>{$("#fEdit").hidden=false;$("#edit").hidden=true};
+  $("#cancelEdit").onclick=()=>{$("#fEdit").hidden=true;$("#edit").hidden=false};
+  $("#fEdit").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!d.name.trim()){$("#err2").textContent="اكتب الاسم.";return}if("age"in d){d.age=+d.age||null;if(d.age!==(API.me().age||null)&&!(d.age>=QA.CFG.childAge&&d.age<=120)){$("#err2").textContent="اكتب العمر بالأرقام، من 13 فأكثر. ومن هو أصغر يضيفه وليّ أمره إلى حساب العائلة.";return}}try{await API.updateMe(d);flash="حُفظت بياناتك.";render()}catch(x){$("#err2").textContent=x.message}};
+  $$("[data-unlink]").forEach(b=>b.onclick=async()=>{if(b.dataset.c){try{await API.unlink(b.dataset.unlink)}catch(x){flash=esc(x.message);render();return}const ap=activeProfile();if(ap&&!QA.kids().some(k=>k.id==ap.id))setProfile(null);flash="أُلغي الربط.";render()}else{b.dataset.c=1;b.textContent="اضغط مرة أخرى للتأكيد"}});
+  $$("[data-ans]").forEach(b=>b.onclick=async()=>{try{const s=await API.answerById(b.dataset.ans,!!b.dataset.yes);flash=s=="approved"?"تمّ الربط. صار وليّ أمرك يرى تقدّمك، ويمكنك إلغاء الربط في أي وقت.":"لم يُربط شيء.";render()}catch(x){flash=esc(x.message);render()}});
+  $$("[data-use]").forEach(b=>b.onclick=()=>{const id=b.dataset.use,k=QA.kids().find(k=>k.id==id);setProfile(k?{id:k.id,name:k.name,age:k.age}:null);location.href="hifz.html#learn"});
+  $$("[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.c){try{await API.removeKid(b.dataset.del)}catch(x){flash=esc(x.message);render();return}if(activeProfile()?.id==b.dataset.del)setProfile(null);flash=CLOUD?"حُذف الملف وتقدّمه.":"حُذف الملف وتقدّمه من هذا الجهاز.";render()}else{b.dataset.c=1;b.textContent="سيُحذف تقدّمه أيضاً. اضغط للتأكيد"}});
+  const tb=$(".tabs2");if(!tb)return;
+  tb.onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;$$(".tabs2 button").forEach(x=>x.setAttribute("aria-selected",x==b));$("#fKid").hidden=b.dataset.t!="new";$("#fLink").hidden=b.dataset.t!="link"};
+  if($("#kidWait")){const w=kidWait();QA_CLOUD.client().then(freshMail).then(ok=>{$("#kwYes").disabled=!ok;$("#kwNote").textContent=ok?"تأكدنا من بريدك.":`افتح الرابط الذي وصل إلى ${API.me().email} من هذا الجهاز، فتعود إلى هذه الصفحة وتكمل.`}).catch(()=>{});
+    $("#kwNo").onclick=()=>{ls.del(KW);flash="أُلغي الطلب، ولم يُحفظ شيء على الخادم.";render()};
+    $("#kwYes").onclick=async()=>{$("#kwYes").disabled=true;try{const k=await API.addKid(w.name,w.age,w);if(w.from&&QA.locals().some(x=>x.id==w.from))tookLocal(k,w.from);else flash=`أُضيف ملف ${esc(k.name)}. اضغط «ابدأ الحفظ باسمه» قبل أن يبدأ الحفظ.`;render()}catch(x){$("#errW").textContent=x.message;$("#kwYes").disabled=false}}}
+  $("#fKid").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){$("#err3").textContent="اكتب اسم الطفل.";return}if(!(+f.age.value>=3)){$("#err3").textContent="اكتب العمر بالأرقام.";return}const m=consentErr(f);if(m){$("#err3").textContent=m;return}let k;try{k=await API.addKid(f.name.value,f.age.value,{rel:f.rel.value,sig:f.sig.value})}catch(x){if(x.wait){flash=esc(x.message);render();return}$("#err3").textContent=x.message;return}flash=`أُضيف ملف ${esc(k.name)}. اضغط «ابدأ الحفظ باسمه» قبل أن يبدأ الحفظ.`;render()};
+  $("#fLink").onsubmit=async e=>{e.preventDefault();const em=normEmail(e.target.email.value);if(!okEmail(em)&&!(CLOUD&&em.length>=3&&!em.includes("@"))){$("#err4").textContent=CLOUD?"اكتب بريداً صحيحاً أو اسم المستخدم.":"اكتب بريداً صحيحاً.";return}
+    try{const r=await API.requestLink(em);flash=r.msg?r.msg:r.pending?`أرسلنا طلب الموافقة إلى بريد ${esc(r.pending)}، وسيصلك تأكيد حين يوافق.`:`لا يوجد حساب بهذا البريد، فأرسلنا إليه دعوة للتسجيل. بعد تسجيله أرسل طلب الربط مرة أخرى.`;mailUI(true);render()}catch(x){$("#err4").textContent=x.message}};
+}
+/* ===== البريد التجريبي ===== */
+function mailUI(open){const ms=API.outbox(),unread=ms.filter(m=>!m.read).length;$("#mcount").textContent=num(unread);$("#mcount").hidden=!unread;
+  const box=$("#mbox");
+  box.innerHTML=`<h3>البريد التجريبي<button id="mclose" aria-label="إغلاق">×</button></h3><p class="muted" style="font-size:.88rem;margin:0">الرسائل التي كان الموقع سيرسلها. يظهر هنا بريد كل الحسابات التجريبية على هذا المتصفح.</p>`+
+    (ms.length?ms.map(m=>`<div class="mail"><div class="to">${esc(m.to)}</div><b>${esc(m.subject)}</b><p>${esc(m.body)}</p>${m.href?`<a class="btn s" href="${esc(m.href.replace(QA.CFG.siteUrl,""))}">${esc(m.label)}</a>`:""}</div>`).join(""):`<p class="muted">لا رسائل بعد.</p>`)+
+    `<div class="acts"><button class="btn o s d" id="mreset">مسح كل بيانات التجربة</button></div>`;
+  $("#mclose").onclick=()=>toggle(false);
+  $("#mreset").onclick=e=>{if(e.target.dataset.c){API.reset();toggle(false);mailUI();go("")}else{e.target.dataset.c=1;e.target.textContent="تُحذف الحسابات التجريبية والرسائل. اضغط للتأكيد"}};
+  box.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>toggle(false)));
+  if(open)toggle(true)}
+function toggle(o){$("#mbox").hidden=!o;$("#mbtn").setAttribute("aria-expanded",o);if(o){API.markRead();$("#mcount").hidden=true}}
+$("#mbtn").onclick=()=>{const o=$("#mbox").hidden;mailUI();toggle(o)};
+addEventListener("hashchange",render);
+if(!CLOUD){render();mailUI()}
+else{
+  $("#mbtn").hidden=true;$(".demo-note").hidden=true;
+  const h=location.hash,fromLink=/access_token=/.test(h),bad=/error_description=/.test(h);
+  let badMsg="";if(bad){const q=new URLSearchParams(h.slice(1));badMsg=/expired|invalid/i.test(q.get("error_code")+q.get("error_description"))?"انتهت صلاحية الرابط أو استُعمل من قبل. اطلب رابطاً جديداً.":q.get("error_description")||"تعذّر الدخول."}
+  $("#view").innerHTML=`<div class="card"><p class="muted" style="margin:0">لحظة…</p></div>`;
+  QA_CLOUD.client().then(sb=>sb.auth.getSession()).then(async()=>{
+    if(fromLink||bad)history.replaceState(null,"",location.pathname+location.search);
+    await QA_CLOUD.refresh();const u=API.me();
+    if(u&&fromLink)flash=`دخلت بنجاح. أهلاً بك يا ${esc(u.name.split(" ")[0])}.`;
+    if(bad){$("#view").innerHTML=V.error(badMsg);return}
+    render();
+    if(u)QA_CLOUD.sync().then(ch=>{if(ch||fromLink)render()}).catch(()=>{});
+  }).catch(e=>{if(bad||fromLink)$("#view").innerHTML=V.error(cerr(e).message);else render()});
+  QA_CLOUD.client().then(sb=>sb.auth.onAuthStateChange(ev=>{if(ev=="SIGNED_OUT"){ls.del("qa-cache")}})).catch(()=>{});
+}
+}
+</script>

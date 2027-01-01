@@ -1,0 +1,258 @@
+<title>تطوّع بصوتك</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const f=[.9,1,1.12,1.25,1.4][+(localStorage.getItem("fs")??1)];if(f)document.documentElement.style.setProperty("--fs",f)}catch(e){}</script>
+<style>
+/*BASECSS*/
+/* ===== صفحة التطوع ===== */
+[hidden]{display:none!important}
+main.band{padding-block:clamp(24px,4vw,48px)}
+main .in{max-width:820px}
+h1{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);margin-bottom:6px}
+.muted{color:var(--soft)}.small{font-size:.92rem;margin:0 0 12px}.lead{margin:0 0 14px}
+.steps{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps b{display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--p);color:var(--onp);font-size:.85rem}
+.vbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,28px);box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent)}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 6px}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{font-weight:800;font-size:1.15rem;color:var(--p);padding:0 0 10px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.f>span{font-weight:700}.f i{font-style:normal;font-weight:400;color:var(--soft);font-size:.9em}
+.f input,.f select,.f textarea{font:1.05rem "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;width:100%;box-sizing:border-box}
+.f textarea{resize:vertical;min-height:84px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--p);border-color:var(--p)}
+.f input[dir=ltr]{text-align:right}
+.bad input,.bad select,.bad textarea,input.bad{border-color:var(--acc)!important}
+.seg2{display:flex;flex-wrap:wrap;gap:8px}
+.seg2 label{position:relative}
+.seg2 input{position:absolute;opacity:0;pointer-events:none}
+.seg2 span{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:2px solid var(--line);border-radius:999px;cursor:pointer;font-weight:700;font-size:.95rem}
+.seg2 input:checked+span{border-color:var(--p);background:var(--p);color:var(--onp)}
+.seg2 input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.bad .seg2 span{border-color:var(--acc)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;line-height:1.7;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--p)}
+.chk.bad span{color:var(--acc)}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
+.rec{background:var(--field);border-radius:14px;padding:14px}
+.stage{position:relative;margin-bottom:12px;border-radius:12px;overflow:hidden;background:#000;max-width:480px}
+.stage video{display:block;width:100%;max-height:360px;background:#000}
+.stage.aud{background:none}.stage audio{width:100%}
+.timer{position:absolute;top:8px;inset-inline-start:8px;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:2px 10px;font-weight:700;direction:ltr}
+.rbtns{display:flex;flex-wrap:wrap;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:currentColor}
+.recording .dot{background:var(--acc);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.rmsg{margin:10px 0 0;min-height:1.4em}.rmsg.err{color:var(--acc);font-weight:700}.rmsg.ok{color:var(--p);font-weight:700}
+.send{margin-top:18px}.btn.big{min-width:220px;min-height:3.4rem;font-size:1.15rem}
+.btn[disabled]{opacity:.6;cursor:wait}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px;max-width:420px}.bar i{display:block;height:100%;width:0;background:var(--p);transition:width .2s}
+.done{text-align:center}.done h2{color:var(--p)}
+@media(prefers-reduced-motion:reduce){.recording .dot{animation:none}}
+@media(max-width:760px){.site .links{display:none}.site .tools{margin-inline-start:auto}}
+@media(max-width:640px){.site .btn{display:none}.logo{font-size:1.3rem}.rbtns .btn,.btn.big{width:100%}}
+</style>
+
+
+<nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
+  <a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33c-4.5-2.6-10-3.2-16-2V14.5c6-1.4 11.5-.6 16 2.2z" class="bk" fill="#177a41"/><path d="M20 33c4.5-2.6 10-3.2 16-2V14.5c-6-1.4-11.5-.6-16 2.2z" class="bk" fill="#177a41"/><path d="M20 16.7V33" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M7.5 19.5c3.5-.6 6.8-.2 9.5 1M7.5 23.5c3.5-.6 6.8-.2 9.5 1M32.5 19.5c-3.5-.6-6.8-.2-9.5 1M32.5 23.5c-3.5-.6-6.8-.2-9.5 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5" fill="none"/><path d="M20 16.5V9" stroke="#3fae6a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 11.5c-1-3.6-4-5.6-7.6-5.2.6 3.6 3.8 5.8 7.6 5.2z" fill="#3fae6a"/><path d="M20 9.5c.8-3.6 3.6-5.8 7.2-5.6-.4 3.6-3.4 6-7.2 5.6z" fill="#3fae6a"/></svg><span class="nm"></span></a>
+  <div class="links"><a href="./">الرئيسية</a><a href="hifz.html">المصحف</a><a href="search.html">البحث</a></div>
+  <div class="tools">
+    <span class="tgrp" role="group" aria-label="حجم الخط"><button class="tool" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="tool" id="fsUp" aria-label="تكبير الخط">أ+</button></span>
+    <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <a class="btn" href="hifz.html">افتح المصحف</a>
+</div></nav>
+
+<main class="band"><div class="in">
+  <h1>تطوّع بصوتك لتسجيل القرآن</h1>
+  <p class="muted lead">نبحث عن قرّاء متقنين، رجالاً ونساءً، يسجّلون السور بأصواتهم لوجه الله، ليحفظ بها الصغار والكبار في «اقرأ وارتقِ». أرسل طلبك مع تلاوة قصيرة، ونراجعها ثم نتواصل معك إن شاء الله.</p>
+  <ol class="steps"><li><b>1</b>املأ بياناتك</li><li><b>2</b>سجّل تلاوة نحو دقيقة</li><li><b>3</b>نراجعها ونراسلك</li></ol>
+
+  <form class="vbox" id="vf" novalidate>
+    <fieldset><legend>بياناتك</legend>
+      <div class="g2">
+        <label class="f"><span>الاسم الكامل</span><input name="name" required maxlength="80" autocomplete="name"></label>
+        <label class="f"><span>البريد الإلكتروني</span><input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
+        <label class="f"><span>البلد</span><select name="country" required><option value="">اختر البلد</option></select></label>
+        <label class="f"><span>رقم واتساب أو هاتف <i>(اختياري)</i></span><input name="phone" type="tel" maxlength="30" autocomplete="tel" dir="ltr" placeholder="+971 50 000 0000"></label>
+        <label class="f"><span>العمر</span><input name="age" type="number" inputmode="numeric" min="13" max="100" required></label>
+        <div class="f"><span>أنت</span><div class="seg2" role="radiogroup" aria-label="الجنس">
+          <label><input type="radio" name="gender" value="m" required><span>قارئ</span></label>
+          <label><input type="radio" name="gender" value="f"><span>قارئة</span></label></div></div>
+      </div>
+      <label class="chk" id="guardRow" hidden><input type="checkbox" name="guardian_ok"><span>عمري أقل من 18، ووليّ أمري يعلم بطلبي وموافق عليه.</span></label>
+    </fieldset>
+
+    <fieldset><legend>حفظك وإجازتك</legend>
+      <div class="f"><span>مقدار ما تحفظ</span><div class="seg2" role="radiogroup" aria-label="مقدار الحفظ">
+        <label><input type="radio" name="memorized" value="all" required><span>القرآن كاملاً</span></label>
+        <label><input type="radio" name="memorized" value="15+"><span>أكثر من 15 جزءاً</span></label>
+        <label><input type="radio" name="memorized" value="5-15"><span>من 5 إلى 15</span></label>
+        <label><input type="radio" name="memorized" value="<5"><span>أقل من 5</span></label></div></div>
+      <div class="f"><span>هل لديك إجازة معتمدة؟</span><div class="seg2" role="radiogroup" aria-label="الإجازة">
+        <label><input type="radio" name="ijaza" value="1" required><span>نعم</span></label>
+        <label><input type="radio" name="ijaza" value="0"><span>لا</span></label></div></div>
+      <div class="g2" id="ijRow" hidden>
+        <label class="f"><span>بأي رواية؟</span><input name="riwaya" maxlength="80" list="riwayat" placeholder="حفص عن عاصم"></label>
+        <label class="f"><span>الشيخ المجيز <i>(اختياري)</i></span><input name="ijaza_from" maxlength="120"></label>
+      </div>
+      <datalist id="riwayat"><option>حفص عن عاصم</option><option>شعبة عن عاصم</option><option>ورش عن نافع</option><option>قالون عن نافع</option><option>الدوري عن أبي عمرو</option><option>القراءات العشر</option><option>القراءات السبع</option></datalist>
+      <label class="f"><span>سور تحب تسجيلها <i>(اختياري)</i></span><input name="surahs" maxlength="300" placeholder="مثلاً: يس، الملك، جزء عمّ"></label>
+      <label class="f"><span>نبذة عنك <i>(اختياري)</i></span><textarea name="about" maxlength="1000" rows="3" placeholder="أين حفظت، ومع من قرأت، وأي خبرة في التسجيل أو التعليم"></textarea></label>
+    </fieldset>
+
+    <fieldset><legend>تلاوتك</legend>
+      <p class="muted small">اقرأ نحو دقيقة (90 ثانية على الأكثر) من سورة تختارها، بعد الاستعاذة والبسملة، في مكان هادئ. أرسلها فيديو بصوتك وصورتك، أو تسجيلاً صوتياً فقط إن شئت.</p>
+      <label class="chk" id="aoRow"><input type="checkbox" id="audioOnly"><span>سجّل صوتي فقط بلا صورة.</span></label>
+      <div class="rec" id="rec">
+        <div class="stage" id="stage" hidden><video id="live" playsinline muted></video><audio id="playA" controls hidden></audio><video id="play" playsinline controls hidden></video>
+          <div class="timer" id="timer" hidden>0:00 / 1:30</div></div>
+        <div class="rbtns">
+          <button type="button" class="btn" id="recBtn"><span class="dot"></span><span id="recLbl">سجّل الآن</span></button>
+          <label class="btn o" id="pickLbl">اختر ملفاً من جهازك<input type="file" id="pick" accept="video/*,audio/*" hidden></label>
+          <button type="button" class="btn o" id="redo" hidden>أعد التسجيل</button>
+        </div>
+        <p class="rmsg" id="rmsg" role="status"></p>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>الموافقة</legend>
+      <label class="chk"><input type="checkbox" name="consent_publish" required><span>أتطوّع بتسجيلاتي لوجه الله دون مقابل، وأوافق على نشرها في موقع «اقرأ وارتقِ» إن اعتُمدت.</span></label>
+      <label class="chk"><input type="checkbox" name="consent_contact" required><span>أوافق على أن تتواصلوا معي بالبريد أو الهاتف بشأن طلبي والتسجيل.</span></label>
+      <label class="chk"><input type="checkbox" name="consent_data" required><span>نستعمل بياناتك لتقييم طلبك فقط، ونحذف الفيديو بعد البتّ فيه، ولك طلب حذف بياناتك متى شئت.</span></label>
+    </fieldset>
+    <label class="hp" aria-hidden="true">اترك هذا فارغاً<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="send"><button class="btn big" id="sendBtn" type="submit">أرسل طلبي</button><p class="rmsg" id="smsg" role="status" aria-live="polite"></p>
+      <div class="bar" id="bar" hidden><i></i></div></div>
+  </form>
+
+  <div class="vbox done" id="done" hidden>
+    <h2>وصل طلبك، جزاك الله خيراً</h2>
+    <p>سنراجع تلاوتك ونراسلك على بريدك إن شاء الله. ولطلب حذف بياناتك في أي وقت راسلنا من صفحة الموقع الرئيسية في «شاركنا فكرتك».</p>
+    <a class="btn o" href="./">العودة إلى الرئيسية</a>
+  </div>
+</div></main>
+
+<script>
+/*COMMON*/
+</script>
+<script>
+{
+document.documentElement.dir="rtl";document.documentElement.lang="ar";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {esc,ls}=QA;
+const root=document.documentElement;
+const N=QA.name();$$(".nm").forEach(e=>e.textContent=N[0]);document.title="تطوّع بصوتك: "+N[0];
+document.body.dataset.dir=ls.get("dir")||"a";
+function setTheme(t){root.dataset.theme=t;ls.set("theme",t);const b=$("#theme");b.setAttribute("aria-pressed",t=="dark");b.setAttribute("aria-label",t=="dark"?"الوضع النهاري":"الوضع الليلي");b.title=b.getAttribute("aria-label")}
+$("#theme").onclick=()=>setTheme(root.dataset.theme=="dark"?"light":"dark");setTheme(root.dataset.theme=="dark"?"dark":"light");
+const FS=[.9,1,1.12,1.25,1.4];let fs=+(ls.get("fs")??1);if(!(fs in FS))fs=1;
+function setFs(i){fs=Math.max(0,Math.min(FS.length-1,i));root.style.setProperty("--fs",FS[fs]);ls.set("fs",fs);$("#fsDown").disabled=fs==0;$("#fsUp").disabled=fs==FS.length-1}
+$("#fsDown").onclick=()=>setFs(fs-1);$("#fsUp").onclick=()=>setFs(fs+1);setFs(fs);
+
+/* ===== طلب التطوع: النموذج، والتسجيل من الكاميرا أو اختيار ملف، ثم الإرسال إلى Supabase =====
+   الطلب يُرسل بالدالة reader_apply (تُرجع مفتاح رفع سرياً)، ثم يُرفع الملف إلى المخزن الخاص reader-videos/<المفتاح>/،
+   ثم reader_video_done تسجّل مساره. لا يقرأ الطلبات إلا صاحب الموقع (supabase/reader-volunteers.sql). */
+const C=window.QA_CLOUD&&QA_CLOUD.on?QA_CLOUD.CFG:null;
+const MAXS=90,MAXB=25*1024*1024;
+const COUNTRIES=["الإمارات","السعودية","الكويت","قطر","البحرين","عُمان","اليمن","العراق","سوريا","الأردن","فلسطين","لبنان","مصر","السودان","ليبيا","تونس","الجزائر","المغرب","موريتانيا","الصومال","جيبوتي","جزر القمر","تركيا","ماليزيا","إندونيسيا","باكستان","المملكة المتحدة","ألمانيا","فرنسا","الولايات المتحدة","كندا","أستراليا","بلد آخر"];
+const F=$("#vf");
+F.country.insertAdjacentHTML("beforeend",COUNTRIES.map(c=>`<option>${esc(c)}</option>`).join(""));
+const val=n=>{const e=F.elements[n];return e&&e.value!==undefined?e.value.trim():""};
+const rv=n=>{const r=F.querySelector(`input[name="${n}"]:checked`);return r?r.value:""};
+function sync(){const a=+val("age");$("#guardRow").hidden=!(a&&a<18);$("#ijRow").hidden=rv("ijaza")!="1"}
+F.addEventListener("input",sync);F.addEventListener("change",sync);
+
+/* ----- التسجيل ----- */
+let media=null;   // {blob,type,secs,name}
+let rec=null,stream=null,tick=null,t0=0;
+const msg=(id,t,k)=>{const e=$(id);e.textContent=t||"";e.className="rmsg"+(k?" "+k:"")};
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const audioOnly=()=>$("#audioOnly").checked;
+const pickType=a=>(a?["audio/mp4","audio/webm;codecs=opus","audio/webm"]:["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus","video/webm"]).find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
+const EXT={"video/webm":"webm","video/mp4":"mp4","video/quicktime":"mov","audio/webm":"webm","audio/mp4":"m4a","audio/x-m4a":"m4a","audio/mpeg":"mp3","audio/ogg":"ogg"};
+function stopStream(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}clearInterval(tick)}
+function resetMedia(){stopStream();if(rec&&rec.state!="inactive"){rec.onstop=null;rec.stop()}rec=null;media=null;
+  $("#stage").hidden=true;$("#play").hidden=$("#playA").hidden=true;$("#play").removeAttribute("src");$("#playA").removeAttribute("src");
+  $("#recBtn").hidden=false;$("#pickLbl").hidden=false;$("#redo").hidden=true;$("#recLbl").textContent="سجّل الآن";$("#recBtn").classList.remove("recording");msg("#rmsg","")}
+$("#audioOnly").onchange=resetMedia;
+$("#redo").onclick=resetMedia;
+function showMedia(m){media=m;const a=m.type.startsWith("audio"),url=URL.createObjectURL(m.blob);
+  $("#stage").hidden=false;$("#stage").classList.toggle("aud",a);$("#live").hidden=true;$("#timer").hidden=true;
+  const p=a?$("#playA"):$("#play");p.src=url;p.hidden=false;(a?$("#play"):$("#playA")).hidden=true;
+  $("#recBtn").hidden=true;$("#pickLbl").hidden=true;$("#redo").hidden=false;
+  msg("#rmsg",`جاهز: المدة ${fmt(m.secs)}، والحجم ${(m.blob.size/1048576).toFixed(1)} ميغابايت. استمع إليه قبل الإرسال.`,"ok")}
+$("#recBtn").onclick=async()=>{
+  if(rec&&rec.state=="recording"){rec.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){msg("#rmsg","متصفحك لا يدعم التسجيل من الصفحة. اختر ملفاً من جهازك بدلاً من ذلك.","err");return}
+  const a=audioOnly();
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:a?false:{facingMode:"user",width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}})}
+  catch(e){msg("#rmsg",a?"لم نتمكن من فتح الميكروفون. اسمح للموقع باستعماله من إعدادات المتصفح ثم أعد المحاولة.":"لم نتمكن من فتح الكاميرا والميكروفون. اسمح للموقع باستعمالهما من إعدادات المتصفح ثم أعد المحاولة.","err");return}
+  const type=pickType(a),chunks=[];
+  try{rec=new MediaRecorder(stream,Object.assign(type?{mimeType:type}:{},{audioBitsPerSecond:128000},a?{}:{videoBitsPerSecond:700000}))}
+  catch(e){stopStream();msg("#rmsg","تعذّر بدء التسجيل في هذا المتصفح. اختر ملفاً من جهازك بدلاً من ذلك.","err");return}
+  $("#stage").hidden=false;$("#stage").classList.toggle("aud",a);$("#play").hidden=$("#playA").hidden=true;
+  const lv=$("#live");lv.hidden=a;if(!a){lv.srcObject=stream;lv.play().catch(()=>{})}
+  $("#timer").hidden=false;$("#timer").textContent="0:00 / 1:30";$("#pickLbl").hidden=true;
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{const secs=Math.min(MAXS,(Date.now()-t0)/1000);stopStream();lv.srcObject=null;$("#recBtn").classList.remove("recording");
+    const bt=(rec.mimeType||type||(a?"audio/webm":"video/webm")).split(";")[0];const blob=new Blob(chunks,{type:bt});rec=null;
+    if(secs<15){resetMedia();msg("#rmsg","التسجيل قصير جداً. اقرأ نحو دقيقة ثم أوقف التسجيل.","err");return}
+    if(blob.size>MAXB){resetMedia();msg("#rmsg","حجم التسجيل كبير. أعد التسجيل بمدة أقصر.","err");return}
+    showMedia({blob,type:bt,secs:Math.round(secs)})};
+  rec.start(1000);t0=Date.now();$("#recBtn").classList.add("recording");$("#recLbl").textContent="أوقف التسجيل";msg("#rmsg","يجري التسجيل… اقرأ الآن، ويتوقف وحده عند 90 ثانية.");
+  tick=setInterval(()=>{const s=(Date.now()-t0)/1000;$("#timer").textContent=fmt(s)+" / 1:30";if(s>=MAXS&&rec&&rec.state=="recording")rec.stop()},250)};
+$("#pick").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  let t=(f.type||"").split(";")[0];if(!t){const x=(f.name.split(".").pop()||"").toLowerCase();t={mp4:"video/mp4",mov:"video/quicktime",webm:"video/webm",m4a:"audio/mp4",mp3:"audio/mpeg",ogg:"audio/ogg"}[x]||""}
+  if(t=="audio/x-m4a")t="audio/mp4";
+  if(!EXT[t]){msg("#rmsg","هذا النوع من الملفات غير مقبول. اختر فيديو أو ملفاً صوتياً (mp4 أو mov أو m4a أو mp3).","err");return}
+  if(f.size>MAXB){msg("#rmsg",`حجم الملف ${(f.size/1048576).toFixed(0)} ميغابايت، والحد 25. سجّل من هنا بزر «سجّل الآن» فهو أصغر حجماً، أو قصّ الفيديو إلى دقيقة.`,"err");return}
+  const el=document.createElement(t.startsWith("audio")?"audio":"video");el.preload="metadata";el.src=URL.createObjectURL(f);
+  el.onloadedmetadata=()=>{const d=el.duration;if(isFinite(d)&&d>MAXS+10){msg("#rmsg",`مدة الملف ${fmt(d)}، والحد دقيقة ونصف. قصّه ثم اختره من جديد، أو سجّل من هنا.`,"err");return}
+    if(isFinite(d)&&d<15){msg("#rmsg","التسجيل قصير جداً. نحتاج نحو دقيقة من التلاوة.","err");return}
+    showMedia({blob:f,type:t,secs:isFinite(d)?Math.round(d):0})};
+  el.onerror=()=>showMedia({blob:f,type:t,secs:0})};
+
+/* ----- الإرسال ----- */
+const ERR={daily_full:"اكتمل عدد الطلبات المسموح به اليوم. أعد المحاولة غداً إن شاء الله.",too_many:"وصلنا منك طلب قبل قليل. سنراجعه ونراسلك، فلا حاجة لإعادة الإرسال.",guardian:"لمن عمره دون 18: أكّد أن وليّ أمرك موافق.",min_age:"التطوّع لمن بلغ 13 سنة فأكثر."};
+let key=null;
+async function rpc(fn,body){const r=await fetch(C.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:C.key,Authorization:"Bearer "+C.key,"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>null);if(!r.ok){const m=String(j&&(j.message||j.hint)||r.status);for(const k in ERR)if(m.includes(k))throw new Error(ERR[k]);throw new Error("تعذّر إرسال الطلب ("+esc(m).slice(0,80)+"). أعد المحاولة بعد قليل.")}return j}
+function upload(path,m,onp){return new Promise((res,rej)=>{const x=new XMLHttpRequest();
+  x.open("POST",C.url+"/storage/v1/object/reader-videos/"+path);x.setRequestHeader("apikey",C.key);x.setRequestHeader("Authorization","Bearer "+C.key);
+  x.setRequestHeader("Content-Type",m.type);x.setRequestHeader("x-upsert","false");x.setRequestHeader("cache-control","3600");
+  x.upload.onprogress=e=>{if(e.lengthComputable)onp(e.loaded/e.total)};x.onload=()=>x.status<300?res():rej(new Error(x.status==413?"الملف أكبر من المسموح.":"تعذّر رفع التلاوة ("+x.status+")."));
+  x.onerror=()=>rej(new Error("انقطع الاتصال أثناء رفع التلاوة."));x.send(m.blob)})}
+function check(){let first=null;const bad=(el,b)=>{el.classList.toggle("bad",b);if(b&&!first)first=el};
+  F.querySelectorAll(".f").forEach(f=>f.classList.remove("bad"));F.querySelectorAll(".chk").forEach(f=>f.classList.remove("bad"));
+  ["name","email","country","age"].forEach(n=>bad(F.elements[n].closest(".f"),!F.elements[n].checkValidity()||!val(n)));
+  if(val("name").length<2)bad(F.elements["name"].closest(".f"),true);
+  ["gender","memorized","ijaza"].forEach(n=>bad(F.querySelector(`input[name="${n}"]`).closest(".f"),!rv(n)));
+  if(!$("#guardRow").hidden)bad($("#guardRow"),!F.guardian_ok.checked);
+  ["consent_publish","consent_contact","consent_data"].forEach(n=>bad(F.elements[n].closest(".chk"),!F.elements[n].checked));
+  if(!media){bad($("#rec"),true)}else $("#rec").classList.remove("bad");
+  return first}
+F.onsubmit=async e=>{e.preventDefault();
+  const first=check();
+  if(first){msg("#smsg",!media&&first.id=="rec"?"سجّل تلاوتك أو اختر ملفاً قبل الإرسال.":"أكمل الحقول المعلَّمة باللون الأحمر.","err");first.scrollIntoView({behavior:"smooth",block:"center"});const i=first.querySelector("input,select,textarea,button");if(i)i.focus({preventScroll:true});return}
+  if(val("website")){F.hidden=true;$("#done").hidden=false;return}   // برنامج آلي
+  if(!C){msg("#smsg","الإرسال غير متاح الآن. أعد المحاولة لاحقاً.","err");return}
+  const b=$("#sendBtn");b.disabled=true;$("#redo").disabled=true;
+  try{
+    if(!key){msg("#smsg","نرسل بياناتك…");
+      key=await rpc("reader_apply",{p:{name:val("name"),email:val("email"),phone:val("phone"),country:val("country"),gender:rv("gender"),age:+val("age"),
+        guardian_ok:!$("#guardRow").hidden&&F.guardian_ok.checked,memorized:rv("memorized"),ijaza:rv("ijaza")=="1",riwaya:rv("ijaza")=="1"?val("riwaya"):"",ijaza_from:rv("ijaza")=="1"?val("ijaza_from"):"",
+        surahs:val("surahs"),about:val("about"),audio_only:media.type.startsWith("audio"),consent_publish:true,consent_contact:true,consent_data:true}})}
+    msg("#smsg","نرفع تلاوتك… لا تغلق الصفحة.");$("#bar").hidden=false;
+    await upload(key+"/tilawa."+EXT[media.type],media,p=>{$("#bar i").style.width=Math.round(p*100)+"%"});
+    await rpc("reader_video_done",{k:key,secs:media.secs||0});
+    F.hidden=true;$("#done").hidden=false;scrollTo({top:0,behavior:"smooth"});
+  }catch(err){msg("#smsg",(err.message||"حدث خطأ.")+(key?" اضغط «أرسل طلبي» مرة أخرى لإكمال رفع التلاوة.":""),"err");$("#bar").hidden=true}
+  finally{b.disabled=false;$("#redo").disabled=false}};
+sync();
+}
+</script>

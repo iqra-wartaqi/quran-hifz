@@ -1,0 +1,1067 @@
+<title>اقرأ وارتقِ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* ===== الألوان: غيّر القيم هنا فقط بعد اعتماد الاسم =====
+   كل لون له قيمتان: (الوضع النهاري، الوضع الليلي)
+   --p اللون الرئيسي · --p2 الثانوي · --acc لون التنبيه والميكروفون
+   --field خلفية الأقسام الملوّنة · --field2 خلفية فاتحة ثانية */
+:root{
+  --bg:light-dark(#f8f5eb,#141b16);--ink:light-dark(#2b2a22,#f1ecdd);--soft:light-dark(#6b5843,#c3b79f);--line:light-dark(#e2d9c3,#37423a);
+  --p:light-dark(#176b50,#63c49d);--p2:light-dark(#c6a45c,#d3b673);--acc:light-dark(#b3321f,#ff9280);
+  --field:light-dark(#edefdd,#19221b);--field2:light-dark(#f3ecd9,#1f241c);--card:light-dark(#fffdf7,#1d2620);--tint:light-dark(#dfe9d9,#25382d);
+  --onp:light-dark(#fffdf7,#10201a);
+  --dfont:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;--r:22px;--fs:1;
+  color-scheme:light}
+body[data-dir=b]{
+  --bg:light-dark(#f8f5eb,#141b16);--ink:light-dark(#2b2a22,#f1ecdd);--soft:light-dark(#6b5843,#c3b79f);--line:light-dark(#e2d9c3,#37423a);
+  --p:light-dark(#176b50,#63c49d);--p2:light-dark(#c6a45c,#d3b673);--acc:light-dark(#b3321f,#ff9280);
+  --field:light-dark(#edefdd,#19221b);--field2:light-dark(#f3ecd9,#1f241c);--card:light-dark(#fffdf7,#1d2620);--tint:light-dark(#dfe9d9,#25382d);
+  --onp:light-dark(#fffdf7,#10201a);
+  --dfont:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--r:8px}
+:root[data-theme=dark]{color-scheme:dark}
+/* ===== الأساس ===== */
+html{font-size:calc(100% * var(--fs))}
+*{box-sizing:border-box;min-width:0}
+body{direction:rtl;background:var(--bg);color:var(--ink);font:1rem/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;margin:0;transition:background .25s,color .25s}
+.band{padding-block:clamp(44px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin-inline:auto}
+h1,h2,h3{font-family:var(--dfont);line-height:1.2;margin:0;letter-spacing:0}
+h2{font-size:clamp(1.65rem,1.2rem + 1.6vw,2.3rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .6em}
+a{color:inherit}
+.q{font-family:"Amiri Quran",serif;font-size:clamp(1.5rem,1.2rem + 1vw,1.9rem);line-height:2.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3rem;padding:0 1.4rem;border-radius:999px;border:2px solid var(--p);background:var(--p);color:var(--onp);font:700 1.05rem/1 "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--p)}
+.btn:hover{filter:brightness(1.08)}
+:is(.btn,.chip,.tool,.qz button,a):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body[data-dir=b] .btn{border-radius:6px}
+/* رأس كل قسم: شارة، عنوان، تمهيد */
+.shead{max-width:40em;margin-bottom:clamp(22px,3vw,36px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;color:var(--p);background:var(--tint);border-radius:999px;padding:4px 14px 4px 6px;margin-bottom:12px}
+.eyebrow b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--p);color:var(--onp);font-size:.85rem}
+body[data-dir=b] .eyebrow,body[data-dir=b] .eyebrow b{border-radius:4px}
+.lead{color:var(--soft);font-size:1.08rem;margin-top:10px}
+.alt{background:var(--field)}
+.alt2{background:var(--field2)}
+
+/* ===== شريط المعاينة (ليس جزءاً من الموقع) ===== */
+.pv{background:#1d1d1f;color:#f2f2f2;font-size:14px;padding-block:10px!important}
+.pv .in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:inline-flex;border:1px solid #555;border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;color:#ddd;font:500 14px "IBM Plex Sans Arabic",sans-serif;padding:7px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:#f2f2f2;color:#111}
+.pv select{font:500 15px "IBM Plex Sans Arabic",sans-serif;padding:6px 10px;border-radius:8px;border:1px solid #555;background:#2b2b2e;color:#fff;min-height:36px}
+
+/* ===== شريط التنقل ===== */
+.site{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px!important}
+.site .in{display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--dfont);font-size:1.55rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.logo svg{width:36px;height:36px;flex:none}
+.links{display:flex;gap:4px;margin-inline-start:auto;font-weight:500}
+.links a{text-decoration:none;color:var(--soft);padding:6px 12px;border-radius:999px}
+.links a:hover{color:var(--p);background:var(--tint)}
+.tools{display:flex;align-items:center;gap:6px;margin-inline-start:8px}
+.links+.tools{margin-inline-start:8px}
+.tgrp{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.tool{display:grid;place-items:center;min-width:44px;height:44px;padding:0 8px;background:var(--card);border:0;color:var(--ink);font:700 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tool:hover{background:var(--tint)}
+.tool:disabled{opacity:.35;cursor:default;background:var(--card)}
+.tool svg{width:20px;height:20px}
+.tool.one{border:1.5px solid var(--line);border-radius:999px}
+.tgrp .tool+.tool{border-inline-start:1.5px solid var(--line)}
+.tool{white-space:nowrap}
+body[data-dir=b] .tgrp,body[data-dir=b] .tool.one{border-radius:6px}
+.site .btn{min-height:44px;padding:0 1.1rem}
+.ic-sun{display:none}
+:root[data-theme=dark] .ic-sun{display:block}:root[data-theme=dark] .ic-moon{display:none}
+
+/* ===== الواجهة ===== */
+.hero{background:var(--field);padding-bottom:0!important}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,2rem + 4vw,5.2rem);font-weight:800;color:var(--p)}
+.hero .tag{font-size:clamp(1.15rem,1rem + .6vw,1.4rem);font-weight:700;margin:14px 0 8px;max-width:26em}
+.hero .sub{color:var(--soft);max-width:32em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 22px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 1rem;min-height:44px;font:600 .95rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--p);background:var(--p);color:var(--onp)}
+body[data-dir=b] .chip{border-radius:6px}
+.pic{min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:clamp(20px,3vw,40px)}
+/* شريط المزايا تحت الواجهة */
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;overflow:hidden;margin-top:clamp(10px,2vw,24px)}
+.facts div{background:var(--card);padding:16px 18px;display:flex;gap:12px;align-items:center;font-weight:700;line-height:1.35}
+.facts svg{width:34px;height:34px;flex:none}
+.facts small{display:block;font-weight:400;color:var(--soft);font-size:.85rem}
+
+/* الشجرة */
+#tree{width:100%}
+#tree svg{width:100%;height:auto;max-height:480px;display:block}
+.tree-key{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:.88rem;color:var(--soft);margin-top:4px}
+.tree-key i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:6px}
+/* المصحف */
+.mus{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 8%,transparent)}
+.frame{border:3px double var(--p);padding:18px clamp(12px,3vw,26px) 14px;position:relative;text-align:center}
+.frame::before,.frame::after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--p2);transform:rotate(45deg);background:var(--card);top:-12px}
+.frame::before{right:-12px}.frame::after{left:-12px}
+.cart{display:inline-block;border:1.5px solid var(--p);border-radius:999px;padding:2px 26px;font-family:"Amiri Quran",serif;font-size:1.25rem;color:var(--p);margin-bottom:6px}
+.w{transition:color .3s;border-radius:6px;padding:0 2px}
+.w.ok{color:var(--p)}
+.w.bad{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.w.wait{color:color-mix(in srgb,var(--ink) 38%,transparent)}
+.am{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:1.5px solid var(--p2);border-radius:50%;font:1rem "IBM Plex Sans Arabic";color:var(--p);vertical-align:middle;margin-inline:4px}
+.listen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:.95rem}
+.mic{width:52px;height:52px;border-radius:50%;background:var(--acc);display:grid;place-items:center;flex:none;animation:pulse 1.8s infinite}
+.mic svg{width:24px;height:24px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 50%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+@media(prefers-reduced-motion:reduce){.mic{animation:none}body{transition:none}}
+.note{background:color-mix(in srgb,var(--acc) 10%,var(--card));border-radius:10px;padding:8px 12px;font-size:.95rem;text-align:start;margin-top:10px}
+
+/* ===== ١ احفظ ===== */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:14px;left:16px;font:800 1.6rem/1 var(--dfont);color:color-mix(in srgb,var(--p) 30%,transparent)}
+.step svg{width:60px;height:60px;margin-bottom:10px}
+.step p{color:var(--soft);font-size:.95rem;margin:6px 0 0}
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(28px,4vw,48px);background:var(--field);border-radius:var(--r);padding:clamp(18px,3vw,36px)}
+.demo:has(#slotHifz:empty){display:none}
+.demo h3{font-size:1.4rem;margin-bottom:8px}
+.demo #slotHifz{display:flex;justify-content:center}
+ul.ticks{padding:0;list-style:none;margin:14px 0 0;display:grid;gap:8px}
+ul.ticks li{display:flex;gap:10px}
+ul.ticks li::before{content:"✓";color:var(--p);font-weight:700}
+
+/* ===== ٢ افهم ===== */
+.und .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:start}
+.lvls{display:grid;gap:10px;margin-top:6px}
+.lvls div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.lvls b{display:block}
+.lvls span{color:var(--soft);font-size:.92rem}
+.lvls i{font-style:normal;flex:none;display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:var(--tint);color:var(--p);font-weight:700;font-size:.85rem}
+.lvl{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,30px);border:1px solid var(--line);box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent)}
+
+/* ===== ٣ تحدّي اليوم ===== */
+.today .in{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.today .shead{margin-bottom:0}
+.streak{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.streak span{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--card);border:2px solid var(--line);color:var(--soft)}
+.streak span.on{background:var(--p2);border-color:var(--p2);color:#3a2a00}
+.streak span.now{border-color:var(--acc);color:var(--acc)}
+body[data-dir=b] .streak span{border-radius:6px}
+body[data-dir=b] .streak span.on{background:var(--p);border-color:var(--p);color:var(--onp)}
+.streak+p{color:var(--soft);font-size:.95rem}
+
+/* ===== ٤ وليّ الأمر ===== */
+.par .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent)}
+.rep header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rep header b{font-size:1.12rem}
+.rep header span{color:var(--soft);font-size:.85rem}
+.row{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;font-size:.95rem;border-top:1px solid var(--line)}
+.bar{height:12px;background:var(--field2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--p);border-radius:99px}
+.row em{font-style:normal;color:var(--soft);white-space:nowrap;font-size:.88rem}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;text-align:center}
+.sum div{background:var(--field2);border-radius:12px;padding:10px 4px}
+.sum b{display:block;font-size:1.5rem;color:var(--p);font-family:var(--dfont)}
+.sum span{font-size:.8rem;color:var(--soft)}
+
+/* ===== الخاتمة: مجاني + المتطوعون ===== */
+.free .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.box{border-radius:var(--r);padding:clamp(22px,3vw,36px)}
+.box.a{background:var(--p);color:var(--onp)}
+.box.a h2{color:var(--onp)}
+.box.b{background:var(--field2);border:1px solid var(--line)}
+.box p{margin-top:10px}
+.box .btn{margin-top:10px}
+.box.a .btn{background:var(--onp);color:var(--p);border-color:var(--onp)}
+
+
+/* ===== شارك الموقع ===== */
+.share{background:var(--field2)}
+.share .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.sbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:3.1rem;padding:0 .8rem;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 .98rem "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.sbtn:hover{border-color:var(--p);background:var(--tint)}
+.sbtn svg{width:22px;height:22px;flex:none}
+.sbtn.main{grid-column:1/-1;background:var(--p);border-color:var(--p);color:var(--onp)}
+.sbtn.main[hidden]{display:none}
+body[data-dir=b] .sbtn{border-radius:6px}
+.msg{margin-top:12px;background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.95rem;color:var(--soft)}
+.msg b{display:block;color:var(--ink);font-size:.85rem;margin-bottom:4px}
+.qrc{display:flex;align-items:center;gap:18px;margin-top:20px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px}
+.qrc .qimg{flex:none;width:150px;aspect-ratio:4/5;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.qrc .qimg img{width:100%;height:100%;display:block}
+.qrc .qimg span{font-size:var(--fs-sm);color:var(--soft)}
+.qrc h3{font-size:1.1rem;margin-bottom:4px}
+.qrc p{margin:0 0 10px;color:var(--soft);font-size:.93rem}
+.qrc .sbtn{display:inline-flex;min-height:2.7rem}
+@media(max-width:440px){.qrc{flex-direction:column;text-align:center}.qrc .qimg{width:200px}}
+.copied{color:var(--p);font-weight:700;min-height:1.6em;margin-top:6px;font-size:.92rem}
+.navshare{display:inline-flex}
+
+
+/* ===== شاركنا فكرتك ===== */
+.ideas .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.iform{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px);display:grid;gap:14px;box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent)}
+.iform fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.iform legend,.iform label>span{font-weight:700;font-size:.95rem;margin-bottom:6px;display:block}
+.iform label>span small{font-weight:400;color:var(--soft)}
+.iform input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.iform .rchip{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:2px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600;font-size:.95rem}
+.iform input:checked+.rchip{border-color:var(--p);background:var(--p);color:var(--onp)}
+.iform input:focus-visible+.rchip{outline:3px solid var(--acc);outline-offset:2px}
+.iform textarea,.iform input[type=text],.iform input[type=email]{width:100%;font:1rem "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.iform textarea{min-height:7em;resize:vertical}
+.iform :is(textarea,input):focus{outline:2px solid var(--p);border-color:var(--p)}
+.iform .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.iform .btn{justify-self:start}
+body[data-dir=b] .iform .rchip{border-radius:6px}
+.thanks{text-align:center;padding:20px 8px}
+.thanks svg{width:64px;height:64px}
+.ilist{display:grid;gap:10px;margin-top:6px;padding:0;list-style:none}
+.ilist li{display:flex;gap:12px;align-items:center;background:var(--field);border-radius:14px;padding:12px 14px}
+.ilist i{font-style:normal;font-size:1.4rem}
+
+
+/* ===== زاد اليوم: آية اليوم + اختبر حفظك ===== */
+.daily .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px);display:flex;flex-direction:column}
+.dcard .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dcard .dh h2{font-size:clamp(1.3rem,1.1rem + .8vw,1.6rem);display:flex;align-items:center;gap:10px}
+.dcard .dh h2 svg{width:1.3em;height:1.3em;flex:none}
+.dcard .dh small{color:var(--soft);font-size:.88rem}
+.ayd{font-family:"Amiri Quran",serif;font-size:clamp(1.45rem,1.15rem + 1vw,1.9rem);line-height:2.15;color:var(--ink);text-align:center;background:var(--field);border-radius:14px;padding:14px 16px;margin:0}
+.ayd .am{font-size:.9rem}
+.aydref{text-align:center;color:var(--p);font-weight:700;margin:8px 0 12px}
+.tfs{border-top:1px solid var(--line);padding-top:12px;color:var(--ink);font-size:1.02rem;line-height:1.9}
+.tfs b{display:block;color:var(--p);font-size:.9rem;margin-bottom:2px}
+.dacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+.dacts .chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.dacts .chip svg{width:18px;height:18px}
+.qq{font-family:"Amiri Quran",serif;font-size:clamp(1.25rem,1.05rem + .7vw,1.55rem);line-height:2.1;background:var(--field2);border-radius:14px;padding:12px 14px;text-align:center;margin:0 0 12px}
+.qopts{display:grid;gap:8px}
+.qopts button{font-family:"Amiri Quran",serif;font-size:1.12rem;line-height:1.9;text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:48px;cursor:pointer}
+.qopts button:hover:not(:disabled){border-color:var(--p)}
+.qopts button.right{border-color:var(--p);background:color-mix(in srgb,var(--p) 12%,var(--card))}
+.qopts button.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.qopts button:disabled{cursor:default}
+.qres{min-height:1.6em;font-weight:700;margin:10px 0 0}
+.qres.ok{color:var(--p)}.qres.no{color:var(--acc)}
+body[data-dir=b] .qopts button,body[data-dir=b] .ayd,body[data-dir=b] .qq{border-radius:6px}
+
+/* ===== خطة اليوم + خريطة المواظبة ===== */
+.heat{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.heat h3{font-size:1.05rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.heat h3 small{font:500 .85rem "IBM Plex Sans Arabic",sans-serif;color:var(--soft)}
+.hgrid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin-top:10px;max-width:420px}
+.hgrid i{aspect-ratio:1;border-radius:3px;background:var(--field);display:block}
+.hgrid i.l1{background:color-mix(in srgb,var(--p) 40%,var(--field))}
+.hgrid i.l2{background:color-mix(in srgb,var(--p) 70%,var(--field))}
+.hgrid i.l3{background:var(--p)}
+.hgrid i.now{outline:2px solid var(--acc);outline-offset:-1px}
+.hgrid i.fut{visibility:hidden}
+.hkey{display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--soft);margin-top:8px;flex-wrap:wrap}
+.hkey i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.hsum{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:.9rem;color:var(--soft)}
+.hsum b{color:var(--p);font-size:1.1rem}
+
+/* ===== رحلتي مع القرآن ===== */
+.jour .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.jform{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.5vw,22px);display:grid;gap:12px;margin-top:6px}
+.jform .jk{display:flex;flex-wrap:wrap;gap:8px}
+.jform textarea{width:100%;min-height:5.5em;resize:vertical;font:1rem "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.jform textarea:focus{outline:2px solid var(--p);border-color:var(--p)}
+.jform .btn{justify-self:start}
+.jnote{color:var(--soft);font-size:.85rem;margin:0}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:12px;position:relative}
+.tl::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:11px;width:2px;background:var(--line)}
+.tl li{position:relative;padding-inline-start:34px}
+.tl li::before{content:"";position:absolute;inset-inline-start:5px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--p)}
+.tl li.ach::before{border-color:var(--p2)}.tl li.thk::before{border-color:var(--acc)}
+.tl .jc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tl .jc header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.tl .jc header span{font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--tint);color:var(--p)}
+.tl li.ach .jc header span{background:color-mix(in srgb,var(--p2) 30%,var(--card));color:light-dark(#6b4d00,#f3d27a)}
+.tl li.thk .jc header span{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}
+.tl .jc time{font-size:.8rem;color:var(--soft)}
+.tl .jc p{margin:0;white-space:pre-wrap}
+.tl .jdel{background:none;border:0;color:var(--soft);font:500 .8rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer;padding:4px 6px;min-height:32px}
+.tl .jdel:hover{color:var(--acc)}
+.jex{color:var(--soft);font-size:.85rem;margin:0 0 10px}
+
+/* ===== تنافسوا في الخير ===== */
+.comp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent)}
+.chead{background:var(--field);padding:14px 18px;display:flex;align-items:center;gap:12px}
+.chead .pc{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--card);border:3px solid var(--p);font-weight:800;color:var(--p);font-size:.85rem}
+.chead b{display:block;font-size:1.08rem}
+.chead small{color:var(--soft)}
+.cmeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.cmeta div{padding:10px 12px;text-align:center;font-size:.85rem;color:var(--soft)}
+.cmeta div+div{border-inline-start:1px solid var(--line)}
+.cmeta b{display:block;color:var(--ink);font-size:1rem}
+.cmeta code{font:700 1rem ui-monospace,monospace;letter-spacing:.08em;color:var(--p)}
+.cpl{list-style:none;margin:0;padding:8px 18px 16px}
+.cpl li{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:8px 0;font-size:.95rem}
+.cpl li+li{border-top:1px solid var(--line)}
+.cpl li.me{font-weight:700}
+.cpl li.me span:first-child::after{content:" (أنت)";font-weight:400;color:var(--soft);font-size:.85em}
+.cpl em{font-style:normal;color:var(--soft);font-size:.85rem;text-align:end}
+.cacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.soon{display:inline-block;font-size:.78rem;font-weight:700;background:var(--field2);color:var(--soft);border-radius:999px;padding:2px 10px;margin-inline-start:6px;vertical-align:middle}
+
+@media(max-width:760px){.daily .in,.jour .in,.comp .in{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== التذييل ===== */
+footer{background:var(--field);color:var(--ink);font-size:.95rem;border-top:1px solid var(--line);padding-block:44px 28px!important}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px}
+footer h4{margin:0 0 8px;font-size:1rem}
+footer a{display:block;text-decoration:none;color:var(--soft);padding:3px 0}
+footer a:hover{color:var(--p)}
+footer .logo{color:var(--p)}
+footer .about p{color:var(--soft)}
+.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;color:var(--soft);font-size:.85rem}
+
+/* ===== روابط إلى المصحف ===== */
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3vw,28px)}
+.go .btn{min-height:2.8rem}
+.pv small{color:#bbb}
+html:not(.preview) .pv,html:not(.preview) #dom{display:none!important}
+.pv .x{margin-inline-start:auto;background:none;border:1px solid #555;color:#ddd;border-radius:999px;min-height:32px;padding:0 12px;cursor:pointer;font:500 13px "IBM Plex Sans Arabic",sans-serif}
+.acc-on{max-width:10em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn[aria-disabled=true]{opacity:.55;cursor:default;filter:none}
+.kidsel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kidsel .chip{min-height:38px}
+.empty{color:var(--soft);font-size:.95rem;padding:10px 0}
+/* ===== مواقيت الصلاة ===== */
+.pray{padding-top:clamp(26px,4vw,44px)!important;padding-bottom:0!important}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.5vw,26px)}
+.phead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.phead h2{font-size:clamp(1.35rem,1.1rem + 1vw,1.75rem);display:flex;align-items:center;gap:10px}
+.phead h2 svg{width:1.3em;height:1.3em;flex:none}
+.pmeta{color:var(--soft);margin:4px 0 0;font-size:.95rem}
+.pmeta b{color:var(--ink)}
+.pact{display:flex;flex-wrap:wrap;gap:8px}
+.pact .chip{display:inline-flex;align-items:center;gap:6px}
+.pact .chip svg{width:18px;height:18px}
+.pguess{font-size:.85rem;color:var(--acc)}
+.pset[hidden]{display:none}
+.pset{display:flex;flex-wrap:wrap;gap:10px 16px;background:var(--field);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.pset label{display:grid;gap:4px;font-size:.9rem;font-weight:600;flex:1 1 13em}
+.pset select{font:500 1rem "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.ptimes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ptimes li{background:var(--field);border:2px solid transparent;border-radius:14px;padding:10px 8px;text-align:center;display:grid;gap:2px;align-content:start}
+.ptimes span{font-weight:700;font-size:.95rem}
+.ptimes b{font:700 1.35rem/1.3 "IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+.ptimes b small{font-size:.65em;font-weight:600;margin-inline-start:3px;color:var(--soft)}
+.ptimes li.sr{background:transparent;border:2px dashed var(--line)}
+.ptimes li.sr span,.ptimes li.sr b{color:var(--soft)}
+.ptimes li.on{background:var(--p);color:var(--onp);border-color:var(--p)}
+.ptimes li.on b small{color:inherit;opacity:.85}
+.ptimes em{font-style:normal;font-size:.8rem;font-weight:600;opacity:.92}
+.pnext{margin:14px 0 0;font-weight:500}
+.pnext b{color:var(--p)}
+.pnote{color:var(--soft);font-size:.85rem;margin:6px 0 0}
+.pmsg:empty{display:none}
+.pmsg{color:var(--acc);font-size:.92rem;margin:0 0 10px}
+body[data-dir=b] .ptimes li,body[data-dir=b] .pset{border-radius:6px}
+@media(max-width:760px){.ptimes{grid-template-columns:repeat(3,minmax(0,1fr))}.ptimes b{font-size:1.2rem}}
+/* ===== ابدأ باسمك ===== */
+#whoStart[hidden],#startBtn[hidden],#whoBtn[hidden],#treeH[hidden]{display:none}
+.lnk{background:none;border:0;padding:0 2px;color:var(--p);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hello{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-8px 0 18px;font-size:1.08rem}
+.vcount{display:inline-flex;align-items:center;gap:8px;margin:0 0 6px;padding:5px 14px 5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--soft);font-size:.95rem}
+.vcount[hidden]{display:none}
+.vcount svg{width:20px;height:20px;flex:none}
+.vcount b{color:var(--p);font-size:1.08rem;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.vcount small{color:var(--soft);font-size:.8rem}
+.hello .av,.tree-h .av{font-size:1.7rem;line-height:1}
+.noname{margin:-10px 0 18px;font-size:.95rem;color:var(--soft)}
+.noname a{color:var(--soft)}
+.who{font-size:1.35rem;padding:0}
+.tree-h{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:6px;text-align:center}
+.tree-h b{display:flex;align-items:center;gap:8px;font-size:1.25rem;color:var(--p)}
+.tree-h small{color:var(--soft);font-size:.92rem}
+.tree-key .btn{margin-top:8px}
+#whoDlg{border:0;border-radius:var(--r);padding:0;width:min(560px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#whoDlg::backdrop{background:rgba(10,20,14,.5)}
+#whoDlg .wb{padding:clamp(20px,4vw,32px);position:relative}
+#whoDlg h2{margin:0 0 4px;font-size:1.6rem;color:var(--p);padding-inline-end:40px}
+#whoDlg .wsub{margin:0 0 18px;color:var(--soft)}
+#whoDlg .x{position:absolute;inset-inline-end:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.4rem;cursor:pointer}
+#wIn{width:100%;font:700 1.5rem "IBM Plex Sans Arabic",sans-serif;padding:14px 18px;border:2px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);box-sizing:border-box}
+#wIn:focus{outline:none;border-color:var(--p)}
+.werr{color:#c0392b;min-height:1.2em;margin:6px 0 0;font-size:.95rem}
+.wacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.wfoot{margin:16px 0 0;font-size:.88rem;color:var(--soft)}
+.wfoot a{color:var(--soft)}
+.wtiles,.wavs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.wavs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pav{text-align:center;font-size:4rem;line-height:1}
+.pdots{display:flex;justify-content:center;gap:14px;margin:14px 0 4px}
+.pdots i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--p);background:transparent;transition:background .15s}
+.pdots i.on{background:var(--p)}
+.sq{display:grid;gap:6px;margin:0 0 12px}.sq select,.sq input,.fq input,#fA{width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 1rem "IBM Plex Sans Arabic",sans-serif}
+.fq{display:grid;gap:8px}.fq b{font-size:1.05rem}#fA[inputmode=numeric]{font-size:1.4rem;letter-spacing:4px;text-align:center}
+.wnote{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6dd;color:#6b4e00;font-size:.92rem}
+.rcode{margin:14px auto 10px;padding:14px 10px;max-width:280px;border:2.5px dashed var(--p);border-radius:16px;text-align:center;font:800 2.2rem "IBM Plex Sans Arabic",monospace;letter-spacing:6px;color:var(--p)}
+.ppad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center;margin:8px 0 14px}
+.ppad button{height:60px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 1.6rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.ppad button:hover{border-color:var(--p)}.ppad button:active{background:var(--tint,var(--green2))}
+.ppad button:disabled{opacity:.4;cursor:not-allowed}
+.uin{width:100%;min-height:50px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 1.2rem "IBM Plex Sans Arabic",sans-serif;text-align:center;box-sizing:border-box}
+.uin:focus{border-color:var(--p);outline:none}
+.uav{min-height:1.3em;margin:6px 0 0;font-size:.95rem;text-align:center;color:var(--soft)}.uav.ok{color:var(--p);font-weight:700}.uav.no{color:#c0392b;font-weight:700}
+.uideas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0 0;font-size:.9rem;color:var(--soft)}.uideas:empty{display:none}.uidea{border:1.5px solid var(--p);background:none;color:var(--p);border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}.uidea:hover{background:var(--p);color:#fff}
+.rcode.l{max-width:380px;font-size:1.7rem;letter-spacing:3px}.uname-b{display:block;text-align:center;font-size:1.3rem;margin-top:6px}
+.wphoto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 8px;border:2px dashed var(--p);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;text-align:center}
+.wphoto span{font-size:2.2rem;line-height:1}.wphoto small{font-weight:700}.wphoto:hover{background:var(--tint,#eef7f0)}.wphoto[aria-pressed=true]{border-style:solid}
+.wopt2{display:grid;gap:10px;margin-top:8px}.wopt2 button{text-align:start;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.wopt2 :is(button,a) b{display:block;font-size:1.1rem;margin-bottom:2px}.wopt2 :is(button,a) small{color:var(--soft);font-size:.92rem}.wopt2 :is(button,a):hover{border-color:var(--p)}
+.wopt2 a{display:block;text-align:start;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.ltabs{display:flex;gap:6px;margin:4px 0 12px;padding:4px;background:var(--field,#f3f3f0);border-radius:999px}
+.ltabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:700 .95rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.ltabs button[aria-selected=true]{background:var(--card);color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#eIn{width:100%;min-height:50px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:600 1.1rem "IBM Plex Sans Arabic",sans-serif;box-sizing:border-box}
+#eIn:focus{outline:none;border-color:var(--p)}
+.wt,.wavs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.wt:hover,.wavs button:hover{border-color:var(--p)}
+.wt.on{border-color:var(--p);background:var(--tint)}
+.wt .av,.wavs span{font-size:2.6rem;line-height:1.1}
+.wt b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt small,.wavs small{color:var(--soft);font-size:.82rem}
+.wt.add{border-style:dashed}
+.wg{display:flex;gap:10px;margin-top:12px}
+.wg button{flex:1;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 1.2rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.wg button[aria-pressed=true]{border-color:var(--p);background:var(--p);color:var(--onp)}
+.whi{text-align:center;padding:8px 0}
+.whi .av{font-size:4.5rem;line-height:1.1;display:block}
+.whi h2{padding:0!important;margin:8px 0!important;font-size:1.9rem!important}
+.whi p{color:var(--soft);margin:0 0 6px}
+.whi .wacts{justify-content:center}
+.gask{font-size:.95rem;color:var(--soft)}
+.wt.add .av{color:var(--p)}
+@media(max-width:420px){.wavs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ===== الرئيسية المختصرة ===== */
+details.more>summary{cursor:pointer;font-weight:700;color:var(--p);list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+details.more[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.today details.more{margin-top:6px}
+.today .heat{margin-top:10px}
+.steps .step{text-decoration:none;color:inherit;display:block}
+.steps .step:hover{border-color:var(--p)}
+.demos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);margin-top:clamp(20px,3vw,32px);align-items:start}
+.dm h3{font-size:1.3rem;margin:0 0 4px}
+.dsub{color:var(--soft);margin:0 0 14px;font-size:.98rem}
+.dm #slotHifz{display:flex;justify-content:center}
+.dm:has(#slotHifz:empty){display:none}
+.demos:has(#slotHifz:empty){grid-template-columns:minmax(0,1fr)}
+.jw{max-width:var(--max,1240px);margin:0 auto}
+details.big{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px)}
+details.big>summary{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;color:var(--ink)}
+details.big>summary .eyebrow{margin:0;grid-row:span 2}
+details.big>summary .st{font-size:1.3rem;color:var(--p)}
+details.big>summary small{grid-column:2;color:var(--soft);font-weight:400}
+details.big>summary::after{grid-column:3;grid-row:1/span 2;color:var(--p)}
+details.big>.in{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,40px);padding:0}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,26px)}
+.fc h3{font-size:1.3rem;margin:0 0 6px;color:var(--p)}
+.fc .rep{box-shadow:none;margin-top:4px}
+.fc .cay{font-family:"Amiri Quran",serif;font-size:1.35rem;color:var(--p);margin:0 0 6px;line-height:2}
+.fc .cbox{margin-top:12px;box-shadow:none}
+.fc .cacts{margin:6px 0 4px}
+.more2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);margin-top:clamp(20px,3vw,32px)!important;align-items:start}
+.more2 .ideas{padding:0;background:none;margin-top:10px}
+.more2 .vol{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.more2 .vol h3{margin:0 0 6px;font-size:1.15rem}
+.more2 .vol p{color:var(--soft);margin:0 0 10px;font-size:.95rem}
+@media(max-width:900px){.demos,.fgrid,.more2,details.big>.in{grid-template-columns:minmax(0,1fr)}}
+/* ===== التبويب العلوي ===== */
+.tabbar{position:sticky;top:var(--navh,66px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabbar .tin{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(2vw,10px)}
+.tabbar .tin::-webkit-scrollbar{display:none}
+.tabbar a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--soft);font-weight:700;font-size:.92rem}
+.tabbar a i{font-style:normal;font-size:1.5rem;line-height:1.2}
+.tabbar a:hover{background:var(--field);color:var(--ink)}
+.tabbar a[aria-current=page]{background:var(--tint);color:var(--p)}
+.tabbar a.ext{border:1.5px dashed var(--line)}
+.reg{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:800 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 40%,transparent);white-space:nowrap;max-width:14em}
+.reg .av{font-size:1.3rem}
+.reg #regTx{overflow:hidden;text-overflow:ellipsis}
+.reg.gh{background:var(--card);color:var(--acc);border:2px solid var(--acc);box-shadow:none}
+#newBtn[hidden],#outBtn[hidden]{display:none!important}
+.reg:hover{filter:brightness(1.06)}
+.acc-on[hidden]{display:none!important}
+.hero .in{align-items:center}
+.pic.mini{min-height:0;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;max-width:340px;justify-self:center;width:100%}
+.pic.mini #miniTree svg{width:100%;height:auto;max-height:220px;display:block}
+.pic.mini .mlink{display:block;text-align:center;color:var(--p);font-weight:700;font-size:.9rem;margin-top:4px}
+.pic.mini .tree-h b{font-size:1.05rem}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.qgrid a{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;color:inherit}
+.qgrid a:hover{border-color:var(--p)}
+.qgrid i{font-style:normal;font-size:2rem;grid-row:span 2}
+.qgrid b{font-size:1.1rem;color:var(--p)}
+.qgrid small{color:var(--soft)}
+.qlinks h2{font-size:1.5rem}
+.vhead .shead{margin-bottom:18px}
+.hgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px)}
+.card h3{margin:0 0 8px;color:var(--p);font-size:1.25rem}
+.sub3{font-size:1.2rem;margin:8px 0 12px}
+.testw{display:flex;justify-content:center}
+.view[hidden]{display:none!important}
+.wbig{display:grid;gap:10px;margin-top:8px}.wbig .btn{min-height:54px;font-size:1.1rem}
+.wdots{display:flex;gap:6px;margin-bottom:10px}.wdots i{width:28px;height:6px;border-radius:3px;background:var(--line)}.wdots i.on{background:var(--p)}
+.wages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wages button,.wopts button,.wsur button{min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 1.05rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.wages button[aria-pressed=true],.wopts button[aria-pressed=true],.wsur button[aria-pressed=true]{border-color:var(--p);background:var(--p);color:var(--onp)}
+.wlab{display:block;margin-top:16px;font-weight:700}
+.wlab select{display:block;width:100%;margin-top:6px;min-height:48px;font:1.05rem "IBM Plex Sans Arabic",sans-serif;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);padding:0 12px}
+.wopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wopts.sm{margin-top:10px}.wopts.sm button{font-size:.92rem;min-height:44px}
+.wsur{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:240px;overflow:auto;padding:2px}
+.wsur button{min-height:40px;font-size:.92rem;font-weight:600}
+.wjuz{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:700}
+.plan{margin:6px 0 4px}
+@media(max-width:480px){.wages{grid-template-columns:repeat(5,minmax(0,1fr))}.wopts{grid-template-columns:minmax(0,1fr)}}
+.jour.vhead .in{display:block}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,40px)}
+@media(max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+.plan-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan-row:last-of-type{border-bottom:0}
+.plan-row b{font-size:1.05rem}.plan-row small{display:block;color:var(--soft);font-weight:400}
+.step-n{display:inline-flex;align-items:center;gap:6px}
+.step-n button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 1.2rem sans-serif;cursor:pointer}
+.step-n output{min-width:2.2em;text-align:center;font-weight:800;font-size:1.2rem}
+.rev-n{font-size:2rem;font-weight:800;color:var(--p)}
+#planCard{grid-column:1/-1}
+.pnow{background:var(--field);border-radius:14px;padding:10px 14px;margin:6px 0 4px}.pnow b{color:var(--p)}
+.psec{border-top:1px solid var(--line);padding:14px 0}
+.psec h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1.08rem}
+.pnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--p);color:var(--onp);font-size:.9rem;flex:none}
+.psub{color:var(--soft);margin:6px 0 0;font-size:.95rem;line-height:1.7}.psub b{color:var(--p)}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.prow h4{margin:0}
+.psel{width:100%;font:inherit;font-weight:700;color:var(--p);border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.psel.sm{width:auto;min-width:140px;padding:7px 10px}
+.pwk{width:100%;border-collapse:separate;border-spacing:0 4px}
+.pwk thead th{font-size:.88rem;color:var(--soft);font-weight:700;text-align:center;padding:2px}
+.pwk tbody th{text-align:start;font-weight:700;padding:6px 12px;background:var(--field);border-radius:0 10px 10px 0}
+.pwk tbody th small{color:var(--p);font-weight:700}
+.pwk td{text-align:center;background:var(--field)}.pwk thead td{background:none}.pwk tbody td:last-child{border-radius:10px 0 0 10px}
+.pwk tr.now th,.pwk tr.now td{background:var(--tint)}
+.pcb,.pchk{cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:10px}
+.pcb input,.pchk input{position:absolute;opacity:0;width:1px;height:1px}
+.pcb span,.pchk span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;border:2px solid #b9c9bd;background:var(--card);flex:none}
+.pcb input:checked+span,.pchk input:checked+span{background:var(--p);border-color:var(--p)}
+.pcb input:checked+span::after,.pchk input:checked+span::after{content:"✓";color:var(--onp);font-weight:800}
+.pcb input:focus-visible+span,.pchk input:focus-visible+span{outline:3px solid var(--p2);outline-offset:2px}
+.pchk{display:flex;margin:8px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.plegend{border:1px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:.9rem;line-height:1.8;color:var(--soft);margin-top:8px}.plegend b{color:var(--ink)}
+.ptoday{border:2px solid var(--p);border-radius:16px;padding:12px 14px;margin:6px 0 12px;line-height:2}.ptoday b{color:var(--p)}
+.peta{background:var(--tint);border-radius:14px;padding:12px 14px;line-height:1.8}.peta b{color:var(--p)}.peta small{display:block;color:var(--soft)}
+.premind{position:fixed;inset-inline:12px;bottom:12px;z-index:50;max-width:640px;margin:auto;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--p);border-radius:16px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.premind span{flex:1}.premind .btn{padding:6px 16px;min-height:0}
+@media(max-width:900px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.qgrid{grid-template-columns:minmax(0,1fr)}.site .tgrp,.site a.tool.one{display:none}.reg #regTx{max-width:none}.reg{padding:0 12px}.logo .nm{font-size:1.15rem}.hero .sub{display:none}.hero h1{font-size:2.6rem}.pic.mini{max-width:260px}.site .reg{display:inline-flex!important;min-height:42px;padding:0 12px;font-size:.92rem}.site .reg[hidden]{display:none!important}.reg.gh .av{display:none}}
+@media(max-width:440px){.site #theme{display:none}.site .reg{padding:0 10px;gap:6px}.site .reg .av{font-size:1.1rem}.logo .nm{font-size:1.05rem}}
+/* ===== المقاسات ===== */
+@media(max-width:980px){.links{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in{grid-template-columns:repeat(3,minmax(0,1fr))}footer .about{grid-column:1/-1}}
+@media(max-width:760px){
+  .hero .in,.und .in,.par .in,.free .in,.demo{grid-template-columns:minmax(0,1fr)}
+  .pic{min-height:0}.tools{margin-inline-start:auto}.site .btn{display:none}.share .in,.ideas .in{grid-template-columns:minmax(0,1fr)}
+  .logo{font-size:1.3rem}.logo svg{width:30px;height:30px}
+}
+@media(max-width:440px){.iform .two{grid-template-columns:minmax(0,1fr)}.sbtns{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.facts{grid-template-columns:minmax(0,1fr)}footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}.streak span{width:2.2rem;height:2.2rem}.tool{min-width:40px}}
+</style>
+
+<script>/* شريط «قبل الإطلاق» وسطر النطاق المقترح لصاحب الموقع فقط: يظهران بفتح الرابط مع ?preview مرة واحدة (ويُخفيان بـ ?preview=0) */
+try{const q=new URLSearchParams(location.search);if(q.has("preview"))q.get("preview")==="0"?localStorage.removeItem("qa-preview"):localStorage.setItem("qa-preview","1");if(localStorage.getItem("qa-preview"))document.documentElement.classList.add("preview")}catch(e){}</script>
+<div class="pv band"><div class="in">
+  <b>قبل الإطلاق</b><small>الاتجاه البصري لم يُعتمد بعد</small>
+  <span class="seg" role="group" aria-label="الاتجاه البصري"><button id="dA" aria-pressed="true">أ: بستان مرح</button><button id="dB" aria-pressed="false">ب: مصحف هادئ</button></span>
+  <button class="x" id="pvHide">إخفاء الشريط</button>
+</div></div>
+
+<nav class="site band" aria-label="التنقل الرئيسي"><div class="in">
+  <a class="logo" href="./"><svg class="qa-logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33c-4.5-2.6-10-3.2-16-2V14.5c6-1.4 11.5-.6 16 2.2z" class="bk" fill="#177a41"/><path d="M20 33c4.5-2.6 10-3.2 16-2V14.5c-6-1.4-11.5-.6-16 2.2z" class="bk" fill="#177a41"/><path d="M20 16.7V33" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M7.5 19.5c3.5-.6 6.8-.2 9.5 1M7.5 23.5c3.5-.6 6.8-.2 9.5 1M32.5 19.5c-3.5-.6-6.8-.2-9.5 1M32.5 23.5c-3.5-.6-6.8-.2-9.5 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5" fill="none"/><path d="M20 16.5V9" stroke="#3fae6a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 11.5c-1-3.6-4-5.6-7.6-5.2.6 3.6 3.8 5.8 7.6 5.2z" fill="#3fae6a"/><path d="M20 9.5c.8-3.6 3.6-5.8 7.2-5.6-.4 3.6-3.4 6-7.2 5.6z" fill="#3fae6a"/></svg><span class="nm"></span></a>
+  <style>
+/* ===== الرئيسية بوجهين (الدفعة 3، المرحلة 3) ===== */
+.view[data-v=home]{display:flex;flex-direction:column}
+.view[data-v=home][hidden]{display:none}
+.view[data-v=home]>.hero,.view[data-v=home]>.factb{order:1}.view[data-v=home]>#today{order:2}.view[data-v=home]>#daily{order:3}.view[data-v=home]>#how{order:4}.view[data-v=home]>#pray{order:5}
+body:not(.known) #today{display:none}
+body.known #how{display:none}
+body.known .factb,body.known .hero .sub{display:none}
+.pmore{margin:14px 0;border:1px solid var(--line);border-radius:8px;padding:0 14px}.pmore>summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--p)}.pmore[open]{padding-bottom:14px}
+#startBtn+#whoStart{background:transparent;color:var(--p);border:2px solid var(--p);box-shadow:none}
+body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(--soft)}
+.hero .hname{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:1.5rem;font-weight:800;color:var(--p);margin:0}
+.hero h1.tag{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:clamp(2.1rem,1.4rem + 2.6vw,3.25rem);line-height:1.25;font-weight:800;color:var(--ink);max-width:16em;margin:6px 0 12px}
+.hero .plink{align-self:center;font-weight:700;color:var(--p);text-decoration:underline;text-underline-offset:4px;padding:10px 6px}
+/* مواقيت الصلاة: شريط عمودي صغير على اليسار من أعلى الرئيسية، وشريط أفقي مضغوط في أعلاها على الشاشات الضيقة */
+.view[data-v=home]>#pray{order:0;padding-top:14px!important;padding-bottom:0!important}
+#pray .pbox{padding:12px 16px}
+#pray .phead{margin-bottom:6px}
+#pray .phead h2{font-size:1.15rem}
+#pray .pmeta{font-size:.85rem}
+@media(max-width:1099px){#pray #pDate,#pray .pguess{display:none}#pray .phead{flex-wrap:nowrap}#pray .pall{min-height:36px;padding:4px 12px;font-size:.85rem;white-space:nowrap}#pray .pnext{font-size:.9rem;margin-top:2px}}
+@media(min-width:1100px){
+.view[data-v=home]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 220px;align-content:start}
+.view[data-v=home]>*{grid-column:1}
+.view[data-v=home]>#pray{grid-column:2;grid-row:1/span 40;align-self:start;position:sticky;top:78px;padding:22px 12px 0 max(1.5vw,14px)!important;z-index:1}
+#pray .in{max-width:none}
+#pray .pbox{padding:14px 12px}
+#pray .phead{flex-direction:column;align-items:stretch;gap:8px}
+#pray .phead h2{font-size:1.05rem;gap:6px}
+#pray .pguess{display:block;font-size:.75rem}
+#pray .pact{display:grid;gap:6px}
+#pray .pact .chip{justify-content:center;font-size:.8rem;min-height:34px;padding:4px 8px}
+#pray .pall{display:none!important}
+#pray .pcomp #pTimes{display:grid!important}#pray .pcomp .pnote,#pray .pcomp #pLoc,#pray .pcomp #pSet{display:flex!important}#pray .pcomp .pnote{display:block!important}
+#pray .pcomp #pSetBox:not([hidden]){display:grid!important}
+#pray .pset{display:grid;padding:10px;gap:8px}#pray .pset label{font-size:.8rem}#pray .pset select{font-size:.85rem;min-height:36px}
+#pray .ptimes{grid-template-columns:minmax(0,1fr);gap:4px}
+#pray .ptimes li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:6px 10px;text-align:start;gap:0 6px}
+#pray .ptimes span{font-size:.88rem}
+#pray .ptimes b{font-size:1rem}
+#pray .ptimes em{flex-basis:100%;font-size:.75rem}
+#pray .pnext{display:none}
+#pray .pnote{font-size:.72rem;line-height:1.5}
+}
+@media(max-width:440px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.steps .step{padding:14px 12px}.steps .step p{font-size:.88rem}}
+/* مواقيت الصلاة مختصرة */
+.pcomp #pTimes,.pcomp .pnote,.pcomp #pLoc,.pcomp #pSet,.pcomp #pSetBox{display:none!important}
+.pcomp .pnext{margin:6px 0 0}
+.pbox:not(.pcomp) .pall{background:var(--tint);color:var(--p)}
+/* تقدّمي */
+.pjump{padding-block:24px 0!important}
+.pjump h1{font-family:"Baloo Bhaijaan 2",var(--fh,inherit);font-size:clamp(1.75rem,1.4rem + 1vw,2.25rem);color:var(--ink);margin:0 0 10px}
+.pjump .in>div{display:flex;flex-wrap:wrap;gap:8px}
+.pjump .chip{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+.view[data-v=progress] .eyebrow{display:none}
+#compete h3 .soon{font-size:.8rem;vertical-align:middle}
+</style>
+  <style>
+/* التسجيل في 4 شاشات و«أكمل حسابك» (الدفعة 3، المرحلة 4) */
+.wstep{margin:4px 0 10px;font-size:.82rem;color:var(--soft)}
+.setup{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;max-width:30em;text-align:start}
+.setup>b{display:block;font-size:1.05rem}
+.setup>small{display:block;color:var(--soft);margin-bottom:8px}
+.setup.in{margin:14px 0 0;max-width:none;background:var(--tint)}
+.setl{display:grid;gap:6px}
+.seti{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 .95rem "IBM Plex Sans Arabic",sans-serif;text-align:start;cursor:pointer}
+.seti span{flex:1}.seti small{display:block;font-weight:400;color:var(--soft);font-size:.82rem}
+.seti i{font-style:normal;color:var(--p);font-size:1.3rem}
+.seti:hover{border-color:var(--p)}
+</style>
+  /*NAV*/
+  <div class="tools">
+    <span class="tgrp" role="group" aria-label="حجم الخط"><button class="tool" id="fsDown" aria-label="تصغير الخط">أ−</button><button class="tool" id="fsUp" aria-label="تكبير الخط">أ+</button></span>
+    <a class="tool one" href="#share" aria-label="شارك الموقع" title="شارك الموقع"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.8" fill="currentColor"/><circle cx="6" cy="12" r="2.8" fill="currentColor"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9" stroke="currentColor" stroke-width="2"/></svg></a>
+    <button class="tool one" id="theme" aria-pressed="false" aria-label="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <a class="acc-on" href="account.html" id="accBtn" hidden></a>
+  <button class="reg gh" id="newBtn" type="button" data-who-new><span class="av" aria-hidden="true">📝</span><span>تسجيل</span></button><button class="reg" id="regBtn" type="button" data-who><span class="av" id="regAv" aria-hidden="true"></span><span id="regTx">دخول</span></button><button class="reg gh" id="outBtn" type="button" data-out hidden><span>خروج</span></button>
+</div></nav>
+
+
+
+
+
+
+
+
+
+<main id="views">
+<div class="view" data-v="home">
+<header class="hero band"><div class="hills" aria-hidden="true"><i></i><i></i><i></i></div><div class="in">
+  <div>
+    <p class="nm hname"></p>
+    <h1 class="tag">احفظ القرآن الكريم، وسمِّعه بصوتك، وافهم معانيه.</h1>
+    <p class="sub">موقع يعينك أنت ومعلّمك: يستمع إلى قراءتك وينبّهك إلى الكلمة الناقصة أو المختلفة، ويذكّرك بما حان وقت مراجعته.</p>
+    <div class="acts"><a class="btn" href="hifz.html?s=1#learn" id="startBtn">جرّب الآن دون تسجيل</a><button class="btn" type="button" id="whoStart" data-who>سجّل باسمك</button><a class="plink" href="account.html#parent">لوليّ الأمر</a></div>
+    <p class="hello" id="hello"></p>
+    <div class="hplants" id="heroPlants"></div>
+    <p class="vcount" id="vCount" hidden aria-live="polite"></p>
+  </div>
+  <a class="pic mini" id="heroPic" href="#progress" aria-label="شجرتي"><div class="tree-h" id="miniH"></div><div id="miniTree"></div><span class="mlink">شجرتي كاملة</span></a>
+</div></header>
+<div class="factb band"><div class="in">
+  <div class="facts">
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.4L17 21l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="var(--p2)"/></svg><span>مجاني، لوجه الله<small>بلا إعلانات ولا اشتراكات</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><path d="M8 11q4.5-2 9 1v13q-4.5-3-9-1zM26 11q-4.5-2-9 1v13q4.5-3 9-1z" fill="var(--p)"/></svg><span>القرآن كاملاً بالرسم العثماني<small>مطابق لمصحف مجمع الملك فهد، رواية حفص</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="9" y="17" width="4" height="7" rx="1" fill="var(--p)"/><rect x="15" y="13" width="4" height="11" rx="1" fill="var(--p)"/><rect x="21" y="9" width="4" height="15" rx="1" fill="var(--p2)"/></svg><span>التفسير الميسّر<small>لكل آية، بجانب نصها</small></span></div>
+    <div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tint)"/><rect x="14" y="7" width="6" height="12" rx="3" fill="var(--acc)"/><path d="M10 16q0 7 7 7t7-7M17 23v4" stroke="var(--p)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>تسميع بصوتك<small>أو أمام معلّمك ووليّ أمرك</small></span></div>
+  </div>
+</div></div>
+
+<section class="today band alt2" id="today"><div class="in">
+  <div class="shead">
+    <span class="eyebrow">يومك</span>
+    <h2>احفظ شيئاً جديداً، وراجع ما حفظته</h2>
+  </div>
+  <div class="helpbar" id="helpBar" hidden></div>
+  <div id="famVoice"></div>
+  <ul class="tasks" id="tasks"></ul>
+  <div class="tprog">
+    <div><div class="streak" id="streak" aria-label="أيام هذا الأسبوع"></div><p id="streakTxt"></p><div class="wal" id="walBar" hidden></div><div id="setupCard"></div></div>
+    <div class="goals" id="goalsBox" hidden></div>
+  </div>
+</div></section>
+
+<section class="band how" id="how"><div class="in">
+  <div class="shead"><span class="eyebrow">كيف تتعلّم</span><h2>أربع خطوات في صفحة المصحف</h2><p class="lead">افتح المصحف واختر السورة، ثم اتبع الخطوات بالترتيب: احفظ، سمّع، افهم، راجع.</p></div>
+  <div class="steps">
+    <a class="step" href="hifz.html#learn"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M20 24h8l10-8v32l-10-8h-8z" fill="var(--p)"/><path d="M44 24q6 8 0 16" stroke="var(--p2)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>استمع واحفظ</h3><p>استمع إلى القارئ آيةً آيةً، ثم أخفِ الكلمات شيئاً فشيئاً واقرأ من حفظك.</p></a>
+    <a class="step" href="hifz.html#test"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><rect x="25" y="12" width="14" height="26" rx="7" fill="var(--acc)"/><path d="M18 32q0 14 14 14t14-14M32 46v8" stroke="var(--p)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>سمّع بصوتك</h3><p>اقرأ من حفظك أمام معلّمك، أو يستمع إليك الموقع وينبّهك إلى الكلمة الناقصة أو المختلفة.</p></a>
+    <a class="step" href="hifz.html#understand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M14 20q9-4 18 2v26q-9-6-18-2z" fill="var(--p)"/><path d="M50 20q-9-4-18 2v26q9-6 18-2z" fill="var(--p2)"/></svg><h3>افهم ما تحفظ</h3><p>اقرأ التفسير الميسّر لما تحفظه، آيةً آية.</p></a>
+    <a class="step" href="hifz.html#review"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--tint)"/><path d="M32 14a18 18 0 1 1-17 12" stroke="var(--p)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 22l7 6 5-9z" fill="var(--p)"/><circle cx="32" cy="32" r="5" fill="var(--acc)"/></svg><h3>راجع في الوقت المناسب</h3><p>يذكّرك الموقع بمراجعة كل سورة قبل أن تنساها.</p></a>
+  </div>
+</div></section>
+<section class="daily band" id="daily" style="padding-bottom:0"><div class="in">
+  <article class="dcard" aria-labelledby="aydH">
+    <div class="dh"><h2 id="aydH"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--tint)"/><path d="M7 10q4.5-2 9 1v12q-4.5-3-9-1zM25 10q-4.5-2-9 1v12q4.5-3 9-1z" fill="var(--p)"/><circle cx="16" cy="7" r="2" fill="var(--p2)"/></svg>آية اليوم</h2><small id="aydDate"></small></div>
+    <p class="ayd" id="aydText"></p>
+    <p class="aydref" id="aydRef"></p>
+    <div class="tfs"><b>التفسير الميسّر</b><span id="aydTf"></span></div>
+    <div class="dacts">
+      <button class="chip" id="aydPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>استمع إليها</button>
+      <a class="chip" id="aydOpen" href="hifz.html">اقرأها في المصحف</a>
+      <button class="chip" id="aydShare">شاركها</button>
+    </div>
+    <p class="qres" id="aydMsg" role="status" style="font-weight:500;color:var(--soft)"></p>
+  </article>
+  <article class="dcard" aria-labelledby="qzH">
+    <div class="dh"><h2 id="qzH"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--tint)"/><path d="M12 12.5a4 4 0 1 1 5.5 3.7c-1 .4-1.5 1.1-1.5 2.2v.8" stroke="var(--p)" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="23" r="1.8" fill="var(--acc)"/></svg>اختبر حفظك</h2><small id="qzFrom"></small></div>
+    <p style="margin:0 0 6px;font-weight:700">ما الآية التي بعد هذه؟</p>
+    <p class="qq" id="qzAy"></p>
+    <div class="qopts" id="qzOpts"></div>
+    <p class="qres" id="qzRes" role="status"></p>
+    <div class="dacts"><button class="chip" id="qzNext">سؤال آخر</button><a class="chip" href="hifz.html#test" id="qzMore">سمّع السورة كاملة</a></div>
+  </article>
+</div></section>
+
+<section class="pray band" id="pray" aria-labelledby="prayH"><div class="in"><div class="pbox pcomp" id="pBox">
+  <div class="phead">
+    <div>
+      <h2 id="prayH"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-1.5 3-6 5-6 10v2h12v-2c0-5-4.5-7-6-10z" fill="var(--p)"/><rect x="7" y="15" width="18" height="13" rx="2" fill="var(--p)"/><path d="M13 28v-6a3 3 0 0 1 6 0v6z" fill="var(--p2)"/><rect x="3" y="11" width="3" height="17" rx="1.5" fill="var(--p2)"/><rect x="26" y="11" width="3" height="17" rx="1.5" fill="var(--p2)"/></svg>مواقيت الصلاة</h2>
+      <p class="pmeta"><b id="pPlace"></b> · <span id="pDate"></span> <span class="pguess" id="pGuess" hidden>(اخترناها من توقيت جهازك)</span></p>
+    </div>
+    <div class="pact">
+      <button class="chip" id="pLoc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>حدّد موقعي</button>
+      <button class="chip" id="pSet" aria-expanded="false" aria-controls="pSetBox">تغيير المدينة</button>
+      <button class="chip pall" id="pAll" type="button" aria-expanded="false" aria-controls="pTimes">كل المواقيت</button>
+    </div>
+  </div>
+  <p class="pmsg" id="pMsg" role="status"></p>
+  <div class="pset" id="pSetBox" hidden>
+    <label>المدينة<select id="pCity"></select></label>
+    <label>طريقة الحساب<select id="pMethod"></select></label>
+    <label>وقت العصر<select id="pAsr"><option value="1">الجمهور (ظل الشيء مثله)</option><option value="2">الحنفي (ظل الشيء مثلاه)</option></select></label>
+  </div>
+  <ol class="ptimes" id="pTimes"></ol>
+  <p class="pnext" id="pNext" aria-live="polite"></p>
+  <p class="pnote"><span id="pHow"></span> قد تختلف هذه المواقيت دقيقة أو دقيقتين عن تقويم بلدك، فاتّبع أذان مسجدك.</p>
+</div></div></section>
+</div>
+
+<div class="view" data-v="test" hidden>
+<section class="band vhead" id="test"><div class="in">
+  <div class="shead"><span class="eyebrow"><b><i class=ic-mic></i></b>سمّع</span><h2>اقرأ من حفظك، والمصحف يستمع إليك</h2><p class="lead">تتلوّن الكلمات وأنت تقرأ: الأخضر صحيح، والأحمر فيه خطأ وتسمع صوابه، والرمادي لم تقرأه بعد.</p></div>
+  <div class="testw"><div id="slotHifz"></div></div>
+  <div class="go"><a class="btn" href="hifz.html#test">سمّع الآن</a></div>
+</div></section>
+</div>
+
+<div class="view" data-v="progress" hidden>
+<nav class="pjump band" aria-label="أجزاء تقدّمي"><div class="in"><h1>تقدّمي</h1><div><a class="chip" href="#hifz">شجرتي وخطتي</a><a class="chip" href="#garden">بستاني</a><a class="chip" href="#review">المراجعة والمواظبة</a><a class="chip" href="#marks">علاماتي</a><a class="chip" href="#shop">نقاطي والمتجر</a><a class="chip" href="#journal">دفتري</a><a class="chip" href="hifz.html#progress">خريطة حفظي</a></div></div></nav>
+<section class="band vhead" id="hifz"><div class="in">
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>شجرتك وخطتك</h2><p class="lead">تكبر نخلتك مع كل آية تحفظها. وفي كل يوم تُتمّ فيه وردك تظهر سعفة خضراء، ولكل سورة تُتمّها عذق تمر.</p></div>
+  <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
+  <div class="go"><a class="btn" href="hifz.html#learn">احفظ في المصحف</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
+</div></section>
+<section class="band vhead" id="garden"><div class="in">
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>بستاني</h2><p class="lead">لكل سورة بدأتها نبتة. تكبر حين يثبت حفظك في أيام مختلفة، وتعطش حين يحين موعد مراجعتها. لا تكبر بكثرة الدخول.</p></div>
+  <div id="gardenBody"></div>
+</div></section>
+<section class="band vhead" id="review"><div class="in">
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>المراجعة تثبّت حفظك</h2><p class="lead">يذكّرك الموقع بمراجعة كل آية في وقتها: ما حفظته حديثاً بعد أيام قليلة، والقديم بعد أسابيع.</p></div>
+  <div class="hgrid2"><div class="card" id="revCard"></div><div><div class="heat" id="heat">
+      <h3>خريطة المواظبة<small id="heatNote"></small></h3>
+      <div class="hgrid" id="hgrid" role="img" aria-label="الأيام التي قرأت فيها خلال ١٢ أسبوعاً"></div>
+      <div class="hkey"><span>أقل</span><i style="background:var(--field)"></i><i style="background:color-mix(in srgb,var(--p) 40%,var(--field))"></i><i style="background:color-mix(in srgb,var(--p) 70%,var(--field))"></i><i style="background:var(--p)"></i><span>أكثر</span></div>
+      <div class="hsum" id="hsum"></div>
+    </div></div></div>
+  <div class="go"><a class="btn" href="hifz.html#review">راجع في المصحف</a></div>
+</div></section>
+<section class="band vhead" id="marks"><div class="in">
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>علاماتي وملاحظاتي</h2><p class="lead">ما علّمته في المصحف: آيات للمراجعة، وأخرى صعبة، ومفضّلة، وملاحظاتك عليها. اضغط أيّاً منها لتفتح الآية.</p></div>
+  <div id="marksBody"></div>
+  <style>
+.mkchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mkchips .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
+.mkchips small{color:var(--soft);font-weight:600}
+.mkdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mk,var(--p))}
+.mklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.mklist li{border:1px solid var(--line);border-inline-start:4px solid var(--mk,var(--line));border-radius:12px;background:var(--card)}
+.mklist a{display:grid;gap:6px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.mklist a:hover{background:var(--field,var(--tint))}
+.mkh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mktag{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-cap,.8rem);font-weight:700;color:var(--mk)}
+.mkq{font-family:"Amiri Quran",serif;font-size:1.15rem;line-height:2;color:var(--soft)}
+.mkt{font-size:var(--fs-sm,.9rem);background:var(--field,var(--tint));border-radius:8px;padding:6px 10px;white-space:pre-wrap}
+.mknone{padding:14px;color:var(--soft);border-style:dashed!important}
+.mkempty{max-width:36em}
+  </style>
+</div></section>
+<section class="band vhead" id="shop"><div class="in">
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>نقاطي ومتجري</h2><p class="lead">تجمع النقاط كلما حفظت أو راجعت، وتشتري بها صوراً جديدة وألواناً لصفحة مصحفك.</p></div>
+  <div id="shopBody"></div>
+  <style>
+.coin{width:1.25em;height:1.25em;flex:none;vertical-align:-.25em}
+.wal{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.wal .wb{grid-column:1}.wal>a{grid-column:2;grid-row:1/span 3;align-self:center}
+.wal p{margin:0;font-size:var(--fs-sm,.9rem);color:var(--soft)}
+.wb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wb b{font-size:1.5rem;color:var(--ink);font-variant-numeric:tabular-nums}.wb span{color:var(--soft);font-size:var(--fs-sm,.9rem)}
+.wb.big b{font-size:2.6rem}.wb.big .coin{width:2.2em;height:2.2em}
+.wfz{display:flex;gap:8px;align-items:flex-start;color:#2f6fa3!important;font-weight:600}.wfz svg{width:1.3em;height:1.3em;flex:none;margin-top:.15em}
+.wal.frozen,.wcard.frozen{border-color:#9cc3e4;background:color-mix(in srgb,#dcecf9 45%,var(--card))}
+.wok{color:var(--p)!important;font-weight:600}
+.btn.sm{min-height:38px;padding:4px 14px;font-size:var(--fs-sm,.9rem);display:inline-flex;align-items:center;gap:6px}
+.wgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+@media(max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.wcard h3,.wstore h3{margin:18px 0 6px}.wstore h3:first-child{margin-top:0}
+.wrules,.whist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.wrules li,.whist li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;background:var(--field,var(--tint))}
+.wrules b,.whist b{color:var(--p);white-space:nowrap}
+.whist li span{min-width:4.5em;font-weight:600}.whist li small{flex:1;color:var(--soft)}
+.wavs2,.wbgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:8px}
+.witem{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.witem.owned{border-color:color-mix(in srgb,var(--p) 45%,var(--line))}
+.witem small{font-size:var(--fs-cap,.8rem);color:var(--soft);line-height:1.4;min-height:2.8em}
+.witem .btn[disabled]{opacity:.55;cursor:not-allowed}
+.wwhy{min-height:0!important;margin-top:-2px}
+.won{font-size:var(--fs-sm,.9rem);font-weight:700;color:var(--p);min-height:38px;display:inline-flex;align-items:center}
+.wpage{display:flex;flex-direction:column;justify-content:center;gap:6px;width:76px;height:96px;padding:10px;border-radius:6px;background:light-dark(var(--pg),var(--pgd));border:2px solid #c9a24a;box-shadow:0 0 0 3px color-mix(in srgb,#c9a24a 25%,transparent)}
+.wpage i{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 35%,transparent)}.wpage i:nth-child(2){width:80%;margin-inline-start:auto}
+.wpage.tex{background-image:radial-gradient(circle at 20% 10%,rgba(160,120,50,.18),transparent 45%),radial-gradient(circle at 80% 90%,rgba(160,120,50,.2),transparent 50%)}
+.wfree{margin:16px 0 0;font-size:var(--fs-sm,.9rem);color:var(--soft)}
+.wguest{max-width:34em}
+.wtoast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;z-index:90;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.wtoast[hidden]{display:none}
+  </style>
+</div></section>
+<section class="jour band vhead" id="journal"><div class="in">
+  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>دفتري</h2><p class="lead">اكتب ما أنجزته، وحمدك لله، وفائدة تعلّمتها. لا يراه أحد غيرك.</p></div>
+  <div class="jgrid">
+  <div>
+    
+    <form class="jform" id="jform">
+      <div class="jk" role="radiogroup" aria-label="نوع التدوينة"><button type="button" class="chip" data-jk="thk" aria-pressed="true">حمد وشكر</button><button type="button" class="chip" data-jk="ach" aria-pressed="false">إنجاز</button><button type="button" class="chip" data-jk="idea" aria-pressed="false">فائدة</button></div>
+      <textarea id="jtext" placeholder="مثلاً: الحمد لله، أتممت اليوم حفظ سورة الملك" aria-label="تدوينتك"></textarea>
+      <button class="btn" type="submit">أضف إلى دفتري</button>
+    </form>
+  </div>
+  <div>
+    <p class="jex" id="jex">لم تكتب شيئاً بعد. ما تكتبه يظهر هنا، ويبقى على جهازك.</p>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</div>
+</div></section>
+</div>
+
+<div class="view" data-v="family" hidden>
+
+<section class="fam band alt" id="family"><div class="in">
+  <div class="shead"><span class="eyebrow">العائلة</span><h2>للأهل والمعلّمين</h2></div>
+  <div class="fgrid">
+    <div class="fc"><h3>لوليّ الأمر: تابع حفظ أبنائك</h3><p class="dsub">ترى ما حفظه ابنك أو ابنتك، وما يحتاج مراجعة، وكم يوماً واظب. لكل طفل ملف في حساب العائلة، ولا يُربط حساب ابنك بحسابك إلا بموافقته.</p><div class="rep" id="rep" hidden>
+    <div class="kidsel" id="kidsel" hidden></div>
+    <header><b id="repName"></b><span id="repNote"></span></header>
+    <div id="repBody"></div>
+  </div><p id="repNone" class="dsub"><b>كيف تبدأ؟</b><br>1. أنشئ حساباً ببريدك.<br>2. أضف ابنك أو ابنتك بالاسم والعمر.<br>3. يحفظ باسمه، ويظهر تقريره هنا: ما حفظه، وما ينتظر المراجعة، وما أتقنه.</p><div class="go"><a class="btn" href="account.html#signup=parent" id="parBtn">أنشئ حساب العائلة</a></div></div>
+    <div class="fc" id="compete"><h3>لمعلّم القرآن: صفحة حلقتي</h3><p class="dsub">سجّل حضور طلابك، واستمع إلى كل طالب والنص أمامك، واضغط الكلمة التي أخطأ فيها. ثم حدّد واجبه، واطبع تقريره أو أرسله إلى وليّ أمره.</p><p class="dsub">السجل على جهازك وحده، ولا يحتاج إلى حساب.</p><div class="go"><a class="btn" href="halaqa.html">افتح حلقتي</a></div></div>
+  </div>
+  <div class="fam2"><div class="fc" id="famGoal"></div><div class="fc" id="famMsg"></div></div>
+</div></section>
+</div>
+
+<div class="view" data-v="share" hidden>
+
+<section class="share band" id="share"><div class="in">
+  <div>
+    <span class="eyebrow"><b><i class=ic-heart></i></b>شارك الأجر</span>
+    <h2>ادعُ من تحب إلى الموقع</h2>
+    <p class="lead">«مَن دَلَّ على خيرٍ فله مثلُ أجرِ فاعله». أرسل الموقع إلى أهلك وأصدقائك وزملائك، وإلى مجموعات المدرسة والحيّ والعائلة.</p>
+    <div class="qrc" id="qrc">
+      <a class="qimg" id="qrImg" href="#" aria-label="بطاقة QR للموقع"><span>تُجهَّز البطاقة…</span></a>
+      <div><h3>بطاقة QR</h3><p>اطبعها وعلّقها في المسجد أو الفصل. من يصوّرها بكاميرا هاتفه يفتح الموقع.</p>
+      <button class="sbtn" id="qrDl" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="var(--p)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>نزّل بطاقة QR</button></div>
+    </div>
+  </div>
+  <div>
+    <div class="sbtns">
+      <button class="sbtn main" id="shNative" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.8" fill="currentColor"/><circle cx="6" cy="12" r="2.8" fill="currentColor"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9" stroke="currentColor" stroke-width="2"/></svg>شارك من جهازك</button>
+      <a class="sbtn" id="shWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#25d366"/><path d="M8.6 7.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4 0 .6.6 1 1.6 2 2.7 2.6.3.1.5.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .5-.2 1.4-1 1.8-.8.5-1.8.6-3.6-.2a10 10 0 0 1-4.4-4.2c-.7-1.3-.4-2.6.2-3.1z" fill="#fff"/></svg>واتساب</a>
+      <a class="sbtn" id="shTg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2aabee"/><path d="M6.2 11.8l10.3-4c.5-.2.9.1.8.8l-1.8 8.3c-.1.6-.5.7-1 .4l-2.7-2-1.3 1.3c-.2.2-.3.3-.6.3l.2-2.8 5-4.6c.2-.2 0-.3-.3-.1l-6.2 3.9-2.6-.8c-.6-.2-.6-.6 0-.8z" fill="#fff"/></svg>تليجرام</a>
+      <a class="sbtn" id="shEm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="var(--p)"/><path d="M4 7l8 6 8-6" stroke="var(--onp)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>البريد</a>
+      <a class="sbtn" id="shFb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.2 20v-6h2l.3-2.4h-2.3v-1.5c0-.7.2-1.2 1.2-1.2h1.2V6.8a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.8H8.8V14h2v6z" fill="#fff"/></svg>فيسبوك</a>
+      <a class="sbtn" id="shX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ink)"/><path d="M7.5 7h2.8l2.4 3.3L15.5 7h1.3l-3.5 4.1L17 17h-2.8l-2.6-3.6L8.5 17H7.2l3.8-4.4z" fill="var(--bg)"/></svg>إكس</a>
+      <button class="sbtn" id="shCp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="var(--p)" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="var(--p)" stroke-width="2"/></svg>انسخ الرسالة</button>
+    </div>
+    <div class="msg"><b>نص الرسالة</b><span id="shMsg"></span></div>
+    <div class="copied" id="shOk" role="status"></div>
+  </div>
+</div>
+<div class="in more2">
+  <details class="more" id="ideas"><summary>شاركنا فكرتك أو ملاحظتك</summary><div class="ideas"><form class="iform" id="iform">
+    <fieldset><legend>نوع المشاركة</legend>
+      <label><input type="radio" name="kind" value="idea" checked><span class="rchip">فكرة جديدة</span></label>
+      <label><input type="radio" name="kind" value="content"><span class="rchip">ملاحظة على المحتوى</span></label>
+      <label><input type="radio" name="kind" value="bug"><span class="rchip">مشكلة</span></label>
+    </fieldset>
+    <label><span>فكرتك أو ملاحظتك</span><textarea id="iText" required placeholder="اكتب هنا، ولو جملة واحدة"></textarea></label>
+    <div class="two">
+      <label><span>اسمك <small>(اختياري)</small></span><input type="text" autocomplete="name"></label>
+      <label><span>بريدك (لنردّ عليك) <small>(اختياري)</small></span><input type="email" autocomplete="email" dir="ltr"></label>
+    </div>
+    <button class="btn" type="submit">أرسل فكرتك</button>
+  </form></div></details>
+  <div class="vol"><h3>هل أنت قارئ متقن؟</h3><p>نرحّب بالقرّاء المتطوعين ليسجّلوا السور بأصواتهم. أرسل تلاوة قصيرة، ونتواصل معك إن اعتُمدت.</p><a class="btn o" href="volunteer.html">قدّم طلبك</a></div>
+</div></section>
+</div>
+</main>
+
+<footer class="band"><div class="in">
+  <div class="about"><a class="logo" href="./"><span class="nm"></span></a><p id="nmTag" style="margin-top:6px"></p></div>
+  <div><h4>تعلّم</h4><a href="hifz.html#learn">احفظ</a><a href="hifz.html#test">سمّع</a><a href="hifz.html#understand">افهم</a><a href="hifz.html#review">راجع</a></div>
+  <div><h4>للعائلة</h4><a href="account.html#parent">لوليّ الأمر</a><a href="halaqa.html">لمعلّم القرآن</a><a href="account.html">حسابي</a><a href="#daily">اختبر حفظك</a></div>
+  <div><h4>عن الموقع</h4><a href="#share">شارك الموقع</a><a href="search.html">ابحث في القرآن</a><a href="#ideas">اقترح فكرة أو أبلغ عن خطأ</a></div>
+  <div class="legal">النص القرآني بالرسم العثماني، والتفسير الميسّر من مجمع الملك فهد. <span id="dom"></span></div>
+</div></footer>
+
+<dialog id="whoDlg" aria-label="ابدأ باسمك"><div class="wb"><button class="x" type="button" data-close aria-label="إغلاق">×</button><div id="whoBody"></div></div></dialog>
+<div hidden>
+  <div id="tree"><div class="tree-h" id="treeH" hidden></div><svg viewBox="0 0 520 440" role="img" id="treeSvg"></svg><div class="tree-key" id="treeKey"></div></div>
+  <div id="mus" class="mus">
+    <div class="frame">
+      <div class="cart">سورة الكوثر</div>
+      <div class="q" id="ayat"></div>
+    </div>
+    <div class="listen"><div class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><div style="flex:1">يستمع إليك الآن…<br><span style="color:var(--soft);font-size:.88rem">الأخضر صحيح، والأحمر راجعه</span></div></div>
+    <div class="note">كلمة «وَٱنۡحَرۡ» لم نسمعها واضحة. اضغط لتسمعها.</div>
+  </div>
+</div>
+
+<script>
+{
+document.documentElement.dir="rtl";document.documentElement.lang="ar";
+const NAMES=[["اقرأ وارتقِ","iqrawartaqi","«اقرأ وارتقِ ورتّل كما كنت ترتّل في الدنيا، فإنّ منزلتك عند آخر آية تقرؤها»."],["أترجّة","otrujja","«مثلُ المؤمنِ الذي يقرأُ القرآنَ كمثلِ الأُترجّة، ريحُها طيّبٌ وطعمُها طيّب»."],["غَرْس","ghars","نغرس القرآن في القلوب صغاراً، فيكبر معنا."],["رَتِّل","rattil","﴿وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا﴾"],["سَكِينة","sakina","حفظ هادئ وفهم مطمئن، لكل الأعمار."],["مِشكاة","mishkah","نور يُهتدى به في الحفظ والفهم."],["تدبّر وحفظ","hifzwatadabbur","نحفظ لنفهم، ونفهم لنعمل."]];
+const AY=[["إِنَّآ","أَعۡطَيۡنَٰكَ","ٱلۡكَوۡثَرَ"],["فَصَلِّ","لِرَبِّكَ","وَٱنۡحَرۡ"],["إِنَّ","شَانِئَكَ","هُوَ","ٱلۡأَبۡتَرُ"]];
+const num=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const root=document.documentElement;
+/* الوضع الليلي (اختياري، والافتراضي نهاري) */
+function setTheme(t){root.dataset.theme=t;store.set("theme",t);const b=$("#theme");b.setAttribute("aria-pressed",t=="dark");b.setAttribute("aria-label",t=="dark"?"الوضع النهاري":"الوضع الليلي");b.title=b.getAttribute("aria-label")}
+$("#theme").onclick=()=>setTheme(root.dataset.theme=="dark"?"light":"dark");
+/* حجم الخط */
+const FS=[.9,1,1.12,1.25,1.4];let fs=+(store.get("fs")??1);if(!(fs in FS))fs=1;
+function setFs(i){fs=Math.max(0,Math.min(FS.length-1,i));root.style.setProperty("--fs",FS[fs]);store.set("fs",fs);$("#fsDown").disabled=fs==0;$("#fsUp").disabled=fs==FS.length-1}
+$("#fsDown").onclick=()=>setFs(fs-1);$("#fsUp").onclick=()=>setFs(fs+1);
+/* الآيات مع حالة التسميع */
+$("#ayat").innerHTML=AY.map((a,i)=>a.map(w=>{const c=i<1?"ok":i==1?(w=="وَٱنۡحَرۡ"?"bad":"ok"):"wait";return `<span class="w ${c}">${w}</span>`}).join(" ")+` <span class="am">${num(i+1)}</span>`).join(" ");
+/*TREE*/
+
+/*HOMEJS*/
+function openFold(){const h=location.hash.slice(1);const d=h&&document.getElementById(h==="journal"?"jdet":h);if(d&&d.tagName==="DETAILS")d.open=true}
+addEventListener("hashchange",openFold);openFold();
+/* الأسماء */
+function setName(i){const n=NAMES[i]||NAMES[0];store.set("nm2",0);$$(".nm").forEach(e=>e.textContent=n[0]);$("#nmTag").textContent=n[2];$("#dom").textContent=`النطاق المقترح: ${n[1]}.com (لم يُتحقق من توفره بعد).`;document.title=n[0]+": احفظ القرآن وافهمه";setShare(n)}
+
+/* ===== زاد اليوم، خريطة المواظبة، رحلتي (تعمل في المعاينة وفي الموقع) ===== */
+const HD={"ayd":[[2,255,"البقرة","ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةٞ وَلَا نَوۡمٞۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءٖ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ","الله الذي لا يستحق الألوهية والعبودية إلا هو، الحيُّ الذي له جميع معاني الحياة الكاملة كما يليق بجلاله، القائم على كل شيء، لا تأخذه سِنَة أي: نعاس، ولا نوم، كل ما في السماوات وما في الأرض ملك له، ولا يتجاسر أحد أن يشفع عنده إلا بإذنه، محيط علمه بجميع الكائنات ماضيها وحاضرها ومستقبلها، يعلم ما بين أيدي الخلائق من الأمور المستقبلة، وما خلفهم من الأمور الماضية، ولا يَطَّلعُ أحد من الخلق على شيء من علمه إلا بما أعلمه الله وأطلعه عليه. وسع كرسيه السماوات والأرض، والكرسي: هو موضع قدمي الرب -جل جلاله- ولا يعلم كيفيته إلا الله سبحانه، ولا يثقله سبحانه حفظهما، وهو العلي بذاته وصفاته على جميع مخلوقاته، الجامع لجميع صفات العظمة والكبرياء. وهذه الآية أعظم آية في القرآن، وتسمى: (آية الكرسي)."],[2,186,"البقرة","وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌۖ أُجِيبُ دَعۡوَةَ ٱلدَّاعِ إِذَا دَعَانِۖ فَلۡيَسۡتَجِيبُواْ لِي وَلۡيُؤۡمِنُواْ بِي لَعَلَّهُمۡ يَرۡشُدُونَ","وإذا سألك -أيها النبي- عبادي عني فقل لهم: إني قريب منهم، أُجيب دعوة الداعي إذا دعاني، فليطيعوني فيما أمرتهم به ونهيتهم عنه، وليؤمنوا بي، لعلهم يهتدون إلى مصالح دينهم ودنياهم. وفي هذه الآية إخبار منه سبحانه عن قربه من عباده، القرب اللائق بجلاله."],[2,152,"البقرة","فَٱذۡكُرُونِيٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِي وَلَا تَكۡفُرُونِ","أمر تعالى المؤمنين بذكره، ووعد عليه أفضل الجزاء، وهو الثناء في الملأ الأعلى على مَنْ ذكره، وخصوني -أيها المؤمنون- بالشكر قولا وعملا ولا تجحدوا نعمي عليكم."],[2,201,"البقرة","وَمِنۡهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ","ومن الناس فريق مؤمن يقول في دعائه: ربنا آتنا في الدنيا عافية ورزقًا وعلمًا نافعًا، وعملا صالحًا، وغير ذلك من أمور الدين والدنيا، وفي الآخرة الجنة، واصرف عنَّا عذاب النار. وهذا الدعاء من أجمع الأدعية، ولهذا كان أكثر دعاء النبي صلى الله عليه وسلم، كما ثبت في الصحيحين."],[2,286,"البقرة","لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ","دين الله يسر لا مشقة فيه، فلا يطلب الله مِن عباده ما لا يطيقونه، فمن فعل خيرًا نال خيرًا، ومن فعل شرّاً نال شرّاً. ربنا لا تعاقبنا إن نسينا شيئًا مما افترضته علينا، أو أخطأنا في فِعْل شيء نهيتنا عن فعله، ربَّنا ولا تكلفنا من الأعمال الشاقة ما كلفته مَن قبلنا من العصاة عقوبة لهم، ربنا ولا تُحَمِّلْنَا ما لا نستطيعه من التكاليف والمصائب، وامح ذنوبنا، واستر عيوبنا، وأحسن إلينا، أنت مالك أمرنا ومدبره، فانصرنا على مَن جحدوا دينك وأنكروا وحدانيتك، وكذَّبوا نبيك محمدًا صلى الله عليه وسلم، واجعل العاقبة لنا عليهم في الدنيا والآخرة."],[3,8,"آل عمران","رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ","ويقولون: يا ربنا لا تَصْرِف قلوبنا عن الإيمان بك بعد أن مننت علينا بالهداية لدينك، وامنحنا من فضلك رحمة واسعة، إنك أنت الوهاب: كثير الفضل والعطاء، تعطي مَن تشاء بغير حساب."],[3,103,"آل عمران","وَٱعۡتَصِمُواْ بِحَبۡلِ ٱللَّهِ جَمِيعٗا وَلَا تَفَرَّقُواْۚ وَٱذۡكُرُواْ نِعۡمَتَ ٱللَّهِ عَلَيۡكُمۡ إِذۡ كُنتُمۡ أَعۡدَآءٗ فَأَلَّفَ بَيۡنَ قُلُوبِكُمۡ فَأَصۡبَحۡتُم بِنِعۡمَتِهِۦٓ إِخۡوَٰنٗا وَكُنتُمۡ عَلَىٰ شَفَا حُفۡرَةٖ مِّنَ ٱلنَّارِ فَأَنقَذَكُم مِّنۡهَاۗ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمۡ ءَايَٰتِهِۦ لَعَلَّكُمۡ تَهۡتَدُونَ","وتمسَّكوا جميعًا بكتاب ربكم وهدي نبيكم، ولا تفعلوا ما يؤدي إلى فرقتكم. واذكروا نعمة جليلة أنعم الله بها عليكم: إذ كنتم -أيها المؤمنون- قبل الإسلام أعداء، فجمع الله قلوبكم على محبته ومحبة رسوله، وألقى في قلوبكم محبة بعضكم لبعض، فأصبحتم -بفضله- إخوانا متحابين، وكنتم على حافة نار جهنم، فهداكم الله بالإسلام ونجَّاكم من النار. وكما بيَّن الله لكم معالم الإيمان الصحيح فكذلك يبيِّن لكم كل ما فيه صلاحكم؛ لتهتدوا إلى سبيل الرشاد، وتسلكوها، فلا تضلوا عنها."],[3,139,"آل عمران","وَلَا تَهِنُواْ وَلَا تَحۡزَنُواْ وَأَنتُمُ ٱلۡأَعۡلَوۡنَ إِن كُنتُم مُّؤۡمِنِينَ","ولا تضْعُفوا -أيها المؤمنون- عن قتال عدوكم، ولا تحزنوا لما أصابكم في \"أُحد\"، وأنتم الغالبون والعاقبة لكم، إن كنتم مصدقين بالله ورسوله متَّبعين شرعه."],[7,23,"الأعراف","قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ","قال آدم وحواء: ربنا ظلمنا أنفسنا بالأكل من الشجرة، وإن لم تغفر لنا وترحمنا لنكونن ممن أضاعوا حظَّهم في دنياهم وأخراهم. (وهذه الكلمات هي التي تلقاها آدم من ربه، فدعا بها فتاب الله عليه)."],[11,88,"هود","قَالَ يَٰقَوۡمِ أَرَءَيۡتُمۡ إِن كُنتُ عَلَىٰ بَيِّنَةٖ مِّن رَّبِّي وَرَزَقَنِي مِنۡهُ رِزۡقًا حَسَنٗاۚ وَمَآ أُرِيدُ أَنۡ أُخَالِفَكُمۡ إِلَىٰ مَآ أَنۡهَىٰكُمۡ عَنۡهُۚ إِنۡ أُرِيدُ إِلَّا ٱلۡإِصۡلَٰحَ مَا ٱسۡتَطَعۡتُۚ وَمَا تَوۡفِيقِيٓ إِلَّا بِٱللَّهِۚ عَلَيۡهِ تَوَكَّلۡتُ وَإِلَيۡهِ أُنِيبُ","قال شعيب: يا قوم أرأيتم إن كنت على طريق واضح من ربي فيما أدعوكم إليه من إخلاص العبادة له، وفيما أنهاكم عنه من إفساد المال، ورزقني منه رزقًا واسعًا حلالا طيبًا؟ وما أريد أن أخالفكم فأرتكب أمرًا نهيتكم عنه، وما أريد فيما آمركم به وأنهاكم عنه إلا إصلاحكم قَدْر طاقتي واستطاعتي، وما توفيقي -في إصابة الحق ومحاولة إصلاحكم- إلا بالله، على الله وحده توكلت وإليه أرجع بالتوبة والإنابة."],[12,87,"يوسف","يَٰبَنِيَّ ٱذۡهَبُواْ فَتَحَسَّسُواْ مِن يُوسُفَ وَأَخِيهِ وَلَا تَاْيۡـَٔسُواْ مِن رَّوۡحِ ٱللَّهِۖ إِنَّهُۥ لَا يَاْيۡـَٔسُ مِن رَّوۡحِ ٱللَّهِ إِلَّا ٱلۡقَوۡمُ ٱلۡكَٰفِرُونَ","قال يعقوب: يا أبنائي عودوا إلى \"مصر\" فاستقصوا أخبار يوسف وأخيه، ولا تقطعوا رجاءكم من رحمة الله، إنه لا يقطع الرجاء من رحمة الله إلا الجاحدون لقدرته، الكافرون به."],[13,28,"الرعد","ٱلَّذِينَ ءَامَنُواْ وَتَطۡمَئِنُّ قُلُوبُهُم بِذِكۡرِ ٱللَّهِۗ أَلَا بِذِكۡرِ ٱللَّهِ تَطۡمَئِنُّ ٱلۡقُلُوبُ","ويهدي الذين تسكن قلوبهم بتوحيد الله وذكره فتطمئن، ألا بطاعة الله وذكره وثوابه تسكن القلوب وتستأنس."],[14,7,"إبراهيم","وَإِذۡ تَأَذَّنَ رَبُّكُمۡ لَئِن شَكَرۡتُمۡ لَأَزِيدَنَّكُمۡۖ وَلَئِن كَفَرۡتُمۡ إِنَّ عَذَابِي لَشَدِيدٞ","وقال لهم موسى: واذكروا حين أعلم ربكم إعلامًا مؤكَّدًا: لئن شكرتموه على نعمه ليزيدنكم من فضله، ولئن جحدتم نعمة الله ليعذبنَّكم عذابًا شديدًا."],[14,24,"إبراهيم","أَلَمۡ تَرَ كَيۡفَ ضَرَبَ ٱللَّهُ مَثَلٗا كَلِمَةٗ طَيِّبَةٗ كَشَجَرَةٖ طَيِّبَةٍ أَصۡلُهَا ثَابِتٞ وَفَرۡعُهَا فِي ٱلسَّمَآءِ","ألم تعلم -أيها الرسول- كيف ضرب الله مثلا لكلمة التوحيد (لا إله إلا الله) بشجرة عظيمة، وهي النخلة، أصلها متمكن في الأرض، وأعلاها مرتفع علوًّا نحو السماء؟"],[16,18,"النحل","وَإِن تَعُدُّواْ نِعۡمَةَ ٱللَّهِ لَا تُحۡصُوهَآۗ إِنَّ ٱللَّهَ لَغَفُورٞ رَّحِيمٞ","وإن تحاولوا حَصْرَ نِعَم الله عليكم لا تَفُوا بحَصْرها؛ لكثرتها وتنوعها. إن الله لَغفور لكم رحيم بكم؛ إذ يتجاوز عن تقصيركم في أداء شكر النعم، ولا يقطعها عنكم لتفريطكم، ولا يعاجلكم بالعقوبة."],[16,97,"النحل","مَنۡ عَمِلَ صَٰلِحٗا مِّن ذَكَرٍ أَوۡ أُنثَىٰ وَهُوَ مُؤۡمِنٞ فَلَنُحۡيِيَنَّهُۥ حَيَوٰةٗ طَيِّبَةٗۖ وَلَنَجۡزِيَنَّهُمۡ أَجۡرَهُم بِأَحۡسَنِ مَا كَانُواْ يَعۡمَلُونَ","مَن عمل عملا صالحًا ذكرًا كان أم أنثى، وهو مؤمن بالله ورسوله، فلنحيينه في الدنيا حياة سعيدة مطمئنة، ولو كان قليل المال، ولنجزينَّهم في الآخرة ثوابهم بأحسن ما عملوا في الدنيا."],[17,9,"الإسراء","إِنَّ هَٰذَا ٱلۡقُرۡءَانَ يَهۡدِي لِلَّتِي هِيَ أَقۡوَمُ وَيُبَشِّرُ ٱلۡمُؤۡمِنِينَ ٱلَّذِينَ يَعۡمَلُونَ ٱلصَّـٰلِحَٰتِ أَنَّ لَهُمۡ أَجۡرٗا كَبِيرٗا","إن هذا القرآن الذي أنزلناه على عبدنا محمد يرشد الناس إلى أحسن الطرق، وهي ملة الإسلام، ويبشر المؤمنين الذين يعملون بما أمرهم الله به، وينتهون عمَّا نهاهم عنه، بأن لهم ثوابًا عظيمًا، وأن الذين لا يصدقون بالدار الآخرة وما فيها من الجزاء أعددنا لهم عذابًا موجعًا في النار."],[17,23,"الإسراء","۞وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ إِمَّا يَبۡلُغَنَّ عِندَكَ ٱلۡكِبَرَ أَحَدُهُمَآ أَوۡ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا","وأَمَر ربك -أيها الإنسان- وألزم وأوجب أن يفرد سبحانه وتعالى وحده بالعبادة، وأمر بالإحسان إلى الأب والأم، وبخاصة حالةُ الشيخوخة، فلا تضجر ولا تستثقل شيئًا تراه من أحدهما أو منهما، ولا تسمعهما قولا سيئًا، حتى ولا التأفيف الذي هو أدنى مراتب القول السيئ، ولا يصدر منك إليهما فعل قبيح، ولكن ارفق بهما، وقل لهما -دائما- قولا لينًا لطيفًا."],[18,10,"الكهف","إِذۡ أَوَى ٱلۡفِتۡيَةُ إِلَى ٱلۡكَهۡفِ فَقَالُواْ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةٗ وَهَيِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدٗا","اذكر -أيها الرسول- حين لجأ الشبَّان المؤمنون إلى الكهف؛ خشية من فتنة قومهم لهم، وإرغامهم على عبادة الأصنام، فقالوا: ربنا أعطنا مِن عندك رحمة، تثبتنا بها، وتحفظنا من الشر، ويسِّر لنا الطريق الصواب الذي يوصلنا إلى العمل الذي تحب، فنكون راشدين غير ضالين."],[20,114,"طه","فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا","فتنزَّه الله - سبحانه - وارتفع، وتقدَّس عن كل نقص، الملك الذي قهر سلطانه كل ملك وجبار، المتصرف بكل شيء، الذي هو حق، ووعده حق، ووعيده حق، وكل شيء منه حق. ولا تعجل - أيها الرسول - بمسابقة جبريل في تَلَقِّي القرآن قبل أن يَفْرَغ منه، وقل: ربِّ زدني علمًا إلى ما علمتني."],[21,87,"الأنبياء","وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبٗا فَظَنَّ أَن لَّن نَّقۡدِرَ عَلَيۡهِ فَنَادَىٰ فِي ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبۡحَٰنَكَ إِنِّي كُنتُ مِنَ ٱلظَّـٰلِمِينَ","واذكر قصة صاحب الحوت، وهو يونس بن مَتَّى عليه السلام، أرسله الله إلى قومه فدعاهم فلم يؤمنوا، فتوعَّدهم بالعذاب فلم ينيبوا، ولم يصبر عليهم كما أمره الله، وخرج مِن بينهم غاضبًا عليهم، ضائقًا صدره بعصيانهم، وظن أن الله لن يضيِّق عليه ويؤاخذه بهذه المخالفة، فابتلاه الله بشدة الضيق والحبس، والتقمه الحوت في البحر، فنادى ربه في ظلمات الليل والبحر وبطن الحوت تائبًا معترفًا بظلمه؛ لتركه الصبر على قومه، قائلا: لا إله إلا أنت سبحانك، إني كنت من الظالمين."],[23,1,"المؤمنون","قَدۡ أَفۡلَحَ ٱلۡمُؤۡمِنُونَ","قد فاز المصدِّقون بالله وبرسوله العاملون بشرعه."],[25,63,"الفرقان","وَعِبَادُ ٱلرَّحۡمَٰنِ ٱلَّذِينَ يَمۡشُونَ عَلَى ٱلۡأَرۡضِ هَوۡنٗا وَإِذَا خَاطَبَهُمُ ٱلۡجَٰهِلُونَ قَالُواْ سَلَٰمٗا","وعباد الرحمن الصالحون يمشون على الأرض بسكينة متواضعين، وإذا خاطبهم الجهلة السفهاء بالأذى أجابوهم بالمعروف من القول، وخاطبوهم خطابًا يَسْلَمون فيه من الإثم، ومن مقابلة الجاهل بجهله."],[28,24,"القصص","فَسَقَىٰ لَهُمَا ثُمَّ تَوَلَّىٰٓ إِلَى ٱلظِّلِّ فَقَالَ رَبِّ إِنِّي لِمَآ أَنزَلۡتَ إِلَيَّ مِنۡ خَيۡرٖ فَقِيرٞ","فسقى موسى للمرأتين ماشيتهما، ثم تولى إلى ظل شجرة فاستظلَّ بها وقال: رب إني مفتقر إلى ما تسوقه إليَّ مِن أي خير كان، كالطعام. وكان قد اشتد به الجوع."],[29,69,"العنكبوت","وَٱلَّذِينَ جَٰهَدُواْ فِينَا لَنَهۡدِيَنَّهُمۡ سُبُلَنَاۚ وَإِنَّ ٱللَّهَ لَمَعَ ٱلۡمُحۡسِنِينَ","والمؤمنون الذين جاهدوا أعداء الله، والنفس، والشيطان، وصبروا على الفتن والأذى في سبيل الله، سيهديهم الله سبل الخير، ويثبتهم على الصراط المستقيم، ومَن هذه صفته فهو محسن إلى نفسه وإلى غيره. وإن الله سبحانه وتعالى لمع مَن أحسن مِن خَلْقِه بالنصرة والتأييد والحفظ والهداية."],[31,17,"لقمان","يَٰبُنَيَّ أَقِمِ ٱلصَّلَوٰةَ وَأۡمُرۡ بِٱلۡمَعۡرُوفِ وَٱنۡهَ عَنِ ٱلۡمُنكَرِ وَٱصۡبِرۡ عَلَىٰ مَآ أَصَابَكَۖ إِنَّ ذَٰلِكَ مِنۡ عَزۡمِ ٱلۡأُمُورِ","يا بنيَّ أقم الصلاة تامة بأركانها وشروطها وواجباتها، وأْمر بالمعروف، وانْه عن المنكر بلطفٍ ولينٍ وحكمة بحسب جهدك، وتحمَّل ما يصيبك من الأذى مقابل أمرك بالمعروف ونهيك عن المنكر، واعلم أن هذه الوصايا مما أمر الله به من الأمور التي ينبغي الحرص عليها."],[33,41,"الأحزاب","يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا","يا أيها الذين صَدَّقوا الله ورسوله وعملوا بشرعه، اذكروا الله بقلوبكم وألسنتكم وجوارحكم ذِكْرًا كثيرًا، واشغلوا أوقاتكم بذكر الله تعالى عند الصباح والمساء، وأدبار الصلوات المفروضات، وعند العوارض والأسباب، فإن ذلك عبادة مشروعة، تدعو إلى محبة الله، وكف اللسان عن الآثام، وتعين على كل خير."],[39,53,"الزمر","۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ","قل -أيها الرسول- لعبادي الذين تمادَوا في المعاصي، وأسرفوا على أنفسهم بإتيان ما تدعوهم إليه نفوسهم من الذنوب: لا تَيْئسوا من رحمة الله؛ لكثرة ذنوبكم، إن الله يغفر الذنوب جميعًا لمن تاب منها ورجع عنها مهما كانت، إنه هو الغفور لذنوب التائبين من عباده، الرحيم بهم."],[40,60,"غافر","وَقَالَ رَبُّكُمُ ٱدۡعُونِيٓ أَسۡتَجِبۡ لَكُمۡۚ إِنَّ ٱلَّذِينَ يَسۡتَكۡبِرُونَ عَنۡ عِبَادَتِي سَيَدۡخُلُونَ جَهَنَّمَ دَاخِرِينَ","وقال ربكم- أيها العباد-: ادعوني وحدي وخصُّوني بالعبادة أستجب لكم، إن الذين يتكبرون عن إفرادي بالعبودية والألوهية، سيدخلون جهنم صاغرين حقيرين."],[41,34,"فصلت","وَلَا تَسۡتَوِي ٱلۡحَسَنَةُ وَلَا ٱلسَّيِّئَةُۚ ٱدۡفَعۡ بِٱلَّتِي هِيَ أَحۡسَنُ فَإِذَا ٱلَّذِي بَيۡنَكَ وَبَيۡنَهُۥ عَدَٰوَةٞ كَأَنَّهُۥ وَلِيٌّ حَمِيمٞ","ولا تستوي حسنة الذين آمنوا بالله، واستقاموا على شرعه، وأحسنوا إلى خلقه، وسيئة الذين كفروا به وخالفوا أمره، وأساؤوا إلى خلقه. ادفع بعفوك وحلمك وإحسانك مَن أساء إليك، وقابل إساءته لك بالإحسان إليه، فبذلك يصير المسيء إليك الذي بينك وبينه عداوة كأنه قريب لك شفيق عليك. وما يُوفَّق لهذه الخصلة الحميدة إلا الذين صبروا أنفسهم على ما تكره، وأجبروها على ما يحبه الله، وما يُوفَّق لها إلا ذو نصيب وافر من السعادة في الدنيا والآخرة."],[47,7,"محمد","يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِن تَنصُرُواْ ٱللَّهَ يَنصُرۡكُمۡ وَيُثَبِّتۡ أَقۡدَامَكُمۡ","يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، إن تنصروا دين الله بالجهاد في سبيله، والحكم بكتابه، وامتثال أوامره، واجتناب نواهيه، ينصركم الله على أعدائكم، ويثبت أقدامكم عند القتال."],[49,13,"الحجرات","يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ","يا أيها الناس إنَّا خلقناكم من أب واحد هو آدم، وأُم واحدة هي حواء، فلا تفاضل بينكم في النسب، وجعلناكم بالتناسل شعوبًا وقبائل متعددة؛ ليعرف بعضكم بعضًا، إن أكرمكم عند الله أشدكم اتقاءً له. إن الله عليم بالمتقين، خبير بهم."],[50,16,"ق","وَلَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ وَنَعۡلَمُ مَا تُوَسۡوِسُ بِهِۦ نَفۡسُهُۥۖ وَنَحۡنُ أَقۡرَبُ إِلَيۡهِ مِنۡ حَبۡلِ ٱلۡوَرِيدِ","ولقد خلقنا الإنسان، ونعلم ما تُحَدِّث به نفسه، ونحن أقرب إليه من حبل الوريد (وهو عِرْق في العنق متصل بالقلب)."],[55,13,"الرحمن","فَبِأَيِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","فبأي نِعَم ربكما الدينية والدنيوية- يا معشر الجن والإنس- تكذِّبان؟ وما أحسن جواب الجن حين تلا عليهم النبي صلى الله عليه وسلم هذه السورة، فكلما مر بهذه الآية، قالوا: \"ولا بشيء من آلائك ربَّنا نكذب، فلك الحمد\"، وهكذا ينبغي للعبد إذا تليت عليه نعم الله وآلاؤه، أن يُقرَّ بها، ويشكر الله ويحمده عليها."],[57,4,"الحديد","هُوَ ٱلَّذِي خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ فِي سِتَّةِ أَيَّامٖ ثُمَّ ٱسۡتَوَىٰ عَلَى ٱلۡعَرۡشِۖ يَعۡلَمُ مَا يَلِجُ فِي ٱلۡأَرۡضِ وَمَا يَخۡرُجُ مِنۡهَا وَمَا يَنزِلُ مِنَ ٱلسَّمَآءِ وَمَا يَعۡرُجُ فِيهَاۖ وَهُوَ مَعَكُمۡ أَيۡنَ مَا كُنتُمۡۚ وَٱللَّهُ بِمَا تَعۡمَلُونَ بَصِيرٞ","هو الذي خلق السموات والأرض وما بينهما في ستة أيام، ثم استوى -أي علا وارتفع- على عرشه فوق جميع خلقه استواء يليق بجلاله، يعلم ما يدخل في الأرض من حب ومطر وغير ذلك، وما يخرج منها من نبات وزرع وثمار، وما ينزل من السماء من مطر وغيره، وما يعرج فيها من الملائكة والأعمال، وهو سبحانه معكم بعلمه أينما كنتم، والله بصير بأعمالكم التي تعملونها، وسيجازيكم عليها."],[59,18,"الحشر","يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَلۡتَنظُرۡ نَفۡسٞ مَّا قَدَّمَتۡ لِغَدٖۖ وَٱتَّقُواْ ٱللَّهَۚ إِنَّ ٱللَّهَ خَبِيرُۢ بِمَا تَعۡمَلُونَ","يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، خافوا الله، واحذروا عقابه بفعل ما أمركم به وترك ما نهاكم عنه، ولتتدبر كل نفس ما قدمت من الأعمال ليوم القيامة، وخافوا الله في كل ما تأتون وما تَذَرون، إن الله سبحانه خبير بما تعملون، لا يخفى عليه شيء من أعمالكم، وهو مجازيكم عليها."],[64,16,"التغابن","فَٱتَّقُواْ ٱللَّهَ مَا ٱسۡتَطَعۡتُمۡ وَٱسۡمَعُواْ وَأَطِيعُواْ وَأَنفِقُواْ خَيۡرٗا لِّأَنفُسِكُمۡۗ وَمَن يُوقَ شُحَّ نَفۡسِهِۦ فَأُوْلَـٰٓئِكَ هُمُ ٱلۡمُفۡلِحُونَ","فابذلوا- أيها المؤمنون- في تقوى الله جهدكم وطاقتكم، واسمعوا لرسول الله صلى الله عليه وسلم سماع تدبُّر وتفكر، وأطيعوا أوامره واجتنبوا نواهيه، وأنفقوا مما رزقكم الله يكن خيرًا لكم. ومن سَلِم من البخل ومَنْعِ الفضل من المال، فأولئك هم الظافرون بكل خير، الفائزون بكل مطلب."],[65,3,"الطلاق","وَيَرۡزُقۡهُ مِنۡ حَيۡثُ لَا يَحۡتَسِبُۚ وَمَن يَتَوَكَّلۡ عَلَى ٱللَّهِ فَهُوَ حَسۡبُهُۥٓۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمۡرِهِۦۚ قَدۡ جَعَلَ ٱللَّهُ لِكُلِّ شَيۡءٖ قَدۡرٗا","فإذا قاربت المطلقات نهاية عدتهن فراجعوهن مع حسن المعاشرة، والإنفاق عليهن، أو فارقوهن مع إيفاء حقهن، دون المضارَّة لهن، وأشهدوا على الرجعة أو المفارقة رجلين عدلين منكم، وأدُّوا- أيها الشهود- الشهادة خالصة لله لا لشيء آخر، ذلك الذي أمركم الله به يوعظ به مَن كان يؤمن بالله واليوم الآخر. ومن يخف الله فيعمل بما أمره به، ويجتنب ما نهاه عنه، يجعل له مخرجًا من كل ضيق، وييسِّر له أسباب الرزق من حيث لا يخطر على باله، ولا يكون في حسبانه. ومن يتوكل على الله فهو كافيه ما أهمَّه في جميع أموره. إن الله بالغ أمره، لا يفوته شيء، ولا يعجزه مطلوب، قد جعل الله لكل شيء أجلا ينتهي إليه، وتقديرًا لا يجاوزه."],[73,4,"المزمل","أَوۡ زِدۡ عَلَيۡهِ وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا","يا أيها المتغطي بثيابه، قم للصلاة في الليل إلا يسيرًا منه. قم نصف الليل أو انقص من النصف قليلا حتى تَصِلَ إلى الثلث، أو زد على النصف حتى تصل إلى الثلثين، واقرأ القرآن بتُؤَدَة وتمهُّلٍ مبيِّنًا الحروف والوقوف."],[93,5,"الضحى","وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ فَتَرۡضَىٰٓ","ولَلدَّار الآخرة خير لك من دار الدنيا، ولسوف يعطيك ربك -أيها النبي- مِن أنواع الإنعام في الآخرة، فترضى بذلك."],[94,6,"الشرح","إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرٗا","فلا يثنك أذى أعدائك عن نشر الرسالة؛ فإن مع الضيق فرجًا، إن مع الضيق فرجًا."],[96,1,"العلق","ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ ٱلَّذِي خَلَقَ","اقرأ -أيها النبي- ما أُنزل إليك من القرآن مُفْتَتِحًا باسم ربك المتفرد بالخلق، الذي خلق كل إنسان من قطعة دم غليظ أحمر. اقرأ -أيها النبي- ما أُنزل إليك، وإن ربك لكثير الإحسان واسع الجود، الذي علَّم خلقه الكتابة بالقلم، علَّم الإنسان ما لم يكن يعلم، ونقله من ظلمة الجهل إلى نور العلم."],[99,7,"الزلزلة","فَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٍ خَيۡرٗا يَرَهُۥ","فمن يعمل وزن نملة صغيرة خيرًا، ير ثوابه في الآخرة، ومن يعمل وزن نملة صغيرة شرًا، ير عقابه في الآخرة."],[103,3,"العصر","إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ","إلا الذين آمنوا بالله وعملوا عملا صالحًا، وأوصى بعضهم بعضًا بالاستمساك بالحق، والعمل بطاعة الله، والصبر على ذلك."],[108,1,"الكوثر","إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ","إنا أعطيناك -أيها النبي- الخير الكثير في الدنيا والآخرة، ومن ذلك نهر الكوثر في الجنة الذي حافتاه خيام اللؤلؤ المجوَّف، وطينه المسك."],[110,3,"النصر","فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا","إذا وقع ذلك فتهيأ للقاء ربك بالإكثار من التسبيح بحمده والإكثار من استغفاره، إنه كان توابًا على المسبحين والمستغفرين، يتوب عليهم ويرحمهم ويقبل توبتهم."],[112,1,"الإخلاص","قُلۡ هُوَ ٱللَّهُ أَحَدٌ","قل -أيها الرسول-: هو الله المتفرد بالألوهية والربوبية والأسماء والصفات، لا يشاركه أحد فيها."]],"short":{"1":["الفاتحة",["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","مَٰلِكِ يَوۡمِ ٱلدِّينِ","إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ"]],"103":["العصر",["وَٱلۡعَصۡرِ","إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ","إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ"]],"105":["الفيل",["أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ","أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٖ","وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ","تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ","فَجَعَلَهُمۡ كَعَصۡفٖ مَّأۡكُولِۭ"]],"106":["قريش",["لِإِيلَٰفِ قُرَيۡشٍ","إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ","فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ","ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ"]],"107":["الماعون",["أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ","فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ","وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ","فَوَيۡلٞ لِّلۡمُصَلِّينَ","ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ","ٱلَّذِينَ هُمۡ يُرَآءُونَ","وَيَمۡنَعُونَ ٱلۡمَاعُونَ"]],"108":["الكوثر",["إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ","فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ","إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ"]],"109":["الكافرون",["قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ","لَآ أَعۡبُدُ مَا تَعۡبُدُونَ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ"]],"110":["النصر",["إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ","وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجٗا","فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا"]],"111":["المسد",["تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ","مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ","سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ","وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ","فِي جِيدِهَا حَبۡلٞ مِّن مَّسَدِۭ"]],"112":["الإخلاص",["قُلۡ هُوَ ٱللَّهُ أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ","وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ"]],"113":["الفلق",["قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]],"114":["الناس",["قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","مَلِكِ ٱلنَّاسِ","إِلَٰهِ ٱلنَّاسِ","مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ","ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ","مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ"]]}};
+const QX=window.QA||null,PID=QX?(QX.J("qa-profile",null)?.id||""):"";
+const tday=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(3,"0");
+const P1=QX?QX.prog(PID):null,NU="latn";
+/* آية اليوم: آية ثابتة لليوم كله، تتغيّر كل يوم */
+{const T=tday(),[s,a,nm,v,tf]=HD.ayd[T%HD.ayd.length];
+ $("#aydText").innerHTML=`${esc(v)} <span class="am">${num(a)}</span>`;$("#aydRef").textContent=`سورة ${nm}، الآية ${num(a)}`;$("#aydTf").textContent=tf;
+ try{$("#aydDate").textContent=new Intl.DateTimeFormat("ar-u-ca-islamic-umalqura-nu-"+NU,{day:"numeric",month:"long"}).format(new Date())}catch(e){}
+ $("#aydOpen").href=QX?`hifz.html?s=${s}&a=${a}#learn`:"hifz.html";
+ const au=new Audio();let on=false;
+ $("#aydPlay").onclick=()=>{if(on){au.pause();on=false;$("#aydPlay").lastChild.textContent="استمع إليها";return}
+   au.src=`https://everyayah.com/data/Alafasy_128kbps/${pad(s)}${pad(a)}.mp3`;au.play().then(()=>{on=true;$("#aydPlay").lastChild.textContent="أوقف";$("#aydMsg").textContent=""}).catch(()=>{$("#aydMsg").textContent="تعذّر تشغيل التلاوة هنا، وتعمل في الموقع."})};
+ au.onended=()=>{on=false;$("#aydPlay").lastChild.textContent="استمع إليها"};
+ $("#aydShare").onclick=async()=>{const txt=`﴿${v}﴾ [${nm}: ${a}]\n${tf}`+(QX?"\n"+QX.CFG.siteUrl:"");
+   if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}
+   try{await navigator.clipboard.writeText(txt);$("#aydMsg").textContent="نُسخت الآية وتفسيرها، الصقها حيث تشاء."}catch(e){$("#aydMsg").textContent="لم يتيسّر النسخ هنا."}}}
+/* اختبر حفظك: ما الآية التالية؟ من السور التي بدأ المتعلّم حفظها، وإلا من قصار السور */
+{const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const mine=P1&&P1.any?P1.surahs.filter(x=>x.m>=2).map(x=>x.n):[];
+ const cache={};
+ const getS=async n=>{if(HD.short[n])return HD.short[n];if(cache[n])return cache[n];const r=await fetch(`q/${pad(n)}.json`);const d=await r.json();return cache[n]=[d.name,d.v]};
+ async function ask(){
+   let pool=mine.length?mine:Object.keys(HD.short).map(Number).filter(n=>HD.short[n][1].length>=4);
+   let n=pool[Math.floor(Math.random()*pool.length)],S;
+   try{S=await getS(n)}catch(e){pool=Object.keys(HD.short).map(Number);n=pool[Math.floor(Math.random()*pool.length)];S=HD.short[n]}
+   const [nm,V]=S;let ok=[];
+   if(mine.length&&QX){const ay=P1.S.ay||{};for(let i=1;i<V.length;i++)if(ay[n+":"+i]?.mem&&ay[n+":"+(i+1)]?.mem)ok.push(i)}
+   if(!ok.length)ok=[...V.keys()].slice(1).map(i=>i);   // i = رقم الآية المعروضة (من ١)
+   const i=ok[Math.floor(Math.random()*ok.length)]||1;
+   const right=V[i],others=shuf(V.map((x,k)=>k).filter(k=>k!==i&&k!==i-1&&V[k]!==right)).slice(0,2).map(k=>V[k]);
+   $("#qzFrom").textContent=`سورة ${nm}`+(mine.length?"، مما حفظت":"");
+   $("#qzAy").innerHTML=`${esc(V[i-1])} <span class="am">${num(i)}</span>`;
+   $("#qzRes").textContent="";$("#qzRes").className="qres";
+   $("#qzMore").href=QX?`hifz.html?s=${n}#test`:"hifz.html#test";
+   const opts=shuf([right,...others]);
+   $("#qzOpts").innerHTML=opts.map(o=>`<button data-r="${o===right?1:0}">${esc(o)}</button>`).join("");
+   $$("#qzOpts button").forEach(b=>b.onclick=()=>{const good=b.dataset.r=="1";b.classList.add(good?"right":"wrong");
+     if(good){$$("#qzOpts button").forEach(x=>x.disabled=true);$("#qzRes").textContent="أحسنت! بارك الله في حفظك.";$("#qzRes").className="qres ok"}
+     else{b.disabled=true;$("#qzRes").textContent="ليست هذه، حاول مرة أخرى.";$("#qzRes").className="qres no"}})}
+ $("#qzNext").onclick=ask;ask()}
+/* خريطة المواظبة: ١٢ أسبوعاً؛ في الموقع من أيام الحفظ والمراجعة المسجّلة على الجهاز */
+function drawHeat(){
+  const T=tday(),W=12,start=T-((new Date(T*864e5).getUTCDay()+1)%7)-7*(W-1);   // الأسبوع يبدأ بالسبت
+  let L={},demo=!(P1&&P1.any);
+  if(!demo){const IV=[0,1,2,4,7,15,30],ay=P1.S.ay||{},key="qa-days"+(PID?":"+PID:"");let D={};try{D=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+    for(const k in ay){const x=ay[k];if(x.b>0){const d=x.due-IV[x.b];if(d>T-120&&d<=T)D[d]=Math.max(D[d]||0,1)}}
+    for(const k in ay){const x=ay[k];if(x.b>0){const d=x.due-IV[x.b];L[d]=(L[d]||0)+1}}
+    if(P1.streak)for(let d=P1.last-P1.streak+1;d<=P1.last;d++)D[d]=D[d]||1;
+    for(const d in D)if(!L[d])L[d]=1;
+    try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(Object.entries(D).filter(([d])=>+d>T-120))))}catch(e){}}
+  let h="",days=0,best=0,run=0;
+  for(let d=start;d<start+7*W;d++){const v=L[d]||0,lv=v>=10?3:v>=4?2:v>0?1:0;if(d<=T){if(v){days++;run++;best=Math.max(best,run)}else run=0}
+    h+=`<i class="${d>T?"fut":"l"+lv}${d==T?" now":""}"></i>`}
+  $("#hgrid").innerHTML=h;
+  $("#heatNote").textContent="آخر ١٢ أسبوعاً";
+  $("#hsum").innerHTML=demo?`<span>تتلوّن المربعات من أول يوم تحفظ فيه أو تراجع.</span>`:`<span><b>${num(days)}</b> يوماً قرأت فيها</span><span>أطول سلسلة: <b>${num(best)}</b></span>`;
+}
+drawHeat();
+/* رحلتي: دفتر على الجهاز */
+{const key="qa-journal"+(PID?":"+PID:""),KN={thk:"حمد وشكر",ach:"إنجاز",idea:"فائدة"};let kind="thk";
+ const get=()=>{try{return JSON.parse(localStorage.getItem(key))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(key,JSON.stringify(a))}catch(e){}};
+ const fmt=d=>{try{return new Intl.DateTimeFormat("ar-u-nu-"+NU,{day:"numeric",month:"long"}).format(new Date(d))}catch(e){return""}};
+ function draw(){const a=get(),ex=!a.length,L=a.slice().reverse();$("#jex").hidden=!ex;
+   $("#tl").innerHTML=L.slice(0,6).map((x,i)=>`<li class="${x.k}"><div class="jc"><header><span>${KN[x.k]}</span><time>${fmt(x.d)}</time></header><p>${esc(x.t)}</p>${ex?"":`<button class="jdel" data-i="${a.length-1-i}">حذف</button>`}</div></li>`).join("")}
+ $$("[data-jk]").forEach(b=>b.onclick=()=>{kind=b.dataset.jk;$$("[data-jk]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+ $("#jform").onsubmit=e=>{e.preventDefault();const v=$("#jtext").value.trim();if(!v){$("#jtext").focus();return}const a=get();a.push({k:kind,t:v,d:Date.now()});put(a);$("#jtext").value="";draw()};
+ $("#tl").onclick=e=>{const b=e.target.closest(".jdel");if(!b)return;if(b.dataset.c){const a=get();a.splice(+b.dataset.i,1);put(a);draw()}else{b.dataset.c=1;b.textContent="اضغط مرة أخرى للحذف"}};
+ draw()}
+/* الاتجاهان: أ الشجرة في الواجهة والمصحف في «احفظ»، ب المصحف في الواجهة والشجرة في «تحدّي اليوم» */
+function setDir(d){document.body.dataset.dir=d;store.set("dir",d);$("#dA").setAttribute("aria-pressed",d=="a");$("#dB").setAttribute("aria-pressed",d=="b");$("#treeCard").append($("#tree"));$("#slotHifz").append($("#mus"))}
+$("#pvHide").onclick=()=>{$(".pv").hidden=true;store.set("pvHide",1)};if(store.get("pvHide"))$(".pv").hidden=true;
+$("#dA").onclick=()=>setDir("a");$("#dB").onclick=()=>setDir("b");
+setTheme(store.get("theme")=="dark"?"dark":"light");setFs(fs);
+setName(0);setDir(store.get("dir")||"a");homeInit();
+}
+</script>
