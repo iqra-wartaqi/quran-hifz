@@ -204,7 +204,6 @@ main.band{padding-block:clamp(24px,4vw,48px)}
 <tr><td>الصورة التي تختارها لنفسك من جهازك (اختيارية)</td><td>مصغّرة مع التقدّم: على جهازك، ونسخة في حسابك إن كان لك حساب.</td><td>لتظهر بجانب اسمك. والرسوم الجاهزة تغني عنها، وهي أولى للأطفال.</td></tr>
 <tr><td>رسائل التشجيع الصوتية والمكتوبة في صفحة العائلة</td><td>في متصفح هذا الجهاز وحده.</td><td>ليسمعها الابن من صفحته. تحذفها متى شئت.</td></tr>
 <tr><td>دفتر «رحلتي» وسجلّ المعلّم في صفحة الحلقة</td><td>على الجهاز وحده.</td><td>لا يراهما غير صاحب الجهاز.</td></tr>
-<tr><td>ما أتممته من أذكار الصباح والمساء</td><td>على جهازك وحده.</td><td>لتكمل من حيث وقفت. يبدأ العدّ من جديد كل يوم.</td></tr>
 <tr><td>رقم عشوائي للجهاز</td><td>على الخادم.</td><td>لعدّ الزوّار. لا يرتبط باسم ولا بتقدّم.</td></tr>
 <tr><td>ما ترسله في «شاركنا فكرتك» أو طلب التطوّع بالصوت</td><td>على الخادم.</td><td>لنقرأ رسالتك أو نقيّم الطلب.</td></tr>
 </tbody></table>
@@ -887,7 +886,7 @@ async function uLogout(){
 function forgetAccount(kids){const c=J(CACHE,null),u=c&&c.user;for(const p in pushT){clearTimeout(pushT[p]);delete pushT[p]}
   if(u&&u.username)forget(u.username);
   try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))ls.del(k)}}catch(e){}
-  for(const k of ['',...(kids||[])])for(const x of [progKey(k),'qa-journal'+(k?':'+k:''),'qa-days'+(k?':'+k:''),'qa-adhkar'+(k?':'+k:'')])ls.del(x);
+  for(const k of ['',...(kids||[])])for(const x of [progKey(k),'qa-journal'+(k?':'+k:''),'qa-days'+(k?':'+k:'')])ls.del(x);
   for(const k of [CACHE,SYNCED,'qa-acct-av','qa-acct-g','qa-claim'])ls.del(k);
   const ap=J('qa-profile',null);if(!ap||!J('qa-locals',[]).some(p=>p&&p.id==ap.id))ls.del('qa-profile');_c=null}
 /* نموذج «شاركنا فكرتك» */
@@ -1034,7 +1033,7 @@ function savePlan(pid,pl){const S=J(progKey(pid),{}),P=prog(pid);const o=Object.
   if(+o.new>0)S.goal=+o.new;S.plan=Object.assign({},o,{at:Date.now()});ls.set(progKey(pid),JSON.stringify(S));
   const nx=nextSurah(pid,o.start);if(nx){const T=J(progKey(pid),{});T.surah=nx.n;ls.set(progKey(pid),JSON.stringify(T))}}
 function editLocal(id,ch){const a=locals(),p=a.find(x=>x.id==id);if(!p)return;Object.assign(p,ch);saveLocals(a);const ap=active();if(ap&&ap.id==id)use({id,name:p.name,av:p.av,g:p.g,local:1})}
-function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));ls.del('qa-adhkar:'+id);const ap=active();if(ap&&ap.id==id)use(null)}
+function delLocal(id){saveLocals(locals().filter(x=>x.id!=id));ls.del(progKey(id));const ap=active();if(ap&&ap.id==id)use(null)}
 /* من يحفظ الآن؟ اسم محلي، أو ملف ابن، أو صاحب الحساب، أو لا أحد (زائر) */
 function who(){const ap=active(),s=session();
   if(ap&&ap.id){const l=locals().find(x=>x.id==ap.id);return{pid:ap.id,name:(l||ap).name,av:(l||ap).av||({b:"b1",g:"g1"})[(l||ap).g]||'⭐',g:(l||ap).g||'',age:(l||ap).age||null,local:!!l}}

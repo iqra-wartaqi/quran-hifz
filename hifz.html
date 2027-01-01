@@ -1020,7 +1020,7 @@ async function uLogout(){
 function forgetAccount(kids){const c=J(CACHE,null),u=c&&c.user;for(const p in pushT){clearTimeout(pushT[p]);delete pushT[p]}
   if(u&&u.username)forget(u.username);
   try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))ls.del(k)}}catch(e){}
-  for(const k of ['',...(kids||[])])for(const x of [progKey(k),'qa-journal'+(k?':'+k:''),'qa-days'+(k?':'+k:''),'qa-adhkar'+(k?':'+k:'')])ls.del(x);
+  for(const k of ['',...(kids||[])])for(const x of [progKey(k),'qa-journal'+(k?':'+k:''),'qa-days'+(k?':'+k:'')])ls.del(x);
   for(const k of [CACHE,SYNCED,'qa-acct-av','qa-acct-g','qa-claim'])ls.del(k);
   const ap=J('qa-profile',null);if(!ap||!J('qa-locals',[]).some(p=>p&&p.id==ap.id))ls.del('qa-profile');_c=null}
 /* نموذج «شاركنا فكرتك» */

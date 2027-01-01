@@ -30,22 +30,12 @@ const NOMIC=BR=='webkit';
 test('كل الصفحات تُفتح على الحاسوب والهاتف بلا أخطاء ولا تجاوز للعرض',async()=>{for(const d of [PC,PH]){const c=await ctx(d),p=await c.newPage();
   for(const u of ['index.html','index.html#progress','index.html#review','index.html#marks','index.html#shop','index.html#journal','index.html#family','index.html#share','hifz.html?s=2','hifz.html?s=112#test','hifz.html?s=1#understand','hifz.html#review','hifz.html#progress','account.html','account.html#signup','account.html#login','search.html','privacy.html','halaqa.html','volunteer.html','404.html']){await go(p,u);
     const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert(o<=1,`${u} يتجاوز العرض بـ ${o}`);assert.deepEqual(c.er,[],u+': '+c.er.join(' / '))}await c.close()}});
-test('أذكار الصباح والمساء: بحسب الوقت، والعدّ يُحفظ لليوم وحده، ولكل اسم عدّه',async()=>{
-  const at=async(c,t)=>{const p=await c.newPage();await p.clock.install({time:new Date(t)});await p.goto(base+'index.html');await p.clock.runFor(500);return p},T=p=>p.textContent('#azT');
-  for(const [t,w] of [['2027-01-02T03:00','المساء'],['2027-01-02T06:30','الصباح'],['2027-01-02T12:45','الصباح'],['2027-01-02T15:00','المساء'],['2027-01-02T22:00','المساء']]){const c=await ctx(),p=await at(c,t+':00+04:00');assert.equal(await T(p),'أذكار '+w,t);await c.close()}
-  {const c=await ctx({timezoneId:'Pacific/Auckland'}),p=await at(c,'2027-01-02T08:00:00+13:00');assert.equal(await T(p),'أذكار الصباح');assert.match(await p.textContent('#azBy'),/ساعة جهازك/);await c.close()}
-  const c=await ctx(PH);let p=await at(c,'2027-01-02T07:00:00+04:00');const go1=async()=>{await p.click('[data-az=go]');await p.clock.runFor(600)};
-  await go1();assert.match(await p.textContent('#azPos'),/2 من 23/);await go1();await go1();assert.match(await p.textContent('#azBody'),/2 من 3/);await p.click('[data-az=go]');await p.click('[data-az=go]');assert.match(await p.textContent('#azProg'),/2 من 23/,'الضغطة الزائدة لا تُحسب');
-  const K=await p.evaluate(()=>JSON.parse(localStorage.getItem('qa-adhkar')));assert.deepEqual(K,{d:'2027-1-2',c:{m75:1,m76:3}});
-  await p.click('[data-k=e]');assert.match(await p.textContent('#azProg'),/0 من 21/);await p.click('#azAll');assert.equal(await p.locator('.azc').count(),21);await p.click('.azc[data-i="19"] [data-az=go]');await p.click('#azAll');
-  await p.reload();await p.clock.runFor(500);assert.equal(await T(p),'أذكار الصباح');assert.match(await p.textContent('#azPos'),/3 من 23/,'يكمل من حيث وقف');
-  const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert(o<=1);
-  await p.evaluate(()=>localStorage.setItem('qa-profile','{"id":"l-x","name":"س"}'));await p.reload();await p.clock.runFor(500);assert.match(await p.textContent('#azProg'),/0 من 23/);
-  await p.evaluate(()=>localStorage.removeItem('qa-profile'));await p.close();p=await at(c,'2027-01-03T07:00:00+04:00');assert.match(await p.textContent('#azProg'),/0 من 23/,'يوم جديد');
-  await p.evaluate(()=>localStorage.setItem('qa-adhkar',JSON.stringify({d:'2027-1-3',c:{d96:99}})));await p.reload();await p.clock.runFor(500);await p.click('#azAll');const q=p.locator('.azc',{hasText:'أَسْتَغْفِرُ اللَّهَ'});
-  assert.match(await q.textContent(),/عدّاد واحد لليوم كله/);await q.locator('[data-az=go]').click();await p.click('[data-k=e]');assert.match(await q.textContent(),/تمّ لهذا اليوم/,'المائة في الصباح تكفي اليوم');
-  const d8=p.locator('.azc',{hasText:'أَمْسَيْتُ أُشْهِدُكَ'});await d8.locator('summary').click();assert.match(await d8.innerText(),/الحكم: حسّن ابن باز إسناد النسائي وأبي داود، وضعّفه الألباني/);
-  await p.evaluate(()=>{const c={};for(const i of Array(24).keys())c['m'+(75+i)]=100;c.d96=100;localStorage.setItem('qa-adhkar',JSON.stringify({d:'2027-1-3',c}))});await p.reload();await p.clock.runFor(500);assert.match(await p.textContent('#azBody'),/أتممت أذكار الصباح اليوم/);assert.deepEqual(c.er,[]);await c.close()});
+test('عبارة الأذكار: واحدة، بحسب الوقت، وتتغير كل يوم',async()=>{const A=JSON.parse(fs.readFileSync(path.join(ROOT,'src/adhkar.json'),'utf8'));
+  const at=async(t,o={})=>{const c=await ctx({...PH,...o}),p=await c.newPage();await p.clock.install({time:new Date(t)});await p.goto(base+'index.html');await p.clock.runFor(500);const r=await p.evaluate(()=>[azT.textContent,azX.textContent]);assert(await p.isVisible('#adhkar'));assert.deepEqual(c.er,[]);await c.close();return r};
+  const R=await Promise.all(['02T03:00','02T06:30','02T12:45','02T15:00','02T22:00','03T03:00','03T06:30'].map(t=>at('2027-01-'+t+':00+04:00')));
+  assert.deepEqual(R.map(r=>r[0]),['المساء','الصباح','الصباح','المساء','المساء','المساء','الصباح'].map(x=>'من أذكار '+x));
+  for(const [k,x] of R)assert(A[/الصباح/.test(k)?'m':'e'].some(y=>y.t===x),x);assert.equal(R[1][1],R[2][1]);assert.equal(R[4][1],R[5][1],'ما بعد منتصف الليل تابع لمسائه');assert.notEqual(R[1][1],R[6][1],'يوم جديد');
+  assert.equal((await at('2027-01-02T08:00:00+13:00',{timezoneId:'Pacific/Auckland'}))[0],'من أذكار الصباح')});
 test('كل الروابط والملفات الداخلية موجودة',async()=>{const bad=[];for(const f of fs.readdirSync(ROOT).filter(x=>x.endsWith('.html'))){const s=fs.readFileSync(path.join(ROOT,f),'utf8');
   for(const m of s.matchAll(/(?:href|src)="([^"]*)"/g)){if(/[${}]|^[a-z]+:/.test(m[1])||!m[1])continue;const u=m[1].split(/[?#]/)[0];if(!u)continue;if(/^(\/\/|data|mailto)/.test(u)||u=='./'||u=='/quran-hifz/')continue;if(!fs.existsSync(path.join(ROOT,u)))bad.push(f+' → '+u)}}assert.deepEqual([...new Set(bad)],[])});
 test('زائر بلا حساب يجرّب ويُحفظ تقدّمه على الجهاز',async()=>{const c=await ctx(PH),p=await c.newPage();await go(p,'index.html');assert.equal(await p.textContent('#startBtn'),'جرّب الآن دون تسجيل');

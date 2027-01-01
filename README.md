@@ -12,7 +12,7 @@
 | `src/core.js` | قواعد الحفظ والمراجعة والإتقان، وتصحيح التسميع |
 | `src/tpl.html` | صفحة المصحف: احفظ، سمّع، افهم، راجع، خريطة حفظي |
 | `src/home_tpl.html`، `src/home_js.js` | الرئيسية وتقدّمي والعائلة |
-| `src/adhkar.json`، `src/adhkar.js` | أذكار الصباح والمساء: النصوص ومصادرها، وعرضها بحسب الوقت. لا تُعدَّل النصوص إلا من مصدرها |
+| `src/adhkar.json`، `src/adhkar.js` | عبارة واحدة من أذكار الصباح أو المساء في أعلى الرئيسية، تتغير كل يوم |
 | `src/account_tpl.html`، `src/qa_cloud.js` | الحساب والمزامنة |
 | `src/halaqa_body.html`، `src/halaqa.js` | صفحة الحلقة للمعلّم |
 | `src/privacy_body.html` | الخصوصية |
