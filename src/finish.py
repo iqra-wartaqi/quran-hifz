@@ -2,13 +2,14 @@
 لإيقاف عامل الخدمة عند الحاجة: اجعل KILL = True ثم ابنِ وانشر، فيُلغى من أجهزة الزوّار."""
 import hashlib, json, os, re
 KILL = False
-PAGES = ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html']
-CORE = ['index.html', 'hifz.html', 'account.html', 'search.html', 'halaqa.html', 'privacy.html', 'fonts.css', 'supabase.js', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png']
+PAGES = ['index.html', 'hifz.html', 'account.html', 'search.html', '404.html', 'volunteer.html', 'admin.html', 'privacy.html', 'halaqa.html', 'install.html']
+CORE = ['index.html', 'hifz.html', 'account.html', 'search.html', 'halaqa.html', 'privacy.html', 'install.html', 'qr.js', 'fonts.css', 'supabase.js', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png']
 
 NET_JS = '''<script>(()=>{if("serviceWorker"in navigator&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const b=document.createElement("div");b.className="netoff";b.setAttribute("role","status");b.hidden=true;b.textContent="لا إنترنت الآن. القراءة والمراجعة تعملان، ويُحفظ تقدّمك على الجهاز. الاستماع والتسميع الآلي يحتاجان إلى الإنترنت.";document.body.append(b);
 const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script>'''
-NET_CSS = '<style>.netoff{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:620px;margin-inline:auto;background:#3b2f14;color:#fff;border-radius:8px;padding:10px 16px;font:500 .95rem/1.7 "IBM Plex Sans Arabic",sans-serif;text-align:center}.netoff[hidden]{display:none}@media(max-width:760px){.netoff{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}</style>'
+# .inst: روابط «ثبّت التطبيق»، تختفي داخل التطبيق المثبَّت
+NET_CSS = '<style>@media(display-mode:standalone){.inst{display:none!important}}.netoff{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:620px;margin-inline:auto;background:#3b2f14;color:#fff;border-radius:8px;padding:10px 16px;font:500 .95rem/1.7 "IBM Plex Sans Arabic",sans-serif;text-align:center}.netoff[hidden]{display:none}@media(max-width:760px){.netoff{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}</style>'
 
 # محتوى تبنيه الشيفرة: يبقى مكانه محفوظاً أو مخفياً حتى يكتمل، فلا تقفز الصفحة تحت إصبع القارئ على شبكة بطيئة. ويظهر بعد 4 ثوانٍ في كل حال
 HOLD = {'hifz.html': 'main.wrap', 'index.html': '#views>:not(header)'}

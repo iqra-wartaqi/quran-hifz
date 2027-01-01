@@ -54,6 +54,6 @@ function setFs(i){fs=Math.max(0,Math.min(FS.length-1,i));root.style.setProperty(
 $("#fsDown").onclick=()=>setFs(fs-1);$("#fsUp").onclick=()=>setFs(fs+1);setFs(fs);
 /* الروابط القديمة بلا امتداد (مثل /quran-hifz/hifz) تُحوَّل إلى صفحتها */
 const p=location.pathname.replace(/\/+$/,"").split("/").pop();
-if(["hifz","search","account","record","index"].includes(p))location.replace(p+".html"+location.search+location.hash);
+if(["hifz","search","account","record","install","index"].includes(p))location.replace(p+".html"+location.search+location.hash);
 }
 </script>

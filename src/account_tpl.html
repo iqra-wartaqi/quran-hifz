@@ -307,7 +307,7 @@ ${QA.locals().length?namesCard(null):""}
   ${QA.locals().length?"":`<p class="qalt">لا تريد حساباً؟ <a href="./#who">ابدأ باسمك على هذا الجهاز</a></p>`}
 </div>
 ${P.any?`<div class="card"><h3>تقدّمك على هذا الجهاز</h3>${statsBox(P)}</div>`:""}
-${P.any||QA.locals().length?V.mydata(null):""}`},
+${V.mydata(null)}`},
 claim(id){const p=QA.locals().find(x=>x.id==id);if(!p)return V.home();const P=QA.prog(id);return `
 <div class="card">
   <h2><span style="font-size:1.6rem">${QAV.html(p.av)}</span> احفظ تقدّم ${esc(p.name)} في حساب</h2>
@@ -471,12 +471,14 @@ function render(){
     $("#yes")&&($("#yes").onclick=()=>ans(true));$("#no")&&($("#no").onclick=()=>ans(false));return}
   if(k=="sent"){el.innerHTML=V.sent(v||"");return}
   if(k=="claim"){if(u){go("names");return}if(window.QAPIN&&QAPIN.has(v)&&(QA.active()||{}).id!=v){el.innerHTML=`<div class="card"><h2>ادخل باسمك أولاً</h2><p class="muted">هذا الاسم له رمز سري. ادخل به من الرئيسية، ثم أضف بريدك.</p><div class="acts"><a class="btn" href="./#who">الدخول باسمي</a></div></div>`;return}if(QA.locals().some(x=>x.id==v))QA.claim(v);el.innerHTML=V.claim(v);return}
-  if(u&&(!k||k=="parent"||k=="profiles"||k=="names"||k=="login"||k=="signup")){el.innerHTML=V.dash();flash="";wireDash();wireNames();if(k=="parent"||k=="profiles"||k=="names")$("#"+k)?.scrollIntoView({block:"start"});return}
+  if(u&&(!k||k=="parent"||k=="profiles"||k=="names"||k=="mydata"||k=="login"||k=="signup")){el.innerHTML=V.dash();flash="";wireDash();wireNames();if(k=="parent"||k=="profiles"||k=="names")$("#"+k)?.scrollIntoView({block:"start"});openData(k);return}
   if(k=="signup"){el.innerHTML=V.signup(v);wireSign();return}
   if(k=="login"){el.innerHTML=V.login();wireLogin();return}
   if(k=="parent"){el.innerHTML=V.signup("parent");wireSign();return}
-  el.innerHTML=(flash?`<div class="card"><div class="ok">${flash}</div></div>`:"")+V.home();flash="";wireNames();wireData();if(k=="names")$("#names")?.scrollIntoView({block:"start"});
+  el.innerHTML=(flash?`<div class="card"><div class="ok">${flash}</div></div>`:"")+V.home();flash="";wireNames();wireData();if(k=="names")$("#names")?.scrollIntoView({block:"start"});openData(k);
 }
+/* ‎#mydata: القسم مطوي، فيُفتح لمن جاء من رابطه */
+function openData(k){const d=$("#mydata");if(k=="mydata"&&d){d.open=true;d.scrollIntoView({block:"center"})}}
 function wireSign(){const f=$("#fSign"),age=()=>{const r=f.role.value;$("#ageWrap").hidden=r!="learner";const a=+f.age.value;const kid=r=="learner"&&a>0&&a<QA.CFG.childAge;$("#kidNote").hidden=!kid;f.querySelector("[type=submit]").disabled=kid;if(kid)$("#kidNote").innerHTML=`<b>من هو دون 13 سنة يحفظ من غير حساب.</b> <a href="./#new">ابدأ باسمك على هذا الجهاز</a>، أو اطلب من وليّ أمرك أن ينشئ حساب العائلة ويضيفك إليه.`};
   f.onchange=f.oninput=age;age();
   f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));let m="";

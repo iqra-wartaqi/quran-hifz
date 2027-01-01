@@ -1,0 +1,55 @@
+<style>
+.ins{max-width:760px;margin-inline:auto}.ins h1{margin:0 0 8px}.ins .lead{margin:0 0 18px}
+.ins .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.ins .note{background:var(--tint);border-radius:12px;padding:12px 16px;margin:16px 0 0;line-height:1.9}
+.ins .btn:not([hidden]){display:inline-flex!important}.ins .btn[hidden]{display:none!important}
+.ins details.box{padding-block:8px}.ins details[open]{padding-bottom:18px}.ins details>summary::-webkit-details-marker{display:none}.ins details>summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border:solid var(--p);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.ins details[open]>summary::after{transform:rotate(-135deg)}
+.ins details>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;font:700 1.2rem/1.5 var(--dfont);color:var(--ink)}
+.ins ol{margin:6px 0 0;padding-inline-start:1.5em;line-height:2}.ins li{margin:6px 0}
+.ins li svg{width:22px;height:22px;vertical-align:-.3em;margin-inline:2px;fill:none;stroke:var(--p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ins .muted{color:var(--soft)}.ins ul{margin:6px 0 0;padding-inline-start:1.3em;line-height:1.95}.ins a:not(.btn){color:var(--p);font-weight:700}
+.ins .qr{display:flex;align-items:center;gap:20px}.ins .qr>a{flex:none;width:210px;aspect-ratio:4/5;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ins .qr img{width:100%;height:100%;display:block}.ins .qr span{color:#4d5547}.ins .qr h2{font-size:1.25rem;margin:0 0 4px}.ins .qr p{margin:0 0 12px}.ins .acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:560px){.ins .qr{flex-direction:column;text-align:center}.ins .qr .acts{justify-content:center}.ins #insGo{width:100%;justify-content:center}}
+</style>
+<div class="ins">
+<h1>ثبّت التطبيق على هاتفك</h1>
+<p class="lead">هو الموقع نفسه بأيقونة على شاشة هاتفك. مجاني، من المتصفح مباشرة، ويتحدّث وحده.</p>
+
+<div id="insTop">
+  <button class="btn" id="insGo" type="button" hidden>ثبّت التطبيق الآن</button>
+  <p class="note" id="insDone" role="status" hidden></p>
+  <p class="note" id="insApp" hidden>أنت داخل تطبيق آخر، والتثبيت لا يعمل منه. انسخ الرابط وافتحه في <b id="insBr">Chrome</b>.</p>
+</div>
+
+<div id="insHow">
+<details class="box" id="insAnd"><summary>أندرويد</summary>
+  <ol><li>افتح هذه الصفحة في Chrome.</li>
+  <li>اضغط زر «ثبّت التطبيق الآن» في أعلى الصفحة.</li>
+  <li>إن لم يظهر الزر فاضغط القائمة <svg viewBox="0 0 24 24" role="img" aria-label="ثلاث نقاط"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/></svg> ثم «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li></ol>
+</details>
+<details class="box" id="insIos"><summary>آيفون وآيباد</summary>
+  <ol><li>افتح هذه الصفحة في Safari.</li>
+  <li>اضغط زر المشاركة <svg viewBox="0 0 24 24" role="img" aria-label="مربع يخرج منه سهم إلى أعلى"><path d="M12 15V3M8 6.5L12 3l4 3.5M8 10H5.5v11h13V10H16"/></svg>. إن لم تره فاضغط النقاط الثلاث <svg viewBox="0 0 24 24" role="img" aria-label="ثلاث نقاط"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg> بجانب شريط العنوان، ثم «مشاركة».</li>
+  <li>انزل واختر «إضافة إلى الشاشة الرئيسية».</li>
+  <li>إن ظهر خيار «فتح كتطبيق ويب» فأبقه مفعّلاً، ثم اضغط «إضافة».</li></ol>
+  <p class="note" id="insMove"><b>تقدّمك في آيفون:</b> لا ينتقل ما حفظته في Safari إلى التطبيق وحده. إن كان لك حساب فادخل من التطبيق باسم المستخدم ورمزك السري، لأن رابط البريد يفتح في Safari لا في التطبيق. وإن لم يكن لك حساب فنزّل نسخة من <a href="account.html#mydata">حسابي</a> قبل التثبيت، ثم افتح «حسابي» ← «بياناتي» داخل التطبيق واضغط «استرجع نسخة».</p>
+  <p class="muted" style="margin:12px 0 0">قد لا يعمل التسميع الصوتي داخل التطبيق على آيفون. استعمل «تسميع ذاتي»، أو سمّع من الموقع في Safari.</p>
+</details>
+<details class="box" id="insPc"><summary>الحاسوب</summary>
+  <ol><li>افتح هذه الصفحة في Chrome أو Edge.</li><li>اضغط زر «ثبّت التطبيق الآن» في أعلى الصفحة، أو أيقونة التثبيت في شريط العنوان.</li></ol>
+</details>
+</div>
+
+<div class="box qr" id="qr">
+  <a id="insQr" href="#qr"><span>تُجهَّز البطاقة…</span></a>
+  <div><h2>بطاقة QR للتثبيت</h2><p class="muted">من يصوّرها بكاميرا هاتفه تُفتح له هذه الصفحة. اطبعها، أو أرسل الرابط.</p>
+  <div class="acts"><button class="btn" id="insDl" type="button">نزّل البطاقة</button><button class="btn o" id="insCp" type="button">انسخ الرابط</button></div>
+  <p class="muted" id="insMsg" role="status" style="margin:8px 0 0;min-height:1.6em"></p></div>
+</div>
+
+<div class="box"><b>بعد التثبيت</b><ul>
+<li>لتقرأ بلا إنترنت: افتح «العرض والمساعدة» في أعلى الصفحة واضغط «نزّل المصحف» مرة واحدة.</li>
+<li>الاستماع والتسميع الصوتي يحتاجان إلى الإنترنت.</li>
+<li>يبقى الموقع يعمل من المتصفح كما هو.</li></ul></div>
+</div>
