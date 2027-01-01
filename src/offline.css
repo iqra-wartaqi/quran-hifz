@@ -1,0 +1,15 @@
+.ofd{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;margin:auto;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card,var(--bg,#fff));color:var(--ink);font:400 1rem/1.8 "IBM Plex Sans Arabic",sans-serif;text-align:start}
+.ofd::backdrop{background:rgba(0,0,0,.5)}
+.ofd [hidden]{display:none!important}
+.ofd h2{margin:0 0 8px;padding-inline-end:48px;font:700 1.4rem/1.5 "Noto Naskh Arabic",serif;color:var(--ink)}
+.ofd p{margin:0 0 10px}
+.ofd .of-m{padding:8px 14px;border-radius:12px;background:color-mix(in srgb,#e0b44c 14%,var(--bg,#fff))}
+.ofd .of-m.on{border:2px solid #c6a45c;font-weight:700}
+.ofd .of-s:empty{display:none}.ofd .of-s.bad{font-weight:700;color:light-dark(#9c2f1f,#f0a394)}
+.ofd .of-p{display:grid;gap:4px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.ofd progress{width:100%;height:14px;accent-color:var(--p,var(--green,#176b50))}
+.ofd .of-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ofd button{min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);font:700 1rem "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.ofd button.pri{flex:1;background:#176b50;border-color:#176b50;color:#fff}
+.ofd .of-x{position:absolute;top:14px;inset-inline-end:14px;width:44px;min-height:44px;padding:0;border-radius:999px;font-size:1.3rem}
+.ofd button:focus-visible{outline:2px solid var(--p,var(--green,#176b50));outline-offset:2px}
