@@ -1213,12 +1213,12 @@ function statsBox(P){return `<div class="stats"><div><b>${num(P.mem)}</b><span>�
 function namesCard(u){const L=QA.locals(),ap=activeProfile();
   if(!L.length)return u?"":`<div class="card" id="names"><h3>ابدأ باسمك دون بريد</h3><p class="muted" style="margin:0">اختر اسماً وصورة من الصفحة الرئيسية، ويُحفظ تقدّمك باسمك على هذا الجهاز. وإن أضفت بريدك لاحقاً نُقل تقدّمك كله إلى حسابك.</p><div class="acts"><a class="btn o" href="./#who">ابدأ باسمك</a></div></div>`;
   return `<div class="card" id="names"><h3>الأسماء على هذا الجهاز</h3>
-  <p class="muted" style="margin:0">${u?"كل اسم ملف مستقل محفوظ على هذا الجهاز. يمكنك أن تنقل تقدّم أي اسم منها إلى حسابك، فيُدمج معه ولا يضيع منه شيء.":"كل اسم ملف مستقل محفوظ على هذا الجهاز. أضف بريداً لأي اسم، فيُنقل تقدّمه كاملاً إلى حساب يحفظه ويكمل منه على أي جهاز."}</p>
+  <p class="muted" style="margin:0">${u?"لكل اسم تقدّمه المستقل. ويمكنك نقله إلى حسابك، فيُدمج معه ولا يضيع منه شيء.":"لكل اسم تقدّمه المستقل على هذا الجهاز."}</p>
   <div class="kids">${L.map(p=>{const P=QA.prog(p.id),on=ap&&ap.id==p.id;return `<div class="kid ${on?"on":""}"><div><b><span style="font-size:1.4rem">${QAV.html(p.av)}</span> ${QA.hafiz(p)?QA.hafiz(p)+" ":""}${esc(p.name)}</b><div class="st">${progLine(P)}</div></div>${on?'<span class="pill">يحفظ الآن</span>':""}
-    <div class="ka"><button class="btn s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:`<button class="btn o s" data-tokid="${p.id}">أضفه إلى أبنائي</button>`):`${CLOUD?`<a class="btn s" href="./#act=${p.id}"><i class=ic-globe></i> فعّل الدخول من أي جهاز</a>`:""}<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></div>`}).join("")}</div>
+    <div class="ka"><button class="btn${on&&!u?"":" o"} s" data-loc="${p.id}">${on?"افتح المصحف":"احفظ باسمه"}</button>${u?(u.role=="learner"?`<button class="btn o s" data-move="${p.id}">انقل تقدّمه إلى حسابي</button>`:`<button class="btn o s" data-tokid="${p.id}">أضفه إلى أبنائي</button>`):""}<details class="kmore"><summary>خيارات أخرى</summary><div>${u?"":`${CLOUD?`<a class="btn o s" href="./#act=${p.id}"><i class=ic-globe></i> فعّل الدخول من أي جهاز</a>`:""}<a class="btn o s" href="#claim=${p.id}">أضف بريداً</a>`}<button class="btn o s d" data-ldel="${p.id}">حذف</button></div></details></div></div>`}).join("")}</div>
   <form class="f" id="fToKid" hidden novalidate><p style="margin:0"><b id="tkName"></b></p><p class="muted" style="margin:0">يصير له ملف في حسابك، ويُنقل إليه تقدّمه كله، فيكمل من أي جهاز تدخل منه.</p>${consentF()}
     <div class="err" id="errK" role="alert"></div><div class="acts" style="margin:0"><button class="btn s" type="submit">أضفه وانقل تقدّمه</button><button class="btn o s" type="button" id="tkNo">إلغاء</button></div></form>
-  <div class="acts"><a class="btn o s" href="./#who">أضف اسماً</a></div></div>`}
+  <p class="qalt"><a href="./#who">أضف اسماً آخر</a></p></div>`}
 function wireNames(){
   const locked=id=>window.QAPIN&&QAPIN.has(id)&&(QA.active()||{}).id!=id;
   const askPin=async id=>{const p=QA.locals().find(x=>x.id==id),v=prompt(`اكتب الرمز السري لـ ${p?p.name:""}`);if(v==null)return false;const r=await QAPIN.check(id,v.trim());if(!r.ok)alert(r.wait?`أخطأت عدة مرات. انتظر ${r.wait} ثانية.`:"الرمز غير صحيح.");return r.ok};
@@ -1243,19 +1243,16 @@ function go(h){if(location.hash.slice(1)==h)render();else location.hash=h}
 /* ===== الشاشات ===== */
 const V={
 home(){const P=QA.prog("");return `
+${QA.locals().length?namesCard(null):""}
 <div class="card">
-  <h2>الحساب اختياري</h2>
-  <p class="muted">كل ما في الموقع متاح دون تسجيل: الحفظ والتسميع والمراجعة والتفسير. وتقدّمك محفوظ على هذا الجهاز.</p>
-  <div class="grid3">
-    <div class="why"><b>انقل تقدّمك</b><span>يُحفظ في حسابك فتكمل من أي جهاز.</span></div>
-    <div class="why"><b>تابع أبناءك</b><span>حساب واحد للعائلة وملف لكل طفل.</span></div>
-    <div class="why"><b>لا تفقد حفظك</b><span>إن ضاع الجهاز أو مُسح المتصفح بقي تقدّمك.</span></div>
-  </div>
-  <p class="muted" style="margin:0">لا كلمة مرور: ندخلك برابط يصل إلى بريدك.${CLOUD?" أو بلا بريد: اسم مستخدم ورمز سري من 6 أرقام، تدخل بهما من أي جهاز.":""}</p>
-  <div class="acts"><a class="btn" href="#signup">أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب</a>${CLOUD?`<a class="btn o" href="./#ulogin">الدخول باسم المستخدم</a>`:""}</div>
+  <h2>${QA.locals().length?"احفظ تقدّمك في حساب":"حسابي"}</h2>
+  <p class="muted" style="margin:0">الحساب اختياري، وكل ما في الموقع متاح دونه. به تكمل من أي جهاز، ولا يضيع حفظك إن ضاع الجهاز، وتتابع أبناءك.</p>
+  <div class="acts"><a class="btn${QA.locals().length?" o":""}" href="#signup">أنشئ حساباً</a><a class="btn o" href="#login">لديّ حساب</a></div>
+  ${CLOUD?`<p class="qalt">لك اسم مستخدم ورمز؟ <a href="./#ulogin">ادخل بهما</a></p>`:""}
+  ${QA.locals().length?"":`<p class="qalt">لا تريد حساباً؟ <a href="./#who">ابدأ باسمك على هذا الجهاز</a></p>`}
 </div>
-${QA.locals().length&&!P.any?"":`<div class="card"><h3>تقدّمك على هذا الجهاز</h3><p class="muted" style="margin:0">${progLine(P)}</p>${P.any?statsBox(P):`<div class="acts"><a class="btn o" href="hifz.html#learn">ابدأ الحفظ دون حساب</a></div>`}</div>`}
-${namesCard(null)}${P.any||QA.locals().length?V.mydata(null):""}`},
+${P.any?`<div class="card"><h3>تقدّمك على هذا الجهاز</h3>${statsBox(P)}</div>`:""}
+${P.any||QA.locals().length?V.mydata(null):""}`},
 claim(id){const p=QA.locals().find(x=>x.id==id);if(!p)return V.home();const P=QA.prog(id);return `
 <div class="card">
   <h2><span style="font-size:1.6rem">${QAV.html(p.av)}</span> احفظ تقدّم ${esc(p.name)} في حساب</h2>
@@ -1311,7 +1308,7 @@ backups(){const B=[];for(let i=0;i<localStorage.length;i++){const k=localStorage
   <ul class="list">${B.map(b=>`<li><b>${count(b.n,["آية واحدة محفوظة","آيتان محفوظتان","آيات محفوظة","آية محفوظة"])}</b><span class="muted">${/moved/.test(b.k)?"اسم نُقل إلى حساب":/guest/.test(b.k)?"تقدّم بلا اسم على الجهاز":"تقدّم قبل الأسماء"}${b.done?" · دُمج من قبل":""}</span><span class="sp"><button class="btn s" data-bk="${esc(b.k)}">ادمجه في حسابي</button></span></li>`).join("")}</ul></div>`},
 /* الدخول من أي جهاز باسم مستخدم ورمز (2026-12-12): إضافته لحساب البريد، أو تغيير الرمز */
 ucard(u){return u.username?`
-<div class="card" id="upin"><h3><i class=ic-globe></i> الدخول من أي جهاز</h3>
+<details class="fold" id="upin"><summary><span><b>الدخول من أي جهاز</b><small>اسم المستخدم والرمز السري</small></span></summary><div class="fbody">
   <p class="muted" style="margin:0">اسم المستخدم: <b dir="auto">${esc(u.username)}</b>. ادخل به من الصفحة الرئيسية بزر «دخول» ثم «الدخول من أي جهاز»، مع رمزك السري.${u.email?" ويبقى الدخول بالبريد كما هو.":""}</p>
   <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">غيّر رمزي السري</summary>
   <form class="f" id="fPin" novalidate style="margin-top:10px"><div class="grid2">
@@ -1319,27 +1316,27 @@ ucard(u){return u.username?`
     <label><span>الرمز الجديد (6 أرقام)</span><input name="p1" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label>
     <label><span>أعد كتابة الرمز الجديد</span><input name="p2" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label></div>
     <div class="err" id="errP" role="alert"></div><button class="btn s" type="submit">غيّر الرمز</button></form></details>
-</div>`:`
-<div class="card" id="upin"><h3><i class=ic-globe></i> الدخول باسم مستخدم ورمز</h3>
+</div></details>`:`
+<details class="fold" id="upin"><summary><span><b>الدخول باسم مستخدم ورمز</b><small>دون انتظار رسالة البريد</small></span></summary><div class="fbody">
   <p class="muted" style="margin:0">أضف اسم مستخدم ورمزاً من 6 أرقام، فتدخل من أي جهاز دون انتظار رسالة البريد. يبقى الدخول بالبريد كما هو، ولا يتغيّر شيء في تقدّمك.</p>
   <form class="f" id="fPin" novalidate style="margin-top:10px"><div class="grid2">
     <label><span>اسم المستخدم</span><input name="u" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto"><div class="hint" id="uAv">من 3 إلى 20 حرفاً: حروف وأرقام و _ بلا مسافات.</div></label>
     <label><span>الرمز السري (6 أرقام)</span><input name="p1" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label>
     <label><span>أعد كتابة الرمز</span><input name="p2" inputmode="numeric" maxlength="12" autocomplete="new-password" type="password" dir="ltr"></label></div>
     <div class="err" id="errP" role="alert"></div><button class="btn s" type="submit">أضف اسم المستخدم</button></form>
-</div>`},
+</div></details>`},
 urc(u,rc){return `<div class="card" id="upin"><h3>رمز الاسترداد</h3><p class="muted" style="margin:0">صار اسم مستخدمك <b dir="auto">${esc(u)}</b>. إن نسيت رمزك السري يوماً فتحت حسابك بهذا الرمز. اكتبه في ورقة واحتفظ به، فلن يظهر مرة أخرى.</p>
   <div dir="ltr" style="margin:14px auto;max-width:380px;padding:14px;border:2.5px dashed var(--p);border-radius:12px;text-align:center;font:800 1.7rem 'IBM Plex Sans Arabic',monospace;letter-spacing:3px;color:var(--p)">${String(rc).replace(/(\d{4})(?=\d)/g,"$1 ")}</div>
   <div class="acts"><button class="btn" id="rcOk">كتبته وحفظته</button></div></div>`},
 /* بياناتي: نسخة منها، وحذف الحساب */
-mydata(u){return `<div class="card" id="mydata"><h3>بياناتي</h3>
+mydata(u){return `<details class="fold" id="mydata"><summary><span><b>بياناتي</b><small>${u?"نسخة منها، أو حذف الحساب":"نسخة منها تحتفظ بها"}</small></span></summary><div class="fbody">
   <p class="muted" style="margin:0">${u?"نزّل نسخة من بيانات حسابك وتقدّمك، أو احذف الحساب كله.":"تقدّمك محفوظ على هذا الجهاز وحده. نزّل نسخة منه تحتفظ بها، أو استرجع نسخة نزّلتها من قبل."} ما نحفظه ولماذا في <a href="privacy.html">سياسة الخصوصية</a>.</p>
   <div class="acts"><button class="btn o s" type="button" id="dlData">نزّل نسخة من بياناتي</button><label class="btn o s" style="cursor:pointer">استرجع نسخة<input type="file" id="upData" accept="application/json,.json" hidden></label>${u?`<button class="btn o s d" type="button" id="delAcc">احذف حسابي</button>`:""}</div>
   <div class="err" id="errD" role="alert"></div>
   ${u?`<form class="f" id="fDel" hidden novalidate><div class="err" style="display:block"><b>يُحذف حسابك نهائياً، ولا يمكن استرجاعه.</b> يُحذف الاسم والبريد أو اسم المستخدم، والتقدّم المحفوظ على الخادم${u.role=="parent"?"، وملفات أبنائك وتقدّمها":""}، وروابط العائلة. نزّل نسخة أولاً إن أردت.</div>
     ${u.email?"":`<label><span>رمزك السري (6 أرقام)</span><input type="password" name="pin" inputmode="numeric" maxlength="12" dir="ltr" autocomplete="current-password"></label>`}
     <label><span>اكتب كلمة «حذف» للتأكيد</span><input type="text" name="w" autocomplete="off"></label>
-    <div class="acts" style="margin:0"><button class="btn s d" type="submit">احذف حسابي نهائياً</button><button class="btn o s" type="button" id="delNo">تراجع</button></div></form>`:""}</div>`},
+    <div class="acts" style="margin:0"><button class="btn s d" type="submit">احذف حسابي نهائياً</button><button class="btn o s" type="button" id="delNo">تراجع</button></div></form>`:""}</div></details>`},
 error(msg){return `<div class="card"><h2>تعذّر ذلك</h2><p class="muted">${esc(msg)}</p><div class="acts"><a class="btn" href="#login">اطلب رابطاً جديداً</a><a class="btn o" href="./">الرئيسية</a></div></div>`},
 approve(token){const x=API.peekLink(token);
   if(!x)return V.error("لم نجد هذا الطلب. ربما أُلغي.");
@@ -1372,16 +1369,15 @@ dash(){const u=API.me(),links=API.links(),ap=activeProfile();
     <div class="err" id="err2" role="alert"></div>
     <div class="acts" style="margin:0"><button class="btn s" type="submit">حفظ</button><button class="btn o s" type="button" id="cancelEdit">إلغاء</button></div>
   </form>
-</div>
-<div class="card"><h3>المزامنة</h3><p class="muted" style="margin:0">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar-u-nu-latn",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>${CLOUD&&!u.pendingProfile?V.ucard(u):""}${V.backups()}${V.mydata(u)}`;
+  <p class="muted sync">${CLOUD?`تقدّمك${u.role=="parent"?" وتقدّم ملفات أبنائك":""} يُحفظ في حسابك تلقائياً، فتكمل من أي جهاز بعد الدخول إليه.${QA_CLOUD.lastSync()?" آخر مزامنة: "+new Date(QA_CLOUD.lastSync()).toLocaleString("ar-u-nu-latn",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"تقدّمك محفوظ الآن على هذا الجهاز. حين نربط الموقع بالخادم يُرفع إلى حسابك تلقائياً، فتكمل من أي جهاز."}</p>${u.pendingProfile?`<div class="err">لم تكتمل بيانات حسابك على الخادم بعد. أعد تحميل الصفحة بعد قليل.</div>`:""}</div>${V.backups()}`,tail=`${CLOUD&&!u.pendingProfile?V.ucard(u):""}${V.mydata(u)}`;
   if(u.role=="learner"){const P=QA.prog(""),mine=links.filter(l=>l.child==u.id);
     return head+`
+<div class="card"><h3>تقدّمي</h3>${statsBox(P)}<div class="acts"><a class="btn" href="hifz.html#learn">واصل الحفظ</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div></div>
 ${namesCard(u)}
-<div class="card"><h3>تقدّمي</h3><p class="muted" style="margin:0">${progLine(P)}</p>${statsBox(P)}<div class="acts"><a class="btn" href="hifz.html#learn">واصل الحفظ</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div></div>
 <div class="card"><h3>وليّ الأمر</h3>
   ${mine.length?`<ul class="list">${mine.map(l=>`<li><b>${esc(l.p.name)}</b><span class="muted" dir="ltr">${esc(l.p.email)}</span><span class="sp">${l.status=="approved"?`<span class="pill">مربوط</span> <button class="btn o s d" data-unlink="${l.id}">إلغاء الربط</button>`:l.status=="pending"?(CLOUD?`<span class="pill wait">يطلب الربط بصفته وليّ أمرك</span> <button class="btn s" data-ans="${l.id}" data-yes="1">نعم، هو وليّ أمري</button> <button class="btn o s" data-ans="${l.id}">لا أوافق</button>`:`<span class="pill wait">ينتظر موافقتك من بريدك</span>`):`<span class="pill no">رفضتَ الطلب</span>`}</span></li>`).join("")}</ul>`
   :`<p class="muted" style="margin:0">لا يوجد وليّ أمر مربوط بحسابك. يستطيع وليّ أمرك أن يرسل إليك طلب ربط من حسابه، فيصلك بريد للموافقة.</p>`}
-</div>`}
+</div>${tail}`}
   const ks=QA.kids(),P0=QA.prog(""),mineL=links.filter(l=>l.parent==u.id&&l.status!="approved");
   const kidCard=(k,i)=>{const P=QA.prog(k.id),on=ap&&ap.id==k.id;return `<div class="kid ${on?"on":""}"><div><b>${esc(k.name)}</b>${k.age?` <span class="muted">· ${QA.ageText(k.age)}</span>`:""} ${k.kind=="linked"?'<span class="pill">حساب مربوط</span>':'<span class="pill wait">${CLOUD?"ملف في حسابك":"ملف على هذا الجهاز"}</span>'}<div class="st">${progLine(P)}</div>${k.ok?`<div class="st">وافقتَ في ${new Date(k.ok).toLocaleDateString("ar-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}</div>`:""}</div>${on?'<span class="pill">يحفظ الآن</span>':""}
     <div class="ka">${CLOUD&&k.kind=="linked"?`<span class="muted" style="font-size:.9rem">يحفظ من حسابه، وتقدّمه يصلك تلقائياً</span>`:`<button class="btn s" data-use="${k.id}">${on?"افتح المصحف باسمه":"ابدأ الحفظ باسمه"}</button>`}${k.kind=="local"?`<button class="btn o s d" data-del="${k.id}">${CLOUD?"اسحب الموافقة واحذف الملف":"احذف الملف"}</button>`:`<button class="btn o s d" data-unlink="${links.find(l=>l.child==k.id&&l.parent==u.id&&l.status=="approved")?.id}">إلغاء الربط</button>`}</div></div>`};
@@ -1408,7 +1404,7 @@ ${namesCard(u)}
     <div class="err" id="err4" role="alert"></div><button class="btn" type="submit">أرسل طلب الربط</button>
   </form>
   ${mineL.length?`<h3 style="margin-top:18px">طلبات الربط</h3><ul class="list">${mineL.map(l=>`<li><b>${esc(l.c.name)}</b><span class="muted" dir="ltr">${esc(l.c.email)}</span><span class="sp">${l.status=="pending"?'<span class="pill wait">ينتظر موافقته</span>':'<span class="pill no">لم يوافق</span>'}</span></li>`).join("")}</ul>`:""}
-</div>`}
+</div>${tail}`}
 };
 
 /* ===== التوجيه ===== */
@@ -1720,9 +1716,6 @@ body:not(.known) #week{display:none}
 .gkey li{display:inline-flex;align-items:center;gap:6px}.gkey svg{width:26px;height:30px}
 .gmore{margin-top:10px}
 /* المصحف: إطار هادئ وزوايا نباتية، والنص على ورقة صافية */
-header.top{background:var(--green2)!important;border-bottom:1px solid var(--line)}
-header.top h1{font-size:clamp(24px,3.4vw,32px)}
-.stat{border-radius:var(--r-m)!important}
 .mushaf{border:1.5px solid var(--gild)!important;box-shadow:none!important;border-radius:var(--r-l)!important;padding:7px!important;position:relative}
 .mushaf .in{border:1px solid color-mix(in srgb,var(--gild) 55%,transparent)!important;border-radius:12px!important;position:relative;padding-top:0!important}
 .mushaf .in::before,.mushaf .in::after{content:"";position:absolute;bottom:7px;width:34px;height:34px;pointer-events:none;background:var(--gild);opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M38 38C24 38 10 34 4 20c12 0 22 5 28 13C27 23 27 12 34 2c5 11 6 24 4 36z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M38 38C24 38 10 34 4 20c12 0 22 5 28 13C27 23 27 12 34 2c5 11 6 24 4 36z%22/%3E%3C/svg%3E") center/contain no-repeat}
@@ -1764,7 +1757,7 @@ header.top h1{font-size:clamp(24px,3.4vw,32px)}
 
 .vc{border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel,var(--card));padding:8px 12px}
 .rsbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--olive-s);border:1px solid var(--olive);border-radius:var(--r-m);padding:8px 14px;margin:0 0 14px;font-weight:600}.rsbar span{flex:1;min-width:12em}
-.btn.nudge{border-color:var(--gild);box-shadow:0 0 0 4px var(--gold-s)}
+.nudge{border-color:var(--gild);box-shadow:0 0 0 4px var(--gold-s)}
 .w.cue{color:var(--gold-t)}
 .stab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:0 0 12px}.stab b{font:700 2.3rem/1 "Noto Naskh Arabic",serif;color:var(--green)}
 .fam2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}@media(max-width:860px){.fam2{grid-template-columns:minmax(0,1fr)}}
@@ -1774,6 +1767,70 @@ header.top h1{font-size:clamp(24px,3.4vw,32px)}
 .vf{display:grid;gap:12px}.vf label{display:grid;gap:4px;font-weight:600}.vf input,.vf select,#famPer{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-s);padding:9px 12px;min-height:44px;max-width:100%}
 .badge{opacity:1!important;filter:none!important}.badge:not(.on){background:var(--earth-s);border-style:dashed}.badge:not(.on)>*{color:var(--earth)!important}
 #repWeek{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#repWeek h3{margin:0 0 6px;font-size:1.15rem}#repWeek ul{margin:0 0 8px;padding-inline-start:1.2em;line-height:1.9}#repWeek p{margin:0 0 10px}
+/* ===== الصفحات الداخلية (2027-01-01: تبسيط) =====
+   زر ممتلئ واحد في كل شاشة، داخل .actbar. في الهاتف يبقى الشريط أسفل الشاشة فوق القائمة، فلا يضيع تحت نص طويل.
+   والثانوي مطوي في .fold (بطاقة) أو .aopt (سطر). */
+header.top{background:none!important;border:0;padding-block:16px 0!important}header.top::before{display:none}
+header.top .wrap{gap:4px 20px;justify-content:flex-start;align-items:baseline}
+header.top h1{font-size:1.5rem}
+.stats#statsBox{gap:0 16px;color:var(--mute)}
+#statsBox .stat{background:none;border:0;padding:0;min-width:0;text-align:start;font-size:var(--fs-sm,.9rem)}#statsBox .stat :is(b,span){display:inline;font-size:inherit;opacity:1}#statsBox .stat b{color:var(--ink);margin-inline-end:4px}
+main.wrap{padding-top:4px!important}
+.fold{background:var(--card,var(--panel))}.fold>summary small{color:var(--soft,var(--mute))}
+.folds{display:grid;gap:10px}.side .fold>summary{min-height:52px;padding:6px 16px}.side .fold>summary b{font-size:1.05rem}.side .fbody{padding:2px 16px 16px}
+.actbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actbar .btn.pri,.actbar .btn.rec{flex:1 1 auto;font-weight:700}
+.actbar p{flex-basis:100%;margin:0}
+.actbar .lnk2{flex-basis:100%;min-height:44px;text-align:center}.lnk2{color:var(--p)}
+.actbar label.f{flex-direction:row;align-items:center;gap:8px}
+#rate2{display:grid;gap:14px}
+.nudge{border-radius:var(--r-m)}
+#toTest{border-color:var(--p);color:var(--p);font-weight:700}
+.modes{align-items:center}.modes .trn{margin:0}.modes .trn[open]{flex-basis:100%}
+.modes .btn[aria-pressed=true]{background:var(--green2);border-color:var(--p);color:var(--p);font-weight:700}
+.ritem{background:var(--panel)}.rlist .aopt .rlist{margin-top:4px}
+.uhead{background:none!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}.uhead h2{color:var(--p)}
+.rdbtn{background:none!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:var(--r-m)!important;min-height:44px}.rdbtn[aria-pressed=true]{border-color:var(--p)!important;color:var(--p)!important}
+.draft{border:0!important;padding:0!important}
+.badge.on{border-color:var(--olive)!important}
+.about{margin-top:26px;padding-top:8px;border-top:1px solid var(--line);color:var(--mute);font-size:var(--fs-sm,.9rem)}.about summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.about summary::after{content:"المزيد";color:var(--p);text-decoration:underline;text-underline-offset:4px;margin-inline-start:8px}.about[open] summary::after{content:"أقل"}.about p{margin:0;max-width:60em}
+@media(max-width:860px){
+  #tab-learn>.grid,#tab-test>.grid,#tab-review>.grid{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  :is(#tab-learn,#tab-test,#tab-review)>.grid>.side,#rate2:not([hidden]){display:contents}
+  #tab-test .mushaf{scroll-margin-top:72px}
+  .actbar{position:sticky;bottom:10px;z-index:5;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:0 4px 18px rgba(30,40,30,.12)}}
+@media(max-width:760px){
+  .actbar{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  main.wrap>.bar .pick{order:3}
+  .modes>.btn{flex:1 1 auto;padding-inline:10px}}
+@media print{.actbar,.about{display:none!important}}
+/* تقدّمي: الخطة والنخلة ظاهرتان، والبقية مطوية */
+#hifz h1{font-size:1.75rem;margin:0 0 14px}#hifz.band{padding-block:24px 0}#hifz .hgrid2{margin-bottom:12px;gap:12px}#planCard,#treeCard{grid-column:auto!important}@media(min-width:901px){#hifz .hgrid2{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}#planCard .pMsg:empty{display:none}
+.pf.band{padding-block:0 12px!important;background:none!important}.pf:last-child{padding-bottom:40px!important}.pf .fbody>.dsub{max-width:46em}
+.pf .card{border-color:var(--line)}
+.pnow,.peta{background:none;padding:0;margin:8px 0}.ptoday{border:0;background:var(--olive-s);border-radius:var(--r-m)!important}
+#planCard .go{align-items:center;gap:8px 20px;margin:14px 0 0}
+#planCard .pmore{border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin:14px 0 0}
+a.lnk2{display:inline-flex;align-items:center;min-height:44px;color:var(--p);font-weight:600;text-decoration:underline;text-underline-offset:4px}p a.lnk2{min-height:0;display:inline}
+/* حسابي */
+#view>.fold{margin-bottom:12px}#view .card{margin-bottom:12px}
+.qalt{margin:10px 0 0;color:var(--soft)}.qalt a{color:var(--p);font-weight:600;display:inline-flex;align-items:center;min-height:44px}.acts+.qalt{margin-top:12px}.qalt+.qalt{margin-top:0}
+.sync{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-sm,.9rem)}
+.kmore{align-self:center}.kmore[open]{flex-basis:100%}.kmore>summary{cursor:pointer;color:var(--p);font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding-inline:8px}.kmore>div{display:flex;flex-wrap:wrap;gap:8px}
+#view .btn.d{border-color:var(--line)}
+.stats:not(#statsBox) div{background:var(--olive-s)}
+@media(max-width:640px){#view .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#view .stats span{font-size:.75rem;line-height:1.4;display:block}}
+/* البحث */
+.sbox{box-shadow:none!important;border-radius:var(--r-l)!important}.hint1{margin:10px 0 0;font-size:var(--fs-sm,.9rem)}
+.sbox .ex{margin-top:4px}.ex button{background:var(--olive-s);min-height:44px;border-radius:var(--r-m)}
+.sum{background:none;padding:0;border-radius:0}.chips button{min-height:44px;border-radius:var(--r-m)}
+.seg2 input:checked+span{background:var(--tint,var(--green2))!important;color:var(--p)!important}
+.ay mark{background:var(--gold-s);box-shadow:inset 0 -2px 0 var(--gild)}
+#view .seg2 label>span{display:inline-flex;margin:0}
+/* سهم واحد لكل ما يُطوى */
+:is(.jmp,.pmore,.tf,.jgrp)>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}:is(.jmp,.pmore,.tf,.jgrp)>summary::-webkit-details-marker{display:none}
+:is(.jmp,.pmore,.tf,.jgrp)>summary::before{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}:is(.jmp,.pmore,.tf,.jgrp)[open]>summary::before{transform:rotate(-135deg) translate(-2px)}
+.jmp{margin-top:-10px!important}
 i[class^=ic-]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}.ic-globe{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17'/%3E%3C/svg%3E")}.ic-mail{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6h17v12.5h-17zM3.5 7l8.5 6.5L20.5 7'/%3E%3C/svg%3E")}</style><script>(()=>{if("serviceWorker"in navigator&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const b=document.createElement("div");b.className="netoff";b.setAttribute("role","status");b.hidden=true;b.textContent="لا إنترنت الآن. القراءة والمراجعة تعملان، ويُحفظ تقدّمك على الجهاز. الاستماع والتسميع الآلي يحتاجان إلى الإنترنت.";document.body.append(b);
 const f=()=>{b.hidden=navigator.onLine!==false};addEventListener("online",f);addEventListener("offline",f);f()})()</script></body></html>

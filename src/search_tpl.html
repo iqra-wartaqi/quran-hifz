@@ -65,19 +65,19 @@ body[data-dir=b] .seg2 span{border-radius:6px}
 
 <main class="band"><div class="in">
   <h1>ابحث عن كلمة في القرآن</h1>
-  <p class="muted" style="margin:0">اكتب الكلمة بلا تشكيل. لا يهمّ أن تكتب «أ» أو «ا»، ولا «ة» أو «ه».</p>
   <form class="sbox" id="f" role="search">
     <div class="srow">
       <input id="q" type="search" autocomplete="off" placeholder="مثلاً: الصبر" aria-label="الكلمة التي تبحث عنها" enterkeyhint="search">
       <button class="btn" type="submit">ابحث</button>
     </div>
-    <div class="opts">
+    <p class="muted hint1">اكتب بلا تشكيل. ولا فرق بين «أ» و«ا»، ولا بين «ة» و«ه».</p>
+    <details class="aopt" id="sOpt"><summary>خيارات البحث</summary><div class="opts">
       <div class="seg2" role="radiogroup" aria-label="طريقة المطابقة">
         <label><input type="radio" name="m" value="p" checked><span>جزء من كلمة</span></label>
         <label><input type="radio" name="m" value="w"><span>كلمة كاملة</span></label>
       </div>
       <label>في <select id="sur" aria-label="السورة"><option value="0">القرآن كله</option></select></label>
-    </div>
+    </div></details>
     <div class="ex muted">جرّب: <button type="button">الصبر</button><button type="button">الجنة</button><button type="button">رحمة</button><button type="button">موسى</button><button type="button">يا أيها الذين آمنوا</button></div>
   </form>
   <div id="out" aria-live="polite"></div>
@@ -154,13 +154,13 @@ function render(more){
     const ss=Object.keys(per).map(Number);
     const C=(n,f)=>"<b>"+QA.count(n,f)+"</b>";
     o.innerHTML=`<div class="sum">وردت «<b>${esc(q)}</b>» ${C(total,["مرة واحدة","مرتين","مرات","مرة"])} في ${C(hits.length,["آية واحدة","آيتين","آيات","آية"])}${ss.length>1?` من ${C(ss.length,["سورة واحدة","سورتين","سور","سورة"])}`:""}.`+
-      (ss.length>1?`<div class="chips" role="group" aria-label="تصفية حسب السورة"><button type="button" data-s="0" aria-pressed="${!filt}">الكل <i>${hits.length}</i></button>${ss.map(s=>`<button type="button" data-s="${s}" aria-pressed="${filt==s}">${esc(DATA[s-1][0])} <i>${per[s]}</i></button>`).join("")}</div>`:"")+
+      (ss.length>1?`<details class="aopt"${filt?" open":""}><summary>${filt?"سورة "+esc(DATA[filt-1][0]):"توزيعها على السور"}</summary><div class="chips" role="group" aria-label="تصفية حسب السورة"><button type="button" data-s="0" aria-pressed="${!filt}">الكل <i>${hits.length}</i></button>${ss.map(s=>`<button type="button" data-s="${s}" aria-pressed="${filt==s}">${esc(DATA[s-1][0])} <i>${per[s]}</i></button>`).join("")}</div></details>`:"")+
       `</div><ol class="res" id="res"></ol><div class="more"><button class="btn o" id="more" type="button">عرض المزيد</button></div>`;
     shown=0;
   }
   const part=list.slice(shown,shown+PAGE);shown+=part.length;
   $("#res").insertAdjacentHTML("beforeend",part.map(h=>`<li><div class="hd"><b>${esc(DATA[h.x.s-1][0])}</b><span class="muted">الآية ${h.x.a}</span>`+
-    (HAS.has(h.x.s)?`<a class="go" href="hifz.html?s=${h.x.s}&a=${h.x.a}#learn">افتحها في المصحف ←</a>`:"")+
+    (HAS.has(h.x.s)?`<a class="go" href="hifz.html?s=${h.x.s}&a=${h.x.a}#learn">افتحها في المصحف</a>`:"")+
     `</div><p class="ay">${ayahHTML(h)}</p></li>`).join(""));
   $("#more").parentNode.hidden=shown>=list.length;
   if(shown>PAGE)$("#more").textContent=`عرض المزيد (بقي ${list.length-shown})`;
@@ -170,7 +170,7 @@ $("#out").addEventListener("click",e=>{
   if(e.target.id=="more")render(true);
 });
 function go(push){
-  const raw=$("#q").value,q=cleanQ(raw),mode=$("input[name=m]:checked").value,sur=DATA?+$("#sur").value:+(want.s||0);
+  $(".ex").hidden=!!$("#q").value.trim();const raw=$("#q").value,q=cleanQ(raw),mode=$("input[name=m]:checked").value,sur=DATA?+$("#sur").value:+(want.s||0);
   const o=$("#out");
   if(q.replace(/ /g,"").length<2){o.innerHTML=raw.trim()?`<div class="sum">اكتب حرفين على الأقل.</div>`:"";return}
   const p=new URLSearchParams({q:raw.trim()});if(mode=="w")p.set("m","w");if(sur)p.set("s",sur);
@@ -186,8 +186,8 @@ $(".ex").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#q").val
 const want={};
 function fromUrl(){const p=new URLSearchParams(location.search);want.s=p.get("s");$("#q").value=p.get("q")||"";
   $$("input[name=m]").forEach(r=>r.checked=r.value==(p.get("m")=="w"?"w":"p"));
-  if(want.s&&DATA)$("#sur").value=want.s;
-  if($("#q").value)go();else{$("#out").innerHTML="";load().catch(()=>{})}}
+  if(want.s&&DATA)$("#sur").value=want.s;if(want.s||p.get("m")=="w")$("#sOpt").open=true;
+  if($("#q").value)go();else{$(".ex").hidden=false;$("#out").innerHTML="";load().catch(()=>{})}}
 addEventListener("popstate",fromUrl);
 fromUrl();
 if(!$("#q").value)$("#q").focus({preventScroll:true});
