@@ -22,6 +22,7 @@
 | `src/reviews.json` | بطاقات «افهم» التي اعتمدها مراجع |
 | `src/bustan.py`، `src/bustan.css` | هوية «بستان القرآن»: الشعار والألوان والأيقونات ([docs/IDENTITY.md](docs/IDENTITY.md)) |
 | `src/garden.js`، `src/family.js` | البستان وأهداف الأسبوع، وتحدّي العائلة ورسائلها |
+| `src/offline.js`، `src/offline.css` | تنزيل القرآن كاملاً للعمل بلا إنترنت (مع `src/sw_tpl.js`) |
 | `src/help.js` | التلميحات الاختيارية، وهي واحدة لكل الأعمار |
 | `src/base.css`، `src/names.json` | أنماط الرئيسية الأساسية، وأسماء السور |
 | `src/icons.py` | يولّد أيقونات الهاتف وصورة المشاركة عند تغيير الشعار |

@@ -118,10 +118,7 @@ const w=document.createElement("span");w.className="qtools";
 w.innerHTML=`<a class="qib" href="search.html" aria-label="ابحث في القرآن" title="ابحث في القرآن">${ic('SEARCH')}</a><button class="qib" type="button" aria-label="العرض والمساعدة: حجم الخط، والوضع الليلي، والتلميحات" title="العرض والمساعدة" aria-expanded="false" aria-controls="qPop">${ic('AA')}</button><div class="qpop" id="qPop" hidden><div class="qrow"><span>حجم الخط</span><span class="qfs"></span></div><div class="qrow"><span>الوضع الليلي</span><span class="qth"></span></div><div class="qrow" id="qHelpRow" hidden><span>التلميحات</span><span><button type="button" id="qHelp"></button></span></div><div class="qrow"><span>بلا إنترنت</span><span><button type="button" class="qoff">نزّل المصحف</button></span></div><div class="qrow inst"><span>التطبيق</span><span><a class="qins" href="install.html">ثبّته على جهازك</a></span></div></div>`;
 const b=w.querySelector("button.qib"),pop=w.querySelector(".qpop");
 w.querySelector(".qfs").append(d,u);w.querySelector(".qth").append(t);
-{const o=w.querySelector(".qoff");if(!("serviceWorker"in navigator)||window.top!==window)o.closest(".qrow").remove();
-else{if(localStorage.getItem("qa-off"))o.textContent="✓ على جهازك";o.onclick=async()=>{o.disabled=true;let n=0,bad=0;const L=Array.from({length:114},(_,i)=>"q/"+String(i+1).padStart(3,"0")+".json").concat("q/mut.json");
-await navigator.serviceWorker.ready;const run=async()=>{while(L.length){const u=L.shift();try{const r=await fetch(u);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){bad++}o.textContent=Math.round(++n/115*100)+"%"}};
-await Promise.all([run(),run(),run(),run()]);o.disabled=false;if(bad)o.textContent="لم يكتمل، أعد المحاولة";else{o.textContent="✓ على جهازك";try{localStorage.setItem("qa-off","1")}catch(e){}}}}}
+QAOff.bind(w.querySelector(".qoff"));
 /* التلميحات: في الصفحات التي فيها مكان لها فقط */
 if(window.QAHelp&&$("helpBar")){const r=w.querySelector("#qHelpRow"),h=r.querySelector("button"),s=()=>{const o=QAHelp.on();h.textContent=o?"ظاهرة":"مخفية";h.setAttribute("aria-pressed",o)};r.hidden=false;h.setAttribute("aria-label","التلميحات");h.onclick=()=>QAHelp.set(!QAHelp.on());document.addEventListener("qa-help",s);s()}
 host.querySelectorAll('a[href="#share"],.tgrp').forEach(x=>x.remove());
@@ -132,6 +129,16 @@ b.onclick=e=>{e.stopPropagation();open(pop.hidden)};
 document.addEventListener("click",e=>{if(!w.contains(e.target))open(false)});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!pop.hidden){open(false);b.focus()}});
 })()</script>'''.replace('SEARCH', ICONS['search']).replace('AA', ICONS['aa'])
+
+# تنزيل القرآن للعمل بلا إنترنت (offline.js): الحجم يُحسب من الملفات نفسها عند البناء
+def _offline():
+    import gzip, os
+    fs = ['q/' + x for x in sorted(os.listdir('q')) if x[0] in '01' or x == 'mut.json'] + ['quran_search.json']
+    d = [open(f, 'rb').read() for f in fs]
+    mb = lambda n: f'{n / 1e6:.1f}'
+    return (open('offline.js').read().replace('/*MB_DL*/', mb(sum(len(gzip.compress(x, 6)) for x in d))).replace('/*MB_DISK*/', mb(sum(map(len, d)))))
+NAV_CSS += open('offline.css').read()
+NAV_JS = '<script>' + _offline() + '</script>' + NAV_JS
 
 # ===== التذييل الموحّد لصفحات .site (الحساب، البحث، 404) — 2026-12-13 =====
 # نفس أقسام تذييل الرئيسية، بروابط تعمل من أي صفحة.
