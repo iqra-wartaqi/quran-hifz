@@ -791,7 +791,7 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 .wal{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .wal .wb{grid-column:1}.wal>a{grid-column:2;grid-row:1/span 3;align-self:center}
 .wal p{margin:0;font-size:var(--fs-sm,.9rem);color:var(--soft)}
-.wb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wb b{font-size:1.5rem;color:var(--ink);font-variant-numeric:tabular-nums}.wb span{color:var(--soft);font-size:var(--fs-sm,.9rem)}
+.wb:where(:not(#whoDlg>*)){display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wb:where(:not(#whoDlg>*)) b{font-size:1.5rem;color:var(--ink);font-variant-numeric:tabular-nums}.wb:where(:not(#whoDlg>*)) span{color:var(--soft);font-size:var(--fs-sm,.9rem)}
 .wb.big b{font-size:2.6rem}.wb.big .coin{width:2.2em;height:2.2em}
 .wfz{display:flex;gap:8px;align-items:flex-start;color:#2f6fa3!important;font-weight:600}.wfz svg{width:1.3em;height:1.3em;flex:none;margin-top:.15em}
 .wal.frozen,.wcard.frozen{border-color:#9cc3e4;background:color-mix(in srgb,#dcecf9 45%,var(--card))}
