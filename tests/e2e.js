@@ -81,6 +81,18 @@ test('من الهاتف إلى الحاسوب بنسخة البيانات: لا 
 testNet('انقطاع الإنترنت: الصفحة والسورة تفتحان، والتقدّم يُحفظ، ويظهر التنبيه',async()=>{const c=await ctx({...PH,serviceWorkers:'allow'}),p=await c.newPage();await p.goto(base2+'hifz.html?s=112');await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(800);await p.reload();await p.waitForTimeout(700);
   await cut(c,true);try{await p.goto(base2+'hifz.html?s=112#test');await p.waitForTimeout(600);if(BR=='chromium')assert(await p.isVisible('.netoff'));await range(p,1,2);await p.click('[data-m=listener]');await p.click('#lSave');await p.waitForTimeout(200);assert((await st(p)).ay['112:1'].mem);
   await p.goto(base2+'index.html');await p.waitForTimeout(400);assert.equal(await p.textContent('#startBtn'),'واصل الحفظ')}finally{await cut(c,false)}await c.close()});
+test('بطاقتا الدعوة: تظهران في «شارك» وصفحة التثبيت، وتُحمَّلان، وتُشاركان صورةً حيث يُقبل ذلك',async()=>{
+  const size=f=>{const b=fs.readFileSync(f);return b.readUInt32BE(16)+'x'+b.readUInt32BE(20)};
+  const c=await ctx({...PH,acceptDownloads:true}),p=await c.newPage(),req=[];p.on('request',r=>req.push(r.url()));
+  await c.addInitScript(()=>{navigator.canShare=()=>true;navigator.share=async d=>{if(window.__no){const e=window.__no;window.__no='';throw new DOMException('x',e)}window.__sh=[d.files[0].name,d.files[0].type,d.files[0].size,d.text]}});
+  await go(p,'index.html');assert(!req.some(u=>/invite-/.test(u)),'الرئيسية لا تحمّل البطاقتين');
+  for(const u of ['index.html#share','install.html']){req.length=0;await go(p,u);
+    for(const [n,z] of [['invite-tall','1080x1920'],['invite-square','1080x1080']]){await p.locator(`img[src="${n}-s.png"]`).scrollIntoViewIfNeeded();await p.waitForFunction(n=>document.querySelector(`img[src="${n}-s.png"]`).naturalWidth>0,n);assert(!req.some(u=>u.endsWith(n+'.png')),'الصورة الكاملة عند الطلب فقط');
+      const [d]=await Promise.all([p.waitForEvent('download'),p.click(`a[download*="${n}"]`)]);assert.equal(d.suggestedFilename(),`iqra-wartaqi-${n}.png`);assert.equal(size(await d.path()),z);
+      await p.click(`[data-inv=${n}]`);await p.waitForFunction(()=>window.__sh);const s=await p.evaluate(()=>{const s=window.__sh;window.__sh=null;return s});assert.deepEqual(s.slice(0,3),[`iqra-wartaqi-${n}.png`,'image/png',fs.statSync(path.join(ROOT,n+'.png')).size]);assert.match(s[3],/quran-hifz\/install\.html$/)}
+    await p.evaluate(()=>{window.__no='NotAllowedError'});await p.click('[data-inv=invite-tall]');await p.waitForFunction(()=>/مرة أخرى/.test(invMsg.textContent))}
+  assert.deepEqual(c.er,[]);await c.close();
+  const c2=await ctx(),q=await c2.newPage();await c2.addInitScript(()=>{navigator.canShare=undefined;navigator.share=undefined});await go(q,'install.html');assert(!await q.isVisible('[data-inv]'));assert(await q.isVisible('a[download*=invite-tall]'));assert.deepEqual(c2.er,[]);await c2.close()});
 testNet('ثبّت التطبيق: ملف التطبيق صالح للتثبيت، والزر يعمل، وخطوات كل جهاز، وبطاقة QR',async()=>{
   const M=JSON.parse(fs.readFileSync(path.join(ROOT,'manifest.webmanifest'),'utf8'));assert.equal(M.name.split(':')[0],'اقرأ وارتقِ');assert.deepEqual([M.lang,M.dir,M.display,M.id],['ar','rtl','standalone','/quran-hifz/']);
   for(const i of M.icons){const b=fs.readFileSync(path.join(ROOT,i.src));assert.equal(b.readUInt32BE(16)+'x'+b.readUInt32BE(20),i.sizes)}

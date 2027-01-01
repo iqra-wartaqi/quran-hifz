@@ -1,0 +1,19 @@
+<style>
+.inv{display:grid;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:20px;text-align:start}
+.inv h2,.inv h3{font-size:1.2rem;margin:0}.inv p{margin:4px 0 0;color:var(--soft);font-size:.95rem;line-height:1.7}
+.inv .ic1{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:14px}
+.inv .ic1>a{flex:none;width:124px;border-radius:10px;overflow:hidden;line-height:0}.inv .ic1 img{width:100%;height:auto;display:block}
+.inv .ic1>div{min-width:0}.inv b{color:var(--ink);font-size:1.05rem}
+.inv .iacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.inv .ib{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--p);background:var(--p);color:var(--onp)!important;font:700 .98rem "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.inv .ib.o{background:transparent;color:var(--p)!important}.inv .ib[hidden]{display:none}
+.inv #invMsg{min-height:1.6em;margin:0;color:var(--p);font-weight:700}
+</style>
+<div class="inv" id="invite">
+  <div><{H}>بطاقة دعوة</{H}><p>أرسلها إلى أهلك وأصدقائك. من يمسح رمزها تُفتح له صفحة تثبيت التطبيق.</p></div>
+  <div class="ic1"><a href="invite-tall.png" target="_blank" rel="noopener"><img src="invite-tall-s.png" width="300" height="533" loading="lazy" decoding="async" alt="بطاقة دعوة عمودية إلى «اقرأ وارتقِ» فيها رمز التثبيت. اضغط لتكبيرها"></a>
+    <div><b>البطاقة العمودية</b><p>تناسب حالة الواتساب والقصص.</p><div class="iacts"><a class="ib" href="invite-tall.png" download="iqra-wartaqi-invite-tall.png" aria-label="حمّل البطاقة العمودية">حمّل البطاقة</a><button class="ib o" type="button" data-inv="invite-tall" aria-label="شارك البطاقة العمودية" hidden>شاركها</button></div></div></div>
+  <div class="ic1"><a href="invite-square.png" target="_blank" rel="noopener"><img src="invite-square-s.png" width="400" height="400" loading="lazy" decoding="async" alt="بطاقة دعوة مربعة إلى «اقرأ وارتقِ» فيها رمز التثبيت. اضغط لتكبيرها"></a>
+    <div><b>البطاقة المربعة</b><p>تناسب المحادثات والمجموعات.</p><div class="iacts"><a class="ib" href="invite-square.png" download="iqra-wartaqi-invite-square.png" aria-label="حمّل البطاقة المربعة">حمّل البطاقة</a><button class="ib o" type="button" data-inv="invite-square" aria-label="شارك البطاقة المربعة" hidden>شاركها</button></div></div></div>
+  <p id="invMsg" role="status"></p>
+</div>
