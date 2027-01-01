@@ -132,9 +132,9 @@ input[type=number]{width:5.2em}
 .w.dbt{background:linear-gradient(transparent 38%,var(--gold2) 38%,var(--gold2) 80%,transparent 80%);color:var(--gold)}
 .w.hid.miss{background:linear-gradient(transparent 38%,var(--red2) 38%,var(--red2) 80%,transparent 80%);cursor:default}
 .lw{cursor:pointer}.lw:focus-visible,.num.nb:focus-visible{outline:2px solid var(--gold)}
-.lw.km{background:var(--red2);color:var(--red)}.lw.kh{background:var(--gold2);color:var(--gold)}.lw.kj{background:light-dark(#e3eefb,#1a2a3d);color:light-dark(#1a5fa8,#8ec1ff)}
+.lw.km{background:var(--red2);color:var(--red)}.lw.kh{background:var(--gold2);color:var(--gold)}.lw.kj{background:var(--olive-s);color:var(--olive-t)}
 .num.fg{background:var(--red2);color:var(--red);text-decoration:line-through}
-.lk{display:inline-block;border-radius:8px;padding:2px 10px;font-size:14px}.lk.m{background:var(--red2);color:var(--red)}.lk.h{background:var(--gold2)}.lk.j{background:light-dark(#e3eefb,#1a2a3d);color:light-dark(#1a5fa8,#8ec1ff)}
+.lk{display:inline-block;border-radius:8px;padding:2px 10px;font-size:14px}.lk.m{background:var(--red2);color:var(--red)}.lk.h{background:var(--gold2)}.lk.j{background:var(--olive-s);color:var(--olive-t)}
 .t.wrap2{white-space:normal!important;line-height:2}.wk{color:var(--red);font-weight:400;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
 .mut{border-top:1px solid var(--line);padding:8px 0}.mut .t,.mut .t2 span{font-family:"Amiri Quran",serif;font-size:19px;line-height:2.1}.mut .t2 a{font-size:13px;color:var(--green)}
 #mutBox summary{cursor:pointer;font-weight:700}
@@ -170,7 +170,7 @@ input[type=number]{width:5.2em}
 .rdhint{margin:0;padding:8px 22px;background:var(--gold2);font-size:14px}
 .rd{border-radius:8px;transition:background .15s}
 .ucard .rd:hover{cursor:default}
-.reading{background:#fff2b8!important;box-shadow:0 0 0 3px #f0d264}
+.reading{background:var(--gold2)!important;box-shadow:0 0 0 3px var(--gold)}
 .uhead h2{margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.2}
 .uhead p{margin:4px 0 0;opacity:.9;font-size:14px}
 .ubody{padding:18px 22px 22px;display:flex;flex-direction:column;gap:18px}
@@ -262,7 +262,7 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
 /*TABBAR*/
 
 <header class="top"><div class="wrap">
-  <div><h1>المصحف</h1><p class="sub">القرآن الكريم كاملاً برواية حفص عن عاصم</p></div>
+  <h1>المصحف</h1>
   <div class="stats" id="statsBox" hidden>
     <div class="stat"><b id="sStreak">0</b><span>أيام متتالية</span></div>
     <div class="stat"><b id="sMem">0</b><span>آية محفوظة</span></div>
@@ -273,9 +273,6 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
 
 <main class="wrap">
   <div class="bar">
-    <div class="pick"><label class="f fsur">السورة<select id="surah"></select></label>
-    <label class="f fnum">من آية<input type="number" id="from" min="1" value="1"></label>
-    <label class="f fnum">إلى آية<input type="number" id="to" min="1" value="4"></label></div>
     <nav class="tabs" role="tablist" aria-label="الوضع">
       <button role="tab" data-tab="learn" aria-selected="true"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>احفظ</button>
       <button role="tab" data-tab="test" aria-selected="false"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>سمّع</button>
@@ -283,6 +280,9 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
       <button role="tab" data-tab="review" aria-selected="false"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>راجع</button>
       <button role="tab" data-tab="progress" aria-selected="false" class="tmap" title="خريطة حفظي"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/></svg><span>خريطة حفظي</span></button>
     </nav>
+    <div class="pick"><label class="f fsur">السورة<select id="surah"></select></label>
+    <label class="f fnum">من آية<input type="number" id="from" min="1" value="1"></label>
+    <label class="f fnum">إلى آية<input type="number" id="to" min="1" value="4"></label></div>
     <button class="btn setb" type="button" id="setBtn" aria-label="الإعدادات" aria-expanded="false" aria-controls="setPanel"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>الإعدادات</span></button>
   </div>
   <details class="jmp" id="jmp"><summary id="jmpS">صفحة أو جزء</summary><form class="row" id="jmpF">
@@ -314,25 +314,23 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
     <div class="grid">
       <div class="mushaf"><div class="in"><div class="sname"><span id="lName"></span></div><div id="lBasm" class="basm"></div><div id="lText" class="qt"></div><div class="tjbar" id="tjBar"></div></div></div>
       <div class="side">
-        <div class="box"><h3>١. استمع</h3>
-          <div class="row"><button class="btn pri" id="play">▶ تشغيل المقطع</button><button class="btn" id="stop">⏸ إيقاف</button><button class="btn" id="resume" disabled title="يكمل من حيث توقّفت">⏯ متابعة</button></div>
-          <details class="aopt"><summary>التكرار والسرعة</summary><div class="row">
-            <label class="f">التكرار<select id="rep"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label>
-            <label class="f">السرعة<select id="rate"><option value="0.7">بطيئة</option><option value="0.85">متوسطة</option><option value="1" selected>عادية</option><option value="1.25">سريعة</option><option value="1.5">سريعة جداً</option></select></label>
-            <label class="f">توقّف بعد كل آية لأردّدها<select id="gap"><option value="0">لا</option><option value="1">نعم</option></select></label>
-          </div></details>
-          <p class="muted" id="audioMsg" style="margin:8px 0 0">اضغط آية لسماعها وحدها.</p>
-        </div>
-        <div class="box"><h3>2. أخفِ الكلمات شيئاً فشيئاً</h3>
+        <div class="actbar"><button class="btn pri" id="play"><i class=ic-play></i> تشغيل المقطع</button><button class="btn" id="stop"><i class=ic-pause></i> إيقاف</button><button class="btn" id="resume" disabled title="يكمل من حيث توقّفت"><i class=ic-skip></i> متابعة</button>
+          <p class="muted" id="audioMsg">اضغط آية لسماعها وحدها.</p></div>
+        <div class="box"><h3>أخفِ الكلمات شيئاً فشيئاً</h3>
           <div class="stages" id="stages"></div>
           <p class="muted" id="stageTxt" style="margin:8px 0 0"></p>
         </div>
-        <div class="box"><h3>هدف اليوم</h3>
-          <div class="goal"><svg class="ring" viewBox="0 0 64 64" id="ring"></svg>
-          <div><div id="goalTxt"></div><label class="f" style="margin-top:4px">آيات في اليوم<select id="goalSel"><option>1</option><option>2</option><option>3</option><option selected>5</option><option>7</option><option>10</option><option>15</option></select></label></div></div>
+        <button class="btn" id="toTest">جاهز؟ انتقل إلى التسميع</button>
+        <div class="folds">
+        <details class="fold aopt2"><summary><span><b>التكرار والسرعة</b></span></summary><div class="fbody"><div class="row">
+            <label class="f">التكرار<select id="rep"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label>
+            <label class="f">السرعة<select id="rate"><option value="0.7">بطيئة</option><option value="0.85">متوسطة</option><option value="1" selected>عادية</option><option value="1.25">سريعة</option><option value="1.5">سريعة جداً</option></select></label>
+            <label class="f">توقّف بعد كل آية لأردّدها<select id="gap"><option value="0">لا</option><option value="1">نعم</option></select></label>
+          </div></div></details>
+        <details class="fold" id="goalBox"><summary><span><b>هدف اليوم</b><small id="goalN"></small></span></summary><div class="fbody"><div class="goal"><svg class="ring" viewBox="0 0 64 64" id="ring"></svg>
+          <div><div id="goalTxt"></div><label class="f" style="margin-top:4px">آيات في اليوم<select id="goalSel"><option>1</option><option>2</option><option>3</option><option selected>5</option><option>7</option><option>10</option><option>15</option></select></label></div></div></div></details>
+        <details class="fold" id="mutBox"><summary><span><b>آيات تشبه هذا المقطع</b></span></summary><div class="fbody" id="mutBody"></div></details>
         </div>
-        <details class="box" id="mutBox"><summary>آيات تشبه هذا المقطع</summary><div id="mutBody"></div></details>
-        <button class="btn gold" id="toTest">جاهز؟ انتقل إلى التسميع</button>
       </div>
     </div>
   </section>
@@ -342,9 +340,9 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
       <button class="btn" data-m="voice" aria-pressed="true"><i class=ic-mic></i> تسميع صوتي</button>
       <button class="btn" data-m="self" aria-pressed="false">تسميع ذاتي</button>
       <button class="btn" data-m="listener" aria-pressed="false">أمام معلّم أو وليّ أمر</button>
-      <span class="msep">تدريب:</span>
+      <details class="aopt trn" id="trn"><summary>تدريب قبل التسميع</summary><div class="row">
       <button class="btn tr" data-m="order" aria-pressed="false">رتّب الكلمات</button>
-      <button class="btn tr" data-m="blank" aria-pressed="false">أكمل الفراغ</button>
+      <button class="btn tr" data-m="blank" aria-pressed="false">أكمل الفراغ</button></div></details>
     </div>
     <p class="muted mnote" id="modeNote"></p>
     <div class="revbar" id="revBar" hidden><b id="revTx"></b><button class="btn sm" type="button" id="revEnd">أنهِ الآن</button></div>
@@ -360,7 +358,7 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
       <div class="side">
         <div class="box" id="lvBox" hidden><h3>مقدار الشرح</h3><div class="seg" id="lvSeg"><button data-lv="0">مبسّط</button><button data-lv="1">متوسط</button><button data-lv="2">موسّع</button></div></div>
         <div class="box" id="quiz"></div>
-        <p class="draft">نص «التفسير الميسّر» منقول كما هو من مجمع الملك فهد لطباعة المصحف الشريف. وكل شرح آخر لا يُعرض للتعلّم إلا بعد أن يراجعه مختص ويُذكر اسمه ومصدره وتاريخ اعتماده.</p>
+        <p class="draft">نص «التفسير الميسّر» منقول كما هو من مجمع الملك فهد لطباعة المصحف الشريف. ولا نعرض شرحاً آخر إلا بعد أن يراجعه مختص ويُذكر اسمه ومصدره.</p>
       </div>
     </div>
   </section>
@@ -370,11 +368,11 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
       <div><h2 style="margin:0 0 6px;font-size:22px">مراجعة اليوم</h2><p class="muted" style="margin:0 0 12px">نبدأ بما نسيته وما تأخّر، ثم ما يكثر خطؤك فيه.</p>
       <div class="modes" id="rTracks"></div><div class="rlist" id="rList"></div>
       <div id="wBox" hidden><h2 style="margin:26px 0 6px;font-size:22px">مواضعي الصعبة</h2><p class="muted" style="margin:0 0 12px">كلمات أخطأت فيها. تُرفع من هنا حين تسمّعها سليمة في يوم آخر.</p><div class="rlist" id="wList"></div><button class="btn" id="wStart" style="margin-top:10px">سمّع مواضعي الصعبة</button></div></div>
-      <div class="side"><button class="btn pri" id="revStart">ابدأ المراجعة</button>
-      <label class="f" id="rHow" hidden>كم آية الآن؟<select id="rNum"><option value="10">10</option><option value="20">20</option><option value="40">40</option><option value="0">كلها</option></select></label>
+      <div class="side"><div class="actbar"><button class="btn pri" id="revStart">ابدأ المراجعة</button>
+      <label class="f" id="rHow" hidden>كم آية الآن؟<select id="rNum"><option value="10">10</option><option value="20">20</option><option value="40">40</option><option value="0">كلها</option></select></label></div>
       <div class="box" id="simBox" hidden><h3>متشابهات محفوظك</h3><p class="muted" id="simTx" style="margin:0 0 10px"></p><button class="btn" id="simGo">فرّق بينها</button></div>
       <div class="box" id="rndBox" hidden><h3>اختبار الحافظ</h3><p class="muted" style="margin:0 0 10px">خمسة مواضع من محفوظك لا تختارها أنت. نبدأ لك بأول كلمات الموضع، وتكمل من حفظك.</p><button class="btn" id="rndGo">ابدأ</button></div>
-      <div class="box"><h3>كيف يثبت الحفظ؟</h3><ol class="lvl"><li><span class="lv lv2">حفظ أولي</span> سمّعت الآية من حفظك بلا خطأ.</li><li><span class="lv lv3">تثبيت</span> سمّعتها سليمة في يومين مختلفين.</li><li><span class="lv lv4">إتقان</span> سمّعتها سليمة في ثلاثة أيام، بين أولها وآخرها أسبوع على الأقل.</li></ol><p class="muted" style="margin:8px 0 0">تعود الآية بعد يوم، ثم 2 و4 و7 و15 و30 يوماً. والإعادة في اليوم نفسه لا تؤخّر موعدها. وإن نسيتها رجعت إلى أول الطريق.</p></div></div>
+      <details class="fold"><summary><span><b>كيف يثبت الحفظ؟</b></span></summary><div class="fbody"><ol class="lvl"><li><span class="lv lv2">حفظ أولي</span> سمّعت الآية من حفظك بلا خطأ.</li><li><span class="lv lv3">تثبيت</span> سمّعتها سليمة في يومين مختلفين.</li><li><span class="lv lv4">إتقان</span> سمّعتها سليمة في ثلاثة أيام، بين أولها وآخرها أسبوع على الأقل.</li></ol><p class="muted" style="margin:8px 0 0">تعود الآية بعد يوم، ثم 2 و4 و7 و15 و30 يوماً. والإعادة في اليوم نفسه لا تؤخّر موعدها. وإن نسيتها رجعت إلى أول الطريق.</p></div></details></div>
     </div>
   </section>
 
@@ -382,16 +380,16 @@ main.wrap>.bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding
     <div class="phead"><h2 style="margin:0;font-size:22px">تقرير الأسبوع</h2><button class="btn sm" id="repPrint">اطبع التقرير</button></div>
     <div id="report"></div>
     <h2 style="margin:28px 0 10px;font-size:22px">ثبات محفوظك</h2><div class="box" id="stabil"></div>
-    <details class="box" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">سجل التسميع</summary><div id="attempts" style="margin-top:10px;overflow-x:auto"></div></details>
+    <details class="fold" style="margin-top:12px"><summary><span><b>سجل التسميع</b></span></summary><div class="fbody" id="attempts" style="overflow-x:auto"></div></details>
     <h2 style="margin:28px 0 10px;font-size:22px">خريطة الحفظ</h2>
     <div id="map"></div>
     <div class="legend"><span><i class="cell"></i>لم تبدأ</span><span><i class="cell" data-l="1"></i>تحتاج إلى حفظ</span><span><i class="cell" data-l="p"></i>من محفوظك السابق</span><span><i class="cell" data-l="2"></i>حفظ أولي</span><span><i class="cell" data-l="3"></i>تثبيت</span><span><i class="cell" data-l="4"></i>إتقان</span><span><i style="background:var(--gold);border-radius:50%"></i>حان وقت مراجعتها</span></div>
-    <h2 style="margin:28px 0 4px;font-size:22px">الأوسمة</h2><p class="muted" style="margin:0 0 10px">الأوسمة للتشجيع فقط. الدليل على حفظك هو مستوى الآية في الخريطة، وتسميعك أمام معلّم.</p>
-    <div class="badges" id="badges"></div>
+    <details class="fold" style="margin-top:22px"><summary><span><b>الأوسمة</b><small id="badgeN"></small></span></summary><div class="fbody"><p class="muted" style="margin:0 0 10px">الأوسمة للتشجيع فقط. الدليل على حفظك هو مستوى الآية في الخريطة، وتسميعك أمام معلّم.</p>
+    <div class="badges" id="badges"></div></div></details>
     <p class="muted" style="margin-top:22px">يُحفظ تقدّمك على هذا الجهاز، وفي حسابك إن سجّلت. <button class="btn" id="reset" style="min-height:36px;padding:4px 12px">مسح التقدم</button></p>
   </section>
 
-  <p class="note" style="margin-top:26px">هذا الموقع يساعدك على الحفظ ولا يغني عن المعلّم. التسميع الصوتي يقارن الكلمات فقط، ولا يحكم على التشكيل ولا التجويد ولا مخارج الحروف. النص القرآني بالرسم العثماني من موسوعة القرآن الكريم (QuranEnc) ومطابَق مع مكتبة QUL، والتلاوات من EveryAyah.</p>
+  <details class="about"><summary>هذا الموقع يساعدك على الحفظ ولا يغني عن المعلّم.</summary><p>التسميع الصوتي يقارن الكلمات فقط، ولا يحكم على التشكيل ولا التجويد ولا مخارج الحروف. النص القرآني بالرسم العثماني من موسوعة القرآن الكريم (QuranEnc) ومطابَق مع مكتبة QUL، والتلاوات من EveryAyah.</p></details>
 </main>
 <div id="toast" hidden><div></div></div>
 
@@ -577,13 +575,14 @@ const WAL={on:!!(window.QAW&&((PROF&&PROF.id)||(window.QA_CLOUD&&QA_CLOUD.hasSes
   document.head.appendChild(st)})();
 function stats(){
   const t=today(),v=Object.values(S.ay);
-  $('#sStreak').textContent=AR(S.last>=t-1?S.streak:0);
-  $('#sMem').textContent=AR(v.filter(x=>x.mem).length);$('#sDue').textContent=AR(dueKeys().length);
+  {const n=S.last>=t-1?S.streak:0;$('#sStreak').textContent=AR(n);$('#sStreak').parentNode.hidden=!n}
+  $('#sMem').textContent=AR(v.filter(x=>x.mem).length);{const n=dueKeys().length;$('#sDue').textContent=AR(n);$('#sDue').parentNode.hidden=!n}
   $('#statsBox').hidden=!(S.pts||v.length);
 }
 function drawRing(){
   const n=S.doneDay===today()?S.doneCount:0,g=S.goal,p=Math.min(1,n/g),C=2*Math.PI*26;
   $('#ring').innerHTML=`<circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${AR(n)}/${AR(g)}</text>`;
+  $('#goalN').textContent=`${AR(n)} من ${AR(g)}`;
   $('#goalTxt').textContent=n>=g?'أتممت هدف اليوم، بارك الله فيك!':'تُحسب الآية حين تسمّعها من حفظك بلا خطأ أول مرة. الترتيب وإكمال الفراغ تدريب لا يُحسب.';
 }
 let toastT;function toast(m){const t=$('#toast');t.firstElementChild.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400)}
@@ -593,7 +592,7 @@ const STAR=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="var(
 /* طرق التسميع من الذاكرة (تُحسب): voice، self، listener. والتدريب (لا يُحسب): order، blank */
 let mode='voice',tState={};
 const TRAIN={order:1,blank:1};
-function setMode(m){mode=m;$$('#modes button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}
+function setMode(m){mode=m;$$('#modes button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));if(TRAIN[m])$('#trn').open=true}
 /* تبديل الطريقة يُبقي القائمة وموضع القارئ فيها، فلا تضيع المراجعة */
 $('#modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;setMode(b.dataset.m);
   if(tState.list&&tState.i<tState.list.length){stopVoice();tState.u=null;renderTest()}else startTest()};
@@ -671,11 +670,10 @@ function renderVoice(){
   const u=tState.u=tState.u||{all:unit(),pass:1,peek:new Set(),per:{}};u.L=u.L||u.all;
   const L=u.L,many=L.length>1;let g=0;
   $('#tBody').innerHTML=`<div class="qt" id="vt">${L.map(c=>c.w.map((w,i)=>`<span class="w ${c.cue&&i<cueN(c)?'cue':'hid'}" data-g="${g++}">${esc(w)}</span>`).join(' ')+` <span class="num">﴿${AR(c.a)}﴾</span>`).join(' ')}</div><div class="live" id="live">ما تقرؤه سيظهر هنا…</div>`;
-  $('#tSide').innerHTML=`<div class="box"><p class="muted" style="margin:0">${u.pass==2?'الآيات التي فيها خطأ: ':many?`الآيات ${AR(L[0].a)} إلى ${AR(L[L.length-1].a)}`:`الآية ${AR(L[0].a)}`}${u.pass==2?L.map(c=>AR(c.a)).join('، '):''} من سورة ${esc(nameOf(L[0].s))}</p><h3 style="margin-top:8px">${u.pass==2?'أعد قراءتها من حفظك':many?'اقرأ المقطع كله من حفظك':'اقرأ الآية من حفظك'}</h3>
-   <div class="row"><button class="btn rec" id="mic"><i class=ic-mic></i> ابدأ القراءة</button><button class="btn" id="vDone" disabled>انتهيت، صحّح</button></div>
-   <p class="muted" style="font-size:13px;margin:8px 0 0">قد يرسل متصفحك صوتك إلى شركته لتحويله إلى نص. موقعنا لا يحفظه. <a href="privacy.html">الخصوصية</a></p>
-   <p class="muted" id="vMsg" style="margin:8px 0 0">${voiceAvailable()?'تتلوّن الكلمة بالأخضر حين نسمعها. وبعد القراءة نخبرك بعدد المواضع المختلفة لتصحّحها بنفسك أولاً.':'التسميع الصوتي غير متاح في هذا المتصفح. جرّب Chrome، أو اختر «تسميع ذاتي» أو «أمام معلّم».'}</p></div>
-   <div class="box"><h3>توقّفت؟</h3><button class="btn" id="peek">لقّنّي الكلمة التالية</button><p class="muted" id="peekTx" style="margin:6px 0 0">نُظهر لك الكلمة التي بعد آخر ما قرأت. والآية التي تُلقَّن فيها تُحسب «بتردد».</p></div>`;
+  $('#tSide').innerHTML=`<div class="box"><p class="muted" style="margin:0">${u.pass==2?'الآيات التي فيها خطأ: ':many?`الآيات ${AR(L[0].a)} إلى ${AR(L[L.length-1].a)}`:`الآية ${AR(L[0].a)}`}${u.pass==2?L.map(c=>AR(c.a)).join('، '):''} من سورة ${esc(nameOf(L[0].s))}</p><h3 style="margin:4px 0 0">${u.pass==2?'أعد قراءتها من حفظك':many?'اقرأ المقطع كله من حفظك':'اقرأ الآية من حفظك'}</h3>
+   <p class="muted" id="vMsg" style="margin:8px 0 0">${voiceAvailable()?'تتلوّن الكلمة بالأخضر حين نسمعها.':'التسميع الصوتي غير متاح في هذا المتصفح. جرّب Chrome، أو اختر «تسميع ذاتي» أو «أمام معلّم».'}</p><p class="muted" id="peekTx" style="margin:4px 0 0">الآية التي نلقّنك كلمة منها تُحسب «بتردد».</p>
+   <p class="muted" style="margin:4px 0 0">قد يرسل متصفحك صوتك إلى شركته لتحويله إلى نص. موقعنا لا يحفظه. <a class="lnk2" href="privacy.html">الخصوصية</a></p></div>
+   <div class="actbar"><button class="btn rec" id="mic"><i class=ic-mic></i> ابدأ القراءة</button><button class="btn" id="vDone" disabled>انتهيت، صحّح</button><button class="lnk2" id="peek">توقّفت؟ لقّنّي الكلمة التالية</button></div>`;
   $('#mic').disabled=!voiceAvailable();
   $('#mic').onclick=toggleVoice;$('#vDone').onclick=()=>scoreVoice();
   $('#peek').onclick=()=>{/* بعد آخر كلمة صحيحة أو ملقَّنة، كما يفعل المعلّم */const A=$$('#vt .w'),last=A.reduce((n,x,i)=>x.classList.contains('ok')||x.classList.contains('hint')?i:n,-1),h=A.slice(last+1).find(x=>x.classList.contains('hid'))||A.find(x=>x.classList.contains('hid'));$('#peek').classList.remove('nudge');vStep=Date.now();if(h){h.classList.remove('hid');h.classList.add('hint');const c=L[vFlat().M[+h.dataset.g]];u.peek.add(K(c.s,c.a))}};
@@ -771,7 +769,9 @@ function showVoice(u){
     tState.i+=u.all.length;tState.u=null;renderTest()};
   paint();
 }
-function setMic(on){listening=on;if(on)vStep=Date.now();const m=$('#mic');if(m)m.innerHTML=on?'■ توقف':'<i class=ic-mic></i> ابدأ القراءة';const d=$('#vDone');if(d)d.disabled=!(on||heard)}
+/* في الهاتف: تظهر الآيات كلها فوق شريط الأزرار حين تبدأ القراءة أو تُكشف الآية */
+function showMus(){if(innerWidth<=860)$('#tab-test .mushaf').scrollIntoView({block:'start'})}
+function setMic(on){if(on&&!listening)showMus();listening=on;if(on)vStep=Date.now();const m=$('#mic');if(m)m.innerHTML=on?'<i class=ic-pause></i> توقف':'<i class=ic-mic></i> ابدأ القراءة';const d=$('#vDone');if(d)d.disabled=!(on||heard)}
 function vWords(t){return words(norm(t))}
 function vStrip(prev,t){/* إن بدأ t بنصّ prev كاملاً (تكرار أندرويد) نُبقي الزيادة فقط */const a=vWords(prev),b=vWords(t);if(a.length&&b.length>=a.length&&a.every((w,i)=>w===b[i]))return b.slice(a.length).join(' ');return t}
 function srSession(){
@@ -846,15 +846,15 @@ async function recToggle(){const b=$('#srec');if(!b)return;
   dropRec();try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];mrec=new MediaRecorder(st);
     mrec.ondataavailable=e=>e.data.size&&ch.push(e.data);
     mrec.onstop=()=>{st.getTracks().forEach(t=>t.stop());mUrl=URL.createObjectURL(new Blob(ch,{type:ch[0]?ch[0].type:'audio/webm'}));mrec=null;const p=$('#sown');if($('#srec'))$('#srec').innerHTML='<i class=ic-mic></i> سجّل من جديد';if(p){p.hidden=false;p.innerHTML=`<audio controls src="${mUrl}" style="width:100%;margin-top:8px" aria-label="تسجيلك"></audio><p class="muted" style="margin:4px 0 0">تسجيلك على هذا الجهاز فقط، ويُحذف حين تنتقل.</p>`}};
-    mrec.start();b.textContent='■ أنهِ التسجيل'}
+    mrec.start();b.textContent='أنهِ التسجيل'}
   catch(e){dropRec();toast('لم يُسمح بالميكروفون')}}
 function renderSelf(c,pos){
   dropRec();const canRec=!!(navigator.mediaDevices&&window.MediaRecorder);
   $('#tBody').innerHTML=`<div class="qt" id="st">${c.w.map((w,i)=>`<span class="w ${c.cue&&i<cueN(c)?'cue':'hid'}" data-i="${i}">${esc(w)}</span>`).join(' ')} <span class="num">﴿${AR(c.a)}﴾</span></div>`;
-  $('#tSide').innerHTML=`<div class="box">${pos}<h3 style="margin-top:8px">اقرأ الآية من حفظك ثم اكشفها</h3><div class="row"><button class="btn pri" id="rev">اكشف الآية</button>${canRec?'<button class="btn" id="srec"><i class=ic-mic></i> سجّل صوتك</button>':''}</div><div id="sown" hidden></div></div><div class="box" id="rate2" hidden><h3>كيف كانت قراءتك؟</h3><p class="muted" style="margin:0 0 8px">إن أخطأت في كلمة فاضغط عليها في الآية، لنعيدها عليك.</p><div class="row"><button class="btn pri" data-q="2">بلا خطأ</button><button class="btn gold" data-q="1">بتردد أو خطأ</button><button class="btn" data-q="0">نسيتها</button></div><button class="btn sm" style="margin-top:8px" data-play="${c.s}:${c.a}"><i class=ic-sound></i> قارن بصوت القارئ</button></div>`;
+  $('#tSide').innerHTML=`<div class="box">${pos}<h3 style="margin-top:8px">اقرأ الآية من حفظك ثم اكشفها</h3><div id="sown" hidden></div></div><div class="actbar" id="revAct"><button class="btn pri" id="rev">اكشف الآية</button>${canRec?'<button class="btn" id="srec"><i class=ic-mic></i> سجّل صوتك</button>':''}</div><div id="rate2" hidden><div class="box"><h3>كيف كانت قراءتك؟</h3><p class="muted" style="margin:0 0 8px">إن أخطأت في كلمة فاضغط عليها في الآية، لنعيدها عليك.</p><button class="btn sm" data-play="${c.s}:${c.a}"><i class=ic-sound></i> قارن بصوت القارئ</button></div><div class="actbar"><button class="btn pri" data-q="2">بلا خطأ</button><button class="btn" data-q="1">بتردد أو خطأ</button><button class="btn" data-q="0">نسيتها</button></div></div>`;
   const bad=new Set();
   if($('#srec'))$('#srec').onclick=recToggle;
-  $('#rev').onclick=()=>{if(mrec&&mrec.state=='recording')mrec.stop();$$('#st .w').forEach(w=>w.classList.remove('hid'));$('#rate2').hidden=false;$('#rev').disabled=true;
+  $('#rev').onclick=()=>{if(mrec&&mrec.state=='recording')mrec.stop();$$('#st .w').forEach(w=>w.classList.remove('hid'));$('#rate2').hidden=false;$('#rev').disabled=true;$('#revAct').hidden=true;showMus();
     $('#st').onclick=e=>{const w=e.target.closest('.w');if(!w)return;const i=+w.dataset.i;bad.has(i)?bad.delete(i):bad.add(i);w.classList.toggle('bad',bad.has(i));$('#rate2 [data-q="2"]').disabled=bad.size>0}};
   $('#rate2').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;dropRec();const errs=[...bad];advance(+b.dataset.q,{errs,log:errs.map(i=>[i,'e',''])})};
 }
@@ -867,7 +867,7 @@ function renderListener(){
   const side=()=>{const v=Object.values(mk),n=t=>v.filter(x=>x==t).length;
     $('#tSide').innerHTML=`<div class="box"><h3>من يستمع؟</h3><div class="seg" id="lwho">${[['t','معلّم'],['p','وليّ أمر'],['f','زميل']].map(([k,l])=>`<button data-w="${k}" aria-pressed="${who==k}">${l}</button>`).join('')}</div><p class="muted" style="margin:8px 0 0">علامة «اعتمدها المعلّم» لا توضع إلا مع المعلّم.</p></div>
     <div class="box"><h3>الملاحظات</h3><p style="margin:0"><span class="lk m">حفظ ${AR(n('m'))}</span> <span class="lk h">تشكيل ${AR(n('h'))}</span> <span class="lk j">تجويد ${AR(n('j'))}</span></p><p class="muted" style="margin:8px 0 0">إن لم يحفظ آية كاملة فاضغط رقمها.${forgot.size?` (${AR(forgot.size)})`:''} ملاحظات التجويد تُسجَّل ولا تُنقص الحفظ.</p></div>
-    <div class="row"><button class="btn pri" id="lSave">احفظ النتيجة</button><button class="btn" id="lClear">ابدأ من جديد</button></div>`;
+    <div class="actbar"><button class="btn pri" id="lSave">احفظ النتيجة</button><button class="btn" id="lClear">ابدأ من جديد</button></div>`;
     $('#lwho').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;try{localStorage.setItem('qa-listener',who)}catch(e){}side()};
     $('#lClear').onclick=renderListener;
     $('#lSave').onclick=()=>{L.forEach((c,k)=>{const e=Object.entries(mk).filter(([x,t])=>t&&x.startsWith(k+'|')).map(([x,t])=>[+x.split('|')[1],t]),h=e.filter(x=>x[1]!='j').map(x=>x[0]);
@@ -895,10 +895,11 @@ function renderReview(){
   if(need.length&&!renderReview.tried){renderReview.tried=1;$('#rList').innerHTML='<p id="loadMsg">جارٍ تحميل آيات المراجعة…</p>';$('#revStart').disabled=true;ensureAll(need).then(()=>{if(!$('#tab-review').hidden)renderReview();renderReview.tried=0});return}
   const t=today(),all=dueKeys(),cnt={new:0,near:0,far:0};all.forEach(([,x])=>cnt[QH.track(x)]++);
   if(rTrack&&!cnt[rTrack])rTrack='';
-  $('#rTracks').innerHTML=all.length?[['','الكل',all.length],...Object.entries(TRK).map(([k,l])=>[k,l,cnt[k]])].map(([k,l,n])=>`<button class="btn" data-tr="${k}" aria-pressed="${rTrack===k}"${n?'':' disabled'}>${l} ${AR(n)}</button>`).join(''):'';
+  $('#rTracks').innerHTML=Object.values(cnt).filter(Boolean).length>1?[['','الكل',all.length],...Object.entries(TRK).map(([k,l])=>[k,l,cnt[k]])].filter(x=>x[2]).map(([k,l,n])=>`<button class="btn" data-tr="${k}" aria-pressed="${rTrack===k}">${l} ${AR(n)}</button>`).join(''):'';
   const L=dueList(),n=rN||(L.length>30?20:L.length),miss=all.length&&!L.length;
   $('#rHow').hidden=L.length<=10;$('#rNum').value=rN||(L.length>30?'20':'0');
-  $('#rList').innerHTML=L.length?L.slice(0,Math.min(n,60)).map(r=>`<div class="ritem"><div style="min-width:0"><div class="t">${esc(r.w.slice(0,5).join(' '))}…</div><span class="muted">${esc(nameOf(r.s))}، آية ${AR(r.a)}${t-r.x.due>0?`، تأخّرت ${AR(t-r.x.due)} ${t-r.x.due>=3&&t-r.x.due<=10?'أيام':'يوماً'}`:''}</span></div>${r.x.fg?'<span class="lv lv1">نسيتها</span>':lvPill(r.x)}</div>`).join('')
+  const IT=L.slice(0,Math.min(n,60)).map(r=>`<div class="ritem"><div style="min-width:0"><div class="t">${esc(r.w.slice(0,5).join(' '))}…</div><span class="muted">${esc(nameOf(r.s))}، آية ${AR(r.a)}${t-r.x.due>0?`، تأخّرت ${AR(t-r.x.due)} ${t-r.x.due>=3&&t-r.x.due<=10?'أيام':'يوماً'}`:''}</span></div>${r.x.fg?'<span class="lv lv1">نسيتها</span>':lvPill(r.x)}</div>`);
+  $('#rList').innerHTML=L.length?IT.slice(0,5).join('')+(IT.length>5?`<details class="aopt"><summary>بقية الآيات (${AR(IT.length-5)})</summary><div class="rlist">${IT.slice(5).join('')}</div></details>`:'')
     :miss?'<div class="box"><b>تعذّر تحميل آيات المراجعة.</b><p class="muted" style="margin:4px 0 0">تحقّق من الإنترنت ثم افتح هذه الصفحة مرة أخرى. قائمتك محفوظة.</p></div>':'<div class="box"><b>لا مراجعة اليوم.</b><p class="muted" style="margin:4px 0 0">كل محفوظك في موعده. احفظ آيات جديدة من «احفظ».</p></div>';
   $('#revStart').disabled=!L.length;$('#revStart').textContent=inReview()?`أكمل: ${tState.rev} (${AR(tState.i+1)} من ${AR(tState.list.length)})`:`ابدأ المراجعة${L.length?` (${AR(Math.min(n,L.length))})`:''}`;
   if(inReview())$('#revStart').disabled=false;
@@ -948,7 +949,6 @@ function renderUnderstand(){
     return h};
   if(c){h+=`<p class="draft">راجع هذه البطاقة: ${esc(ap.by)}. المصدر: ${esc(ap.src)}. اعتُمدت في ${esc(ap.at)}.</p>`+card(c,lv);
   }else{
-    h+=`<p class="extra">هذا نص «التفسير الميسّر» كما أصدره مجمع الملك فهد. اقرأ معنى كل آية، ثم ارجع إلى حفظها.</p>`;
   }
   const lab=([f,to])=>f===to?'آية '+AR(f):'الآيات '+AR(f)+'–'+AR(to);
   if(c&&lv<2){
@@ -968,7 +968,7 @@ function startQuiz(){
   if(tfOpen.s!==sur().n)tfOpen={s:sur().n,t:Date.now()};
   const s=sur(),c=s.c,lv=fahmLv();
   if(!c||!REV[s.n]){const t=today(),d=(S.rt||{})[s.n]===t;
-    $('#quiz').innerHTML=`<h3>أتممت القراءة؟</h3><p class="muted" style="margin:0 0 10px">${c?'أسئلة هذه السورة تنتظر مراجعة مختص، فلا نعرضها الآن.':'لا أسئلة لهذه السورة بعد.'}</p><button class="btn ${d?'':'pri'}" id="tfDone"${d?' disabled':''}>${d?'✓ قرأت تفسيرها اليوم':'قرأت تفسير السورة'}</button>`;
+    $('#quiz').innerHTML=`<h3>أتممت القراءة؟</h3><p class="muted" style="margin:0 0 10px">${c?'أسئلة هذه السورة تنتظر مراجعة مختص، فلا نعرضها الآن.':'لا أسئلة لهذه السورة بعد.'}</p><button class="btn ${d?'':'pri'}" id="tfDone"${d?' disabled':''}>${d?'قرأت تفسيرها اليوم':'قرأت تفسير السورة'}</button>`;
     $('#tfDone').onclick=()=>{const left=Math.ceil(tfNeed(s)-(Date.now()-tfOpen.t)/1000);if(left>0)return toast(left>45?'اقرأ التفسير أولاً، ثم اضغط هنا.':'أكمل القراءة، بقي القليل.');S.rt=S.rt||{};S.rt[s.n]=t;const wB=WAL.on?WAL.bal():0;if(WAL.on){QAW.onQuiz(S);WAL.gain(wB)}save();toast('بارك الله فيك');startQuiz()};return}
   const qs=c.quiz.filter(q=>q[2]===['k','t','a'][lv]);
   quiz={s:s.n,qs,i:0,score:0,tries:0};renderQ();
@@ -1040,9 +1040,11 @@ function renderReport(){
   $('#attempts').innerHTML=rows.length?`<table class="rtab"><thead><tr><th>اليوم</th><th>ما سمّعت</th><th>الطريقة</th><th>النتيجة</th></tr></thead><tbody>${rows.slice(0,30).map(r=>`<tr><td>${dt(r.d)}</td><td>${esc(nameOf(r.s))}، ${rng(r.a)}</td><td>${MD[r.m]||''}</td><td>${[r.q[2]?`سليم ${AR(r.q[2])}`:'',r.q[1]?`بتردد ${AR(r.q[1])}`:'',r.q[0]?`نُسي ${AR(r.q[0])}`:''].filter(Boolean).join('، ')}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">لم تسمّع بعد. تظهر هنا كل محاولة بتاريخها ونتيجتها.</p>';
   $('#report').innerHTML=`<div class="rgrid"><div><b>${AR(sum(t-6,t,'n'))}</b><span>آيات جديدة هذا الأسبوع</span></div><div><b>${AR(r)}</b><span>مرات تسميع من الحفظ</span></div><div><b>${r?AR(Math.round(100*c/r))+'%':'–'}</b><span>منها بلا خطأ</span></div><div><b>${AR(sum(t-6,t,'m'))}</b><span>دقيقة عمل</span></div></div>
   <div class="box" style="margin-bottom:12px"><h3>نصيحة اليوم</h3><ul style="margin:0;padding-inline-start:18px">${QH.advice(S,t).slice(0,3).map(a=>`<li>${AD[a.k](a.n,a.a)}</li>`).join('')}</ul></div>
-  <p style="margin:0 0 10px"><span class="lv lv2">حفظ أولي ${AR(lv[2]-ut)}</span> <span class="lv lv3">تثبيت ${AR(lv[3])}</span> <span class="lv lv4">إتقان ${AR(lv[4])}</span> <span class="lv lv1">تحتاج إلى حفظ ${AR(lv[1])}</span>${ut?` <span class="lv">من محفوظك السابق ولم يُختبر ${AR(ut)}</span>`:''}${tc?` <span class="lv">اعتمدها معلّم ${AR(tc)}</span>`:''}</p>
-  <table class="rtab"><thead><tr><th>اليوم</th><th>جديد</th><th>سمّعت</th><th>بلا خطأ</th><th>نسيت</th><th>دقائق</th></tr></thead><tbody>${[0,1,2,3,4,5,6].map(i=>{const d=t-i,x=dy[d]||{};return `<tr><td>${i?DN[new Date(d*864e5).getUTCDay()]:'اليوم'}</td>${['n','r','c','f','m'].map(k=>`<td>${x[k]?AR(x[k]):'–'}</td>`).join('')}</tr>`}).join('')}</tbody></table>`}
+  <p style="margin:0 0 10px"><span class="lv lv2">حفظ أولي ${AR(lv[2]-ut)}</span> <span class="lv lv3">تثبيت ${AR(lv[3])}</span> <span class="lv lv4">إتقان ${AR(lv[4])}</span>${lv[1]?` <span class="lv lv1">تحتاج إلى حفظ ${AR(lv[1])}</span>`:''}${ut?` <span class="lv">من محفوظك السابق ولم يُختبر ${AR(ut)}</span>`:''}${tc?` <span class="lv">اعتمدها معلّم ${AR(tc)}</span>`:''}</p>
+  <details class="aopt" id="repDays"><summary>تفصيل الأيام السبعة</summary><table class="rtab"><thead><tr><th>اليوم</th><th>جديد</th><th>سمّعت</th><th>بلا خطأ</th><th>نسيت</th><th>دقائق</th></tr></thead><tbody>${[0,1,2,3,4,5,6].map(i=>{const d=t-i,x=dy[d]||{};return `<tr><td>${i?DN[new Date(d*864e5).getUTCDay()]:'اليوم'}</td>${['n','r','c','f','m'].map(k=>`<td>${x[k]?AR(x[k]):'–'}</td>`).join('')}</tr>`}).join('')}</tbody></table></details>`}
 $('#repPrint').onclick=()=>print();
+/* الجدول يُطبع وإن كان مطوياً */
+{let o=0;addEventListener('beforeprint',()=>{const d=$('#repDays');if(d){o=d.open;d.open=true}});addEventListener('afterprint',()=>{const d=$('#repDays');if(d)d.open=o})}
 function renderProgress(){
   const t=today();renderReport();
   // خريطة الحفظ مجمّعة بالأجزاء الثلاثين حسب حدودها الفعلية (بداية كل جزء من JUZ)؛ السورة الممتدة على أكثر من جزء
@@ -1050,11 +1052,13 @@ function renderProgress(){
   const G=JUZ.map(([s0,a0],k)=>{const nx=JUZ[k+1]||[115,1],L=[];
     for(const m of META){const n=m[0];if(n<s0||n>nx[0]||(n==nx[0]&&nx[1]<=1))continue;
       const f=n==s0?a0:1,to=n==nx[0]?nx[1]-1:m[2];if(to>=f)L.push([m,f,to])}return L});
-  $('#map').innerHTML=G.map((L,k)=>{const j=k+1;let jm=0,jc=0;
+  const on=[],off=[];G.forEach((L,k)=>{const j=k+1;let jm=0,jc=0;
     const rows=L.map(([[n,nm,c],f,to])=>{let m=0,cells='';const part=f>1||to<c;for(let i=f;i<=to;i++){const x=S.ay[K(n,i)];if(x?.mem)m++;cells+=`<span class="cell${x&&x.b&&x.due<=t?' due':''}" data-l="${QH.untested(x)?'p':QH.level(x)}" title="آية ${AR(i)}"></span>`}const cn=to-f+1;jm+=m;jc+=cn;
       return `<div class="mrow" data-s="${n}"><b>${esc(nm)}${part?` <small class="muted">${AR(f)}–${AR(to)}</small>`:''}</b><span class="muted">${AR(m)}/${AR(cn)}</span><div class="cells${cn>60?' sm':''}">${cells}</div></div>`}).join('');
     const open=jm>0||L.some(([m])=>m[0]==S.surah);
-    return `<details class="jgrp"${open?' open':''}><summary>الجزء ${AR(j)}<span>${L.length>1?'سورة '+esc(L[0][0][1])+' إلى '+esc(L[L.length-1][0][1]):'سورة '+esc(L[0][0][1])}، ${AR(jm)} من ${AR(jc)} آية</span></summary><div class="map">${rows}</div></details>`}).join('');
+    (open?on:off).push(`<details class="jgrp"${open?' open':''}><summary>الجزء ${AR(j)}<span>${L.length>1?'سورة '+esc(L[0][0][1])+' إلى '+esc(L[L.length-1][0][1]):'سورة '+esc(L[0][0][1])}، ${AR(jm)} من ${AR(jc)} آية</span></summary><div class="map">${rows}</div></details>`)});
+  $('#map').innerHTML=on.join('')+(off.length?`<details class="aopt" id="jOff"><summary>أجزاء لم تبدأها (${AR(off.length)})</summary>${off.join('')}</details>`:'');
+  $('#badgeN').textContent=`${AR(BADGES.filter(b=>S.badges[b.id]).length)} من ${AR(BADGES.length)}`;
   $('#badges').innerHTML=BADGES.map(b=>`<div class="badge${S.badges[b.id]?' on':''}">${STAR}<b>${b.t}</b><span>${b.d}</span></div>`).join('');
 }
 $('#map').onclick=e=>{const r=e.target.closest('.mrow');if(!r)return;goSurah(+r.dataset.s,'learn')};
@@ -1092,7 +1096,7 @@ function tab(n,quiet){
   try{history.replaceState(null,'',location.pathname+location.search+'#'+n)}catch(e){}
   if(n!=='test'){stopVoice();dropRec()}
   if(n==='learn')renderLearn();if(n==='understand')renderUnderstand();if(n==='test'&&!quiet){if(inReview())renderTest();else startTest()}if(n==='review')renderReview();if(n==='progress')renderProgress();
-  $('#jmp').hidden=n==='progress'||n==='review';jumpInfo();QAHelp.show(HELP[n],!memKeys().length);rsBar(n);
+  $('#jmp').hidden=$('.bar .pick').hidden=n==='progress'||n==='review';jumpInfo();QAHelp.show(HELP[n],!memKeys().length);rsBar(n);
 }
 $('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)};
 $('#toTest').onclick=()=>{tState={};tab('test')};
