@@ -750,18 +750,13 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 </div>
 
 <div class="view" data-v="progress" hidden>
-<nav class="pjump band" aria-label="أجزاء تقدّمي"><div class="in"><h1>تقدّمي</h1><div><a class="chip" href="#hifz">شجرتي وخطتي</a><a class="chip" href="#garden">بستاني</a><a class="chip" href="#review">المراجعة والمواظبة</a><a class="chip" href="#marks">علاماتي</a><a class="chip" href="#shop">نقاطي والمتجر</a><a class="chip" href="#journal">دفتري</a><a class="chip" href="hifz.html#progress">خريطة حفظي</a></div></div></nav>
-<section class="band vhead" id="hifz"><div class="in">
-  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>شجرتك وخطتك</h2><p class="lead">تكبر نخلتك مع كل آية تحفظها. وفي كل يوم تُتمّ فيه وردك تظهر سعفة خضراء، ولكل سورة تُتمّها عذق تمر.</p></div>
-  <div class="hgrid2"><div class="card" id="treeCard"></div><div class="card" id="planCard"></div></div>
-  <div class="go"><a class="btn" href="hifz.html#learn">احفظ في المصحف</a><a class="btn o" href="hifz.html#progress">خريطة حفظي</a></div>
+<section class="band vhead" id="hifz"><div class="in"><h1>تقدّمي</h1>
+  <div class="hgrid2"><div class="card" id="planCard"></div><div class="card" id="treeCard"></div></div>
 </div></section>
-<section class="band vhead" id="garden"><div class="in">
-  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>بستاني</h2><p class="lead">لكل سورة بدأتها نبتة. تكبر حين يثبت حفظك في أيام مختلفة، وتعطش حين يحين موعد مراجعتها. لا تكبر بكثرة الدخول.</p></div>
+<section class="band vhead pf" id="garden"><div class="in"><details class="fold"><summary><span><b>بستاني</b><small>نبتة لكل سورة بدأتها</small></span></summary><div class="fbody"><p class="dsub">لكل سورة بدأتها نبتة. تكبر حين يثبت حفظك في أيام مختلفة، وتعطش حين يحين موعد مراجعتها. لا تكبر بكثرة الدخول.</p>
   <div id="gardenBody"></div>
-</div></section>
-<section class="band vhead" id="review"><div class="in">
-  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>المراجعة تثبّت حفظك</h2><p class="lead">يذكّرك الموقع بمراجعة كل آية في وقتها: ما حفظته حديثاً بعد أيام قليلة، والقديم بعد أسابيع.</p></div>
+</div></details></div></section>
+<section class="band vhead pf" id="review"><div class="in"><details class="fold"><summary><span><b>المراجعة والمواظبة</b><small>ما حان موعده، وأيامك</small></span></summary><div class="fbody"><p class="dsub">يذكّرك الموقع بمراجعة كل آية في وقتها: ما حفظته حديثاً بعد أيام قليلة، والقديم بعد أسابيع.</p>
   <div class="hgrid2"><div class="card" id="revCard"></div><div><div class="heat" id="heat">
       <h3>خريطة المواظبة<small id="heatNote"></small></h3>
       <div class="hgrid" id="hgrid" role="img" aria-label="الأيام التي قرأت فيها خلال ١٢ أسبوعاً"></div>
@@ -769,9 +764,8 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
       <div class="hsum" id="hsum"></div>
     </div></div></div>
   <div class="go"><a class="btn" href="hifz.html#review">راجع في المصحف</a></div>
-</div></section>
-<section class="band vhead" id="marks"><div class="in">
-  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>علاماتي وملاحظاتي</h2><p class="lead">ما علّمته في المصحف: آيات للمراجعة، وأخرى صعبة، ومفضّلة، وملاحظاتك عليها. اضغط أيّاً منها لتفتح الآية.</p></div>
+</div></details></div></section>
+<section class="band vhead pf" id="marks"><div class="in"><details class="fold"><summary><span><b>علاماتي وملاحظاتي</b><small>ما علّمته في المصحف</small></span></summary><div class="fbody"><p class="dsub">ما علّمته في المصحف: آيات للمراجعة، وأخرى صعبة، ومفضّلة، وملاحظاتك عليها. اضغط أيّاً منها لتفتح الآية.</p>
   <div id="marksBody"></div>
   <style>
 .mkchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -789,9 +783,8 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 .mknone{padding:14px;color:var(--soft);border-style:dashed!important}
 .mkempty{max-width:36em}
   </style>
-</div></section>
-<section class="band vhead" id="shop"><div class="in">
-  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>نقاطي ومتجري</h2><p class="lead">تجمع النقاط كلما حفظت أو راجعت، وتشتري بها صوراً جديدة وألواناً لصفحة مصحفك.</p></div>
+</div></details></div></section>
+<section class="band vhead pf" id="shop"><div class="in"><details class="fold"><summary><span><b>نقاطي ومتجري</b><small>صور وألوان لمصحفك</small></span></summary><div class="fbody"><p class="dsub">تجمع النقاط كلما حفظت أو راجعت، وتشتري بها صوراً جديدة وألواناً لصفحة مصحفك.</p>
   <div id="shopBody"></div>
   <style>
 .coin{width:1.25em;height:1.25em;flex:none;vertical-align:-.25em}
@@ -826,9 +819,8 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 .wtoast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;z-index:90;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .wtoast[hidden]{display:none}
   </style>
-</div></section>
-<section class="jour band vhead" id="journal"><div class="in">
-  <div class="shead"><span class="eyebrow">تقدّمي</span><h2>دفتري</h2><p class="lead">اكتب ما أنجزته، وحمدك لله، وفائدة تعلّمتها. لا يراه أحد غيرك.</p></div>
+</div></details></div></section>
+<section class="jour band vhead pf" id="journal"><div class="in"><details class="fold"><summary><span><b>دفتري</b><small>لا يراه أحد غيرك</small></span></summary><div class="fbody"><p class="dsub">اكتب ما أنجزته، وحمدك لله، وفائدة تعلّمتها. لا يراه أحد غيرك.</p>
   <div class="jgrid">
   <div>
     
@@ -843,7 +835,7 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
     <ol class="tl" id="tl"></ol>
   </div>
 </div>
-</div></section>
+</div></details></div></section>
 </div>
 
 <div class="view" data-v="family" hidden>

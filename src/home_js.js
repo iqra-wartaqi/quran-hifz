@@ -141,6 +141,7 @@ function planHtml(W,P,D,first){const h=QA.hafiz(W),C=planCalc(W,P,D),gg=W.g=="g"
   <div class="pnow"><i class=ic-book></i> ${P.mem?`محفوظك الآن: <b>${QA.count(P.mem,["آية واحدة","آيتان","آيات","آية"])}</b>${C.done?`، منها <b>${jzT(C.done)}</b> كاملة`:""}`:"لم تبدأ الحفظ بعد. نبدأ معك من أول آية."}</div>
   <div class="ptoday"><b><i class=ic-list></i> هكذا يبدو يومك (${WDN[wd]}${D.time?"، "+TIMES[D.time]:""}):</b>${todayL.length?todayL.map(x=>`<div>${x}</div>`).join(""):`<div><i class=ic-leaf></i> اليوم راحة في خطتك. ${P.mem?"وإن شئت فراجع ما تيسّر.":""}</div>`}</div>
   ${C.full?"":`<div class="peta">${!C.hd||!D.new?"اختر يوماً واحداً على الأقل للحفظ.":`<i class=ic-sprout></i> بهذه الخطة ${C.nx?`تُتمّ سورة ${C.nx.name} بعد نحو <b>${durT(C.left/C.rate)}</b>`:""}${C.need?`، و${C.goal>=30?"القرآن كاملاً":"هدفك ("+jzT(C.goal)+")"} بعد نحو <b>${durT(C.need/C.rate)}</b>`:""} بإذن الله.`}<small>يتغيّر الموعد أمامك كلما غيّرت الأرقام أو الأيام.</small></div>`}
+  ${first?"":`<div class="go"><a class="btn" href="hifz.html${C.nx?"?s="+C.nx.n:""}#${C.nx?"learn":"review"}">${C.nx?"احفظ في المصحف":"راجع في المصحف"}</a><a class="lnk2" href="hifz.html#progress">خريطة حفظي</a></div>`}
   <details class="pmore"${PMO?" open":""}><summary>عدّل الخطة: الهدف والمقدار والأيام</summary>
   ${C.full?`<div class="psec"><p class="psub">${gg?"أتممتِ حفظ القرآن، فخطتكِ":"أتممتَ حفظ القرآن، فخطتك"} مراجعة وتثبيت.</p></div>`:`
   <div class="psec"><h4><span class="pnum">1</span> هدفك</h4>
@@ -162,8 +163,8 @@ function planHtml(W,P,D,first){const h=QA.hafiz(W),C=planCalc(W,P,D),gg=W.g=="g"
     <label class="pchk"><input type="checkbox" data-pk="remind"${D.remind?" checked":""}><span aria-hidden="true"></span>ذكّرني بخطة يومي حين أفتح الموقع.</label>
     <div class="prow"><span><i class=ic-bell></i> ذكّرني من تقويم هاتفي</span><button class="btn o" type="button" data-ics>نزّل التذكير</button></div>
     <div class="prow"><span><i class=ic-clock></i> وقتي المفضّل للحفظ</span><select class="psel sm" data-pk="time" aria-label="الوقت المفضّل">${Object.keys(TIMES).map(k=>opt(k,TIMES[k],k==D.time)).join("")}</select></div></div>
-  </details>
-  <div class="wacts"${first?' style="justify-content:center"':""}><button class="btn" type="button" data-plan-ok>${first?"اعتمد خطتي وابدأ":"احفظ خطتي"}</button>${first?`<button class="btn o" type="button" data-close>لاحقاً</button>`:`<button class="lnk" type="button" data-plan-reset>اقترح لي خطة تناسب عمري</button>`}</div><p class="werr pMsg" role="status"></p>`}
+  ${first?"</details>":""}
+  <div class="wacts"${first?' style="justify-content:center"':""}><button class="btn" type="button" data-plan-ok>${first?"اعتمد خطتي وابدأ":"احفظ خطتي"}</button>${first?`<button class="btn o" type="button" data-close>لاحقاً</button>`:`<button class="lnk" type="button" data-plan-reset>اقترح لي خطة تناسب عمري</button>`}</div>${first?"":"</details>"}<p class="werr pMsg" role="status"></p>`}
 const NEWS=[1,2,3,4,5,7,10,15,20];
 function stepIn(arr,v,d){let i=arr.indexOf(v);if(i<0)i=arr.findIndex(x=>x>=v);if(i<0)i=arr.length-1;return arr[Math.max(0,Math.min(arr.length-1,i+d))]}
 function wirePlan(box,first){const W=QA.who();if(!W)return;let D=QA.planOf(W.pid);
@@ -175,7 +176,7 @@ function wirePlan(box,first){const W=QA.who();if(!W)return;let D=QA.planOf(W.pid
     if(e.target.closest("[data-plan-ok]")){if(!D.days.h.some(Boolean)&&QA.prog(W.pid).mem<6236){const m=box.querySelector(".pMsg");if(m)m.textContent="ضع ✓ «أحفظ» في يوم واحد على الأقل.";return}
       const C=planCalc(W,QA.prog(W.pid),D);D.start=D.start||C.start;D.goal=D.goal||C.goal;QA.savePlan(W.pid,D);if(window.QA_CLOUD)QA_CLOUD.push(W.pid);
       if(first){const nx=QA.nextSurah(W.pid);location.href=`hifz.html?s=${nx?nx.n:114}#${nx?"learn":"review"}`}
-      else{homeRefresh();const m=$("#planCard .pMsg");if(m)m.textContent="✓ حُفظت خطتك."}}};
+      else{PMO=false;homeRefresh();const m=$("#planCard .pMsg");if(m)m.textContent="حُفظت خطتك."}}};
   box.addEventListener("toggle",e=>{if(e.target.matches("details.pmore"))PMO=e.target.open},true);
   box.onchange=e=>{const t=e.target;
     if(t.dataset.pd){D.days[t.dataset.pd][+t.dataset.i]=t.checked?1:0;return draw()}
@@ -471,7 +472,7 @@ function showView(h,scroll){
   {const M={test:"test",fahm:"understand"};if(M[h]){location.replace("hifz.html#"+M[h]);return true}}
   let v=document.querySelector(`.view[data-v="${CSS.escape(h)}"]`);
   if(!v){const el=document.getElementById(h);v=el&&el.closest(".view");if(!v)return false;
-    $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);el.scrollIntoView({block:"start"});return true}
+    $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);{const d=el.querySelector(":scope>.in>details.fold");if(d)d.open=true}el.scrollIntoView({block:"start"});return true}
   $$(".view").forEach(x=>x.hidden=x!=v);markTab(v.dataset.v);
   if(scroll!==false)scrollTo({top:0,behavior:"instant"in document.documentElement.style?"instant":"auto"});
   return true}
