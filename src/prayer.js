@@ -415,6 +415,7 @@ function draw(){
   $p('#pDate').textContent=dates();
   $p('#pGuess').hidden=!L.guess;
   $p('#pHow').textContent=`طريقة الحساب: ${PT.METHODS[L.m].n}${L.a==2?'، والعصر على المذهب الحنفي':''}.`;
+  dispatchEvent(new Event('qa-pray'));
   clearTimeout(timer);timer=setTimeout(draw,(60-new Date().getSeconds())*1000+200);
 }
 /* الإعدادات */
@@ -440,6 +441,8 @@ locBtn.onclick=()=>{
     syncForm();msg.textContent='';draw();
   },e=>{msg.textContent=e.code===1?'لم تسمح بمعرفة موقعك. اختر مدينتك من «تغيير المدينة».':'تعذّر تحديد الموقع الآن. اختر مدينتك من «تغيير المدينة».';box2.hidden=false;setBtn.setAttribute('aria-expanded','true')},{timeout:15000,maximumAge:6e5});
 };
+/* لعبارة الأذكار: مواقيت اليوم، أو لا شيء إن كانت المدينة تخميناً لا يطابق توقيت الجهاز */
+window.QAPray=()=>L.guess&&L.tz!==myTz?null:{T:PT.day(L,0),tz:L.tz};
 draw();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 })();
