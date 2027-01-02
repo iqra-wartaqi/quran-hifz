@@ -27,7 +27,7 @@ h2{font-size:clamp(1.65rem,1.2rem + 1.6vw,2.3rem)}
 h3{font-size:1.2rem}
 p{margin:0 0 .6em}
 a{color:inherit}
-.q{font-family:"Amiri Quran",serif;font-size:clamp(1.5rem,1.2rem + 1vw,1.9rem);line-height:2.1}
+.q{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:clamp(1.5rem,1.2rem + 1vw,1.9rem);line-height:2.1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3rem;padding:0 1.4rem;border-radius:999px;border:2px solid var(--p);background:var(--p);color:var(--onp);font:700 1.05rem/1 "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
 .btn.o{background:transparent;color:var(--p)}
 .btn:hover{filter:brightness(1.08)}

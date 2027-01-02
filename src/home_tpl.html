@@ -33,7 +33,7 @@ h2{font-size:clamp(1.65rem,1.2rem + 1.6vw,2.3rem)}
 h3{font-size:1.2rem}
 p{margin:0 0 .6em}
 a{color:inherit}
-.q{font-family:"Amiri Quran",serif;font-size:clamp(1.5rem,1.2rem + 1vw,1.9rem);line-height:2.1}
+.q{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:clamp(1.5rem,1.2rem + 1vw,1.9rem);line-height:2.1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3rem;padding:0 1.4rem;border-radius:999px;border:2px solid var(--p);background:var(--p);color:var(--onp);font:700 1.05rem/1 "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
 .btn.o{background:transparent;color:var(--p)}
 .btn:hover{filter:brightness(1.08)}
@@ -233,7 +233,7 @@ body[data-dir=b] .iform .rchip{border-radius:6px}
 .dcard .dh h2{font-size:clamp(1.3rem,1.1rem + .8vw,1.6rem);display:flex;align-items:center;gap:10px}
 .dcard .dh h2 svg{width:1.3em;height:1.3em;flex:none}
 .dcard .dh small{color:var(--soft);font-size:.88rem}
-.ayd{font-family:"Amiri Quran",serif;font-size:clamp(1.45rem,1.15rem + 1vw,1.9rem);line-height:2.15;color:var(--ink);text-align:center;background:var(--field);border-radius:14px;padding:14px 16px;margin:0}
+.ayd{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:clamp(1.45rem,1.15rem + 1vw,1.9rem);line-height:2.15;color:var(--ink);text-align:center;background:var(--field);border-radius:14px;padding:14px 16px;margin:0}
 .ayd .am{font-size:.9rem}
 .aydref{text-align:center;color:var(--p);font-weight:700;margin:8px 0 12px}
 .tfs{border-top:1px solid var(--line);padding-top:12px;color:var(--ink);font-size:1.02rem;line-height:1.9}
@@ -241,9 +241,9 @@ body[data-dir=b] .iform .rchip{border-radius:6px}
 .dacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
 .dacts .chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .dacts .chip svg{width:18px;height:18px}
-.qq{font-family:"Amiri Quran",serif;font-size:clamp(1.25rem,1.05rem + .7vw,1.55rem);line-height:2.1;background:var(--field2);border-radius:14px;padding:12px 14px;text-align:center;margin:0 0 12px}
+.qq{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:clamp(1.25rem,1.05rem + .7vw,1.55rem);line-height:2.1;background:var(--field2);border-radius:14px;padding:12px 14px;text-align:center;margin:0 0 12px}
 .qopts{display:grid;gap:8px}
-.qopts button{font-family:"Amiri Quran",serif;font-size:1.12rem;line-height:1.9;text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:48px;cursor:pointer}
+.qopts button{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:1.12rem;line-height:1.9;text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:48px;cursor:pointer}
 .qopts button:hover:not(:disabled){border-color:var(--p)}
 .qopts button.right{border-color:var(--p);background:color-mix(in srgb,var(--p) 12%,var(--card))}
 .qopts button.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
@@ -778,7 +778,7 @@ body.known .hero h1.tag{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);color:var(-
 .mklist a:hover{background:var(--field,var(--tint))}
 .mkh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .mktag{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-cap,.8rem);font-weight:700;color:var(--mk)}
-.mkq{font-family:"Amiri Quran",serif;font-size:1.15rem;line-height:2;color:var(--soft)}
+.mkq{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:1.15rem;line-height:2;color:var(--soft)}
 .mkt{font-size:var(--fs-sm,.9rem);background:var(--field,var(--tint));border-radius:8px;padding:6px 10px;white-space:pre-wrap}
 .mknone{padding:14px;color:var(--soft);border-style:dashed!important}
 .mkempty{max-width:36em}
@@ -953,11 +953,12 @@ const HD={"ayd":[[2,255,"البقرة","ٱللَّهُ لَآ إِلَٰهَ �
 const QX=window.QA||null,PID=QX?(QX.J("qa-profile",null)?.id||""):"";
 const tday=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const escQ=s=>esc(window.QH?QH.show(s):s);   // الآية بترميز خط المجمع، للعرض وحده
 const pad=n=>String(n).padStart(3,"0");
 const P1=QX?QX.prog(PID):null,NU="latn";
 /* آية اليوم: آية ثابتة لليوم كله، تتغيّر كل يوم */
 {const T=tday(),[s,a,nm,v,tf]=HD.ayd[T%HD.ayd.length];
- $("#aydText").innerHTML=`${esc(v)} <span class="am">${num(a)}</span>`;$("#aydRef").textContent=`سورة ${nm}، الآية ${num(a)}`;$("#aydTf").textContent=tf;
+ $("#aydText").innerHTML=`${escQ(v)} <span class="am">${num(a)}</span>`;$("#aydRef").textContent=`سورة ${nm}، الآية ${num(a)}`;$("#aydTf").textContent=tf;
  try{$("#aydDate").textContent=new Intl.DateTimeFormat("ar-u-ca-islamic-umalqura-nu-"+NU,{day:"numeric",month:"long"}).format(new Date())}catch(e){}
  $("#aydOpen").href=QX?`hifz.html?s=${s}&a=${a}#learn`:"hifz.html";
  const au=new Audio();let on=false;
@@ -982,11 +983,11 @@ const P1=QX?QX.prog(PID):null,NU="latn";
    const i=ok[Math.floor(Math.random()*ok.length)]||1;
    const right=V[i],others=shuf(V.map((x,k)=>k).filter(k=>k!==i&&k!==i-1&&V[k]!==right)).slice(0,2).map(k=>V[k]);
    $("#qzFrom").textContent=`سورة ${nm}`+(mine.length?"، مما حفظت":"");
-   $("#qzAy").innerHTML=`${esc(V[i-1])} <span class="am">${num(i)}</span>`;
+   $("#qzAy").innerHTML=`${escQ(V[i-1])} <span class="am">${num(i)}</span>`;
    $("#qzRes").textContent="";$("#qzRes").className="qres";
    $("#qzMore").href=QX?`hifz.html?s=${n}#test`:"hifz.html#test";
    const opts=shuf([right,...others]);
-   $("#qzOpts").innerHTML=opts.map(o=>`<button data-r="${o===right?1:0}">${esc(o)}</button>`).join("");
+   $("#qzOpts").innerHTML=opts.map(o=>`<button data-r="${o===right?1:0}">${escQ(o)}</button>`).join("");
    $$("#qzOpts button").forEach(b=>b.onclick=()=>{const good=b.dataset.r=="1";b.classList.add(good?"right":"wrong");
      if(good){$$("#qzOpts button").forEach(x=>x.disabled=true);$("#qzRes").textContent="أحسنت! بارك الله في حفظك.";$("#qzRes").className="qres ok"}
      else{b.disabled=true;$("#qzRes").textContent="ليست هذه، حاول مرة أخرى.";$("#qzRes").className="qres no"}})}

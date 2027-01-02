@@ -94,6 +94,8 @@ function mergeLog(a,b){const m=new Map();for(const e of [...(a||[]),...(b||[])])
 
 /* ===== مطابقة التسميع ===== */
 const words=t=>t.split(/\s+/).filter(Boolean);
+/* للعرض وحده بخط المجمع (KFGQPC Hafs): نص الملفات بترميز المجمع نفسه. الألف الصغيرة بلا تطويل قبلها، وهمزة البقرة 72 بالرمز الذي يرسمه الخط. لا يُستعمل في التصحيح ولا النسخ */
+const show=t=>t.replace('\u0640\u0670\u200C\u0654','\u0670\u0621').replace(/\u0640(?=\u0670)/g,'');
 function norm(t){
   t=t.replace(/[ؤئ]/g,'ء').replace(/[يوى]([ً-ْ]*)[ٕٔ]/g,'ء$1').replace(/(?<!ء[ً-ٟ]*)ا[ْ۟]/g,'').replace(/ٱ/g,'ا').replace(/[ىو]ٰ(?=[ً-ٟۖ-ۭ]*[ء-ي])/g,'ا').replace(/ىٰ/g,'ى').replace(/ٰ/g,'ا').normalize('NFKD').replace(/[ً-ٟۖ-ۭـࣰ-ࣲ]/g,'');
   return t.replace(/[أإآٲٳ]/g,'ا').replace(/[ىیۍې]/g,'ي').replace(/ة/g,'ه').replace(/[ؤئء]/g,'').replace(/ک/g,'ك').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
@@ -253,5 +255,5 @@ function levelPlan(b,L,o){const Q=L.q||[],rate=Q.length?Q.reduce((s,x)=>s+x[2],0
 /* عند اعتماد الخطة: ما تعثّر فيه وما بعده (5 آيات) يُراجَع اليوم. لا يتغيّر مستوى الآية ولا حفظها */
 function levelReview(ay,L,t,now){let n=0;for(const [s,a,q] of L.q||[])if(!q)for(let i=a;i<a+5;i++){const x=ay[s+':'+i];if(x&&x.mem&&!(x.due<=t)){x.due=t;x.b=x.b||1;x.at=now;n++}}return n}
 return{NEWS,LVMAX,levelRungs,levelNext,levelPick,levelQ,fluency,levelPlan,levelReview,IV,LV,MASTER_DAYS,MASTER_SPAN,EVIDENCE,level,untested,interval,weakWords,grade,track,priority,betterAyah,afterReset,mergeLog,LOGMAX,
-  words,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,PLANT,plant,goals,stability};
+  words,show,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,PLANT,plant,goals,stability};
 });

@@ -48,7 +48,7 @@ h2{font-size:var(--fs-h1)}
 h3{font-size:var(--fs-h3)}
 p{margin:0 0 .6em}
 a{color:inherit}
-.q{font-family:"Amiri Quran",serif;font-size:var(--fs-h1);line-height:2.1}
+.q{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:var(--fs-h1);line-height:2.1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3rem;padding:0 1.4rem;border-radius:999px;border:2px solid var(--p);background:var(--p);color:var(--onp);font:700 var(--fs-h3)/1 "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
 .btn.o{background:transparent;color:var(--p)}
 .btn:hover{filter:brightness(1.08)}
@@ -301,6 +301,8 @@ function mergeLog(a,b){const m=new Map();for(const e of [...(a||[]),...(b||[])])
 
 /* ===== مطابقة التسميع ===== */
 const words=t=>t.split(/\s+/).filter(Boolean);
+/* للعرض وحده بخط المجمع (KFGQPC Hafs): نص الملفات بترميز المجمع نفسه. الألف الصغيرة بلا تطويل قبلها، وهمزة البقرة 72 بالرمز الذي يرسمه الخط. لا يُستعمل في التصحيح ولا النسخ */
+const show=t=>t.replace('\u0640\u0670\u200C\u0654','\u0670\u0621').replace(/\u0640(?=\u0670)/g,'');
 function norm(t){
   t=t.replace(/[ؤئ]/g,'ء').replace(/[يوى]([ً-ْ]*)[ٕٔ]/g,'ء$1').replace(/(?<!ء[ً-ٟ]*)ا[ْ۟]/g,'').replace(/ٱ/g,'ا').replace(/[ىو]ٰ(?=[ً-ٟۖ-ۭ]*[ء-ي])/g,'ا').replace(/ىٰ/g,'ى').replace(/ٰ/g,'ا').normalize('NFKD').replace(/[ً-ٟۖ-ۭـࣰ-ࣲ]/g,'');
   return t.replace(/[أإآٲٳ]/g,'ا').replace(/[ىیۍې]/g,'ي').replace(/ة/g,'ه').replace(/[ؤئء]/g,'').replace(/ک/g,'ك').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
@@ -460,7 +462,7 @@ function levelPlan(b,L,o){const Q=L.q||[],rate=Q.length?Q.reduce((s,x)=>s+x[2],0
 /* عند اعتماد الخطة: ما تعثّر فيه وما بعده (5 آيات) يُراجَع اليوم. لا يتغيّر مستوى الآية ولا حفظها */
 function levelReview(ay,L,t,now){let n=0;for(const [s,a,q] of L.q||[])if(!q)for(let i=a;i<a+5;i++){const x=ay[s+':'+i];if(x&&x.mem&&!(x.due<=t)){x.due=t;x.b=x.b||1;x.at=now;n++}}return n}
 return{NEWS,LVMAX,levelRungs,levelNext,levelPick,levelQ,fluency,levelPlan,levelReview,IV,LV,MASTER_DAYS,MASTER_SPAN,EVIDENCE,level,untested,interval,weakWords,grade,track,priority,betterAyah,afterReset,mergeLog,LOGMAX,
-  words,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,PLANT,plant,goals,stability};
+  words,show,norm,key,raw,sim,simK,align,analyze,doubt,muq,verdict,advice,PLANT,plant,goals,stability};
 });
 
 /* الرمز السري للأسماء على الجهاز (2026-12-08): يمنع أخاً من الدخول باسم أخيه، بلا بريد.
@@ -1142,6 +1144,7 @@ h2{font-size:var(--fs-h2);line-height:1.3}
 h3{font-size:var(--fs-h3);line-height:1.4}
 .btn{line-height:1.4}
 .qt{font-size:var(--fs-ayah)}
+.qt:not(.pgq){font-size:calc(var(--fs-ayah)*1.12)}
 .qopts button{font-size:var(--fs-ayahc);line-height:2}
 .qq,.ayd{font-size:var(--fs-ayahc)}
 </style><style>:root[data-theme=dark] .qa-logo .bk{fill:#3f9b7a}</style><style>h1,h2,h3,.logo,.nm{font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",sans-serif!important;font-weight:700!important}

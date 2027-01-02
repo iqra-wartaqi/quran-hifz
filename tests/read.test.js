@@ -11,3 +11,8 @@ test('سطر كل سورة يبدأ بعد اسمها وبسملتها، لا ف
   for(const c of l){if(c==='S'){assert.deepEqual([a,w],[1,0],'صفحة '+(i+1));continue}if(c==='B')continue;let n=parseInt(c,36);while(n--){if(++w===words(s,a)){w=0;if(++a>cnt[s]){s++;a=1;if(n)assert.fail('صفحة '+(i+1))}}}}})});
 test('خط المجمع كما أصدره، ورخصته معه',()=>{const h=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(R,'fonts/kfgqpc-hafs-v3.ttf'))).digest('hex');
   assert.equal(h,'c9dd7e71a454565b13d89e5e6f2663a918acb0a20a23eea31eccb32a3aeec47a');assert.match(fs.readFileSync(path.join(R,'fonts/kfgqpc-hafs-v3-LICENSE.txt'),'utf8'),/Free of Cost[^]*Use, Copy, Distribute/)});
+test('العرض بخط المجمع: يتغيّر الترميز وحده في الألف الصغيرة والبقرة 72، ولا تتغيّر كلمة عند التصحيح',()=>{const QH=require('../src/core.js');let n=0;
+  for(let s=1;s<=114;s++)J('q/'+String(s).padStart(3,'0')+'.json').v.forEach((v,i)=>{const o=QH.show(v);assert(!/\u0640\u0670|\u200C/.test(o),s+':'+(i+1));if(s===2&&i===71){assert(o.includes('\u0670\u0631\u064E\u0670\u0621\u06E1'));return}
+    assert.equal(o,v.replace(/\u0640\u0670/g,'\u0670'));n++});assert.equal(n,6235)});
+test('كل آية بخط المجمع: لا يبقى Amiri أول خط إلا للأرقام والعناوين',()=>{for(const f of ['index','hifz','search','halaqa']){const h=fs.readFileSync(path.join(R,f+'.html'),'utf8');
+  for(const c of ['.qt','.chip','.q1','.ayd','.qq','.qopts button','.ay','.hq-q','.basm','.mkq','.ritem .t'])assert(!h.includes(c+'{font-family:"Amiri Quran"'),f+' '+c)}assert.match(fs.readFileSync(path.join(R,'fonts.css'),'utf8'),/KFGQPC Hafs/)});
