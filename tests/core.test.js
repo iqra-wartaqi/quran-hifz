@@ -48,3 +48,7 @@ test('كلمة متشابهة: يعملون وتعملون، تعبدون ويع
 test('الحروف المقطعة',()=>{for(const [s,a,h] of [[2,1,'ألف لام ميم'],[19,1,'كاف ها يا عين صاد'],[42,2,'عين سين قاف'],[20,1,'طه'],[36,1,'يس'],[68,1,'نون والقلم وما يسطرون'],[7,1,'ألف لام ميم صاد']]){const r=an(s,a,h);assert.equal(r.okn,r.n,s+':'+a);assert.equal(r.extra.length,0,s+':'+a)}});
 test('الصمت أو كلام آخر لا يُقبل',()=>{assert.equal(an(112,1,'').okn,0);assert.ok(an(112,1,'السلام عليكم ورحمة').okn<=1)});
 test('الحكم: لا يُعدّ سليماً مع تلميح أو تصحيح ذاتي',()=>{assert.equal(H.verdict({n:4,ok:4}),2);assert.equal(H.verdict({n:4,ok:4,hint:true}),1);assert.equal(H.verdict({n:4,ok:4,fixed:true}),1);assert.equal(H.verdict({n:10,ok:5}),0)});
+
+test('أرباع الأحزاب: 240، وبداية كل جزء بداية حزب، وكل علامة ۞ في النص بداية ربع، وما لا علامة له أول سورة',()=>{const R=require('../src/rub.json'),J=require('../src/q/meta.json').juz,K=new Set(R.map(String)),M=new Set();
+  for(let s=1;s<=114;s++)require(`../src/q/${String(s).padStart(3,'0')}.json`).v.forEach((t,i)=>{if(String(t).includes('۞'))M.add(s+','+(i+1))});
+  assert.equal(K.size,240);assert.ok(R.every((x,i)=>!i||x[0]>R[i-1][0]||x[0]===R[i-1][0]&&x[1]>R[i-1][1]));J.forEach((j,i)=>assert.deepEqual(R[i*8],j));for(const m of M)assert.ok(K.has(m),m);for(const [s,a] of R)assert.ok(a===1||M.has(s+','+a),s+':'+a)});
