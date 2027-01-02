@@ -2658,7 +2658,7 @@ function drawShop(W){
     <div class="wavs2">${avs.map(it=>`<div class="witem${own[it.id]?" owned":""}"><span class="wpic">${QAV.svg(it.id,"76px")}</span><small>${it.n}</small>${btn(it)}</div>`).join("")}</div>
     <h3>لون صفحة مصحفك</h3><p class="dsub">يظهر لك وحدك، ويخفت في الوضع الليلي.</p>
     <div class="wbgs">${bgs.map(it=>`<div class="witem${own[it.id]?" owned":""}"><span class="wpage${it.tex?" tex":""}" style="--pg:${it.c[0]};--pgd:${it.c[1]}"><i></i><i></i><i></i></span><small>${it.n}</small>${btn(it)}</div>`).join("")}
-      ${eqBg?`<div class="witem"><span class="wpage" style="--pg:#fffdf6;--pgd:#121c18"><i></i><i></i><i></i></span><small>اللون الأصلي</small><button class="btn o sm" type="button" data-wuse="">استعمله</button></div>`:""}</div>
+      ${eqBg?`<div class="witem"><span class="wpage" style="--pg:#f6ecd3;--pgd:#101713"><i></i><i></i><i></i></span><small>اللون الأصلي</small><button class="btn o sm" type="button" data-wuse="">استعمله</button></div>`:""}</div>
     <p class="wfree">الملاحظات والعلامات على المصحف مجانية دائماً، والمتجر للزينة فقط.</p>
   </div></div>`;
 }
