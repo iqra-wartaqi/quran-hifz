@@ -125,6 +125,7 @@ document.addEventListener('keydown',e=>{if(!rdOn()||RD.v!=='page'||e.ctrlKey||e.
 /* ===== صفحة المصحف في «احفظ» و«سمّع»: كلمات المقطع نفسها (بأصنافها وإخفائها وتلوينها) تُنقل إلى أماكنها في صفحتها، فلا يتغيّر منطق التسميع ولا الإتقان.
    في «احفظ» تظهر بقية الصفحة باهتة، وضغط آية منها ينتقل إليها. وفي «سمّع» بقية الصفحة أماكن فارغة، فلا تكشف ما بعد المقطع ولا ما قبله.
    qa-pgv على هذا الجهاز: big = النص الكبير بلا صفحة. التبديل ينقل العناصر نفسها، فلا يضيع ما سُمع أو عُلّم. */
+let pgTry=0;for(const t of ['touchstart','pointerdown','wheel','keydown'])addEventListener(t,()=>{pgTry++},{passive:true,capture:true});
 let pgKey='',PGV='page';try{if(localStorage.getItem('qa-pgv')==='big')PGV='big'}catch(e){}
 function pgView(q,rows,blank){
   const W=[...q.querySelectorAll('.w')],N=[...q.querySelectorAll('.num')];let at=0;
@@ -143,9 +144,9 @@ function pgView(q,rows,blank){
     q.classList.add('pgq');q.innerHTML=`<div class="rdin${blank?' blk':''}">${H.join('')}</div>`;
     q.querySelectorAll('s[data-t]').forEach(x=>{const [s,a,i]=x.dataset.t.split(':'),r=M.get(s+':'+a);x.replaceWith(i==='n'?r.n:r.w[i])});
     rdFit(q);if(window.rdWatch)rdWatch(q);
-    /* المقطع في آخر الصفحة: نأتي به إلى الشاشة مرة واحدة عند فتحه، لا مع كل رسم */
-    const k=blank+R[0].s+':'+R[0].a;if(k!==pgKey){pgKey=k;rdFontReady().then(()=>requestAnimationFrame(()=>{if(!ok()||pgKey!==k)return;const l=R[0].w[0].closest('.ln').getBoundingClientRect();
-      const nar=rdLand.matches||innerWidth<=860;if(l.height&&(l.bottom>innerHeight-(nar?230:60)||l.top<70))R[0].w[0].scrollIntoView({block:nar?'start':'center'})}))}};
+    /* المقطع في آخر الصفحة: نأتي به إلى الشاشة عند فتحه، لا مع كل رسم. ونعيد النظر مدة قصيرة لأن الخط أو سورة مجاورة قد يصلان بعده فيتغيّر الارتفاع، ونتوقف حين يلمس القارئ الشاشة */
+    const k=blank+R[0].s+':'+R[0].a;if(k!==pgKey){pgKey=k;const id=q.id,n=++pgTry;rdFontReady().then(()=>{for(const t of [20,600,1400,2800])setTimeout(()=>{if(n!==pgTry||pgKey!==k)return;const e=document.querySelector('#'+id+'.pgq .w'),l=e&&e.closest('.ln').getBoundingClientRect();if(!l||!l.height)return;
+      const nar=rdLand.matches||innerWidth<=860;if(l.bottom>innerHeight-(nar?rdLand.matches?80:230:60)||l.top<(rdLand.matches?0:66))e.scrollIntoView({block:nar?'start':'center'})},t)})}};
   const bar=()=>{const on=q.classList.contains('pgq');B.innerHTML=`<button type="button" class="tjbtn">${on?'كبّر النص':'صفحة المصحف'}</button>`;
     B.firstChild.onclick=()=>{PGV=on?'big':'page';try{localStorage.setItem('qa-pgv',PGV)}catch(e){}draw()}};
   const draw=()=>{if(PGV==='big'){if(q.classList.contains('pgq'))flow();return bar()}
