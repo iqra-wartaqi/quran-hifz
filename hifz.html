@@ -397,7 +397,7 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .rft{justify-content:center;padding:0 0 4px;font-family:"IBM Plex Sans Arabic",sans-serif}
 .rls{height:calc(15*var(--lh)*1em);display:flex;flex-direction:column}.rls.mid{justify-content:center}
 .ln{height:calc(var(--lh)*1em);line-height:calc(var(--lh)*1em);white-space:nowrap;text-align:right;flex:none}.ln.c{text-align:center}
-.lt{display:inline-flex;transform-origin:100% 50%}.lt,.ln .ra{gap:var(--g,.27em)}.ln .ra{display:flex}.rw{display:block;flex:none}.rw.wn{display:flex;gap:.2em}
+.lt{display:inline-flex;transform-origin:100% 50%}.lt,.ln :is(.ra,.ay,.oa){gap:var(--g,.27em)}.ln :is(.ra,.ay,.oa){display:flex}.rw{display:block;flex:none}.rw.wn{display:flex;gap:.2em}
 .amk{position:relative;display:inline-block;color:var(--gold-t);line-height:inherit;text-indent:0;word-spacing:0}
 .amk b{position:absolute;inset:0;display:grid;place-items:center;font:600 .36em/1 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.amk b.n3{font-size:.3em}
 .rsh{display:flex;justify-content:space-between;align-items:center;height:1.75em;margin:.15em 0;padding:0 .9em;border:1px solid var(--gild);border-radius:.5em;background:var(--green2);color:var(--green);line-height:1}
@@ -425,6 +425,20 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .tft{overflow-y:auto;line-height:1.9;font-size:var(--fs-body);overscroll-behavior:contain}.tfc{margin:6px 0 8px;font-size:var(--fs-cap);color:var(--mute)}
 .tfn{display:flex;gap:8px}.tfn .btn{flex:1}
 @media(max-width:379px){.rdnav .btn{white-space:nowrap;padding-inline:8px;font-size:.86em}}
+/* صفحة المصحف في «احفظ» و«سمّع» */
+.pgq{--w:18;--lh:2.05;container-type:inline-size;text-align:initial;text-align-last:auto;line-height:normal}
+.pgq .rdin{flex-direction:column;align-items:center;gap:12px}
+.mushaf:has(.pgq){border:0!important;padding:0!important;background:none!important}.mushaf:has(.pgq) .in{border:0!important;padding:0!important;background:none!important}
+.mushaf:has(.pgq) :is(.sname,.basm),.mushaf:has(.pgq) .in::before,.mushaf:has(.pgq) .in::after{display:none!important}
+.pgq .w{padding:0;border-radius:4px;scroll-margin-top:96px}.pgq .w.bad{text-underline-offset:.35em}
+.pgq .num{font:inherit;margin:0;padding:0}.pgq .num .npen{position:absolute;top:.3em;inset-inline-end:-.1em;width:.3em;height:.3em;margin:0}
+.pgq .hint .rst{color:transparent;font-style:normal}.pgq .hint.shw .rst{color:inherit}
+.oa{color:var(--mute);cursor:pointer}.oa .amk{opacity:.75}
+.blk .oa{color:transparent;cursor:default;user-select:none}.blk .oa .amk{color:var(--mute);opacity:.6}.blk .oa .amk b{color:var(--mute)}
+.pgt{text-align:center;margin:10px 0 0}.pgt .tjbtn{min-height:44px;padding-inline:20px}
+@media(max-width:760px){.pgq{--lh:1.88}}
+/* المقطع قد يكون في آخر الصفحة: الأزرار بجانبها تبقى ظاهرة */
+@media(min-width:861px){.grid:has(.pgq)>.side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto}}
 /* نص أدكن على ورق أغمق قليلاً (طلب المستخدم 2027-01-02) */
 .rpage,.rflow,.mushaf .qt{--ink:#14120c;color:var(--ink)}@supports not (color:light-dark(#000,#fff)){:root[data-theme=dark] .rpage,:root[data-theme=dark] .rflow,:root[data-theme=dark] .mushaf .qt{--ink:#f7f3e6}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rpage,:root:not([data-theme=light]) .rflow,:root:not([data-theme=light]) .mushaf .qt{--ink:#f7f3e6}}}@supports (color:light-dark(#000,#fff)){.rpage,.rflow,.mushaf .qt{--ink:light-dark(#14120c,#f7f3e6)}}
 
@@ -1216,9 +1230,10 @@ function renderLearn(){
   const lim=[0,.25,.5,.75,1,1][stage];
   $('#lText').innerHTML=ayahs().map(x=>`<span class="ay" data-a="${x.a}">${x.w.map((w,i)=>{
     const h=hash(x.s+'-'+x.a+'-'+i)<lim&&stage>0;
+    if(stage==4&&PGV==='page'){const f=firstLetter(w);return `<span class="w hint" data-rst>${esc(f)}<i class="rst">${esc(w.slice(f.length))}</i></span>`}
     if(stage==4)return `<span class="w hint" data-full="${esc(w)}">${esc(firstLetter(w))}…</span>`;
     return `<span class="w${h?' hid':''}">${wHtml(x.s,x.a,i,w)}</span>`}).join(' ')} ${numHtml(x.s,x.a)}</span>`).join(' ');
-  tjBar();
+  pgView($('#lText'),ayahs());tjBar();
   $('#stageTxt').textContent='المرحلة '+AR(stage+1)+': '+ST[stage]+(stage?'. اضغط كلمة مخفية لتظهر لحظة.':'');
   drawRing();if($('#mutBox').open)renderMut();
 }
@@ -1227,6 +1242,8 @@ $('#lText').onclick=e=>{
   const nb=e.target.closest('.num.nb');if(nb){e.stopPropagation();notePop(nb);return}
   const tjx=e.target.closest('.tj');if(tjx&&tjOn()&&!tjx.closest('.hid'))toast(TJN[+tjx.dataset.r]);
   const w=e.target.closest('.w');
+  const oa=e.target.closest('.oa');if(oa){const [s,a]=oa.dataset.k.split(':').map(Number);goSurah(s,'learn',a);return}
+  if(w&&w.dataset.rst!==undefined){w.classList.add('shw');setTimeout(()=>w.classList.remove('shw'),1500);return}
   if(w&&(w.classList.contains('hid')||w.dataset.full)){
     if(w.dataset.full){const f=w.textContent;w.textContent=w.dataset.full;setTimeout(()=>w.textContent=f,1500)}
     else{w.classList.remove('hid');setTimeout(()=>w.classList.add('hid'),1500)}
@@ -1244,7 +1261,7 @@ function next(){
   $$('.ay.playing').forEach(x=>x.classList.remove('playing'));
   if(!playing||qi>=queue.length){playing=false;$('#audioMsg').textContent='اضغط آية لسماعها وحدها.';return}
   const a=queue[qi++];audio.src=url(sur().n,a);audio.playbackRate=+$('#rate').value;
-  const el=document.querySelector(`#lText .ay[data-a="${a}"]`);if(el)el.classList.add('playing');
+  $$(`#lText .ay[data-a="${a}"]`).forEach(el=>el.classList.add('playing'));
   $('#audioMsg').textContent=`الآية ${AR(a)}، المرة ${AR(Math.ceil(qi/(queue.length/+$('#rep').value||1)))}`;
   audio.play().catch(()=>audioFail());
 }
@@ -1389,7 +1406,7 @@ function renderVoice(){
   /* u: مقطع التسميع الصوتي. pass 1 القراءة الأولى، 2 إعادة ما أخطأ فيه قبل أن نُظهر الصواب */
   const u=tState.u=tState.u||{all:unit(),pass:1,peek:new Set(),per:{}};u.L=u.L||u.all;
   const L=u.L,many=L.length>1;let g=0;
-  $('#tBody').innerHTML=`<div class="qt" id="vt">${L.map(c=>c.w.map((w,i)=>`<span class="w ${c.cue&&i<cueN(c)?'cue':'hid'}" data-g="${g++}">${esc(w)}</span>`).join(' ')+` <span class="num">﴿${AR(c.a)}﴾</span>`).join(' ')}</div><div class="live" id="live">ما تقرؤه سيظهر هنا…</div>`;
+  $('#tBody').innerHTML=`<div class="qt" id="vt">${L.map(c=>c.w.map((w,i)=>`<span class="w ${c.cue&&i<cueN(c)?'cue':'hid'}" data-g="${g++}">${esc(w)}</span>`).join(' ')+` <span class="num">﴿${AR(c.a)}﴾</span>`).join(' ')}</div><div class="live" id="live">ما تقرؤه سيظهر هنا…</div>`;pgView($('#vt'),L,1);
   $('#tSide').innerHTML=`<div class="box"><p class="muted" style="margin:0">${u.pass==2?'الآيات التي فيها خطأ: ':many?`الآيات ${AR(L[0].a)} إلى ${AR(L[L.length-1].a)}`:`الآية ${AR(L[0].a)}`}${u.pass==2?L.map(c=>AR(c.a)).join('، '):''} من سورة ${esc(nameOf(L[0].s))}</p><h3 style="margin:4px 0 0">${u.pass==2?'أعد قراءتها من حفظك':many?'اقرأ المقطع كله من حفظك':'اقرأ الآية من حفظك'}</h3>
    <p class="muted" id="vMsg" style="margin:8px 0 0">${voiceAvailable()?'تتلوّن الكلمة بالأخضر حين نسمعها.':IOSAPP?IOSMSG:'التسميع الصوتي غير متاح في هذا المتصفح. جرّب Chrome، أو اختر «تسميع ذاتي» أو «أمام معلّم».'}</p><p class="muted" id="peekTx" style="margin:4px 0 0">الآية التي نلقّنك كلمة منها تُحسب «بتردد».</p>
    <p class="muted" style="margin:4px 0 0">قد يرسل متصفحك صوتك إلى شركته لتحويله إلى نص. موقعنا لا يحفظه. <a class="lnk2" href="privacy.html">الخصوصية</a></p></div>
@@ -1440,7 +1457,7 @@ const cutTx=u=>`${u.cut===1?'الآية التي بعدها لم نسمعها، 
 function askSelfFix(u){
   const P=u.all.map(c=>u.per[K(c.s,c.a)]),bad=P.filter(p=>p.fail),n=bad.reduce((s,p)=>s+Object.keys(p.bad).length+p.extra.length,0);
   let g=0;$$('#vt .w').forEach(()=>0);
-  P.forEach(p=>p.c.w.forEach((w,j)=>{const el=document.querySelector(`#vt .w[data-g="${g++}"]`);if(!el)return;el.classList.remove('hint');if(j in p.bad){el.className='w hid miss';el.textContent=w}else el.className='w ok'}));
+  P.forEach(p=>p.c.w.forEach((w,j)=>{const el=document.querySelector(`#vt .w[data-g="${g++}"]`);if(!el)return;el.classList.remove('hint');if(j in p.bad){el.className='w hid miss'}else el.className='w ok'}));
   $('#tSide').innerHTML=`<div class="box"><h3>${n==1?'موضع واحد يختلف':n==2?'موضعان يختلفان':`${AR(n)} ${n>10?'موضعاً تختلف':'مواضع تختلف'}`} عن المصحف</h3>
    <p style="margin:0 0 10px">في الآية ${bad.map(p=>AR(p.c.a)).join('، ')}. تذكّرها وأعد قراءتها من أولها، لتصحّح لنفسك قبل أن نُظهر الصواب.${bad[0].c!==u.all[0]?' وإن أردت فابدأ من الآية التي قبلها ليتصل الكلام.':''}</p>${u.cut?`<p class="muted" id="vCut" style="margin:0 0 10px">${cutTx(u)}</p>`:''}
    <div class="row"><button class="btn pri" id="fixGo"><i class=ic-mic></i> أعيد القراءة</button><button class="btn" id="fixShow">أظهر الصواب</button></div></div>`;
@@ -1453,7 +1470,7 @@ function showVoice(u){
   const paint=()=>{
     /* لم يُسمع شيء: لا نكشف الآيات، فلا تضيع عليه المحاولة */
     const none=P.every(p=>Object.keys(p.bad).length===p.n);
-    $('#tBody').innerHTML=`<div class="qt" id="vt">${P.map(p=>p.c.w.map((w,j)=>`<span class="w ${none?'hid':j in p.bad?'bad':j in p.dbt?'dbt':'ok'}">${esc(w)}</span>`).join(' ')+` <span class="num">﴿${AR(p.c.a)}﴾</span>`).join(' ')}</div>`;
+    $('#tBody').innerHTML=`<div class="qt" id="vt">${P.map(p=>p.c.w.map((w,j)=>`<span class="w ${none?'hid':j in p.bad?'bad':j in p.dbt?'dbt':'ok'}">${esc(w)}</span>`).join(' ')+` <span class="num">﴿${AR(p.c.a)}﴾</span>`).join(' ')}</div>`;pgView($('#vt'),P.map(p=>p.c),1);
     const tot=P.reduce((s,p)=>s+p.n,0),bad=P.reduce((s,p)=>s+Object.keys(p.bad).length,0),ex=P.reduce((s,p)=>s+p.extra.length,0),db=P.reduce((s,p)=>s+Object.keys(p.dbt).length,0);
     const row=p=>{const k=K(p.c.s,p.c.a),li=[];
       if(Object.keys(p.bad).length===p.n)li.push('<li>لم نسمع هذه الآية.</li>');
@@ -1491,7 +1508,7 @@ function showVoice(u){
   paint();
 }
 /* في الهاتف: تظهر الآيات كلها فوق شريط الأزرار حين تبدأ القراءة أو تُكشف الآية */
-function showMus(){if(innerWidth<=860)$('#tab-test .mushaf').scrollIntoView({block:'start'})}
+function showMus(){if(innerWidth<=860&&!pgSee())$('#tab-test .mushaf').scrollIntoView({block:'start'})}
 function setMic(on){if(on&&!listening)showMus();listening=on;if(on)vStep=Date.now();const m=$('#mic');if(m)m.innerHTML=on?'<i class=ic-pause></i> توقف':'<i class=ic-mic></i> ابدأ القراءة';const d=$('#vDone');if(d)d.disabled=!(on||heard)}
 function vWords(t){return words(norm(t))}
 function vStrip(prev,t){/* إن بدأ t بنصّ prev كاملاً (تكرار أندرويد) نُبقي الزيادة فقط */const a=vWords(prev),b=vWords(t);if(a.length&&b.length>=a.length&&a.every((w,i)=>w===b[i]))return b.slice(a.length).join(' ');return t}
@@ -1571,7 +1588,7 @@ async function recToggle(){const b=$('#srec');if(!b)return;
   catch(e){dropRec();toast('لم يُسمح بالميكروفون')}}
 function renderSelf(c,pos){
   dropRec();const canRec=!!(navigator.mediaDevices&&window.MediaRecorder);
-  $('#tBody').innerHTML=`<div class="qt" id="st">${c.w.map((w,i)=>`<span class="w ${c.cue&&i<cueN(c)?'cue':'hid'}" data-i="${i}">${esc(w)}</span>`).join(' ')} <span class="num">﴿${AR(c.a)}﴾</span></div>`;
+  $('#tBody').innerHTML=`<div class="qt" id="st">${c.w.map((w,i)=>`<span class="w ${c.cue&&i<cueN(c)?'cue':'hid'}" data-i="${i}">${esc(w)}</span>`).join(' ')} <span class="num">﴿${AR(c.a)}﴾</span></div>`;pgView($('#st'),[c],1);
   $('#tSide').innerHTML=`<div class="box">${pos}<h3 style="margin-top:8px">اقرأ الآية من حفظك ثم اكشفها</h3><div id="sown" hidden></div></div><div class="actbar" id="revAct"><button class="btn pri" id="rev">اكشف الآية</button>${canRec?'<button class="btn" id="srec"><i class=ic-mic></i> سجّل صوتك</button>':''}</div><div id="rate2" hidden><div class="box"><h3>كيف كانت قراءتك؟</h3><p class="muted" style="margin:0 0 8px">إن أخطأت في كلمة فاضغط عليها في الآية، لنعيدها عليك.</p><button class="btn sm" data-play="${c.s}:${c.a}"><i class=ic-sound></i> قارن بصوت القارئ</button></div><div class="actbar"><button class="btn pri" data-q="2">بلا خطأ</button><button class="btn" data-q="1">بتردد أو خطأ</button><button class="btn" data-q="0">نسيتها</button></div></div>`;
   const bad=new Set();
   if($('#srec'))$('#srec').onclick=recToggle;
@@ -1584,7 +1601,7 @@ const LK={m:'خطأ حفظ',h:'خطأ تشكيل',j:'ملاحظة تجويد'};
 function renderListener(){
   const L=unit(),mk={},forgot=new Set();let who='';try{who=localStorage.getItem('qa-listener')||'p'}catch(e){who='p'}
   const nx={'':'m',m:'h',h:'j',j:''};
-  $('#tBody').innerHTML=`<p class="muted" style="text-align:center;margin:0 0 6px">للمستمع: النص ظاهر لك وحدك. اضغط الكلمة مرة لخطأ الحفظ، ومرتين للتشكيل، وثلاثاً للتجويد.</p><div class="qt" id="lt">${L.map((c,k)=>c.w.map((w,i)=>`<span class="w lw" role="button" tabindex="0" data-k="${k}|${i}">${esc(w)}</span>`).join(' ')+` <span class="num nb" role="button" tabindex="0" data-f="${k}" title="لم يحفظ هذه الآية">﴿${AR(c.a)}﴾</span>`).join(' ')}</div>`;
+  $('#tBody').innerHTML=`<p class="muted" style="text-align:center;margin:0 0 6px">للمستمع: النص ظاهر لك وحدك. اضغط الكلمة مرة لخطأ الحفظ، ومرتين للتشكيل، وثلاثاً للتجويد.</p><div class="qt" id="lt">${L.map((c,k)=>c.w.map((w,i)=>`<span class="w lw" role="button" tabindex="0" data-k="${k}|${i}">${esc(w)}</span>`).join(' ')+` <span class="num nb" role="button" tabindex="0" data-f="${k}" title="لم يحفظ هذه الآية">﴿${AR(c.a)}﴾</span>`).join(' ')}</div>`;pgView($('#lt'),L,1);
   const side=()=>{const v=Object.values(mk),n=t=>v.filter(x=>x==t).length;
     $('#tSide').innerHTML=`<div class="box"><h3>من يستمع؟</h3><div class="seg" id="lwho">${[['t','معلّم'],['p','وليّ أمر'],['f','زميل']].map(([k,l])=>`<button data-w="${k}" aria-pressed="${who==k}">${l}</button>`).join('')}</div><p class="muted" style="margin:8px 0 0">علامة «اعتمدها المعلّم» لا توضع إلا مع المعلّم.</p></div>
     <div class="box"><h3>الملاحظات</h3><p style="margin:0"><span class="lk m">حفظ ${AR(n('m'))}</span> <span class="lk h">تشكيل ${AR(n('h'))}</span> <span class="lk j">تجويد ${AR(n('j'))}</span></p><p class="muted" style="margin:8px 0 0">إن لم يحفظ آية كاملة فاضغط رقمها.${forgot.size?` (${AR(forgot.size)})`:''} ملاحظات التجويد تُسجَّل ولا تُنقص الحفظ.</p></div>
@@ -1788,7 +1805,7 @@ function goSurah(n,tb,a,to){const my=++goSeq;
   ensure(n).then(()=>{if(my!==goSeq)return;loadMsg('');$('#surah').disabled=false;S.surah=n;save();fillSel();if(to){$('#from').value=a;$('#to').value=to}else if(a)setAyah(a);if(!inReview()||(tb||curTab())==='test')tState={};tab(tb||curTab());if(a&&(tb||curTab())==='learn')flashAyah(a)})
    .catch(()=>{if(my!==goSeq)return;$('#surah').disabled=false;$('#surah').value=S.surah;loadMsg('تعذّر تحميل سورة '+nameOf(n)+'. تأكّد من الاتصال بالإنترنت ثم اخترها مرة أخرى.')})}
 function setAyah(a){const c=sur().v.length;a=Math.max(1,Math.min(+a||1,c));const span=S.span,f=Math.max(1,a-Math.floor((span-1)/2));$('#from').value=f;$('#to').value=Math.min(c,f+span-1)}
-function flashAyah(a){setTimeout(()=>{const el=document.querySelector(`#lText .ay[data-a="${a}"]`);if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)},60)}
+function flashAyah(a){setTimeout(()=>{$$(`#lText .ay[data-a="${a}"]`).forEach((el,i)=>{if(!i)el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)})},60)}
 $('#surah').onchange=()=>rdOn()?rdSurah(+$('#surah').value):goSurah(+$('#surah').value);
 /* الانتقال بصفحات مصحف المدينة (604) وبالأجزاء. الصفحة التي فيها أكثر من سورة تُفتح سورةً سورة */
 const cntOf=n=>(META.find(m=>m[0]===n)||[])[2],before=(x,s,a)=>x[0]<s||(x[0]===s&&x[1]<=a);
@@ -1815,11 +1832,12 @@ const rdP=()=>placeIn(PAGES,RD.s,RD.a),rdSpread=p=>rdWide()?(p%2?[p,p+1]:[p-1,p]
 const rdX=(s,a,h)=>(s===2&&a===72?h.replace('\u0640\u0670\u200C\u0654','\u0670\u0621'):h).replace(/\u0640(?=(?:<[^>]*>)*\u0670)/g,''),rdW=(s,a,i,w)=>wHtml(s,a,i,s===2&&a===72?rdX(s,a,w):w).replace(/\u0640(?=(?:<[^>]*>)*\u0670)/g,'');
 const amI=a=>`\u06DD<b${a>99?' class="n3"':''}>${a}</b>`,amk=a=>`<span class="amk" role="button" tabindex="0" aria-label="الآية ${a}: التفسير">${amI(a)}</span>`;
 const rsh=s=>`<div class="rsh" data-sh="${s}"><small>${MI[s][3]}</small><b>سورة ${esc(MI[s][1])}</b><small>${MI[s][2]} ${MI[s][2]>10?'آية':'آيات'}</small></div>`;
-function rdPage(p){const q=[],starts=[],ends=new Set();
-  for(const [s,f,t] of pageParts(p)){if(f===1)starts.push(s);for(let a=f;a<=t;a++){const w=words(QD[s].v[a-1]);w.forEach((x,i)=>{const W=rdW(s,a,i,x);q.push([s,a,i<w.length-1?`<span class="rw">${W}</span>`:`<span class="rw wn"><span>${W}</span>${amk(a)}</span>`])});if(a===cntOf(s))ends.add(q.length)}}
+/* X: صفحة في «احفظ» و«سمّع» (pgView): كلمات المقطع أماكن محجوزة <s>، وما حولها كما تحدده X */
+function rdPage(p,X){const q=[],starts=[],ends=new Set();
+  for(const [s,f,t] of pageParts(p)){if(f===1)starts.push(s);for(let a=f;a<=t;a++){const w=words(QD[s].v[a-1]);const k=s+':'+a,T=X&&X.has(k);w.forEach((x,i)=>{const W=T?`<s data-t="${k}:${i}"></s>`:X?esc(rdX(s,a,x)):rdW(s,a,i,x);q.push([s,a,i<w.length-1?`<span class="rw">${W}</span>`:`<span class="rw wn">${T?W:`<span>${W}</span>`}${T?`<s data-t="${k}:n"></s>`:X?`<span class="amk">${amI(a)}</span>`:amk(a)}</span>`])});if(a===cntOf(s))ends.add(q.length)}}
   let n=0,h=0;const L=[...RL[p-1]].map(c=>{
     if(c==='S')return `<div class="ln h">${rsh(starts[h++])}</div>`;if(c==='B')return `<div class="ln c"><span class="lt">${esc(BASM)}</span></div>`;
-    const W=q.slice(n,n+=parseInt(c,36));let o='',k='';for(const [s,a,x] of W){const y=s+':'+a;if(y!==k){o+=(k?'</span> ':'')+`<span class="ra" data-k="${y}">`;k=y}else o+=' ';o+=x}
+    const W=q.slice(n,n+=parseInt(c,36));let o='',k='';for(const [s,a,x] of W){const y=s+':'+a;if(y!==k){o+=(k?'</span> ':'')+(X?X.has(y)?`<span class="ay" data-a="${a}">`:`<span class="oa" data-k="${y}"${X.blank?' aria-hidden="true"':''}>`:`<span class="ra" data-k="${y}">`);k=y}else o+=' ';o+=x}
     return `<div class="ln${p<3?' c':''}"${ends.has(n)?' data-e':''}><span class="lt">${o}</span></span></div>`});
   const [s0,a0]=PAGES[p-1];
   return `<div class="rpage" data-p="${p}" role="group" aria-label="الصفحة ${p}"><div class="rhd"><span>سورة ${esc(nameOf(s0))}</span><span>الجزء ${placeIn(JUZ,s0,a0)}</span></div><div class="rls${p<3?' mid':''}">${L.join('')}</div><div class="rft">${p}</div></div>`}
@@ -1836,9 +1854,9 @@ function rdFit(b){const B=b||$('#rdBook');rdSize(b);const L=[...B.querySelectorA
     if(l.classList.contains('c')||l.hasAttribute('data-e')&&e+RG*n<12.5){l.classList.add('c');continue}
     const g=Math.max(RGM,(RW-e)/n),x=e+g*n;t.style.setProperty('--g',(Math.floor(g*1e4)/1e4)+'em');if(x>RW+.005)t.style.transform=`scaleX(${(RW/x).toFixed(4)})`}}
 /* يتغيّر العرض بالتدوير أو بفتح القوائم: الحجم وحده يُعاد */
-if(window.ResizeObserver){const o=new ResizeObserver(E=>{for(const e of E){const w=Math.round(e.contentRect.width);if(w&&e.target._w!==w){e.target._w=w;rdSize(e.target)}}});o.observe($('#rdBook'))}
+if(window.ResizeObserver){const o=new ResizeObserver(E=>{for(const e of E){const w=Math.round(e.contentRect.width);if(w&&e.target._w!==w){e.target._w=w;rdSize(e.target)}}});o.observe($('#rdBook'));window.rdWatch=q=>o.observe(q)}
 let rdFont;const rdFontReady=()=>rdFont=rdFont||Promise.race([document.fonts?document.fonts.load('20px "KFGQPC Hafs"','\u0628\u06DD').catch(()=>{}):0,new Promise(r=>setTimeout(r,4000))]);
-if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>{if(rdOn()&&RD.v==='page'&&rdNow.length)rdFit();});
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>{if(rdOn()&&RD.v==='page'&&rdNow.length)rdFit();$$('.pgq').forEach(rdFit)});
 function rdFlow(s){const P=[];for(let a=1;a<=cntOf(s);a++){const p=placeIn(PAGES,s,a);if(!P.length||P[P.length-1][0]!==p)P.push([p,[]]);P[P.length-1][1].push(`<span class="ra" data-k="${s}:${a}">${words(QD[s].v[a-1]).map((w,i)=>rdW(s,a,i,w)).join(' ')}\u00A0${amk(a)}</span>`)}
   return `<div class="rflow">${rsh(s)}${s===1||s===9?'':`<div class="rbm">${esc(BASM)}</div>`}${P.map(([p,x])=>`<div class="rpg" data-p="${p}">${x.join(' ')}</div><div class="rsep">الصفحة ${p}</div>`).join('')}</div>`}
 /* o.a=آية تُبرز، o.dir=اتجاه التقليب، o.keep=لا تمرير */
@@ -1905,6 +1923,40 @@ document.addEventListener('keydown',e=>{if(!rdOn()||RD.v!=='page'||e.ctrlKey||e.
   let k=g?0:1;if(g)for(const x of g.querySelectorAll('.ra')){if(x.getBoundingClientRect().top>150)break;k=+x.dataset.k.split(':')[1]}if(k&&k!==RD.a){RD.a=k;rdSave();jumpInfo()}},300)},{passive:true})}
 {let w=rdWide();addEventListener('resize',()=>{if(w===rdWide())return;w=rdWide();if(rdOn()&&RD.v==='page')rdOpen(RD.s,RD.a,{keep:1})})}
 
+/* ===== صفحة المصحف في «احفظ» و«سمّع»: كلمات المقطع نفسها (بأصنافها وإخفائها وتلوينها) تُنقل إلى أماكنها في صفحتها، فلا يتغيّر منطق التسميع ولا الإتقان.
+   في «احفظ» تظهر بقية الصفحة باهتة، وضغط آية منها ينتقل إليها. وفي «سمّع» بقية الصفحة أماكن فارغة، فلا تكشف ما بعد المقطع ولا ما قبله.
+   qa-pgv على هذا الجهاز: big = النص الكبير بلا صفحة. التبديل ينقل العناصر نفسها، فلا يضيع ما سُمع أو عُلّم. */
+let pgKey='',PGV='page';try{if(localStorage.getItem('qa-pgv')==='big')PGV='big'}catch(e){}
+function pgView(q,rows,blank){
+  const W=[...q.querySelectorAll('.w')],N=[...q.querySelectorAll('.num')];let at=0;
+  const R=rows.map((c,k)=>({s:c.s,a:c.a,n:N[k],w:W.slice(at,at+=c.w.length)})),runs=[];
+  R.forEach(r=>{const l=runs[runs.length-1],e=l&&l[l.length-1];if(e&&e.s===r.s&&r.a>e.a&&placeIn(PAGES,r.s,r.a)-placeIn(PAGES,e.s,e.a)<2)l.push(r);else runs.push([r])});
+  if(!R.length||at!==W.length||R.some(r=>!r.n))return;
+  const own=(e,h)=>{if(h===undefined){if(e._o!==undefined&&e.innerHTML===e._x)e.innerHTML=e._o;e._o=undefined}else{e._o=e.innerHTML;e.innerHTML=h;e._x=e.innerHTML}};
+  const B=document.createElement('div');B.className='pgt';const nx=q.nextElementSibling;if(nx&&nx.classList.contains('pgt'))nx.remove();q.after(B);
+  const my=q._pg=(q._pg||0)+1,ok=()=>q._pg===my&&q.isConnected;
+  const flow=()=>{q.classList.remove('pgq');R.forEach(r=>{r.w.forEach(e=>own(e));own(r.n);r.n.classList.remove('amk')});
+    const F=document.createDocumentFragment();R.forEach(r=>{const y=document.createElement('span');if(!blank){y.className='ay';y.dataset.a=r.a}r.w.forEach(e=>y.append(e,' '));y.append(r.n);F.append(y,' ')});q.replaceChildren(F)};
+  const page=()=>{const H=[],M=new Map();
+    for(const L of runs){const has=new Set(L.map(r=>r.s+':'+r.a)),X={has:k=>has.has(k),blank},e=L[L.length-1];L.forEach(r=>M.set(r.s+':'+r.a,r));
+      for(let p=placeIn(PAGES,L[0].s,L[0].a),z=placeIn(PAGES,e.s,e.a);p<=z;p++)H.push(rdPage(p,X))}
+    R.forEach(r=>{r.w.forEach(x=>own(x,rdX(r.s,r.a,x.innerHTML)));own(r.n,amI(r.a)+(r.n.querySelector('.npen')?'<i class="npen" aria-hidden="true"></i>':''));r.n.classList.add('amk')});
+    q.classList.add('pgq');q.innerHTML=`<div class="rdin${blank?' blk':''}">${H.join('')}</div>`;
+    q.querySelectorAll('s[data-t]').forEach(x=>{const [s,a,i]=x.dataset.t.split(':'),r=M.get(s+':'+a);x.replaceWith(i==='n'?r.n:r.w[i])});
+    rdFit(q);if(window.rdWatch)rdWatch(q);
+    /* المقطع في آخر الصفحة: نأتي به إلى الشاشة مرة واحدة عند فتحه، لا مع كل رسم */
+    const k=blank+R[0].s+':'+R[0].a;if(k!==pgKey){pgKey=k;rdFontReady().then(()=>requestAnimationFrame(()=>{if(!ok()||pgKey!==k)return;const l=R[0].w[0].closest('.ln').getBoundingClientRect();
+      if(l.height&&(l.bottom>innerHeight-(innerWidth<=860?230:60)||l.top<70))R[0].w[0].scrollIntoView({block:innerWidth<=860?'start':'center'})}))}};
+  const bar=()=>{const on=q.classList.contains('pgq');B.innerHTML=`<button type="button" class="tjbtn">${on?'كبّر النص':'صفحة المصحف'}</button>`;
+    B.firstChild.onclick=()=>{PGV=on?'big':'page';try{localStorage.setItem('qa-pgv',PGV)}catch(e){}draw()}};
+  const draw=()=>{if(PGV==='big'){if(q.classList.contains('pgq'))flow();return bar()}
+    const need=[...new Set(runs.flatMap(L=>{const e=L[L.length-1],o=[];for(let p=placeIn(PAGES,L[0].s,L[0].a),z=placeIn(PAGES,e.s,e.a);p<=z;p++)o.push(...pageParts(p).map(x=>x[0]));return o}))].filter(n=>!QD[n]);
+    if(!need.length){page();return bar()}
+    /* سورة أخرى في الصفحة لم تُحمَّل: النص المعتاد إلى أن تصل، ويبقى إن تعذّرت */
+    bar();Promise.all(need.map(ensure)).then(()=>{if(ok()&&PGV==='page'){page();bar()}},()=>{})};
+  q.classList.remove('pgq');draw()}
+/* أول المقطع ظاهر تحت رأس الصفحة حين تبدأ القراءة */
+function pgSee(){const w=document.querySelector('#tBody .pgq .w');if(!w)return false;w.scrollIntoView({block:'start'});return true}
 
 $('#from').onchange=$('#to').onchange=()=>{const [f,t]=range();$('#from').value=f;$('#to').value=t;refresh()};
 $('#spanSel').onchange=()=>{S.span=+$('#spanSel').value;save();setAyah(+$('#from').value);refresh()};
