@@ -5,8 +5,7 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .rdtop .seg{display:flex}.rdtop .seg button{padding:4px 18px;min-height:48px}
 .rdtop .seg button[aria-pressed=true]{background:var(--green2);border-color:var(--green);color:var(--green);font-weight:700}
 .rdbook{--w:18;--lh:2.05;container-type:inline-size;touch-action:pan-y pinch-zoom;scroll-margin-top:72px;outline:0}
-.rdin{display:flex;justify-content:center;align-items:flex-start;font-family:"KFGQPC Hafs","Amiri Quran",serif;--f:min(calc((100cqw - 26px)/var(--w)),max(21px,calc((100vh - 235px)/30.75)));font-size:var(--f)}
-.rdin.two{--f:min(calc((100cqw - 56px)/2/var(--w)),max(21px,calc((100vh - 235px)/30.75)))}
+.rdin{display:flex;justify-content:center;align-items:flex-start;font-family:"KFGQPC Hafs","Amiri Quran",serif;--f:min(var(--wf,calc((100cqw - 26px)/var(--w))),var(--cap,max(21px,calc((100vh - 235px)/30.75))));font-size:var(--f)}
 .rpage{box-sizing:content-box;width:calc(var(--w)*1em);padding:0 11px;background:var(--page);border:1.5px solid var(--gild);border-radius:var(--r-l);position:relative;flex:none}
 .rpage::before{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--gild) 55%,transparent);border-radius:13px;pointer-events:none}
 .two .rpage:first-child{border-start-end-radius:0;border-end-end-radius:0;border-inline-end-width:.5px;box-shadow:inset 18px 0 22px -20px rgba(60,45,15,.45)}.two .rpage:last-child{border-start-start-radius:0;border-end-start-radius:0;border-inline-start-width:.5px;box-shadow:inset -18px 0 22px -20px rgba(60,45,15,.45)}
@@ -14,7 +13,7 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .rft{justify-content:center;padding:0 0 4px;font-family:"IBM Plex Sans Arabic",sans-serif}
 .rls{height:calc(15*var(--lh)*1em);display:flex;flex-direction:column}.rls.mid{justify-content:center}
 .ln{height:calc(var(--lh)*1em);line-height:calc(var(--lh)*1em);white-space:nowrap;text-align:right;flex:none}.ln.c{text-align:center}
-.lt{display:inline-block;transform-origin:100% 50%}
+.lt{display:inline-flex;transform-origin:100% 50%}.lt,.ln .ra{gap:var(--g,.27em)}.ln .ra{display:flex}.rw{display:block;flex:none}.rw.wn{display:flex;gap:.2em}
 .amk{position:relative;display:inline-block;color:var(--gold-t);line-height:inherit;text-indent:0;word-spacing:0}
 .amk b{position:absolute;inset:0;display:grid;place-items:center;font:600 .36em/1 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.amk b.n3{font-size:.3em}
 .rsh{display:flex;justify-content:space-between;align-items:center;height:1.75em;margin:.15em 0;padding:0 .9em;border:1px solid var(--gild);border-radius:.5em;background:var(--green2);color:var(--green);line-height:1}
@@ -42,3 +41,5 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .tft{overflow-y:auto;line-height:1.9;font-size:var(--fs-body);overscroll-behavior:contain}.tfc{margin:6px 0 8px;font-size:var(--fs-cap);color:var(--mute)}
 .tfn{display:flex;gap:8px}.tfn .btn{flex:1}
 @media(max-width:379px){.rdnav .btn{white-space:nowrap;padding-inline:8px;font-size:.86em}}
+/* نص أدكن على ورق أغمق قليلاً (طلب المستخدم 2027-01-02) */
+.rpage,.rflow,.mushaf .qt{--ink:light-dark(#14120c,#f7f3e6);color:var(--ink)}
