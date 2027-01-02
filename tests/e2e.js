@@ -114,6 +114,14 @@ testNet('ثبّت التطبيق: ملف التطبيق صالح للتثبيت�
 test('نقل التقدّم إلى تطبيق مثبَّت حديثاً بلا سجل: «بياناتي» تظهر مفتوحة من رابطها، وتُسترجع النسخة',async()=>{const c=await ctx({...PH,acceptDownloads:true}),p=await c.newPage();await go(p,'hifz.html');
   await p.evaluate(()=>localStorage.setItem('hifz-proto-v1',JSON.stringify({surah:1,ay:{'1:1':{mem:1,b:3,due:30000,cd:[20000],lg:20000,at:5}}})));await go(p,'account.html#mydata');const [d]=await Promise.all([p.waitForEvent('download'),p.click('#dlData')]),f=await d.path();
   const c2=await ctx(PH),q=await c2.newPage();await go(q,'account.html#mydata');assert(await q.isVisible('#dlData'));await q.setInputFiles('#upData',f);await q.waitForTimeout(500);assert((await st(q)).ay['1:1'].mem);assert.deepEqual([...c.er,...c2.er],[]);await c.close();await c2.close()});
+test('تحديث الموقع والصفحة مفتوحة: «اقرأ» تتحدّث وحدها في موضعها، ومن يحفظ أو لمس الصفحة يظهر له زر، ولا تتكرر إعادة الفتح',async()=>{const c=await ctx(PH),H=fs.readFileSync(path.join(ROOT,'hifz.html'),'utf8'),v0=JSON.parse(fs.readFileSync(path.join(ROOT,'v.txt'),'utf8'))['hifz.html'];let v=v0,page=v0;
+  await c.route(/v\.txt$/,r=>r.fulfill({contentType:'text/plain',body:JSON.stringify({'hifz.html':v})}));await c.route(/hifz\.html/,r=>r.fulfill({contentType:'text/html',body:H.replace(v0,page)}));
+  const qv=p=>p.$eval('meta[name=qv]',e=>e.content),back=async p=>{await p.waitForTimeout(5200);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))};assert(H.includes(`name="qv" content="${v0}"`));
+  const p=await c.newPage();await go(p,'hifz.html?s=2&a=17#read');await p.waitForSelector('#rdBook .rpage[data-p="4"]');await p.waitForTimeout(1300);assert.equal(await p.locator('.upbar').count(),0);
+  v='aaaaaaaaaaaa';await back(p);await p.waitForTimeout(500);assert.equal(await qv(p),v0,'الملف لم يصل بعد: لا إعادة فتح');
+  page=v;await back(p);await p.waitForFunction(()=>document.querySelector('meta[name=qv]').content=='aaaaaaaaaaaa');await p.waitForSelector('#rdBook .rpage[data-p="4"]');
+  const q=await c.newPage();await go(q,'hifz.html?s=112#learn');await q.waitForTimeout(1300);v=page='bbbbbbbbbbbb';await back(q);await q.waitForSelector('.upbar');assert.equal(await qv(q),'aaaaaaaaaaaa');await q.click('.upbar button');await q.waitForFunction(()=>document.querySelector('meta[name=qv]').content=='bbbbbbbbbbbb');await q.waitForTimeout(1500);assert.equal(await q.locator('.upbar').count(),0);
+  assert.deepEqual(c.er,[]);await c.close()});
 /* تنزيل القرآن: srv2 خادم حقيقي يتوقف فعلاً، وFILES = 114 سورة + mut.json + quran.json + خط صفحات المصحف */
 const inQ=p=>p.evaluate(async()=>{let n=0;for(const k of await caches.keys())if(/^qhq-/.test(k))n+=(await(await caches.open(k)).keys()).length;return n});
 const offOpen=async p=>{await p.click('[aria-controls=qPop]');await p.click('.qoff');await p.waitForSelector('.ofd [data-o]:not(.of-x)')};
