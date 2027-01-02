@@ -1,5 +1,4 @@
 /* ===== اقرأ (2027-01-01): صفحات مصحف المدينة. العرض كله بوحدة em، فيكبر السطر والإطار معاً ولا يتغيّر موضع كلمة ===== */
-@font-face{font-family:"KFGQPC Hafs";src:url(fonts/kfgqpc-hafs-v3.ttf) format("truetype");font-display:block}
 body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .rdtop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;margin:0 0 12px}
 .rdtop .seg{display:flex}.rdtop .seg button{padding:4px 18px;min-height:48px}

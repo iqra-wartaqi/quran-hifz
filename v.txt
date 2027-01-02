@@ -1,1 +1,1 @@
-{"index.html": "0c4b5a8a1b29", "hifz.html": "52ce5cc33777", "account.html": "7b3b61b5577a", "search.html": "b11e1d22b464", "volunteer.html": "ebc01534070d", "admin.html": "6066307b1064", "privacy.html": "b21518ea77fb", "halaqa.html": "2cfe06ee630a", "install.html": "6d7879b7f34a"}
+{"index.html": "ef9c1c78058c", "hifz.html": "da744f4242bd", "account.html": "d5960f4e68c5", "search.html": "d10cebb262f8", "volunteer.html": "30ef487287ad", "admin.html": "af01b09cef7f", "privacy.html": "997d88fe1779", "halaqa.html": "1c1a23ff9441", "install.html": "9a18fb833b04"}

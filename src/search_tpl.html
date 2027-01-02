@@ -40,7 +40,7 @@ body[data-dir=b] .seg2 span{border-radius:6px}
 .res .hd .go{margin-inline-start:auto;font-weight:700;color:var(--p);text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
 .res .hd .go:hover{text-decoration:underline}
 .res .hd .soon{margin-inline-start:auto;font-size:.85rem;color:var(--soft)}
-.ay{font-family:"Amiri Quran",serif;font-size:calc(1.55rem * var(--fs,1));line-height:2.2;margin:6px 0 0;word-spacing:.08em}
+.ay{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:calc(1.75rem * var(--fs,1));line-height:2.2;margin:6px 0 0}
 .ay mark{background:color-mix(in srgb,var(--p2) 55%,transparent);color:inherit;border-radius:6px;padding:0 2px}
 .ay .n{color:var(--p);font-size:.85em;white-space:nowrap}
 .more{display:flex;justify-content:center;margin-top:16px}
@@ -141,7 +141,7 @@ function search(q,mode,sur){
   return{hits,total};
 }
 function ayahHTML(h){
-  const u=DATA[h.x.s-1][1][h.x.a-1][0].split(" ");
+  const u=QH.show(DATA[h.x.s-1][1][h.x.a-1][0]).split(" ");
   return u.map((w,k)=>h.words.has(k)?`<mark>${esc(w)}</mark>`:esc(w)).join(" ")+` <span class="n">﴿${h.x.a}﴾</span>`;
 }
 const PAGE=50;
