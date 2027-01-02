@@ -17,7 +17,8 @@ self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);
   if(q.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope)||q.headers.has('range')||u.search==='?dl')return;
   const key=u.origin+u.pathname;   // ‎?s=2&a=5 صفحة واحدة
   if(q.mode==='navigate'){
-    e.respondWith((async()=>{const hit=await caches.match(key);const net=fetch(q).then(r=>put(key,r));
+    e.respondWith((async()=>{const hit=await caches.match(key);/* no-cache: يسأل الخادم عن الجديد بدل نسخة المتصفح المحفوظة 10 دقائق */
+      const net=fetch(q.url,{cache:'no-cache',credentials:'same-origin'}).then(r=>put(key,r.redirected?Response.redirect(r.url):r));
       if(!hit)return net.catch(async()=>(await caches.match(self.registration.scope+'index.html'))||Response.error());
       net.catch(()=>{});return Promise.race([net.catch(()=>hit),new Promise(r=>setTimeout(()=>r(hit),4000))])})());return}
   if(/\.(json|js|css|woff2|ttf|png|svg|webmanifest)$/.test(u.pathname)&&!u.pathname.endsWith('/sw.js'))

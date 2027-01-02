@@ -5,7 +5,7 @@ const RL=/*LINES*/[],RW=18,RDK='qa-read'+(PROF&&PROF.id?':'+PROF.id:'');
 let RD={v:'page',s:0,a:1},rdPick=false,rdSeq=0,rdNow=[];
 try{const o=JSON.parse(localStorage.getItem(RDK)||'null');if(o&&MI[o.s]&&o.a>=1&&o.a<=MI[o.s][2])RD={v:o.v==='flow'?'flow':'page',s:o.s,a:o.a}}catch(e){}
 const rdSave=()=>{try{localStorage.setItem(RDK,JSON.stringify({...RD,p:rdP()}))}catch(e){}};
-const rdOn=()=>!$('#tab-read').hidden,rdWide=()=>matchMedia('(min-width:1000px)').matches;
+const rdOn=()=>!$('#tab-read').hidden,rdLand=matchMedia('(orientation:landscape) and (max-height:500px) and (min-width:560px)'),rdWide=()=>!rdLand.matches&&matchMedia('(min-width:1000px)').matches;
 const rdP=()=>placeIn(PAGES,RD.s,RD.a),rdSpread=p=>rdWide()?(p%2?[p,p+1]:[p-1,p]):[p];
 /* رسم الكلمة بترميز خط المجمع نفسه، للعرض وحده (ملفات النص كما هي): الألف الخنجرية بلا تطويل قبلها، وهمزة البقرة 72 فوق الألف الصغيرة كما في المصحف.
    بعد هذا طابق النص ملف المجمع hafs-3.0 كلمةً كلمة (2027-01-01)، إلا فصل كلمة أو وصلها وترميز همزة في 15:7 و35:43 */
@@ -145,7 +145,7 @@ function pgView(q,rows,blank){
     rdFit(q);if(window.rdWatch)rdWatch(q);
     /* المقطع في آخر الصفحة: نأتي به إلى الشاشة مرة واحدة عند فتحه، لا مع كل رسم */
     const k=blank+R[0].s+':'+R[0].a;if(k!==pgKey){pgKey=k;rdFontReady().then(()=>requestAnimationFrame(()=>{if(!ok()||pgKey!==k)return;const l=R[0].w[0].closest('.ln').getBoundingClientRect();
-      if(l.height&&(l.bottom>innerHeight-(innerWidth<=860?230:60)||l.top<70))R[0].w[0].scrollIntoView({block:innerWidth<=860?'start':'center'})}))}};
+      const nar=rdLand.matches||innerWidth<=860;if(l.height&&(l.bottom>innerHeight-(nar?230:60)||l.top<70))R[0].w[0].scrollIntoView({block:nar?'start':'center'})}))}};
   const bar=()=>{const on=q.classList.contains('pgq');B.innerHTML=`<button type="button" class="tjbtn">${on?'كبّر النص':'صفحة المصحف'}</button>`;
     B.firstChild.onclick=()=>{PGV=on?'big':'page';try{localStorage.setItem('qa-pgv',PGV)}catch(e){}draw()}};
   const draw=()=>{if(PGV==='big'){if(q.classList.contains('pgq'))flow();return bar()}
@@ -156,3 +156,9 @@ function pgView(q,rows,blank){
   q.classList.remove('pgq');draw()}
 /* أول المقطع ظاهر تحت رأس الصفحة حين تبدأ القراءة */
 function pgSee(){const w=document.querySelector('#tBody .pgq .w');if(!w)return false;w.scrollIntoView({block:'start'});return true}
+/* قلب الهاتف: يكبر السطر أو يصغر، فنعيد إلى أعلى الشاشة أول سطر كان ظاهراً */
+document.body.classList.add('pgon');
+{let at=null,t=0;const see=()=>{t=0;const top=(getComputedStyle($('.homebar')).position==='sticky'?$('.homebar').getBoundingClientRect().bottom:0)+4;at=null;
+    for(const P of $$('.rpage,.rflow')){const b=P.getBoundingClientRect();if(!b.height||b.bottom<top||b.top>innerHeight)continue;if(b.top>=top-30)at=P;else for(const e of P.querySelectorAll('.ln,.ra'))if(e.getBoundingClientRect().bottom>top+12){at=e;break}if(at)break}};
+  addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(see,250)},{passive:true});
+  rdLand.addEventListener('change',()=>{clearTimeout(t);const e=at&&at.isConnected?at:rdOn()?$('#rdBook'):null;if(!e)return;setTimeout(()=>{$$('#rdBook,.pgq').forEach(b=>rdSize(b));e.scrollIntoView({block:'start'})},320)})}

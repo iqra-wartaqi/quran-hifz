@@ -63,3 +63,19 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 @media(min-width:861px){.grid:has(.pgq)>.side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto}}
 /* نص أدكن على ورق أغمق قليلاً (طلب المستخدم 2027-01-02) */
 .rpage,.rflow,.mushaf .qt{--ink:light-dark(#14120c,#f7f3e6);color:var(--ink)}
+
+/* تحت الترويسة الثابتة */
+.rpage,.rflow,.ln,.ra{scroll-margin-top:72px}
+/* الهاتف مقلوباً (أفقي): الصفحة بعرض الشاشة كلها وتُمرَّر طولاً، ولا شريط ثابت فوق النص في «اقرأ». الشرط نفسه في rdLand داخل read.js */
+@media(orientation:landscape) and (max-height:500px) and (min-width:560px){
+body.pgon{padding-bottom:0}body.pgon .homebar{position:static}body.pgon .qnav{position:static;box-shadow:none;border:0;padding:0;background:none!important}
+body.rdon{background:var(--page)}body.rdon header.top{display:none}body.rdon main.wrap{padding-inline:0}body.rdon main.wrap>.bar,body.rdon .rdtop,body.rdon .rdcr{padding-inline:16px}
+.rdbook,.pgq{--lh:1.88;scroll-margin-top:0}.rdbook{margin-inline:0}.rdin{--cap:999px}.rpage,.rflow{--fw:14px}.rpage{padding:6px 16px}.rflow{max-width:none}.ln,.ra{scroll-margin-top:8px}.rpage,.rflow{scroll-margin-top:0}.rls.mid{height:auto;padding-block:.4em}
+.rhd,.rft{font-size:min(1.1rem,.7em)}
+.actbar.rdnav{position:static;box-shadow:none}
+.tfp{max-height:72vh}
+body.pgon .grid:has(.pgq){display:flex;flex-direction:column;align-items:stretch;gap:14px}body.pgon .grid:has(.pgq)>.side,body.pgon .grid:has(.pgq) #rate2:not([hidden]){display:contents}body.pgon:not(.rdon) main.wrap:has(.pgq){padding-inline:8px}.pgq{margin-inline:0}.pgq .w{scroll-margin-top:10px}
+body.pgon .grid:has(.pgq) .actbar{position:sticky;bottom:6px;z-index:5;flex-wrap:nowrap;padding:5px 8px;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l)}body.pgon .grid:has(.pgq) .actbar p{display:none}body.pgon .grid:has(.pgq) .actbar .lnk2{flex:0 1 auto}
+}
+/* القياس في rdSize يغيّر الارتفاع لحظة، فلا يُزاح التمرير بسببه */
+.rdbook,.pgq{overflow-anchor:none}
