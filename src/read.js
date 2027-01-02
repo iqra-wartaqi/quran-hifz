@@ -10,8 +10,27 @@ const rdP=()=>placeIn(PAGES,RD.s,RD.a),rdSpread=p=>rdWide()?(p%2?[p,p+1]:[p-1,p]
 /* رسم الكلمة بترميز خط المجمع نفسه، للعرض وحده (ملفات النص كما هي): الألف الخنجرية بلا تطويل قبلها، وهمزة البقرة 72 فوق الألف الصغيرة كما في المصحف.
    بعد هذا طابق النص ملف المجمع hafs-3.0 كلمةً كلمة (2027-01-01)، إلا فصل كلمة أو وصلها وترميز همزة في 15:7 و35:43 */
 const rdX=(s,a,h)=>(s===2&&a===72?h.replace('\u0640\u0670\u200C\u0654','\u0670\u0621'):h).replace(/\u0640(?=(?:<[^>]*>)*\u0670)/g,''),rdW=(s,a,i,w)=>wHtml(s,a,i,s===2&&a===72?rdX(s,a,w):w).replace(/\u0640(?=(?:<[^>]*>)*\u0670)/g,'');
-const amI=a=>`\u06DD<b${a>99?' class="n3"':''}>${a}</b>`,amk=a=>`<span class="amk" role="button" tabindex="0" aria-label="الآية ${a}: التفسير">${amI(a)}</span>`;
-const rsh=s=>`<div class="rsh" data-sh="${s}"><small>${MI[s][3]}</small><b>سورة ${esc(MI[s][1])}</b><small>${MI[s][2]} ${MI[s][2]>10?'آية':'آيات'}</small></div>`;
+/* زخرفة الصفحة (2027-01-02، طلب المستخدم): مرسومة هنا بالشيفرة لا منقولة من تطبيق، وتأخذ لونيها من --orn و--ornf فتصلح للوضع الليلي.
+   oAy وردة رقم الآية، oEnd طرف الترويسة، oSur طرف لوحة اسم السورة. الترويسة واللوحة تمتدان بين طرفين ثابتي الشكل مهما كان العرض */
+const ORN=(()=>{const P=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join(''),f='fill="var(--ornf)"',k='fill="var(--orn)"',l='fill="none" stroke="var(--orn)"';
+  /* محيط بثمانية فصوص */
+  const lobe=(n,r,R)=>{const q=(a,d)=>[(50+d*Math.sin(a)).toFixed(1),(50-d*Math.cos(a)).toFixed(1)],w=Math.PI/n;let d='M'+q(-w,r);for(let i=0;i<n;i++)d+=`Q${q(i*2*w,R)} ${q((2*i+1)*w,r)}`;return d+'Z'};
+  const leaf='M0 0C5 -3 7 -9 0 -16C-7 -9 -5 -3 0 0Z',tre=`<path d="${leaf}"/><path d="M1 0C8 1 13 -3 13 -10C6 -10 2 -6 1 0ZM-1 0C-8 1 -13 -3 -13 -10C-6 -10 -2 -6 -1 0Z"/>`;
+  const corner=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.62)">${tre}<circle cy="3.5" r="2.2"/></g>`;
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="oAy" viewBox="0 0 100 100"><path d="${lobe(8,37,54)}" ${f} stroke="var(--orn)" stroke-width="3"/><g ${k}><path d="M50 0C55 5 55 9 50 13C45 9 45 5 50 0ZM50 100C55 95 55 91 50 87C45 91 45 95 50 100Z"/></g></symbol>
+<symbol id="oEnd" viewBox="0 0 34 40" preserveAspectRatio="xMaxYMid meet"><path d="M34 1H31C31 6 27 9 22 9C23 14 18 16 14 15C11 15 6 18 2 20C6 22 11 25 14 25C18 24 23 26 22 31C27 31 31 34 31 39H34" ${f} stroke="var(--orn)" stroke-width="1.1" vector-effect="non-scaling-stroke"/><g ${k} transform="translate(21 20) rotate(-90) scale(.62)">${tre}<circle cy="4" r="2"/></g></symbol>
+<symbol id="oSur" viewBox="0 0 92 40" preserveAspectRatio="xMinYMid meet"><path d="M0 0H92L76 20L92 40H0Z" ${f}/><g ${l} stroke-width="1"><path d="M92 0L76 20L92 40"/><path d="M87 0L71 20L87 40" opacity=".55"/><path d="M0 0L16 20L0 40M5 0L21 20L5 40" opacity=".8"/></g>
+<g transform="translate(46 20)"><path d="M-22 0L0 -18L22 0L0 18Z" ${l} stroke-width=".8" opacity=".7"/><g ${k}>${P(8,a=>`<path transform="rotate(${a})" d="M0 -3.5C3 -6 3.4 -10 0 -13.5C-3.4 -10 -3 -6 0 -3.5Z"/>`)}<circle r="2.2"/><circle cx="18" r="1.5"/><circle cx="-18" r="1.5"/></g></g>
+<g ${k} opacity=".85">${corner(27,3,145)}${corner(27,37,35)}${corner(66,3,-145)}${corner(66,37,-35)}${corner(3,20,90)}</g></symbol></defs></svg>`})();
+document.body.insertAdjacentHTML('beforeend',ORN);
+const orE=(id,c)=>`<svg class="${c}" aria-hidden="true"><use href="#${id}"/></svg>`,cart=(c,h)=>`<div class="${c}">${orE('oEnd','oe l')}<div class="om">${h}</div>${orE('oEnd','oe')}</div>`;
+/* الحزب: حزب أول آية في الصفحة، ومعه الربع الذي بلغته الصفحة (ربع، نصف، ثلاثة أرباع). RUB بدايات الأرباع الـ240: من علامات ۞ في نص الموقع، وما كان أول سورة فمن حزمة quran-meta */
+const RUB=/*RUB*/[];
+function hizbOf(p){const [s,a]=PAGES[p-1],r=placeIn(RUB,s,a),h=Math.ceil(r/4),n=PAGES[p]||[115,1];let k=r;const x=RUB[r];if(x&&r%4&&(x[0]<n[0]||x[0]===n[0]&&x[1]<n[1]))k=r+1;
+  return [h,['','ربع','نصف','ثلاثة أرباع'][(k-1)%4]]}
+const amI=a=>`\u06DD<svg aria-hidden="true"><use href="#oAy"/></svg><b${a>99?' class="n3"':''}>${a}</b>`,amk=a=>`<span class="amk" role="button" tabindex="0" aria-label="الآية ${a}: التفسير">${amI(a)}</span>`;
+const rsh=s=>`<div class="rsh" data-sh="${s}">${orE('oSur','os')}<small>${MI[s][3]}</small><b>سورة ${esc(MI[s][1])}</b><small>${MI[s][2]} ${MI[s][2]>10?'آية':'آيات'}</small>${orE('oSur','os l')}</div>`;
 /* X: صفحة في «احفظ» و«سمّع» (pgView): كلمات المقطع أماكن محجوزة <s>، وما حولها كما تحدده X */
 function rdPage(p,X){const q=[],starts=[],ends=new Set();
   for(const [s,f,t] of pageParts(p)){if(f===1)starts.push(s);for(let a=f;a<=t;a++){const w=words(QD[s].v[a-1]);const k=s+':'+a,T=X&&X.has(k);w.forEach((x,i)=>{const W=T?`<s data-t="${k}:${i}"></s>`:X?esc(rdX(s,a,x)):rdW(s,a,i,x);q.push([s,a,i<w.length-1?`<span class="rw">${W}</span>`:`<span class="rw wn">${T?W:`<span>${W}</span>`}${T?`<s data-t="${k}:n"></s>`:X?`<span class="amk">${amI(a)}</span>`:amk(a)}</span>`])});if(a===cntOf(s))ends.add(q.length)}}
@@ -19,8 +38,8 @@ function rdPage(p,X){const q=[],starts=[],ends=new Set();
     if(c==='S')return `<div class="ln h">${rsh(starts[h++])}</div>`;if(c==='B')return `<div class="ln c"><span class="lt">${esc(BASM)}</span></div>`;
     const W=q.slice(n,n+=parseInt(c,36));let o='',k='';for(const [s,a,x] of W){const y=s+':'+a;if(y!==k){o+=(k?'</span> ':'')+(X?X.has(y)?`<span class="ay" data-a="${a}">`:`<span class="oa" data-k="${y}"${X.blank?' aria-hidden="true"':''}>`:`<span class="ra" data-k="${y}">`);k=y}else o+=' ';o+=x}
     return `<div class="ln${p<3?' c':''}"${ends.has(n)?' data-e':''}><span class="lt">${o}</span></span></div>`});
-  const [s0,a0]=PAGES[p-1];
-  return `<div class="rpage" data-p="${p}" role="group" aria-label="الصفحة ${p}"><div class="rhd"><span>سورة ${esc(nameOf(s0))}</span><span>الجزء ${placeIn(JUZ,s0,a0)}</span></div><div class="rls${p<3?' mid':''}">${L.join('')}</div><div class="rft">${p}</div></div>`}
+  const [s0,a0]=PAGES[p-1],[hz,hq]=hizbOf(p);
+  return `<div class="rpage" data-p="${p}" role="group" aria-label="الصفحة ${p}">${cart('rhd',`<span>الجزء ${placeIn(JUZ,s0,a0)}<i></i><em>${hq?hq+' ':''}الحزب ${hz}</em></span><span>سورة ${esc(nameOf(s0))}</span>`)}<div class="rls${p<3?' mid':''}">${L.join('')}</div>${cart('rft',`<i class="ic-book" aria-hidden="true"></i>${p}`)}</div>`}
 /* ضبط السطر على عرض الصفحة: كل كلمة صندوق، والفراغ بين الصناديق محسوب (--g)، فإن ضاق السطر ضُغط قليلاً.
    لا نستعمل word-spacing ولا cqw للحجم: Safari يرسم الأول في غير مكانه بين الحروف الملوّنة، ويخطئ في الثاني مع تكبير الخط (zoom)، فكان طرف السطر يخرج من الشاشة.
    القياس بوحدة em فلا يعاد عند تغيّر حجم الشاشة */
