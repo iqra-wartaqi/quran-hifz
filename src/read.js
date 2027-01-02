@@ -145,7 +145,7 @@ function pgView(q,rows,blank){
     rdFit(q);if(window.rdWatch)rdWatch(q);
     /* المقطع في آخر الصفحة: نأتي به إلى الشاشة مرة واحدة عند فتحه، لا مع كل رسم */
     const k=blank+R[0].s+':'+R[0].a;if(k!==pgKey){pgKey=k;rdFontReady().then(()=>requestAnimationFrame(()=>{if(!ok()||pgKey!==k)return;const l=R[0].w[0].closest('.ln').getBoundingClientRect();
-      if(l.height&&(l.bottom>innerHeight-(innerWidth<=860?230:60)||l.top<70))R[0].w[0].scrollIntoView({block:innerWidth<=860?'start':'center'})}))}};
+      const nar=rdLand.matches||innerWidth<=860;if(l.height&&(l.bottom>innerHeight-(nar?230:60)||l.top<70))R[0].w[0].scrollIntoView({block:nar?'start':'center'})}))}};
   const bar=()=>{const on=q.classList.contains('pgq');B.innerHTML=`<button type="button" class="tjbtn">${on?'كبّر النص':'صفحة المصحف'}</button>`;
     B.firstChild.onclick=()=>{PGV=on?'big':'page';try{localStorage.setItem('qa-pgv',PGV)}catch(e){}draw()}};
   const draw=()=>{if(PGV==='big'){if(q.classList.contains('pgq'))flow();return bar()}
