@@ -17,7 +17,8 @@ assert t.count('/*META*/[]') == 1 and t.count('/*JUZ*/[]') == 1
 t = t.replace('/*META*/[]', J(QM['surahs'])).replace('/*JUZ*/[]', J(QM['juz'])).replace('/*PAGES*/[]', J(QM['pages']))
 LN = json.load(open('mushaf_lines.json'))
 assert len(LN) == 604 and t.count('/*READ*/') == 1 and t.count('/*READCSS*/') == 1
-t = t.replace('/*READCSS*/', open('read.css').read()).replace('/*READ*/', open('read.js').read().replace('/*LINES*/[]', J(LN)).replace('/*RUB*/[]', J(json.load(open('rub.json')))))
+import frame
+t = t.replace('/*READCSS*/', open('read.css').read().replace('/*FRAME*/', frame.css())).replace('/*READ*/', open('read.js').read().replace('/*LINES*/[]', J(LN)).replace('/*RUB*/[]', J(json.load(open('rub.json')))))
 t = t.replace('/*CLOUD*/', CLOUD).replace('/*CORE*/', open('core.js').read())
 # بطاقات «افهم» حُذفت من الواجهة بطلب صاحب الموقع (2027-01-01). نصوصها ومراجعاتها باقية في data-full.json وreviews.json ولا تُنشر
 t = t.replace('/*DATA*/', J([{k: v for k, v in s.items() if k != 'c'} for s in D])).replace('/*TJ*/{}', J(TJ))

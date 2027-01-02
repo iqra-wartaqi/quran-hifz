@@ -5,10 +5,10 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .rdtop .seg{display:flex}.rdtop .seg button{padding:4px 18px;min-height:48px}
 .rdtop .seg button[aria-pressed=true]{background:var(--green2);border-color:var(--green);color:var(--green);font-weight:700}
 .rdbook{--w:18;--lh:2.05;container-type:inline-size;touch-action:pan-y pinch-zoom;scroll-margin-top:72px;outline:0}
-.rdin{display:flex;justify-content:center;align-items:flex-start;font-family:"KFGQPC Hafs","Amiri Quran",serif;--f:min(var(--wf,calc((100cqw - 26px)/var(--w))),var(--cap,max(21px,calc((100vh - 249px)/30.75))));font-size:var(--f)}
-.rpage{box-sizing:content-box;width:calc(var(--w)*1em);padding:0 11px;background:var(--page);border:1.5px solid var(--gild);border-radius:var(--r-l);position:relative;flex:none;overflow-x:clip}
-.rpage::before{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--gild) 55%,transparent);border-radius:13px;pointer-events:none}
-.two .rpage:first-child{border-start-end-radius:0;border-end-end-radius:0;border-inline-end-width:.5px;box-shadow:inset 18px 0 22px -20px rgba(60,45,15,.45)}.two .rpage:last-child{border-start-start-radius:0;border-end-start-radius:0;border-inline-start-width:.5px;box-shadow:inset -18px 0 22px -20px rgba(60,45,15,.45)}
+.rdin{overflow-x:clip;display:flex;justify-content:center;align-items:flex-start;font-family:"KFGQPC Hafs","Amiri Quran",serif;--f:min(var(--wf,calc((100cqw - 26px)/var(--w))),var(--cap,max(20px,calc((100vh - 278px)/30.75))));font-size:var(--f)}
+/*FRAME*/
+.rpage,.rflow{border:var(--fw,16px) solid transparent;border-image:var(--frame) 192 round}
+.rpage{box-sizing:content-box;width:calc(var(--w)*1em);padding:0 8px;background:var(--page);position:relative;flex:none}
 .rpage,.rflow,.pgq{--orn:light-dark(#a07c46,#b3935a);--ornf:light-dark(#ecdcbb,#3a3322);--pick:light-dark(#d5e6de,#23463c)}
 .rhd,.rft{display:flex;justify-content:center;height:36px;margin:7px 0 5px;font:600 min(var(--fs-sm,.9rem),.7em)/1 "Noto Naskh Arabic",serif;color:var(--ink)}
 .oe{flex:none;width:30.6px;height:36px;display:block}.oe.l,.os.l{transform:scaleX(-1)}
@@ -24,7 +24,7 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .rsh{display:flex;justify-content:space-between;align-items:stretch;height:1.8em;margin:.125em 0;border:1px solid var(--orn);border-radius:.25em;outline:1px solid var(--ornf);outline-offset:1px;background:color-mix(in srgb,var(--ornf) 45%,var(--page));color:var(--ink);line-height:1;overflow:hidden}
 .ln.h{line-height:1}.rsh>*{align-self:center;flex:none}.rsh .os{width:4.14em;height:1.8em}.rsh b{font:700 .98em/1 "Noto Naskh Arabic",serif;flex:1;text-align:center}.rsh small{font:500 .52em/1 "IBM Plex Sans Arabic",sans-serif;white-space:nowrap;margin-inline:.45em}
 .ra{border-radius:6px;transition:background .6s}.ra.flash{background:var(--pick)}
-.rflow{max-width:860px;margin:0 auto;padding:10px clamp(14px,4vw,40px) 22px;background:var(--page);border:1.5px solid var(--gild);border-radius:var(--r-l);font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:var(--fs-ayah);line-height:2.05}
+.rflow{max-width:860px;margin:0 auto;padding:10px clamp(14px,4vw,40px) 22px;background:var(--page);font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:var(--fs-ayah);line-height:2.05}
 .rflow .rpg{content-visibility:auto;contain-intrinsic-size:auto 900px;text-align:justify;text-align-last:center;overflow-wrap:break-word}
 .rflow .rbm{text-align:center}.rflow .rsh{margin:6px auto;font-size:min(1em,1.25rem)}
 .rsep{display:flex;align-items:center;gap:12px;color:var(--gold-t);font:500 var(--fs-sm,.9rem)/2.4 "IBM Plex Sans Arabic",sans-serif}.rsep::before,.rsep::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--gild) 45%,transparent)}
@@ -34,7 +34,7 @@ body.rdon :is(.fnum,.setb),body:not(.rdon) #tab-read{display:none!important}
 .rdcr{max-width:620px;margin:14px auto 0;text-align:center;font-size:var(--fs-sm,.9rem);color:var(--mute)}
 #rdTj{max-width:620px;margin-inline:auto}
 @media(max-width:760px){body.rdon header.top{display:none}body.rdon main.wrap{padding-inline:8px}body.rdon main.wrap>.bar{margin-bottom:8px}.rdnav{bottom:calc(78px + env(safe-area-inset-bottom,0px))}.rdbook{--lh:1.88}
-.rdin{--cap:max(24px,calc((100vh - 249px)/30.75))}body.rdon{background:var(--page)}body.rdon .rdbook .rpage{border:0;border-radius:0;padding:0 5px}body.rdon .rdbook .rpage::before{display:none}body.rdon .rflow{border:0;border-radius:0;padding-inline:6px}}
+.rdin{--cap:max(24px,calc((100vh - 278px)/30.75))}body.rdon{background:var(--page)}.rpage,.rflow{--fw:11px}.rpage{padding:0 3px}.rflow{padding-inline:6px}.rdbook,.pgq{margin-inline:-8px}}
 @media(prefers-reduced-motion:no-preference){.rdin.nx{animation:rdn .22s ease-out}.rdin.pv{animation:rdp .22s ease-out}@keyframes rdn{from{transform:translateX(-36px);opacity:.25}}@keyframes rdp{from{transform:translateX(36px);opacity:.25}}}
 @media print{.rdtop,.rdnav,.rdn,#rdTj{display:none!important}}
 /* لوح التفسير: أسفل الشاشة، والآية المختارة مميّزة */
